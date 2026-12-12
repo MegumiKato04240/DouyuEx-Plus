@@ -2,6 +2,28 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 风格记录适配版（`adapted` 分支）的主要变更。版本号延续上游 `yyyy.MM.dd.xx` 格式。
 
+## [v2026.12.12.06](https://github.com/MegumiKato04240/douyuEx/releases/tag/v2026.12.12.06) - 2026-12-12
+
+### 新增
+- **Arena 场馆性能与手感引擎**（[tools/arena-perf.js](tools/arena-perf.js) + [tools/arena-perf.test.cjs](tools/arena-perf.test.cjs)）：补充 4 项单元测试（总计 53 项通过）。
+- **场馆观赛快捷操作与沉浸 HUD**：
+  - 鼠标静止 4.5 秒自动淡出顶栏与底栏 HUD（打开面板/悬停/飞行时保持显示），移动鼠标或按键瞬间唤醒；
+  - 新增 **双击大屏** / `F` 切换聚焦画面、`V` 切换第一人称/肩后视角、`R` 视角平滑回正、`M` 一键静音/开启观众声音（输入框聚焦或弹窗打开时自动屏蔽）。
+
+### 优化
+- **零画质损失底层性能提速**（不关 MSAA、不降清晰度、不减 9,800 观众人数与近景 3D 人物）：
+  - **共享静态材质**：合并 `ArenaModel.js` 中 180+ 个参数一致的静态建筑与看台材质（实测 6657 可见独立材质 `215 → 30`，-86%），并在 `Arena_disposeObject` 中保护共享材质防止二次进场馆被误销毁；
+  - **冻结静态建筑矩阵**：冻结非动画建筑与看台节点的 `matrixAutoUpdate`（实测每帧矩阵重算对象 `408 → 28`，-93%）；
+  - **WebGL 与 DOM 冗余消除**：渲染器显式启用 `powerPreference: "high-performance", stencil: false`，消除 `projectScreens` CSS 变量重复写入与每帧临时 `Vector3` 分配；
+  - **空间分区精确剪枝**：`rebuildCrowd` 查找近景观众时按看台分区包围球距离下界排序剪枝（与暴力全表扫 9,800 人 100% 数学等价，大幅降低飞行/切视角 CPU 抖动）；
+  - **交互满血 60 FPS / 静看自动 30 FPS 无感节流**：拖拽/缩放/飞行/互动动画 0ms 满血 60 FPS，静坐看大屏时背景 WebGL 自动降频至 30 FPS 减半 GPU 负载（直播大屏 `<video>` 独立维持原生 60 FPS）；
+  - **镜头阻尼**：为鼠标拖拽与滚轮缩放加入约 120ms 平滑阻尼插值。
+
+### 修复
+- 修复 `ArenaScene.updateRenderQuality` 刚入场受初始化抖动误降清晰度且降质后永久无法恢复清晰的问题：新增 3.5 秒冷启动保护期，并在画面持续流畅 6 秒后平滑自动回升像素比与细节等级。
+
+---
+
 ## [v2026.12.12.05](https://github.com/MegumiKato04240/douyuEx/releases/tag/v2026.12.12.05) - 2026-12-12
 
 ### 新增

@@ -79,7 +79,7 @@ function Arena_startSession(fresh,nodes,entryStatus,entryHost){
     let user=account(), room="",custom=false,profile,draft,scene,dressing,chat,map,link,local,track,trackBinding,trackSize;
     let editorParent=null,nativeTrackWidth;
     let seat=null,candidate=null,first=false,focus=false,pending=false;
-    let noticeTimer,guard,closed=false,mapFrame=0,toolbarTimer,editingName=false,nickname="";
+    let noticeTimer,guard,closed=false,mapFrame=0,toolbarTimer,hudIdleTimer,editingName=false,nickname="";
     let reactionReadyAt=0,cooldownTimer,lightEnd=0,lightTimer,joinedLight=false,claimTimer;
     let tab="look",history=[],throwKind="egg";
     const earlyLights=new Map();
@@ -476,7 +476,7 @@ function Arena_startSession(fresh,nodes,entryStatus,entryHost){
     function close(changing=false){
         if(closed)return;closed=true;arenaSession=null;events.abort();arrivalAnimation?.cancel();
         clearClaim();
-        clearInterval(guard);clearTimeout(noticeTimer);clearTimeout(toolbarTimer);cancelAnimationFrame(mapFrame);
+        clearInterval(guard);clearTimeout(noticeTimer);clearTimeout(toolbarTimer);clearTimeout(hudIdleTimer);cancelAnimationFrame(mapFrame);
         clearTimeout(cooldownTimer);
         clearTimeout(lightTimer);link?.close();local?.close();voices.close();trackBinding?.close();chat?.close(changing);dressing?.close();scene?.dispose();teams.close();
         if(document.fullscreenElement===nodes.stage)document.exitFullscreen().catch(()=>{});
@@ -491,6 +491,28 @@ function Arena_startSession(fresh,nodes,entryStatus,entryHost){
         clearTimeout(toolbarTimer);
         nodes.stage.classList.remove("ex-arena-tools");
     }
+    function canHideHud(){
+        if(closed||!mounted)return false;
+        if(!editor.hidden||!picker.hidden||!teamDialog.hidden||!distributionDialog.hidden||!chatbox.hidden||!reactionPanel.hidden)return false;
+        if(candidate!==null||scene?.mode==="fly")return false;
+        if(ui.querySelector(".ex-arena-bar:hover, .ex-arena-dock:hover"))return false;
+        return true;
+    }
+    function wakeHud(){
+        ui.classList.remove("ex-arena-hud-idle");
+        clearTimeout(hudIdleTimer);
+        hudIdleTimer=setTimeout(()=>{ if(canHideHud()) ui.classList.add("ex-arena-hud-idle"); },4500);
+    }
+    for(const evt of ["pointermove","pointerdown","wheel","keydown"]){
+        document.addEventListener(evt, wakeHud, {passive:true,...options});
+    }
+    nodes.screen.addEventListener("dblclick", e=>{
+        if(!mounted||closed||e.target.closest("#js-player-controlbar"))return;
+        if(!editor.hidden||!picker.hidden||!teamDialog.hidden||!distributionDialog.hidden)return;
+        e.preventDefault();
+        focus=!focus;view();toolsVisible();wakeHud();
+    }, options);
+    wakeHud();
     function nativeOverlaySwitch(bar){
         const wrap=bar?.querySelector('[class*="showdanmuWrap-"]');
         const hide=wrap?.querySelector(":scope > i"),show=wrap?.nextElementSibling;
@@ -707,6 +729,26 @@ function Arena_startSession(fresh,nodes,entryStatus,entryHost){
                 else if(focus){focus=false;view();}else close();
             } else if(!teamModal && e.key==="Enter" && validRoom() && chatbox.hidden && editor.hidden && picker.hidden && !e.target.closest("input,textarea,button,[contenteditable=true]")){
                 e.preventDefault();e.stopImmediatePropagation();toggleChat();
+            } else if(!teamModal && mounted && !e.ctrlKey && !e.metaKey && !e.altKey && chatbox.hidden && editor.hidden && picker.hidden && !e.target.closest("input,textarea,select,button,[contenteditable=true]")){
+                if(e.code==="KeyF" && candidate===null && scene?.mode!=="fly"){
+                    e.preventDefault();e.stopImmediatePropagation();
+                    focus=!focus;view();toolsVisible();wakeHud();
+                } else if(e.code==="KeyV" && seat!==null && !focus && candidate===null && scene?.mode!=="fly"){
+                    e.preventDefault();e.stopImmediatePropagation();
+                    first=!first;view();wakeHud();
+                } else if(e.code==="KeyR" && !focus && candidate===null && scene?.mode!=="fly"){
+                    if(scene?.resetView?.()){
+                        e.preventDefault();e.stopImmediatePropagation();
+                        message("视角已回正");wakeHud();
+                    }
+                } else if(e.code==="KeyM"){
+                    e.preventDefault();e.stopImmediatePropagation();
+                    voices.setEnabled(!voices.enabled);
+                    GM_setValue("ExArenaAudienceSound",voices.enabled);
+                    showAudienceSound();
+                    message(voices.enabled?"观众声音已开启":"观众声音已静音");
+                    wakeHud();
+                }
             }
         },{capture:true,...options});
         window.addEventListener("resize",fallback,options);window.addEventListener("pagehide",()=>close(),options);

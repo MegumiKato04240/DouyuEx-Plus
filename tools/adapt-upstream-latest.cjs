@@ -42,7 +42,8 @@ const releaseApiURL = githubOwner ? `https://api.github.com/repos/${githubOwner}
 const fallbackVersionURL = githubOwner ? `https://raw.githubusercontent.com/${githubOwner}/douyuEx/adapted/dist/douyuex_version.txt` : '';
 const extraConnect = githubOwner ? '// @connect      api.github.com\n// @connect      raw.githubusercontent.com\n' : '';
 const seamlessQualityCode = fs.readFileSync(path.join(__dirname, 'seamless-quality.js'), 'utf8').replace(/\r\n/g, '\n');
-edit('// ==/UserScript==', `${extraConnect}// @downloadURL  ${releaseURL}\n// @updateURL    ${releaseURL}\n// ==/UserScript==\n"use strict";\n${seamlessQualityCode}\ntry { globalThis.douyuExSeamlessQuality?.bootSeamlessQuality({ getValue: typeof GM_getValue === "function" ? GM_getValue : null, storage: localStorage, locationObj: location, doc: document }); } catch {}\n`);
+const arenaPerfCode = fs.readFileSync(path.join(__dirname, 'arena-perf.js'), 'utf8').replace(/\r\n/g, '\n');
+edit('// ==/UserScript==', `${extraConnect}// @downloadURL  ${releaseURL}\n// @updateURL    ${releaseURL}\n// ==/UserScript==\n"use strict";\n${seamlessQualityCode}\n${arenaPerfCode}\ntry { globalThis.douyuExSeamlessQuality?.bootSeamlessQuality({ getValue: typeof GM_getValue === "function" ? GM_getValue : null, storage: localStorage, locationObj: location, doc: document }); } catch {}\n`);
 edit(`// @version      ${upstreamVersion}`, `// @version      ${version}`);
 edit(`var curVersion = "${upstreamVersion}";`, `var curVersion = "${version}";`);
 const forkUpdateHelper = fs.readFileSync(path.join(__dirname, 'fork-update.js'), 'utf8').replace(/\r\n/g, '\n');

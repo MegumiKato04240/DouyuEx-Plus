@@ -2,7 +2,7 @@
 // @name         DouyuEx-斗鱼直播间增强插件
 // @namespace    https://github.com/qianjiachun
 // @icon         data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iMTA4cHgiIGhlaWdodD0iMTA4cHgiIHZpZXdCb3g9IjAgMCAxMDggMTA4IiB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiPgogICAgPHRpdGxlPueyvueBteeQgzwvdGl0bGU+CiAgICA8ZyBpZD0i6aG16Z2iLTEiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPgogICAgICAgIDxnIGlkPSLnsr7ngbXnkIMiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuODMwNzY5LCAwLjgzMDc2OSkiIGZpbGwtcnVsZT0ibm9uemVybyI+CiAgICAgICAgICAgIDxwYXRoIGQ9Ik01My4xNjkyMzA3LDEwNi4zMzg0NjEgQzIzLjgyNzY5MjIsMTA2LjMzODQ2MSAwLDgyLjUxMDc2OTIgMCw1My4xNjkyMzA3IEMwLDUxLjAwMzA3NjkgMS43NzIzMDc3NSw0OS4yMzA3NjkyIDMuOTM4NDYxNSw0OS4yMzA3NjkyIEwzMy40NzY5MjMsNDkuMjMwNzY5MiBDMzUuNjQzMDc2OSw0OS4yMzA3NjkyIDM3LjQxNTM4NDUsNTEuMDAzMDc3IDM3LjQxNTM4NDYsNTMuMTY5MjMwNyBDMzcuNDE1Mzg0Niw2MS44MzM4NDYxIDQ0LjUwNDYxNTQsNjguOTIzMDc2OSA1My4xNjkyMzA3LDY4LjkyMzA3NjkgQzYxLjgzMzg0NjEsNjguOTIzMDc2OSA2OC45MjMwNzY5LDYxLjgzMzg0NjEgNjguOTIzMDc2OSw1My4xNjkyMzA3IEM2OC45MjMwNzY5LDUxLjAwMzA3NjkgNzAuNjk1Mzg0Niw0OS4yMzA3NjkyIDcyLjg2MTUzODUsNDkuMjMwNzY5MiBMMTAyLjQsNDkuMjMwNzY5MiBDMTA0LjU2NjE1NCw0OS4yMzA3NjkyIDEwNi4zMzg0NjEsNTEuMDAzMDc3IDEwNi4zMzg0NjEsNTMuMTY5MjMwNyBDMTA2LjMzODQ2MSw4Mi41MTA3NjkyIDgyLjUxMDc2OTIsMTA2LjMzODQ2MSA1My4xNjkyMzA3LDEwNi4zMzg0NjEgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iIzMzMzYzQSI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNOC4wNzM4NDYxMiw1Ny4xMDc2OTIyIEMxMC4wNDMwNzY5LDgwLjI0NjE1MzcgMjkuNTM4NDYxNSw5OC40NjE1Mzg1IDUzLjE2OTIzMDcsOTguNDYxNTM4NSBDNzYuOCw5OC40NjE1Mzg1IDk2LjI5NTM4NDYsODAuMjQ2MTUzOSA5OC4yNjQ2MTU0LDU3LjEwNzY5MjIgTDc2LjUwNDYxNTQsNTcuMTA3NjkyMiBDNzQuNjMzODQ2MSw2OC4yMzM4NDYxIDY0Ljg4NjE1MzksNzYuOCA1My4xNjkyMzA3LDc2LjggQzQxLjQ1MjMwNzYsNzYuOCAzMS43MDQ2MTU0LDY4LjIzMzg0NjEgMjkuODMzODQ2MSw1Ny4xMDc2OTIyIEw4LjA3Mzg0NjEyLDU3LjEwNzY5MjIgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iI0ZGRkZGRiI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNNTMuMTY5MjMwOCwzLjkzODQ2MTUgQzI1Ljk5Mzg0NjEsMy45Mzg0NjE1IDMuOTM4NDYxNSwyNS45OTM4NDYxIDMuOTM4NDYxNSw1My4xNjkyMzA3IEwzMy40NzY5MjMsNTMuMTY5MjMwNyBDMzMuNDc2OTIzLDQyLjMzODQ2MTUgNDIuMzM4NDYxNSwzMy40NzY5MjMgNTMuMTY5MjMwOCwzMy40NzY5MjMgQzY0LDMzLjQ3NjkyMyA3Mi44NjE1Mzg1LDQyLjMzODQ2MTUgNzIuODYxNTM4NSw1My4xNjkyMzA3IEwxMDIuNCw1My4xNjkyMzA3IEMxMDIuNCwyNS45OTM4NDYxIDgwLjM0NDYxNTQsMy45Mzg0NjE1IDUzLjE2OTIzMDgsMy45Mzg0NjE1IFoiIGlkPSLot6/lvoQiIGZpbGw9IiNENjA5MDkiPjwvcGF0aD4KICAgICAgICAgICAgPHBhdGggZD0iTTEwMi40LDU3LjEwNzY5MjIgTDcyLjg2MTUzODUsNTcuMTA3NjkyMiBDNzAuNjk1Mzg0Niw1Ny4xMDc2OTIyIDY4LjkyMzA3Nyw1NS4zMzUzODQ1IDY4LjkyMzA3NjksNTMuMTY5MjMwNyBDNjguOTIzMDc2OSw0NC41MDQ2MTU0IDYxLjgzMzg0NjEsMzcuNDE1Mzg0NiA1My4xNjkyMzA3LDM3LjQxNTM4NDYgQzQ0LjUwNDYxNTQsMzcuNDE1Mzg0NiAzNy40MTUzODQ2LDQ0LjUwNDYxNTQgMzcuNDE1Mzg0Niw1My4xNjkyMzA3IEMzNy40MTUzODQ2LDU1LjMzNTM4NDYgMzUuNjQzMDc2OSw1Ny4xMDc2OTIyIDMzLjQ3NjkyMyw1Ny4xMDc2OTIyIEwzLjkzODQ2MTUsNTcuMTA3NjkyMiBDMS43NzIzMDc2Miw1Ny4xMDc2OTIyIDAsNTUuMzM1Mzg0NSAwLDUzLjE2OTIzMDcgQzAsMjMuODI3NjkyMiAyMy44Mjc2OTIzLDAgNTMuMTY5MjMwNywwIEM4Mi41MTA3NjkyLDAgMTA2LjMzODQ2MSwyMy44Mjc2OTIyIDEwNi4zMzg0NjEsNTMuMTY5MjMwNyBDMTA2LjMzODQ2MSw1NS4zMzUzODQ2IDEwNC41NjYxNTQsNTcuMTA3NjkyMiAxMDIuNCw1Ny4xMDc2OTIyIFoiIGlkPSLot6/lvoQiIGZpbGw9IiMzMzM2M0EiPjwvcGF0aD4KICAgICAgICAgICAgPHBhdGggZD0iTTc2LjUwNDYxNTQsNDkuMjMwNzY5MyBMOTguMzYzMDc2OSw0OS4yMzA3NjkzIEM5Ni4yOTUzODQ2LDI2LjA5MjMwNzYgNzYuOCw3Ljg3NjkyMyA1My4xNjkyMzA3LDcuODc2OTIzIEMyOS41Mzg0NjE1LDcuODc2OTIzIDEwLjA0MzA3NjksMjYuMDkyMzA3NiA4LjA3Mzg0NjEyLDQ5LjIzMDc2OTMgTDI5LjkzMjMwNzYsNDkuMjMwNzY5MyBDMzEuNzA0NjE1NCwzOC4xMDQ2MTU0IDQxLjQ1MjMwNzYsMjkuNTM4NDYxNSA1My4xNjkyMzA3LDI5LjUzODQ2MTUgQzY0Ljg4NjE1MzksMjkuNTM4NDYxNSA3NC42MzM4NDYxLDM4LjEwNDYxNTQgNzYuNTA0NjE1NCw0OS4yMzA3NjkzIEw3Ni41MDQ2MTU0LDQ5LjIzMDc2OTMgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iI0Q2MDkwOSI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNNTMuMTY5MjMwNyw3Ni44IEM0MC4xNzIzMDc2LDc2LjggMjkuNTM4NDYxNSw2Ni4xNjYxNTM5IDI5LjUzODQ2MTUsNTMuMTY5MjMwNyBDMjkuNTM4NDYxNSw0MC4xNzIzMDc2IDQwLjE3MjMwNzYsMjkuNTM4NDYxNSA1My4xNjkyMzA3LDI5LjUzODQ2MTUgQzY2LjE2NjE1MzksMjkuNTM4NDYxNSA3Ni44LDQwLjE3MjMwNzYgNzYuOCw1My4xNjkyMzA3IEM3Ni44LDY2LjE2NjE1MzkgNjYuMTY2MTUzOSw3Ni44IDUzLjE2OTIzMDcsNzYuOCBaIiBpZD0i6Lev5b6EIiBmaWxsPSIjMzMzNjNBIj48L3BhdGg+CiAgICAgICAgICAgIDxwYXRoIGQ9Ik01My4xNjkyMzA3LDM3LjQxNTM4NDYgQzQ0LjUwNDYxNTQsMzcuNDE1Mzg0NiAzNy40MTUzODQ2LDQ0LjUwNDYxNTQgMzcuNDE1Mzg0Niw1My4xNjkyMzA3IEMzNy40MTUzODQ2LDYxLjgzMzg0NjEgNDQuNTA0NjE1NCw2OC45MjMwNzY5IDUzLjE2OTIzMDcsNjguOTIzMDc2OSBDNjEuODMzODQ2MSw2OC45MjMwNzY5IDY4LjkyMzA3NjksNjEuODMzODQ2MSA2OC45MjMwNzY5LDUzLjE2OTIzMDcgQzY4LjkyMzA3NjksNDQuNTA0NjE1NCA2MS44MzM4NDYxLDM3LjQxNTM4NDYgNTMuMTY5MjMwNywzNy40MTUzODQ2IEw1My4xNjkyMzA3LDM3LjQxNTM4NDYgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iI0ZGRkZGRiI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNNDMuMzIzMDc2OSw1My4xNjkyMzA3IEM0My4zMjMwNzY5LDU4LjYwNzExMTQgNDcuNzMxMzUwMSw2My4wMTUzODQ2IDUzLjE2OTIzMDcsNjMuMDE1Mzg0NiBDNTguNjA3MTExNCw2My4wMTUzODQ2IDYzLjAxNTM4NDYsNTguNjA3MTExNCA2My4wMTUzODQ2LDUzLjE2OTIzMDcgQzYzLjAxNTM4NDYsNDcuNzMxMzUwMSA1OC42MDcxMTE0LDQzLjMyMzA3NjkgNTMuMTY5MjMwNyw0My4zMjMwNzY5IEM0Ny43MzEzNTAxLDQzLjMyMzA3NjkgNDMuMzIzMDc2OSw0Ny43MzEzNTAxIDQzLjMyMzA3NjksNTMuMTY5MjMwNyBaIiBpZD0i6Lev5b6EIiBmaWxsPSIjMzMzNjNBIj48L3BhdGg+CiAgICAgICAgPC9nPgogICAgPC9nPgo8L3N2Zz4=
-// @version      2026.12.12.05
+// @version      2026.12.12.06
 // @description  弹幕循环发送 一键续牌 查看真实人数/查看主播数据 已播时长 一键签到(直播间/车队/鱼吧/客户端) 一键领取鱼粮(宝箱/气泡/任务) 一键寻宝 送出指定数量的礼物 一键清空背包 屏蔽广告 调节弹幕大小 自动更新 同屏画中画/多直播间小窗观看/可在斗鱼看多个平台直播 获取真实直播流地址 自动抢礼物红包 背包信息扩展 简洁模式 夜间模式 开播提醒 幻神模式 关键词回复 关键词禁言 自动谢礼物 自动抢宝箱 弹幕右键信息扩展 防止下播自动跳转 影院模式 直播时间流控制 弹幕投票 直播滤镜 直播音频流 账号多开/切换 显示粉丝牌获取日期 月消费数据显示 弹幕时速 相机截图录制gif 全景播放器 斗鱼视频下载/弹幕ass下载 直播画面局部缩放 全站抽奖信息 直播音效增强 阻止P2P上传 显示贡献榜贡献值 恢复弹幕显示 斗鱼视频弹幕高能进度条 检测弹幕是否发送成功 查看主播配置信息 自动网页全屏 自动最高画质 弹幕无限收藏 收藏弹幕搜索 支持弹幕带图片 屏蔽弹幕背景 弹幕+1 房间VIP到期提醒 自动钓鱼 防止自动暂停直播 恢复已关闭鱼吧 弹幕小尾巴 屏蔽重复弹幕 画质增强 画中画增强
 // @author       小淳
 // @match			*://*.douyu.com/0*
@@ -538,6 +538,154 @@
     }
 })(typeof globalThis !== "undefined" ? globalThis : this);
 
+// 用途：Arena 场馆零画质损失底层性能与手感引擎（画质冷启动保护与自动回升、30/60 FPS 无感节流、镜头平滑阻尼、看台分区包围球精确剪枝）。
+(function (root) {
+    "use strict";
+
+    function createQualityController(baseRatio) {
+        const maxRatio = Math.max(0.65, Number(baseRatio) || 1);
+        const minRatio = 0.65;
+        let ratio = maxRatio;
+        let lowDetail = false;
+        let slowCount = 0;
+        let smoothSince = null;
+        let nextChangeAt = 0;
+        let bootGraceUntil = 0;
+
+        return {
+            start(now) {
+                bootGraceUntil = now + 3500;
+                smoothSince = now;
+                slowCount = 0;
+            },
+            get ratio() { return ratio; },
+            get lowDetail() { return lowDetail; },
+            step({ now, dt, activeAnimation, videoUnderLoad }) {
+                if (now < bootGraceUntil) return null;
+                const isSlowFrame = activeAnimation && dt > 24 && dt < 130;
+                slowCount = isSlowFrame ? slowCount + 1 : Math.max(0, slowCount - 1);
+
+                if (slowCount > 14 || videoUnderLoad) {
+                    slowCount = 0;
+                    smoothSince = null;
+                    if (now >= nextChangeAt && (ratio > minRatio || !lowDetail)) {
+                        nextChangeAt = now + 4500;
+                        lowDetail = true;
+                        ratio = Math.max(minRatio, Math.round(ratio * 0.82 * 100) / 100);
+                        return { changed: true, direction: "down", ratio, lowDetail };
+                    }
+                    return null;
+                }
+
+                if (ratio < maxRatio || lowDetail) {
+                    if (isSlowFrame) {
+                        smoothSince = null;
+                    } else if (smoothSince === null) {
+                        smoothSince = now;
+                    } else if (now - smoothSince >= 6000 && now >= nextChangeAt) {
+                        nextChangeAt = now + 4500;
+                        smoothSince = now;
+                        const nextRatio = Math.min(maxRatio, Math.round(ratio * 1.15 * 100) / 100);
+                        const recovered = nextRatio >= maxRatio - 0.01;
+                        ratio = recovered ? maxRatio : nextRatio;
+                        if (recovered) lowDetail = false;
+                        return { changed: true, direction: "up", ratio, lowDetail };
+                    }
+                }
+                return null;
+            },
+        };
+    }
+
+    function targetFramePeriod({ interactive, hasActiveEffects, idleFps = 30 }) {
+        if (interactive || hasActiveEffects) return 1000 / 60;
+        return 1000 / Math.max(15, Math.min(60, idleFps));
+    }
+
+    function dampValue(current, target, dtMs, halfLifeMs = 42, epsilon = 1e-4) {
+        const diff = target - current;
+        if (Math.abs(diff) <= epsilon) return { value: target, moving: false };
+        const clampedDt = Math.min(80, Math.max(0, dtMs));
+        const alpha = 1 - Math.exp(-clampedDt / halfLifeMs);
+        const next = current + diff * alpha;
+        if (Math.abs(target - next) <= epsilon) return { value: target, moving: false };
+        return { value: next, moving: true };
+    }
+
+    function buildBlockBounds(catalog) {
+        return catalog.blocks.map(block => {
+            let minX = Infinity, maxX = -Infinity;
+            let minY = Infinity, maxY = -Infinity;
+            let minZ = Infinity, maxZ = -Infinity;
+            const samples = [
+                [0, 0], [1, 0], [0, 1], [1, 1], [0.5, 0.5],
+                [0.5, 0], [0.5, 1], [0, 0.5], [1, 0.5],
+            ];
+            for (const [u, v] of samples) {
+                const p = catalog.point(block, u, v);
+                if (p.x < minX) minX = p.x;
+                if (p.x > maxX) maxX = p.x;
+                if (p.y < minY) minY = p.y;
+                if (p.y > maxY) maxY = p.y;
+                if (p.z < minZ) minZ = p.z;
+                if (p.z > maxZ) maxZ = p.z;
+            }
+            const cx = (minX + maxX) / 2;
+            const cy = (minY + maxY) / 2;
+            const cz = (minZ + maxZ) / 2;
+            const radius = Math.hypot(maxX - cx, maxY - cy, maxZ - cz) + 2.5;
+            return { block, cx, cy, cz, radius };
+        });
+    }
+
+    // 数学精确等价的分区包围球剪枝：按到各看台分区的距离下界升序扫描，一旦下界不小于当前第 limit 名距离立刻终止。
+    function findClosestPeople({ people, blockBounds, anchor, heightOffset, ownSeat, limit, maxDistanceSq, getSeatLocation }) {
+        const rankedBlocks = blockBounds.map(entry => {
+            const dx = anchor.x - entry.cx;
+            const dy = (anchor.y - heightOffset) - entry.cy;
+            const dz = anchor.z - entry.cz;
+            const d = Math.hypot(dx, dy, dz);
+            const minD = Math.max(0, d - entry.radius);
+            return { block: entry.block, minDistSq: minD * minD };
+        }).sort((a, b) => a.minDistSq - b.minDistSq);
+
+        const closest = [];
+        for (const { block, minDistSq } of rankedBlocks) {
+            if (maxDistanceSq !== Infinity && minDistSq >= maxDistanceSq) break;
+            const worst = closest[limit - 1];
+            if (worst && minDistSq > worst.distance) break;
+            const end = block.first + block.count;
+            for (let id = block.first; id < end; id++) {
+                if (id === ownSeat || !people.has(id)) continue;
+                const p = getSeatLocation(id);
+                const distance = (anchor.x - p.x) ** 2 + (anchor.y - p.y - heightOffset) ** 2 + (anchor.z - p.z) ** 2;
+                if (maxDistanceSq !== Infinity && distance >= maxDistanceSq) continue;
+                const last = closest[limit - 1];
+                if (last && (distance > last.distance || (distance === last.distance && id > last.id))) continue;
+                let at = closest.length;
+                while (at && (distance < closest[at - 1].distance || (distance === closest[at - 1].distance && id < closest[at - 1].id))) at--;
+                closest.splice(at, 0, { id, distance });
+                if (closest.length > limit) closest.pop();
+            }
+        }
+        return closest;
+    }
+
+    const api = {
+        createQualityController,
+        targetFramePeriod,
+        dampValue,
+        buildBlockBounds,
+        findClosestPeople,
+    };
+
+    if (typeof module !== "undefined" && module.exports) {
+        module.exports = api;
+    } else if (root) {
+        root.douyuExArenaPerf = api;
+    }
+})(typeof globalThis !== "undefined" ? globalThis : this);
+
 try { globalThis.douyuExSeamlessQuality?.bootSeamlessQuality({ getValue: typeof GM_getValue === "function" ? GM_getValue : null, storage: localStorage, locationObj: location, doc: document }); } catch {}
 
 
@@ -997,7 +1145,8 @@ function initStyles() {
 .ex-arena-controls input{padding:9px 10px;background:#10171e;min-width:0}
 .ex-arena-controls h2,.ex-arena-controls h3,.ex-arena-controls legend{color:var(--ink);font-family:inherit;margin:0;font-weight:650}
 .ex-arena-controls h2{font-size:22px}.ex-arena-controls h3{font-size:15px}
-.ex-arena-bar,.ex-arena-dock{position:absolute;left:16px;right:16px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.ex-arena-bar,.ex-arena-dock{position:absolute;left:16px;right:16px;display:flex;gap:10px;align-items:center;justify-content:space-between;transition:opacity 200ms ease}
+.ex-arena-controls.ex-arena-hud-idle .ex-arena-bar,.ex-arena-controls.ex-arena-hud-idle .ex-arena-dock{opacity:0;pointer-events:none}
 .ex-arena-bar{top:14px}.ex-arena-dock{bottom:14px}
 .ex-arena-brand,.ex-arena-group{pointer-events:auto;display:flex;align-items:center;gap:5px;padding:5px;border:1px solid var(--edge);border-radius:9px;background:#111923eb;box-shadow:0 3px 12px #0003}
 .ex-arena-brand{padding:9px 14px;gap:12px}.ex-arena-brand strong{font-size:16px}.ex-arena-brand strong::before{content:"";display:inline-block;width:5px;height:15px;margin-right:9px;background:var(--accent);transform:skew(-12deg);vertical-align:-2px}
@@ -4370,7 +4519,7 @@ function Arena_startSession(fresh, nodes, entryStatus, entryHost) {
     let user = account(), room = "", custom = false, profile, draft, scene, dressing, chat, map, link, local, track, trackBinding, trackSize;
     let editorParent = null, nativeTrackWidth;
     let seat = null, candidate = null, first = false, focus = false, pending = false;
-    let noticeTimer, guard, closed = false, mapFrame = 0, toolbarTimer, editingName = false, nickname = "";
+    let noticeTimer, guard, closed = false, mapFrame = 0, toolbarTimer, hudIdleTimer, editingName = false, nickname = "";
     let reactionReadyAt = 0, cooldownTimer, lightEnd = 0, lightTimer, joinedLight = false, claimTimer;
     let tab = "look", history = [], throwKind = "egg";
     const earlyLights = new Map();
@@ -5038,6 +5187,7 @@ function Arena_startSession(fresh, nodes, entryStatus, entryHost) {
         clearInterval(guard);
         clearTimeout(noticeTimer);
         clearTimeout(toolbarTimer);
+        clearTimeout(hudIdleTimer);
         cancelAnimationFrame(mapFrame);
         clearTimeout(cooldownTimer);
         clearTimeout(lightTimer);
@@ -5071,6 +5221,34 @@ function Arena_startSession(fresh, nodes, entryStatus, entryHost) {
         clearTimeout(toolbarTimer);
         nodes.stage.classList.remove("ex-arena-tools");
     }
+    function canHideHud() {
+        if (closed || !mounted) return false;
+        if (!editor.hidden || !picker.hidden || !teamDialog.hidden || !distributionDialog.hidden || !chatbox.hidden || !reactionPanel.hidden) return false;
+        if (null !== candidate || "fly" === scene?.mode) return false;
+        if (ui.querySelector(".ex-arena-bar:hover, .ex-arena-dock:hover")) return false;
+        return true;
+    }
+    function wakeHud() {
+        ui.classList.remove("ex-arena-hud-idle");
+        clearTimeout(hudIdleTimer);
+        hudIdleTimer = setTimeout(() => {
+            if (canHideHud()) ui.classList.add("ex-arena-hud-idle");
+        }, 4500);
+    }
+    for (var evt of [ "pointermove", "pointerdown", "wheel", "keydown" ]) document.addEventListener(evt, wakeHud, {
+        passive: true,
+        ...options
+    });
+    nodes.screen.addEventListener("dblclick", e => {
+        if (!mounted || closed || e.target.closest("#js-player-controlbar")) return;
+        if (!editor.hidden || !picker.hidden || !teamDialog.hidden || !distributionDialog.hidden) return;
+        e.preventDefault();
+        focus = !focus;
+        view();
+        toolsVisible();
+        wakeHud();
+    }, options);
+    wakeHud();
     function nativeOverlaySwitch(bar) {
         const wrap = bar?.querySelector('[class*="showdanmuWrap-"]');
         const hide = wrap?.querySelector(":scope > i"), show = wrap?.nextElementSibling;
@@ -5480,6 +5658,34 @@ function Arena_startSession(fresh, nodes, entryStatus, entryHost) {
                 e.preventDefault();
                 e.stopImmediatePropagation();
                 toggleChat();
+            } else if (!teamModal && mounted && !e.ctrlKey && !e.metaKey && !e.altKey && chatbox.hidden && editor.hidden && picker.hidden && !e.target.closest("input,textarea,select,button,[contenteditable=true]")) if ("KeyF" === e.code && null === candidate && "fly" !== scene?.mode) {
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                focus = !focus;
+                view();
+                toolsVisible();
+                wakeHud();
+            } else if ("KeyV" === e.code && null !== seat && !focus && null === candidate && "fly" !== scene?.mode) {
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                first = !first;
+                view();
+                wakeHud();
+            } else if ("KeyR" === e.code && !focus && null === candidate && "fly" !== scene?.mode) {
+                if (scene?.resetView?.()) {
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    message("视角已回正");
+                    wakeHud();
+                }
+            } else if ("KeyM" === e.code) {
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                voices.setEnabled(!voices.enabled);
+                GM_setValue("ExArenaAudienceSound", voices.enabled);
+                showAudienceSound();
+                message(voices.enabled ? "观众声音已开启" : "观众声音已静音");
+                wakeHud();
             }
         }, {
             capture: true,
@@ -5608,7 +5814,7 @@ function Arena_disposeObject(root) {
         if (obj.material) {
             const map = obj.material.map;
             if (!map?.arenaShared) map?.dispose();
-            obj.material.dispose();
+            if (!obj.material.arenaShared) obj.material.dispose();
         }
     });
     root.parent?.remove(root);
@@ -7635,6 +7841,41 @@ function Arena_facePoint(face, x, y, offset = 0) {
     return [ Math.cos(a) * x + Math.sin(a) * d, y, -Math.sin(a) * x + Math.cos(a) * d ];
 }
 
+let arenaSharedVertexMaterial = null;
+
+function Arena_sharedVertexMaterial() {
+    if (!arenaSharedVertexMaterial) {
+        arenaSharedVertexMaterial = new THREE.MeshBasicMaterial({
+            vertexColors: THREE.VertexColors,
+            side: THREE.DoubleSide
+        });
+        arenaSharedVertexMaterial.arenaShared = true;
+    }
+    return arenaSharedVertexMaterial;
+}
+
+let arenaSharedRibbonMaterial = null;
+
+function Arena_sharedRibbonMaterial(seatBackTexture) {
+    if (!arenaSharedRibbonMaterial) {
+        seatBackTexture.arenaShared = true;
+        arenaSharedRibbonMaterial = new THREE.MeshBasicMaterial({
+            vertexColors: THREE.VertexColors,
+            side: THREE.DoubleSide,
+            map: seatBackTexture,
+            alphaTest: .4
+        });
+        arenaSharedRibbonMaterial.arenaShared = true;
+    }
+    return arenaSharedRibbonMaterial;
+}
+
+function Arena_freezeStaticObject(obj) {
+    obj.updateMatrix();
+    obj.matrixAutoUpdate = false;
+    return obj;
+}
+
 class ArenaSurfaces {
     constructor() {
         this.xyz = [];
@@ -7673,16 +7914,17 @@ class ArenaSurfaces {
         for (const value of surface.rgb) this.rgb.push(value);
         for (var index of surface.index) this.index.push(offset + index);
     }
-    mesh(parent) {
+    mesh(parent, ownMaterial = false) {
         const geo = new THREE.BufferGeometry();
         geo.addAttribute("position", new THREE.BufferAttribute(new Float32Array(this.xyz), 3));
         geo.addAttribute("color", new THREE.BufferAttribute(new Float32Array(this.rgb), 3));
         geo.setIndex(new THREE.BufferAttribute(this.xyz.length / 3 > 65535 ? new Uint32Array(this.index) : new Uint16Array(this.index), 1));
         geo.computeBoundingSphere();
-        const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({
+        const material = ownMaterial ? new THREE.MeshBasicMaterial({
             vertexColors: THREE.VertexColors,
             side: THREE.DoubleSide
-        }));
+        }) : Arena_sharedVertexMaterial();
+        const mesh = new THREE.Mesh(geo, material);
         parent.add(mesh);
         return mesh;
     }
@@ -7700,7 +7942,7 @@ function Arena_stageLED(world, outline) {
         travel.push(distance, end, end, distance);
         distance = end;
     }
-    const ring = trim.mesh(world);
+    const ring = trim.mesh(world, true);
     ring.name = "arena-stage-led";
     ring.geometry.addAttribute("travel", new THREE.BufferAttribute(new Float32Array(travel), 1));
     ring.material.dispose();
@@ -8070,7 +8312,7 @@ function Arena_suiteFinishes() {
             for (var [ u, v ] of [ [ from, 1 ], [ to, 1 ], [ to, 0 ], [ from, 0 ] ]) uv.push((x + 1 + 510 * u) / 1024, 1 - (y + 1 + 254 * v) / 512);
         },
         mount(world) {
-            const mesh = geometry.mesh(world), map = new THREE.Texture(canvas);
+            const mesh = geometry.mesh(world, true), map = new THREE.Texture(canvas);
             mesh.geometry.addAttribute("uv", new THREE.BufferAttribute(new Float32Array(uv), 2));
             map.needsUpdate = true;
             mesh.material.map = map;
@@ -8249,7 +8491,7 @@ function* Arena_buildHall(world, room) {
                             part(.18 * side, .15, .08, .053, .3, .075, 0, 4278610);
                         }
                     }
-                    return chairs.mesh(world);
+                    return Arena_freezeStaticObject(chairs.mesh(world));
                 }
             });
             yield;
@@ -8275,7 +8517,7 @@ function* Arena_buildHall(world, room) {
             const a = n / slices, b = (n + 1) / slices, y = shape.base;
             led.quad(pos(a, -.022, y - .53), pos(b, -.022, y - .53), pos(b, -.022, y - .12), pos(a, -.022, y - .12), 16777215);
         }
-        const strip = led.mesh(world);
+        const strip = led.mesh(world, true);
         const centre = catalog.point(block, .5, .5);
         strip.visible = false;
         lights.push([ Math.atan2(centre.x, centre.z), strip, block ]);
@@ -8283,11 +8525,11 @@ function* Arena_buildHall(world, room) {
     }
     const seatBanks = [];
     const seatBack = Arena_seatBackTexture();
+    const ribbonMaterial = Arena_sharedRibbonMaterial(seatBack);
     for (var bank of banks.values()) {
         const medium = bank.mid.mesh(world), ribbon = bank.far.mesh(world);
         ribbon.geometry.addAttribute("uv", new THREE.BufferAttribute(new Float32Array(bank.farUV), 2));
-        ribbon.material.map = seatBack;
-        ribbon.material.alphaTest = .4;
+        ribbon.material = ribbonMaterial;
         const detail = new THREE.Group();
         detail.visible = false;
         world.add(detail);
@@ -8312,7 +8554,7 @@ function* Arena_buildHall(world, room) {
         yield;
     }
     structure.mesh(world).name = "arena-seating-structure";
-    const guard = suiteGlass.mesh(world);
+    const guard = suiteGlass.mesh(world, true);
     guard.material.transparent = true;
     guard.material.opacity = .14;
     guard.material.depthWrite = false;
@@ -8432,8 +8674,18 @@ function* Arena_buildHall(world, room) {
     stage.mesh(world);
     yield;
     const grounds = Arena_buildEnvelope(world, roof);
-    const rooftop = roof.mesh(shell);
+    const rooftop = roof.mesh(shell, true);
     rooftop.material.transparent = true;
+    const dynamicRoots = new Set(players.map(p => p.rig));
+    world.traverse(obj => {
+        if (obj === world) return;
+        let cur = obj;
+        while (cur) {
+            if (dynamicRoots.has(cur)) return;
+            cur = cur.parent;
+        }
+        Arena_freezeStaticObject(obj);
+    });
     return {
         roof: rooftop,
         grounds: grounds,
@@ -8496,11 +8748,27 @@ class ArenaScene {
         this.zoom = 68;
         this.face = 0;
         this.ratio = Math.min(window.devicePixelRatio || 1, 1.2);
+        this.targetOrbit = this.orbit;
+        this.targetElevation = this.elevation;
+        this.targetDistance = this.distance;
+        this.targetYaw = 0;
+        this.targetPitch = 0;
+        this.targetZoom = this.zoom;
+        this.damping = false;
+        this.lookTarget = new THREE.Vector3();
+        this.lastProjection = "";
+        this.lastScreenVisible = "";
+        this.lastFeedbackHex = -1;
+        this.perf = globalThis.douyuExArenaPerf || null;
+        this.quality = this.perf ? this.perf.createQualityController(this.ratio) : null;
+        this.blockBounds = this.perf ? this.perf.buildBlockBounds(Arena_catalog()) : null;
         this.world = prepared.world;
         try {
             this.renderer = new THREE.WebGLRenderer({
                 antialias: true,
-                alpha: false
+                alpha: false,
+                stencil: false,
+                powerPreference: "high-performance"
             });
             this.interiorSky = new THREE.Color(527896);
             this.exteriorSky = new THREE.Color(9611187);
@@ -8674,12 +8942,13 @@ class ArenaScene {
             this.drag.y = e.clientY;
             this.drag.moved = true;
             if ("overview" === this.mode) {
-                this.orbit += .006 * dx;
-                this.elevation = Math.max(.28, Math.min(1.48, this.elevation - .005 * dy));
+                this.targetOrbit += .006 * dx;
+                this.targetElevation = Math.max(.28, Math.min(1.48, this.targetElevation - .005 * dy));
             } else {
-                this.yaw -= .005 * dx;
-                this.pitch = Math.max(-1.18, Math.min(1.22, this.pitch - .005 * dy));
+                this.targetYaw -= .005 * dx;
+                this.targetPitch = Math.max(-1.18, Math.min(1.22, this.targetPitch - .005 * dy));
             }
+            this.damping = true;
             this.invalidate();
         }, opts);
         f.addEventListener("pointerup", e => {
@@ -8701,7 +8970,8 @@ class ArenaScene {
             if (!cameraTarget(e.target)) return;
             e.preventDefault();
             e.stopPropagation();
-            if ("overview" === this.mode) this.distance = Math.max(80, Math.min(245, this.distance + 6 * Math.sign(e.deltaY))); else this.zoom = Math.max(29, Math.min(78, this.zoom + 3 * Math.sign(e.deltaY)));
+            if ("overview" === this.mode) this.targetDistance = Math.max(80, Math.min(245, this.targetDistance + 6 * Math.sign(e.deltaY))); else this.targetZoom = Math.max(29, Math.min(78, this.targetZoom + 3 * Math.sign(e.deltaY)));
+            this.damping = true;
             this.invalidate();
         }, {
             passive: false,
@@ -8730,6 +9000,67 @@ class ArenaScene {
             if (!document.hidden) this.invalidate();
         }, opts);
     }
+    syncTargets() {
+        this.targetOrbit = this.orbit;
+        this.targetElevation = this.elevation;
+        this.targetDistance = this.distance;
+        this.targetYaw = this.yaw ?? 0;
+        this.targetPitch = this.pitch ?? 0;
+        this.targetZoom = this.zoom;
+        this.damping = false;
+    }
+    advanceDamping(now) {
+        if (!this.damping || !this.perf) {
+            this.damping = false;
+            return;
+        }
+        const dt = this.last ? Math.max(1, now - this.last) : 16;
+        let moving = false;
+        if ("overview" === this.mode) {
+            const o = this.perf.dampValue(this.orbit, this.targetOrbit, dt);
+            const e = this.perf.dampValue(this.elevation, this.targetElevation, dt);
+            const d = this.perf.dampValue(this.distance, this.targetDistance, dt, 48, .01);
+            this.orbit = o.value;
+            this.elevation = e.value;
+            this.distance = d.value;
+            moving = o.moving || e.moving || d.moving;
+        } else {
+            const y = this.perf.dampValue(this.yaw, this.targetYaw, dt);
+            const p = this.perf.dampValue(this.pitch, this.targetPitch, dt);
+            const z = this.perf.dampValue(this.zoom, this.targetZoom, dt, 48, .01);
+            this.yaw = y.value;
+            this.pitch = p.value;
+            this.zoom = z.value;
+            moving = y.moving || p.moving || z.moving;
+        }
+        this.damping = moving;
+        this.dirty = true;
+    }
+    resetView() {
+        if ("overview" === this.mode) {
+            this.targetOrbit = .38;
+            this.targetElevation = .69;
+            this.targetDistance = 157;
+            this.damping = true;
+            this.invalidate();
+            return true;
+        }
+        if (null !== this.seat && [ "seat", "first", "preview" ].includes(this.mode)) {
+            const p = this.point || Arena_catalog().seat(this.seat);
+            const face = (Math.round(p.angle / (Math.PI / 2)) + 4) % 4;
+            const mid = Arena_facePoint(face, 0, ArenaDisplay.y);
+            const yaw = Math.atan2(p.x - mid[0], p.z - mid[2]);
+            const screenPitch = Math.atan2(mid[1] - p.y - 1.65, Math.hypot(p.x - mid[0], p.z - mid[2]));
+            const pitch = "seat" === this.mode ? Math.max(-.13, Math.min(.18, .34 * screenPitch - .035)) : screenPitch - .05;
+            this.targetYaw = yaw;
+            this.targetPitch = pitch;
+            this.targetZoom = 68;
+            this.damping = true;
+            this.invalidate();
+            return true;
+        }
+        return false;
+    }
     startFlight() {
         this.flightHome = {
             mode: this.mode,
@@ -8744,6 +9075,7 @@ class ArenaScene {
         this.yaw = angles.y;
         this.pitch = angles.x;
         this.zoom = this.camera.fov;
+        this.syncTargets();
         this.mode = "fly";
         this.transition = null;
         this.flightAnchor = null;
@@ -8762,6 +9094,7 @@ class ArenaScene {
             zoom: home.zoom,
             face: home.face
         });
+        this.syncTargets();
     }
     flyTo(place) {
         const seat = null !== this.seat ? this.location(this.seat) : null;
@@ -8790,6 +9123,7 @@ class ArenaScene {
         this.yaw = Math.atan2(dx, dz);
         this.pitch = Math.atan2(target.y - this.flight.y, Math.hypot(dx, dz));
         this.zoom = "stage" === place ? 69 : 56;
+        this.syncTargets();
         this.invalidate();
     }
     advanceFlight(now) {
@@ -8825,6 +9159,7 @@ class ArenaScene {
             const screenPitch = Math.atan2(mid[1] - this.point.y - 1.65, Math.hypot(this.point.x - mid[0], this.point.z - mid[2]));
             this.pitch = "seat" === mode ? Math.max(-.13, Math.min(.18, .34 * screenPitch - .035)) : screenPitch - .05;
         }
+        this.syncTargets();
         this.detailOrigin = null;
         this.crowdDirty = true;
         this.invalidate();
@@ -9072,21 +9407,33 @@ class ArenaScene {
         const anchor = this.crowdAnchor();
         this.nearDistance = 49;
         if (anchor) {
-            const closest = [];
             const actorLimit = this.lowDetail ? 6 : 14;
             const limit = this.hasTeams ? Arena_nearbyFlagViewers : actorLimit;
-            for (var id of this.people.keys()) {
-                if (id === this.seat) continue;
-                const distance = this.crowdDistance(id, anchor), last = closest[limit - 1];
-                if (!this.hasTeams && distance >= 49) continue;
-                if (last && (distance > last.distance || distance === last.distance && id > last.id)) continue;
-                let at = closest.length;
-                while (at && (distance < closest[at - 1].distance || distance === closest[at - 1].distance && id < closest[at - 1].id)) at--;
-                closest.splice(at, 0, {
-                    id: id,
-                    distance: distance
-                });
-                if (closest.length > limit) closest.pop();
+            let closest;
+            if (this.perf && this.blockBounds) closest = this.perf.findClosestPeople({
+                people: this.people,
+                blockBounds: this.blockBounds,
+                anchor: anchor,
+                heightOffset: "fly" === this.mode ? 1 : 0,
+                ownSeat: this.seat,
+                limit: limit,
+                maxDistanceSq: this.hasTeams ? 1 / 0 : 49,
+                getSeatLocation: id => this.location(id)
+            }); else {
+                closest = [];
+                for (var id of this.people.keys()) {
+                    if (id === this.seat) continue;
+                    const distance = this.crowdDistance(id, anchor), last = closest[limit - 1];
+                    if (!this.hasTeams && distance >= 49) continue;
+                    if (last && (distance > last.distance || distance === last.distance && id > last.id)) continue;
+                    let at = closest.length;
+                    while (at && (distance < closest[at - 1].distance || distance === closest[at - 1].distance && id < closest[at - 1].id)) at--;
+                    closest.splice(at, 0, {
+                        id: id,
+                        distance: distance
+                    });
+                    if (closest.length > limit) closest.pop();
+                }
             }
             if (this.hasTeams) this.nearDistance = closest[limit - 1]?.distance ?? 1 / 0;
             if (this.hasTeams) for (const {
@@ -9190,7 +9537,8 @@ class ArenaScene {
         if ("overview" === this.mode) {
             const r = this.distance * Math.max(1, 1.38 / cam.aspect), a = this.orbit, e = this.elevation;
             cam.position.set(r * Math.cos(e) * Math.sin(a), 7 + r * Math.sin(e), r * Math.cos(e) * Math.cos(a));
-            cam.lookAt(new THREE.Vector3(0, 8, 0));
+            this.lookTarget.set(0, 8, 0);
+            cam.lookAt(this.lookTarget);
             this.face = (Math.round(a / (Math.PI / 2)) % 4 + 4) % 4;
         } else if ("fly" === this.mode) {
             cam.position.copy(this.flight);
@@ -9200,7 +9548,8 @@ class ArenaScene {
             const w = Math.min(.96 * this.width, 16 * (this.height - 106) / 9);
             const d = ArenaDisplay.width * this.height / (2 * Math.max(100, w) * Math.tan(cam.fov * Math.PI / 360));
             cam.position.fromArray(Arena_facePoint(this.face, 0, ArenaDisplay.y, d));
-            cam.lookAt(new THREE.Vector3(...Arena_facePoint(this.face, 0, ArenaDisplay.y)));
+            this.lookTarget.fromArray(Arena_facePoint(this.face, 0, ArenaDisplay.y));
+            cam.lookAt(this.lookTarget);
         } else {
             const p = this.point, a = this.yaw, first = "first" === this.mode || "preview" === this.mode;
             const suite = 3 === p.block.tier;
@@ -9248,8 +9597,15 @@ class ArenaScene {
         this.renderer.setClearColor(this.sky.copy(this.interiorSky).lerp(this.exteriorSky, daylight));
         this.showRoof = "overview" !== this.mode && !("fly" === this.mode && !outside && this.camera.position.y > 25);
         const matrix = !outside && this.projectPlane(this.face, ArenaDisplay, 1280, 720);
-        this.screen.style.setProperty("--ex-arena-screen-visible", matrix ? "visible" : "hidden");
-        if (matrix) this.screen.style.setProperty("--ex-arena-projection", matrix);
+        const visibleStr = matrix ? "visible" : "hidden";
+        if (visibleStr !== this.lastScreenVisible) {
+            this.lastScreenVisible = visibleStr;
+            this.screen.style.setProperty("--ex-arena-screen-visible", visibleStr);
+        }
+        if (matrix && matrix !== this.lastProjection) {
+            this.lastProjection = matrix;
+            this.screen.style.setProperty("--ex-arena-projection", matrix);
+        }
     }
     projectPlane(face, s, width, height) {
         const coords = [ [ -s.width / 2, s.y + s.height / 2 ], [ s.width / 2, s.y + s.height / 2 ], [ -s.width / 2, s.y - s.height / 2 ] ];
@@ -9266,6 +9622,7 @@ class ArenaScene {
     }
     invalidate() {
         this.dirty = true;
+        this.nextFrameTime = null;
         if (!this.frame && !this.closed && !document.hidden) this.frame = requestAnimationFrame(this.draw);
     }
     sweepStage(at, now) {
@@ -9284,9 +9641,8 @@ class ArenaScene {
             this.sweepStage(this.lastStageHit, now);
         }
     }
-    updateRenderQuality(now) {
-        const dt = now - this.last;
-        this.slow = (this.wasAnimating || this.drag?.moved) && dt > 24 && dt < 130 ? (this.slow || 0) + 1 : Math.max(0, (this.slow || 0) - 1);
+    updateRenderQuality(now, targetPeriod) {
+        const dt = now - (this.last ?? now);
         let videoUnderLoad = false;
         if (now - (this.sampleTime || 0) > 1500 && this.video?.getVideoPlaybackQuality) {
             const sample = this.video.getVideoPlaybackQuality(), old = this.videoSample;
@@ -9298,6 +9654,29 @@ class ArenaScene {
             this.videoSample = sample;
             this.sampleTime = now;
         }
+        if (this.quality) {
+            if (!this.qualityStarted) {
+                this.qualityStarted = true;
+                this.quality.start(now);
+            }
+            const active60 = targetPeriod <= 18 && Boolean(this.wasAnimating || this.drag?.moved || this.damping);
+            const change = this.quality.step({
+                now: now,
+                dt: dt,
+                activeAnimation: active60,
+                videoUnderLoad: videoUnderLoad
+            });
+            if (change?.changed) {
+                this.lowDetail = change.lowDetail;
+                this.ratio = change.ratio;
+                this.detailOrigin = null;
+                this.crowdDirty = true;
+                this.dirty = true;
+                this.renderer.setPixelRatio(this.ratio);
+            }
+            return;
+        }
+        this.slow = (this.wasAnimating || this.drag?.moved) && dt > 24 && dt < 130 ? (this.slow || 0) + 1 : Math.max(0, (this.slow || 0) - 1);
         if (this.slow > 14 || videoUnderLoad) {
             this.slow = 0;
             if (now >= (this.nextQualityChange || 0) && this.ratio > .65) {
@@ -9315,18 +9694,27 @@ class ArenaScene {
         clearTimeout(this.glowTimer);
         this.frame = 0;
         if (this.closed || document.hidden) return;
-        const period = 1e3 / 60, deadline = this.nextFrameTime ?? now;
+        const interactive = Boolean(this.drag?.moved || this.damping || this.flyKeys.size || this.transition || this.dirty);
+        const roofGoal = this.showRoof ? 1 : 0;
+        const hasActiveEffects = Boolean(now < (this.until || 0) || this.throws?.animating() || this.hasWave || void 0 !== this.stageSweepAt && now - this.stageSweepAt < 900 || Math.abs(roofGoal - this.hall.roof.material.opacity) > .001);
+        const period = this.perf ? this.perf.targetFramePeriod({
+            interactive: interactive,
+            hasActiveEffects: hasActiveEffects,
+            idleFps: 30
+        }) : 1e3 / 60;
+        const deadline = this.nextFrameTime ?? now;
         if (now + .5 < deadline) {
             this.frame = requestAnimationFrame(this.draw);
             return;
         }
         this.nextFrameTime = deadline + (Math.floor((now + .5 - deadline) / period) + 1) * period;
-        this.updateRenderQuality(now);
+        this.updateRenderQuality(now, period);
         if (this.sizeDirty) {
             this.renderer.setSize(this.width, this.height, false);
             this.sizeDirty = false;
         }
         if ("fly" === this.mode) this.advanceFlight(now);
+        if (this.damping) this.advanceDamping(now);
         if (this.dirty || this.transition) this.cameraPosition();
         if (this.crowdDirty || this.flightDetailDirty) this.rebuildCrowd(!this.crowdDirty);
         this.flightDetailDirty = false;
@@ -9386,7 +9774,11 @@ class ArenaScene {
         roof.material.opacity += Math.sign(goal - roof.material.opacity) * Math.min(step, Math.abs(goal - roof.material.opacity));
         roof.visible = roof.material.opacity > .001;
         roof.material.transparent = roof.material.opacity < 1;
-        for (var panel of this.hall.feedback) panel.material.color.setHex(now < this.until ? 16760453 : 16777215);
+        const feedbackHex = now < this.until ? 16760453 : 16777215;
+        if (feedbackHex !== this.lastFeedbackHex) {
+            this.lastFeedbackHex = feedbackHex;
+            for (var panel of this.hall.feedback) panel.material.color.setHex(feedbackHex);
+        }
         const details = !this.lowDetail;
         this.throws?.update(now, this.stageHit, details);
         if (!details) this.stageSweepAt = -(1 / 0);
@@ -9401,7 +9793,7 @@ class ArenaScene {
         }
         this.last = now;
         const movingCrowd = "focus" !== this.mode && !this.hall.grounds.visible && (this.ids.length > 0 || this.near.size > 0);
-        this.wasAnimating = !!(movingCrowd || this.flyKeys.size || now < this.until || this.throws?.animating() || sweeping || this.transition || roof.material.opacity !== goal);
+        this.wasAnimating = !!(movingCrowd || this.damping || this.flyKeys.size || now < this.until || this.throws?.animating() || sweeping || this.transition || roof.material.opacity !== goal);
         if (!this.frame && this.wasAnimating) this.frame = requestAnimationFrame(this.draw); else if (!this.frame) {
             const idle = "focus" === this.mode ? 1 / 0 : this.lowDetail || !this.people.size ? 185 : 105;
             const delay = Math.min(idle, (this.throws?.impacts?.nextExpiry ?? 1 / 0) - now);
@@ -20025,7 +20417,7 @@ function signSupplementary(group_id) {
     });
 }
 
-var curVersion = "2026.12.12.05";
+var curVersion = "2026.12.12.06";
 
 var isNeedUpdate = false;
 

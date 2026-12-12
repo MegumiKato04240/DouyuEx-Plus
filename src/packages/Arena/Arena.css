@@ -47,7 +47,8 @@ html[data-ex-arena-ancestor],body[data-ex-arena-ancestor]{overflow:hidden!import
 .ex-arena-controls input{padding:9px 10px;background:#10171e;min-width:0}
 .ex-arena-controls h2,.ex-arena-controls h3,.ex-arena-controls legend{color:var(--ink);font-family:inherit;margin:0;font-weight:650}
 .ex-arena-controls h2{font-size:22px}.ex-arena-controls h3{font-size:15px}
-.ex-arena-bar,.ex-arena-dock{position:absolute;left:16px;right:16px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.ex-arena-bar,.ex-arena-dock{position:absolute;left:16px;right:16px;display:flex;gap:10px;align-items:center;justify-content:space-between;transition:opacity 200ms ease}
+.ex-arena-controls.ex-arena-hud-idle .ex-arena-bar,.ex-arena-controls.ex-arena-hud-idle .ex-arena-dock{opacity:0;pointer-events:none}
 .ex-arena-bar{top:14px}.ex-arena-dock{bottom:14px}
 .ex-arena-brand,.ex-arena-group{pointer-events:auto;display:flex;align-items:center;gap:5px;padding:5px;border:1px solid var(--edge);border-radius:9px;background:#111923eb;box-shadow:0 3px 12px #0003}
 .ex-arena-brand{padding:9px 14px;gap:12px}.ex-arena-brand strong{font-size:16px}.ex-arena-brand strong::before{content:"";display:inline-block;width:5px;height:15px;margin-right:9px;background:var(--accent);transform:skew(-12deg);vertical-align:-2px}

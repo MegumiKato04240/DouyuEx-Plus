@@ -5,7 +5,7 @@ function Arena_disposeObject(root) {
         if (obj.material) {
             const map=obj.material.map;
             if(!map?.arenaShared)map?.dispose();
-            obj.material.dispose();
+            if(!obj.material.arenaShared)obj.material.dispose();
         }
     });
     root.parent?.remove(root);

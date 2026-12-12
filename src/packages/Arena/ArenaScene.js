@@ -29,9 +29,15 @@ class ArenaScene {
         this.flyKeys=new Set();this.lightSeats=new Map();this.lightRows=new Map();
         this.seat=null; this.mode="overview"; this.orbit=.38; this.elevation=.69; this.distance=157;
         this.zoom=68; this.face=0; this.ratio=Math.min(window.devicePixelRatio||1,1.2);
+        this.targetOrbit=this.orbit; this.targetElevation=this.elevation; this.targetDistance=this.distance;
+        this.targetYaw=0; this.targetPitch=0; this.targetZoom=this.zoom; this.damping=false;
+        this.lookTarget=new THREE.Vector3(); this.lastProjection=""; this.lastScreenVisible=""; this.lastFeedbackHex=-1;
+        this.perf=globalThis.douyuExArenaPerf||null;
+        this.quality=this.perf?this.perf.createQualityController(this.ratio):null;
+        this.blockBounds=this.perf?this.perf.buildBlockBounds(Arena_catalog()):null;
         this.world=prepared.world;
         try {
-            this.renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});
+            this.renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,stencil:false,powerPreference:"high-performance"});
             this.interiorSky=new THREE.Color(0x080e18);this.exteriorSky=new THREE.Color(0x92a7b3);this.sky=this.interiorSky.clone();
             this.renderer.setClearColor(this.interiorSky); this.renderer.setPixelRatio(this.ratio);
             Arena_lighting(this.world);
@@ -148,8 +154,9 @@ class ArenaScene {
             if(!this.drag.moved && Math.abs(dx)+Math.abs(dy)<3)return;
             this.drag.x=e.clientX;this.drag.y=e.clientY;this.drag.moved=true;
             if(this.mode==="overview"){
-                this.orbit+=dx*.006;this.elevation=Math.max(.28,Math.min(1.48,this.elevation-dy*.005));
-            } else {this.yaw-=dx*.005;this.pitch=Math.max(-1.18,Math.min(1.22,this.pitch-dy*.005));}
+                this.targetOrbit+=dx*.006;this.targetElevation=Math.max(.28,Math.min(1.48,this.targetElevation-dy*.005));
+            } else {this.targetYaw-=dx*.005;this.targetPitch=Math.max(-1.18,Math.min(1.22,this.targetPitch-dy*.005));}
+            this.damping=true;
             this.invalidate();
         },opts);
         f.addEventListener("pointerup",e=>{
@@ -170,8 +177,9 @@ class ArenaScene {
         stage.addEventListener("wheel",e=>{
             if(!cameraTarget(e.target))return;
             e.preventDefault();e.stopPropagation();
-            if(this.mode==="overview") this.distance=Math.max(80,Math.min(245,this.distance+Math.sign(e.deltaY)*6));
-            else this.zoom=Math.max(29,Math.min(78,this.zoom+Math.sign(e.deltaY)*3));
+            if(this.mode==="overview") this.targetDistance=Math.max(80,Math.min(245,this.targetDistance+Math.sign(e.deltaY)*6));
+            else this.targetZoom=Math.max(29,Math.min(78,this.targetZoom+Math.sign(e.deltaY)*3));
+            this.damping=true;
             this.invalidate();
         },{passive:false,capture:true,...opts});
         const stopFlying=()=>this.flyKeys.clear();
@@ -187,11 +195,54 @@ class ArenaScene {
         window.addEventListener("blur",stopFlying,opts);
         document.addEventListener("visibilitychange",()=>{stopFlying();if(!document.hidden)this.invalidate();},opts);
     }
+    syncTargets(){
+        this.targetOrbit=this.orbit;this.targetElevation=this.elevation;this.targetDistance=this.distance;
+        this.targetYaw=this.yaw??0;this.targetPitch=this.pitch??0;this.targetZoom=this.zoom;
+        this.damping=false;
+    }
+    advanceDamping(now){
+        if(!this.damping||!this.perf){this.damping=false;return;}
+        const dt=this.last?Math.max(1,now-this.last):16;
+        let moving=false;
+        if(this.mode==="overview"){
+            const o=this.perf.dampValue(this.orbit,this.targetOrbit,dt);
+            const e=this.perf.dampValue(this.elevation,this.targetElevation,dt);
+            const d=this.perf.dampValue(this.distance,this.targetDistance,dt,48,1e-2);
+            this.orbit=o.value;this.elevation=e.value;this.distance=d.value;
+            moving=o.moving||e.moving||d.moving;
+        }else{
+            const y=this.perf.dampValue(this.yaw,this.targetYaw,dt);
+            const p=this.perf.dampValue(this.pitch,this.targetPitch,dt);
+            const z=this.perf.dampValue(this.zoom,this.targetZoom,dt,48,1e-2);
+            this.yaw=y.value;this.pitch=p.value;this.zoom=z.value;
+            moving=y.moving||p.moving||z.moving;
+        }
+        this.damping=moving;
+        this.dirty=true;
+    }
+    resetView(){
+        if(this.mode==="overview"){
+            this.targetOrbit=.38;this.targetElevation=.69;this.targetDistance=157;
+            this.damping=true;this.invalidate();return true;
+        }
+        if(this.seat!==null && ["seat","first","preview"].includes(this.mode)){
+            const p=this.point||Arena_catalog().seat(this.seat);
+            const face=(Math.round(p.angle/(Math.PI/2))+4)%4;
+            const mid=Arena_facePoint(face,0,ArenaDisplay.y);
+            const yaw=Math.atan2(p.x-mid[0],p.z-mid[2]);
+            const screenPitch=Math.atan2(mid[1]-p.y-1.65,Math.hypot(p.x-mid[0],p.z-mid[2]));
+            const pitch=this.mode==="seat"?Math.max(-.13,Math.min(.18,screenPitch*.34-.035)):screenPitch-.05;
+            this.targetYaw=yaw;this.targetPitch=pitch;this.targetZoom=68;
+            this.damping=true;this.invalidate();return true;
+        }
+        return false;
+    }
     startFlight(){
         this.flightHome={mode:this.mode,seat:this.seat,yaw:this.yaw,pitch:this.pitch,zoom:this.zoom,face:this.face};
         this.flight=this.camera.position.clone();
         const angles=new THREE.Euler().setFromQuaternion(this.camera.quaternion,"YXZ");
         this.yaw=angles.y;this.pitch=angles.x;this.zoom=this.camera.fov;
+        this.syncTargets();
         this.mode="fly";this.transition=null;this.flightAnchor=null;this.flyKeys.clear();this.invalidate();
     }
     endFlight(){
@@ -200,6 +251,7 @@ class ArenaScene {
         this.flightHome=null;this.flyKeys.clear();
         this.view(home.mode,home.seat);
         Object.assign(this,{yaw:home.yaw,pitch:home.pitch,zoom:home.zoom,face:home.face});
+        this.syncTargets();
     }
     flyTo(place){
         const seat=this.seat!==null?this.location(this.seat):null;
@@ -217,7 +269,7 @@ class ArenaScene {
         else {this.flight.set(32,72,56);target.y=6;}
         const dx=this.flight.x-target.x,dz=this.flight.z-target.z;
         this.yaw=Math.atan2(dx,dz);this.pitch=Math.atan2(target.y-this.flight.y,Math.hypot(dx,dz));
-        this.zoom=place==="stage"?69:56;this.invalidate();
+        this.zoom=place==="stage"?69:56;this.syncTargets();this.invalidate();
     }
     advanceFlight(now){
         const k=this.flyKeys;
@@ -246,6 +298,7 @@ class ArenaScene {
             const screenPitch=Math.atan2(mid[1]-this.point.y-1.65,Math.hypot(this.point.x-mid[0],this.point.z-mid[2]));
             this.pitch=mode==="seat"?Math.max(-.13,Math.min(.18,screenPitch*.34-.035)):screenPitch-.05;
         }
+        this.syncTargets();
         this.detailOrigin=null;this.crowdDirty=true; this.invalidate();
     }
     updateDetail() {
@@ -430,18 +483,32 @@ class ArenaScene {
         const anchor=this.crowdAnchor();
         this.nearDistance=49;
         if(anchor){
-            const closest=[];
             const actorLimit=this.lowDetail?6:14;
             const limit=this.hasTeams?Arena_nearbyFlagViewers:actorLimit;
-            for(const id of this.people.keys()){
-                if(id===this.seat)continue;
-                const distance=this.crowdDistance(id,anchor),last=closest[limit-1];
-                if(!this.hasTeams && distance>=49)continue;
-                if(last && (distance>last.distance || distance===last.distance && id>last.id))continue;
-                let at=closest.length;
-                while(at && (distance<closest[at-1].distance || distance===closest[at-1].distance && id<closest[at-1].id))at--;
-                closest.splice(at,0,{id,distance});
-                if(closest.length>limit)closest.pop();
+            let closest;
+            if(this.perf && this.blockBounds){
+                closest=this.perf.findClosestPeople({
+                    people:this.people,
+                    blockBounds:this.blockBounds,
+                    anchor,
+                    heightOffset:this.mode==="fly"?1:0,
+                    ownSeat:this.seat,
+                    limit,
+                    maxDistanceSq:this.hasTeams?Infinity:49,
+                    getSeatLocation:id=>this.location(id),
+                });
+            }else{
+                closest=[];
+                for(const id of this.people.keys()){
+                    if(id===this.seat)continue;
+                    const distance=this.crowdDistance(id,anchor),last=closest[limit-1];
+                    if(!this.hasTeams && distance>=49)continue;
+                    if(last && (distance>last.distance || distance===last.distance && id>last.id))continue;
+                    let at=closest.length;
+                    while(at && (distance<closest[at-1].distance || distance===closest[at-1].distance && id<closest[at-1].id))at--;
+                    closest.splice(at,0,{id,distance});
+                    if(closest.length>limit)closest.pop();
+                }
             }
             if(this.hasTeams)this.nearDistance=closest[limit-1]?.distance??Infinity;
             if(this.hasTeams)for(const {id} of closest)flagSeats.add(id);
@@ -530,7 +597,8 @@ class ArenaScene {
         if(this.mode==="overview"){
             const r=this.distance*Math.max(1,1.38/cam.aspect), a=this.orbit, e=this.elevation;
             cam.position.set(r*Math.cos(e)*Math.sin(a),7+r*Math.sin(e),r*Math.cos(e)*Math.cos(a));
-            cam.lookAt(new THREE.Vector3(0,8,0));
+            this.lookTarget.set(0,8,0);
+            cam.lookAt(this.lookTarget);
             this.face=(Math.round(a/(Math.PI/2))%4+4)%4;
         } else if(this.mode==="fly"){
             cam.position.copy(this.flight);cam.rotation.set(this.pitch,this.yaw,0,"YXZ");
@@ -539,7 +607,8 @@ class ArenaScene {
             const w=Math.min(this.width*.96,(this.height-106)*16/9);
             const d=ArenaDisplay.width*this.height/(2*Math.max(100,w)*Math.tan(cam.fov*Math.PI/360));
             cam.position.fromArray(Arena_facePoint(this.face,0,ArenaDisplay.y,d));
-            cam.lookAt(new THREE.Vector3(...Arena_facePoint(this.face,0,ArenaDisplay.y)));
+            this.lookTarget.fromArray(Arena_facePoint(this.face,0,ArenaDisplay.y));
+            cam.lookAt(this.lookTarget);
         } else {
             const p=this.point, a=this.yaw, first=this.mode==="first"||this.mode==="preview";
             const suite=p.block.tier===3;
@@ -582,8 +651,15 @@ class ArenaScene {
         this.renderer.setClearColor(this.sky.copy(this.interiorSky).lerp(this.exteriorSky,daylight));
         this.showRoof=this.mode!=="overview" && !(this.mode==="fly" && !outside && this.camera.position.y>25);
         const matrix=!outside && this.projectPlane(this.face,ArenaDisplay,1280,720);
-        this.screen.style.setProperty("--ex-arena-screen-visible",matrix?"visible":"hidden");
-        if(matrix)this.screen.style.setProperty("--ex-arena-projection",matrix);
+        const visibleStr=matrix?"visible":"hidden";
+        if(visibleStr!==this.lastScreenVisible){
+            this.lastScreenVisible=visibleStr;
+            this.screen.style.setProperty("--ex-arena-screen-visible",visibleStr);
+        }
+        if(matrix && matrix!==this.lastProjection){
+            this.lastProjection=matrix;
+            this.screen.style.setProperty("--ex-arena-projection",matrix);
+        }
     }
     projectPlane(face,s,width,height) {
         const coords=[[-s.width/2,s.y+s.height/2],[s.width/2,s.y+s.height/2],[-s.width/2,s.y-s.height/2]];
@@ -598,6 +674,7 @@ class ArenaScene {
     }
     invalidate() {
         this.dirty=true;
+        this.nextFrameTime=null;
         if(!this.frame&&!this.closed&&!document.hidden)this.frame=requestAnimationFrame(this.draw);
     }
     sweepStage(at,now) {
@@ -616,9 +693,8 @@ class ArenaScene {
             this.sweepStage(this.lastStageHit,now);
         }
     }
-    updateRenderQuality(now) {
-        const dt=now-this.last;
-        this.slow=(this.wasAnimating||this.drag?.moved)&&dt>24&&dt<130?(this.slow||0)+1:Math.max(0,(this.slow||0)-1);
+    updateRenderQuality(now, targetPeriod) {
+        const dt=now-(this.last??now);
         let videoUnderLoad=false;
         if(now-(this.sampleTime||0)>1500 && this.video?.getVideoPlaybackQuality){
             const sample=this.video.getVideoPlaybackQuality(), old=this.videoSample;
@@ -629,6 +705,20 @@ class ArenaScene {
             }
             this.videoSample=sample;this.sampleTime=now;
         }
+        if(this.quality){
+            if(!this.qualityStarted){this.qualityStarted=true;this.quality.start(now);}
+            // 仅在 60 FPS 活跃模式下把 dt>24ms 记作慢帧，避免把静看 30 FPS 主动节流误判为卡顿。
+            const active60=targetPeriod<=18 && Boolean(this.wasAnimating||this.drag?.moved||this.damping);
+            const change=this.quality.step({now,dt,activeAnimation:active60,videoUnderLoad});
+            if(change?.changed){
+                this.lowDetail=change.lowDetail;
+                this.ratio=change.ratio;
+                this.detailOrigin=null;this.crowdDirty=true;this.dirty=true;
+                this.renderer.setPixelRatio(this.ratio);
+            }
+            return;
+        }
+        this.slow=(this.wasAnimating||this.drag?.moved)&&dt>24&&dt<130?(this.slow||0)+1:Math.max(0,(this.slow||0)-1);
         if(this.slow>14||videoUnderLoad){
             this.slow=0;
             if(now >= (this.nextQualityChange || 0) && this.ratio>.65){
@@ -641,15 +731,20 @@ class ArenaScene {
     draw(now) {
         clearTimeout(this.glowTimer);
         this.frame=0;if(this.closed||document.hidden)return;
-        // Keep a 60 Hz timeline across refresh rates. Carry fractional frames
-        // forward so a 75/144 Hz display doesn't skip an extra refresh each time.
-        const period=1000/60,deadline=this.nextFrameTime??now;
+        const interactive=Boolean(this.drag?.moved||this.damping||this.flyKeys.size||this.transition||this.dirty);
+        const roofGoal=this.showRoof?1:0;
+        const hasActiveEffects=Boolean(now<(this.until||0)||this.throws?.animating()||this.hasWave||
+            (this.stageSweepAt!==undefined && now-this.stageSweepAt<900)||
+            Math.abs(roofGoal-this.hall.roof.material.opacity)>.001);
+        const period=this.perf?this.perf.targetFramePeriod({interactive,hasActiveEffects,idleFps:30}):1000/60;
+        const deadline=this.nextFrameTime??now;
         if(now+.5<deadline){this.frame=requestAnimationFrame(this.draw);return;}
         this.nextFrameTime=deadline+(Math.floor((now+.5-deadline)/period)+1)*period;
         // Resizing clears WebGL's drawing buffer. Only resize in the frame that fills it.
-        this.updateRenderQuality(now);
+        this.updateRenderQuality(now, period);
         if(this.sizeDirty){this.renderer.setSize(this.width,this.height,false);this.sizeDirty=false;}
         if(this.mode==="fly")this.advanceFlight(now);
+        if(this.damping)this.advanceDamping(now);
         if(this.dirty||this.transition)this.cameraPosition();
         if(this.crowdDirty || this.flightDetailDirty)this.rebuildCrowd(!this.crowdDirty);
         this.flightDetailDirty=false;
@@ -706,7 +801,11 @@ class ArenaScene {
         roof.material.opacity+=Math.sign(goal-roof.material.opacity)*Math.min(step,Math.abs(goal-roof.material.opacity));
         roof.visible=roof.material.opacity>.001;
         roof.material.transparent=roof.material.opacity<1;
-        for(const panel of this.hall.feedback)panel.material.color.setHex(now<this.until?0xffbe85:0xffffff);
+        const feedbackHex=now<this.until?0xffbe85:0xffffff;
+        if(feedbackHex!==this.lastFeedbackHex){
+            this.lastFeedbackHex=feedbackHex;
+            for(const panel of this.hall.feedback)panel.material.color.setHex(feedbackHex);
+        }
         const details=!this.lowDetail;
         this.throws?.update(now,this.stageHit,details);
         if(!details)this.stageSweepAt=-Infinity;
@@ -716,7 +815,7 @@ class ArenaScene {
         if(this.onFirstFrame){const ready=this.onFirstFrame;this.onFirstFrame=null;ready();}
         this.last=now;
         const movingCrowd=this.mode!=="focus" && !this.hall.grounds.visible && (this.ids.length>0 || this.near.size>0);
-        this.wasAnimating=!!(movingCrowd||this.flyKeys.size||now<this.until||this.throws?.animating()||sweeping||this.transition||roof.material.opacity!==goal);
+        this.wasAnimating=!!(movingCrowd||this.damping||this.flyKeys.size||now<this.until||this.throws?.animating()||sweeping||this.transition||roof.material.opacity!==goal);
         if(!this.frame && this.wasAnimating)this.frame=requestAnimationFrame(this.draw);
         else if(!this.frame){
             // Focus view can sleep until a settled throw starts fading out.

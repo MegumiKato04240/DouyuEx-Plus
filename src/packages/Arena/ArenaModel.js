@@ -24,6 +24,36 @@ function Arena_facePoint(face, x, y, offset = 0) {
     return [Math.cos(a)*x + Math.sin(a)*d, y, -Math.sin(a)*x + Math.cos(a)*d];
 }
 
+let arenaSharedVertexMaterial = null;
+function Arena_sharedVertexMaterial() {
+    if (!arenaSharedVertexMaterial) {
+        arenaSharedVertexMaterial = new THREE.MeshBasicMaterial({ vertexColors: THREE.VertexColors, side: THREE.DoubleSide });
+        arenaSharedVertexMaterial.arenaShared = true;
+    }
+    return arenaSharedVertexMaterial;
+}
+
+let arenaSharedRibbonMaterial = null;
+function Arena_sharedRibbonMaterial(seatBackTexture) {
+    if (!arenaSharedRibbonMaterial) {
+        seatBackTexture.arenaShared = true;
+        arenaSharedRibbonMaterial = new THREE.MeshBasicMaterial({
+            vertexColors: THREE.VertexColors,
+            side: THREE.DoubleSide,
+            map: seatBackTexture,
+            alphaTest: .40,
+        });
+        arenaSharedRibbonMaterial.arenaShared = true;
+    }
+    return arenaSharedRibbonMaterial;
+}
+
+function Arena_freezeStaticObject(obj) {
+    obj.updateMatrix();
+    obj.matrixAutoUpdate = false;
+    return obj;
+}
+
 // Bake tinted faces into one indexed buffer per section, allowing frustum culling.
 class ArenaSurfaces {
     constructor() { this.xyz=[]; this.rgb=[]; this.index=[]; this.tint=new THREE.Color(); }
@@ -58,13 +88,16 @@ class ArenaSurfaces {
         for (const value of surface.rgb) this.rgb.push(value);
         for (const index of surface.index) this.index.push(offset + index);
     }
-    mesh(parent) {
+    mesh(parent, ownMaterial = false) {
         const geo=new THREE.BufferGeometry();
         geo.addAttribute("position",new THREE.BufferAttribute(new Float32Array(this.xyz),3));
         geo.addAttribute("color",new THREE.BufferAttribute(new Float32Array(this.rgb),3));
         geo.setIndex(new THREE.BufferAttribute(this.xyz.length/3>65535?new Uint32Array(this.index):new Uint16Array(this.index),1));
         geo.computeBoundingSphere();
-        const mesh=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({vertexColors:THREE.VertexColors,side:THREE.DoubleSide}));
+        const material = ownMaterial
+            ? new THREE.MeshBasicMaterial({vertexColors:THREE.VertexColors,side:THREE.DoubleSide})
+            : Arena_sharedVertexMaterial();
+        const mesh=new THREE.Mesh(geo,material);
         parent.add(mesh);
         return mesh;
     }
@@ -83,7 +116,7 @@ function Arena_stageLED(world,outline) {
         travel.push(distance,end,end,distance);
         distance=end;
     }
-    const ring=trim.mesh(world);
+    const ring=trim.mesh(world, true);
     ring.name="arena-stage-led";
     ring.geometry.addAttribute("travel",new THREE.BufferAttribute(new Float32Array(travel),1));
     ring.material.dispose();
@@ -403,7 +436,7 @@ function Arena_suiteFinishes(){
             for(const [u,v] of [[from,1],[to,1],[to,0],[from,0]])uv.push((x+1+u*510)/1024,1-(y+1+v*254)/512);
         },
         mount(world){
-            const mesh=geometry.mesh(world),map=new THREE.Texture(canvas);
+            const mesh=geometry.mesh(world, true),map=new THREE.Texture(canvas);
             mesh.geometry.addAttribute("uv",new THREE.BufferAttribute(new Float32Array(uv),2));
             map.needsUpdate=true;mesh.material.map=map;
         }
@@ -568,7 +601,7 @@ function* Arena_buildHall(world,room) {
                         part(side*.18,.15,.08,.053,.3,.075,0,0x414952);
                     }
                 }
-                return chairs.mesh(world);
+                return Arena_freezeStaticObject(chairs.mesh(world));
             }});
             yield;
         }
@@ -594,17 +627,18 @@ function* Arena_buildHall(world,room) {
             const a=n/slices,b=(n+1)/slices,y=shape.base;
             led.quad(pos(a,-.022,y-.53),pos(b,-.022,y-.53),pos(b,-.022,y-.12),pos(a,-.022,y-.12),0xffffff);
         }
-        const strip=led.mesh(world);
+        const strip=led.mesh(world, true);
         const centre=catalog.point(block,.5,.5);
         strip.visible=false; lights.push([Math.atan2(centre.x,centre.z),strip,block]);
         yield;
     }
     const seatBanks=[];
     const seatBack=Arena_seatBackTexture();
+    const ribbonMaterial=Arena_sharedRibbonMaterial(seatBack);
     for (const bank of banks.values()) {
         const medium=bank.mid.mesh(world), ribbon=bank.far.mesh(world);
         ribbon.geometry.addAttribute("uv",new THREE.BufferAttribute(new Float32Array(bank.farUV),2));
-        ribbon.material.map=seatBack;ribbon.material.alphaTest=.40;
+        ribbon.material=ribbonMaterial;
         const detail=new THREE.Group();
         detail.visible=false;
         world.add(detail);
@@ -625,7 +659,7 @@ function* Arena_buildHall(world,room) {
         yield;
     }
     structure.mesh(world).name="arena-seating-structure";
-    const guard=suiteGlass.mesh(world);
+    const guard=suiteGlass.mesh(world, true);
     guard.material.transparent=true;guard.material.opacity=.14;guard.material.depthWrite=false;
     suiteFinishes.mount(world);
     yield;
@@ -749,7 +783,18 @@ function* Arena_buildHall(world,room) {
     stage.mesh(world);
     yield;
     const grounds=Arena_buildEnvelope(world,roof);
-    const rooftop=roof.mesh(shell);
+    const rooftop=roof.mesh(shell, true);
     rooftop.material.transparent=true;
+    // 冻结所有静态建筑与看台矩阵（排除含点头/动手动画的选手 rig 子树），零画质损失减少每帧矩阵重算。
+    const dynamicRoots = new Set(players.map(p => p.rig));
+    world.traverse(obj => {
+        if (obj === world) return;
+        let cur = obj;
+        while (cur) {
+            if (dynamicRoots.has(cur)) return;
+            cur = cur.parent;
+        }
+        Arena_freezeStaticObject(obj);
+    });
     return {roof:rooftop,grounds,lights,seatBanks,pickTargets:pickGroup.children,feedback,players,stageLED};
 }

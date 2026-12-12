@@ -30,6 +30,7 @@ if (ownerMatch) {
   assert.ok(script.includes(`https://raw.githubusercontent.com/${ownerMatch[1]}/douyuEx/adapted/dist/douyuex_version.txt`), "Fork fallback version URL exists");
 }
 assert.ok(script.includes("douyuExSeamlessQuality"), "seamless quality module included");
+assert.ok(script.includes("douyuExArenaPerf"), "arena perf module included");
 assert.ok(script.includes("GracefulP2PBlocker"), "graceful P2P blocker included");
 assert.ok(script.includes("ex-viewing-dialog"));
 assert.match(script, /function Arena_enter\(/);
