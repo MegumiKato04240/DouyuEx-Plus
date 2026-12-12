@@ -141,5 +141,6 @@ npm test
   - 优雅 WebRTC P2P 拦截（`GracefulP2PBlocker`）思路；
   - 新版自动网页全屏 SVG 图标签名匹配与状态校验；
   - 严格模式 / 运行时历史缺陷排查、滚轮调音防抖写盘与点击工具条外部自动收起交互。
+- **AI 协作贡献**：本分支的新版适配、观赛功能开发、测试与工程标准化由维护者与 **Google Gemini（Antigravity）** 协同完成。
 - **开源协议**：本仓库代码遵循 [MIT License](./LICENSE) 开源。
 - **音频素材许可**：脚本内嵌的 Arena 场馆互动音频素材沿用上游标注的原始许可（包含 CC BY-SA 等），完整声明保留在脚本文件头部与 `src/packages/Arena/assets/` 中。
