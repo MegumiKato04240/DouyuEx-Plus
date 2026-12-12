@@ -1,6 +1,11 @@
 function initPkg_VideoTools_Camera_Video() {
+  let attempts = 0;
   let timer = setInterval(() => {
-    liveVideoNode = document.getElementsByTagName("demand-video")[0].shadowRoot.getElementById("__video");
+    if (++attempts > 60) {
+      clearInterval(timer);
+      return;
+    }
+    liveVideoNode = document.getElementsByTagName("demand-video")[0]?.shadowRoot?.getElementById("__video");
     if (liveVideoNode !== undefined && liveVideoNode !== null && liveVideoNode.videoWidth) {
       clearInterval(timer);
       camera_anchorName = document.getElementsByTagName("demand-video-anchor")[0].shadowRoot.querySelector(".anchor-name").innerText;

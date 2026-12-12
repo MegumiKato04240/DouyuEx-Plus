@@ -7,7 +7,12 @@ function initPkg_Shield() {
   //     }
   // }, 1000);
 
+  let attempts = 0;
   let t = setInterval(() => {
+    if (++attempts > 60) {
+      clearInterval(t);
+      return;
+    }
     if (typeof document.getElementsByClassName("BarrageFilter")[0] !== "undefined") {
       clearInterval(t);
       new DomHook(".BarrageFilter", false, (m) => {
@@ -17,7 +22,12 @@ function initPkg_Shield() {
           if (domFilterKeywords) {
             initPkg_Shield_Enable();
           } else {
+            let subAttempts = 0;
             let t2 = setInterval(() => {
+              if (++subAttempts > 100) {
+                clearInterval(t2);
+                return;
+              }
               const domFilterKeywords = document.getElementsByClassName("FilterKeywords")[0];
               if (domFilterKeywords) {
                 clearInterval(t2);

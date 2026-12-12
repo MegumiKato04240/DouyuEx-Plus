@@ -1,7 +1,12 @@
 let followListHook;
 function initPkg_FollowList() {
+    let attempts = 0;
     let intID = setInterval(() => {
-        if (getValidDom([".Header-follow-content", "#js-backpack-enter"])) {
+        if (++attempts > 60) {
+            clearInterval(intID);
+            return;
+        }
+        if (document.querySelector(".Header-follow-content")) {
             followListHook = new DomHook(".Header-follow-content", false, handleFollowList);
             clearInterval(intID);
         }

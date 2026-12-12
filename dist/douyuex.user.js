@@ -2,7 +2,7 @@
 // @name         DouyuEx-斗鱼直播间增强插件
 // @namespace    https://github.com/qianjiachun
 // @icon         data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iMTA4cHgiIGhlaWdodD0iMTA4cHgiIHZpZXdCb3g9IjAgMCAxMDggMTA4IiB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiPgogICAgPHRpdGxlPueyvueBteeQgzwvdGl0bGU+CiAgICA8ZyBpZD0i6aG16Z2iLTEiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPgogICAgICAgIDxnIGlkPSLnsr7ngbXnkIMiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuODMwNzY5LCAwLjgzMDc2OSkiIGZpbGwtcnVsZT0ibm9uemVybyI+CiAgICAgICAgICAgIDxwYXRoIGQ9Ik01My4xNjkyMzA3LDEwNi4zMzg0NjEgQzIzLjgyNzY5MjIsMTA2LjMzODQ2MSAwLDgyLjUxMDc2OTIgMCw1My4xNjkyMzA3IEMwLDUxLjAwMzA3NjkgMS43NzIzMDc3NSw0OS4yMzA3NjkyIDMuOTM4NDYxNSw0OS4yMzA3NjkyIEwzMy40NzY5MjMsNDkuMjMwNzY5MiBDMzUuNjQzMDc2OSw0OS4yMzA3NjkyIDM3LjQxNTM4NDUsNTEuMDAzMDc3IDM3LjQxNTM4NDYsNTMuMTY5MjMwNyBDMzcuNDE1Mzg0Niw2MS44MzM4NDYxIDQ0LjUwNDYxNTQsNjguOTIzMDc2OSA1My4xNjkyMzA3LDY4LjkyMzA3NjkgQzYxLjgzMzg0NjEsNjguOTIzMDc2OSA2OC45MjMwNzY5LDYxLjgzMzg0NjEgNjguOTIzMDc2OSw1My4xNjkyMzA3IEM2OC45MjMwNzY5LDUxLjAwMzA3NjkgNzAuNjk1Mzg0Niw0OS4yMzA3NjkyIDcyLjg2MTUzODUsNDkuMjMwNzY5MiBMMTAyLjQsNDkuMjMwNzY5MiBDMTA0LjU2NjE1NCw0OS4yMzA3NjkyIDEwNi4zMzg0NjEsNTEuMDAzMDc3IDEwNi4zMzg0NjEsNTMuMTY5MjMwNyBDMTA2LjMzODQ2MSw4Mi41MTA3NjkyIDgyLjUxMDc2OTIsMTA2LjMzODQ2MSA1My4xNjkyMzA3LDEwNi4zMzg0NjEgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iIzMzMzYzQSI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNOC4wNzM4NDYxMiw1Ny4xMDc2OTIyIEMxMC4wNDMwNzY5LDgwLjI0NjE1MzcgMjkuNTM4NDYxNSw5OC40NjE1Mzg1IDUzLjE2OTIzMDcsOTguNDYxNTM4NSBDNzYuOCw5OC40NjE1Mzg1IDk2LjI5NTM4NDYsODAuMjQ2MTUzOSA5OC4yNjQ2MTU0LDU3LjEwNzY5MjIgTDc2LjUwNDYxNTQsNTcuMTA3NjkyMiBDNzQuNjMzODQ2MSw2OC4yMzM4NDYxIDY0Ljg4NjE1MzksNzYuOCA1My4xNjkyMzA3LDc2LjggQzQxLjQ1MjMwNzYsNzYuOCAzMS43MDQ2MTU0LDY4LjIzMzg0NjEgMjkuODMzODQ2MSw1Ny4xMDc2OTIyIEw4LjA3Mzg0NjEyLDU3LjEwNzY5MjIgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iI0ZGRkZGRiI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNNTMuMTY5MjMwOCwzLjkzODQ2MTUgQzI1Ljk5Mzg0NjEsMy45Mzg0NjE1IDMuOTM4NDYxNSwyNS45OTM4NDYxIDMuOTM4NDYxNSw1My4xNjkyMzA3IEwzMy40NzY5MjMsNTMuMTY5MjMwNyBDMzMuNDc2OTIzLDQyLjMzODQ2MTUgNDIuMzM4NDYxNSwzMy40NzY5MjMgNTMuMTY5MjMwOCwzMy40NzY5MjMgQzY0LDMzLjQ3NjkyMyA3Mi44NjE1Mzg1LDQyLjMzODQ2MTUgNzIuODYxNTM4NSw1My4xNjkyMzA3IEwxMDIuNCw1My4xNjkyMzA3IEMxMDIuNCwyNS45OTM4NDYxIDgwLjM0NDYxNTQsMy45Mzg0NjE1IDUzLjE2OTIzMDgsMy45Mzg0NjE1IFoiIGlkPSLot6/lvoQiIGZpbGw9IiNENjA5MDkiPjwvcGF0aD4KICAgICAgICAgICAgPHBhdGggZD0iTTEwMi40LDU3LjEwNzY5MjIgTDcyLjg2MTUzODUsNTcuMTA3NjkyMiBDNzAuNjk1Mzg0Niw1Ny4xMDc2OTIyIDY4LjkyMzA3Nyw1NS4zMzUzODQ1IDY4LjkyMzA3NjksNTMuMTY5MjMwNyBDNjguOTIzMDc2OSw0NC41MDQ2MTU0IDYxLjgzMzg0NjEsMzcuNDE1Mzg0NiA1My4xNjkyMzA3LDM3LjQxNTM4NDYgQzQ0LjUwNDYxNTQsMzcuNDE1Mzg0NiAzNy40MTUzODQ2LDQ0LjUwNDYxNTQgMzcuNDE1Mzg0Niw1My4xNjkyMzA3IEMzNy40MTUzODQ2LDU1LjMzNTM4NDYgMzUuNjQzMDc2OSw1Ny4xMDc2OTIyIDMzLjQ3NjkyMyw1Ny4xMDc2OTIyIEwzLjkzODQ2MTUsNTcuMTA3NjkyMiBDMS43NzIzMDc2Miw1Ny4xMDc2OTIyIDAsNTUuMzM1Mzg0NSAwLDUzLjE2OTIzMDcgQzAsMjMuODI3NjkyMiAyMy44Mjc2OTIzLDAgNTMuMTY5MjMwNywwIEM4Mi41MTA3NjkyLDAgMTA2LjMzODQ2MSwyMy44Mjc2OTIyIDEwNi4zMzg0NjEsNTMuMTY5MjMwNyBDMTA2LjMzODQ2MSw1NS4zMzUzODQ2IDEwNC41NjYxNTQsNTcuMTA3NjkyMiAxMDIuNCw1Ny4xMDc2OTIyIFoiIGlkPSLot6/lvoQiIGZpbGw9IiMzMzM2M0EiPjwvcGF0aD4KICAgICAgICAgICAgPHBhdGggZD0iTTc2LjUwNDYxNTQsNDkuMjMwNzY5MyBMOTguMzYzMDc2OSw0OS4yMzA3NjkzIEM5Ni4yOTUzODQ2LDI2LjA5MjMwNzYgNzYuOCw3Ljg3NjkyMyA1My4xNjkyMzA3LDcuODc2OTIzIEMyOS41Mzg0NjE1LDcuODc2OTIzIDEwLjA0MzA3NjksMjYuMDkyMzA3NiA4LjA3Mzg0NjEyLDQ5LjIzMDc2OTMgTDI5LjkzMjMwNzYsNDkuMjMwNzY5MyBDMzEuNzA0NjE1NCwzOC4xMDQ2MTU0IDQxLjQ1MjMwNzYsMjkuNTM4NDYxNSA1My4xNjkyMzA3LDI5LjUzODQ2MTUgQzY0Ljg4NjE1MzksMjkuNTM4NDYxNSA3NC42MzM4NDYxLDM4LjEwNDYxNTQgNzYuNTA0NjE1NCw0OS4yMzA3NjkzIEw3Ni41MDQ2MTU0LDQ5LjIzMDc2OTMgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iI0Q2MDkwOSI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNNTMuMTY5MjMwNyw3Ni44IEM0MC4xNzIzMDc2LDc2LjggMjkuNTM4NDYxNSw2Ni4xNjYxNTM5IDI5LjUzODQ2MTUsNTMuMTY5MjMwNyBDMjkuNTM4NDYxNSw0MC4xNzIzMDc2IDQwLjE3MjMwNzYsMjkuNTM4NDYxNSA1My4xNjkyMzA3LDI5LjUzODQ2MTUgQzY2LjE2NjE1MzksMjkuNTM4NDYxNSA3Ni44LDQwLjE3MjMwNzYgNzYuOCw1My4xNjkyMzA3IEM3Ni44LDY2LjE2NjE1MzkgNjYuMTY2MTUzOSw3Ni44IDUzLjE2OTIzMDcsNzYuOCBaIiBpZD0i6Lev5b6EIiBmaWxsPSIjMzMzNjNBIj48L3BhdGg+CiAgICAgICAgICAgIDxwYXRoIGQ9Ik01My4xNjkyMzA3LDM3LjQxNTM4NDYgQzQ0LjUwNDYxNTQsMzcuNDE1Mzg0NiAzNy40MTUzODQ2LDQ0LjUwNDYxNTQgMzcuNDE1Mzg0Niw1My4xNjkyMzA3IEMzNy40MTUzODQ2LDYxLjgzMzg0NjEgNDQuNTA0NjE1NCw2OC45MjMwNzY5IDUzLjE2OTIzMDcsNjguOTIzMDc2OSBDNjEuODMzODQ2MSw2OC45MjMwNzY5IDY4LjkyMzA3NjksNjEuODMzODQ2MSA2OC45MjMwNzY5LDUzLjE2OTIzMDcgQzY4LjkyMzA3NjksNDQuNTA0NjE1NCA2MS44MzM4NDYxLDM3LjQxNTM4NDYgNTMuMTY5MjMwNywzNy40MTUzODQ2IEw1My4xNjkyMzA3LDM3LjQxNTM4NDYgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iI0ZGRkZGRiI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNNDMuMzIzMDc2OSw1My4xNjkyMzA3IEM0My4zMjMwNzY5LDU4LjYwNzExMTQgNDcuNzMxMzUwMSw2My4wMTUzODQ2IDUzLjE2OTIzMDcsNjMuMDE1Mzg0NiBDNTguNjA3MTExNCw2My4wMTUzODQ2IDYzLjAxNTM4NDYsNTguNjA3MTExNCA2My4wMTUzODQ2LDUzLjE2OTIzMDcgQzYzLjAxNTM4NDYsNDcuNzMxMzUwMSA1OC42MDcxMTE0LDQzLjMyMzA3NjkgNTMuMTY5MjMwNyw0My4zMjMwNzY5IEM0Ny43MzEzNTAxLDQzLjMyMzA3NjkgNDMuMzIzMDc2OSw0Ny43MzEzNTAxIDQzLjMyMzA3NjksNTMuMTY5MjMwNyBaIiBpZD0i6Lev5b6EIiBmaWxsPSIjMzMzNjNBIj48L3BhdGg+CiAgICAgICAgPC9nPgogICAgPC9nPgo8L3N2Zz4=
-// @version      2026.12.12.04
+// @version      2026.12.12.05
 // @description  弹幕循环发送 一键续牌 查看真实人数/查看主播数据 已播时长 一键签到(直播间/车队/鱼吧/客户端) 一键领取鱼粮(宝箱/气泡/任务) 一键寻宝 送出指定数量的礼物 一键清空背包 屏蔽广告 调节弹幕大小 自动更新 同屏画中画/多直播间小窗观看/可在斗鱼看多个平台直播 获取真实直播流地址 自动抢礼物红包 背包信息扩展 简洁模式 夜间模式 开播提醒 幻神模式 关键词回复 关键词禁言 自动谢礼物 自动抢宝箱 弹幕右键信息扩展 防止下播自动跳转 影院模式 直播时间流控制 弹幕投票 直播滤镜 直播音频流 账号多开/切换 显示粉丝牌获取日期 月消费数据显示 弹幕时速 相机截图录制gif 全景播放器 斗鱼视频下载/弹幕ass下载 直播画面局部缩放 全站抽奖信息 直播音效增强 阻止P2P上传 显示贡献榜贡献值 恢复弹幕显示 斗鱼视频弹幕高能进度条 检测弹幕是否发送成功 查看主播配置信息 自动网页全屏 自动最高画质 弹幕无限收藏 收藏弹幕搜索 支持弹幕带图片 屏蔽弹幕背景 弹幕+1 房间VIP到期提醒 自动钓鱼 防止自动暂停直播 恢复已关闭鱼吧 弹幕小尾巴 屏蔽重复弹幕 画质增强 画中画增强
 // @author       小淳
 // @match			*://*.douyu.com/0*
@@ -11752,7 +11752,12 @@ function getBarrageTxt_Tiangou() {
 }
 
 function initPkg_BarragePanel() {
+    let attempts = 0;
     let timer = setInterval(() => {
+        if (++attempts > 40) {
+            clearInterval(timer);
+            return;
+        }
         if (document.getElementsByClassName("danmuTips-1ee820").length > 0) {
             clearInterval(timer);
             document.getElementsByClassName("danmuTips-1ee820")[0].parentElement.id = "Ex_BarragePanel";
@@ -12258,7 +12263,12 @@ function initPkg_DanmakuCollect() {
 }
 
 function initPkg_DanmakuCollect_Dom() {
+    let attempts = 0;
     let timer = setInterval(() => {
+        if (++attempts > 60) {
+            clearInterval(timer);
+            return;
+        }
         if ("undefined" != typeof document.getElementsByClassName("ChatBarrageCollect")[0]) {
             clearInterval(timer);
             new DomHook(".ChatBarrageCollect", false, m => {
@@ -12516,10 +12526,15 @@ let dyVideoBarrage_hasRendered = false;
 const dyVideoBarrage_domName = "ex-barrageLine";
 
 function initPkg_DyVideoBarrageLine() {
+    let attempts = 0;
     let timer = setInterval(() => {
-        let progress = document.getElementsByTagName("demand-video")[0].shadowRoot.getElementById("demandcontroller-bar").shadowRoot.querySelector("demand-video-controller-progress").shadowRoot.querySelector(".ProgressBar-Sign");
-        let hashidShadow = document.getElementsByTagName("demand-video-toolbar")[0].shadowRoot;
-        let hashIdDom = document.getElementsByTagName("demand-video-toolbar")[0].shadowRoot;
+        if (++attempts > 60) {
+            clearInterval(timer);
+            return;
+        }
+        let progress = document.getElementsByTagName("demand-video")[0]?.shadowRoot?.getElementById("demandcontroller-bar")?.shadowRoot?.querySelector("demand-video-controller-progress")?.shadowRoot?.querySelector(".ProgressBar-Sign");
+        let hashidShadow = document.getElementsByTagName("demand-video-toolbar")[0]?.shadowRoot;
+        let hashIdDom = document.getElementsByTagName("demand-video-toolbar")[0]?.shadowRoot;
         if (progress && hashidShadow && hashIdDom) {
             clearInterval(timer);
             initPkg_DyVideoBarrageLine_Dom();
@@ -12616,8 +12631,13 @@ async function renderVideoBarrageLine() {
 }
 
 function initPkg_DyVideoDownload() {
+    let attempts = 0;
     let timer = setInterval(() => {
-        let toolBarShadow = document.getElementsByTagName("demand-video-toolbar")[0].shadowRoot;
+        if (++attempts > 60) {
+            clearInterval(timer);
+            return;
+        }
+        let toolBarShadow = document.getElementsByTagName("demand-video-toolbar")[0]?.shadowRoot;
         if (toolBarShadow) {
             clearInterval(timer);
             let toolbar = toolBarShadow.querySelector(".ToolBar-positiveUl");
@@ -14449,8 +14469,13 @@ async function sendGift_bag(gid, count, rid) {
 let followListHook;
 
 function initPkg_FollowList() {
+    let attempts = 0;
     let intID = setInterval(() => {
-        if (getValidDom([ ".Header-follow-content", "#js-backpack-enter" ])) {
+        if (++attempts > 60) {
+            clearInterval(intID);
+            return;
+        }
+        if (document.querySelector(".Header-follow-content")) {
             followListHook = new DomHook(".Header-follow-content", false, handleFollowList);
             clearInterval(intID);
         }
@@ -14796,8 +14821,13 @@ let barrageSendCheckTimer = 0;
 
 async function initPkg_LiveTool_BarrageSendCheck() {
     myName = await getUserName();
+    let attempts = 0;
     let timer = setInterval(() => {
-        if ("undefined" != typeof document.getElementById("js-barrage-list")) {
+        if (++attempts > 60) {
+            clearInterval(timer);
+            return;
+        }
+        if (document.getElementById("js-barrage-list")) {
             clearInterval(timer);
             new DomHook("#js-barrage-list", false, m => {
                 if (m.length <= 0) return;
@@ -18284,7 +18314,12 @@ function refresh_Video_removeStyle() {
 }
 
 function initPkg_RemoveAD() {
+    let attempts = 0;
     let t = setInterval(() => {
+        if (++attempts > 60) {
+            clearInterval(t);
+            return;
+        }
         let a = getValidDom([ ".PlayerToolbar-ContentCell .PlayerToolbar-Wealth", "#js-backpack-enter" ]);
         if (void 0 != a) {
             clearInterval(t);
@@ -19141,7 +19176,12 @@ function setLocalIsEnlargeDanmaku(value) {
 }
 
 function initPkg_Shield() {
+    let attempts = 0;
     let t = setInterval(() => {
+        if (++attempts > 60) {
+            clearInterval(t);
+            return;
+        }
         if ("undefined" !== typeof document.getElementsByClassName("BarrageFilter")[0]) {
             clearInterval(t);
             new DomHook(".BarrageFilter", false, m => {
@@ -19149,7 +19189,12 @@ function initPkg_Shield() {
                 if (m[0].addedNodes.length > 0 && 0 === m[0].removedNodes.length) {
                     const domFilterKeywords = document.getElementsByClassName("FilterKeywords")[0];
                     if (domFilterKeywords) initPkg_Shield_Enable(); else {
+                        let subAttempts = 0;
                         let t2 = setInterval(() => {
+                            if (++subAttempts > 100) {
+                                clearInterval(t2);
+                                return;
+                            }
                             const domFilterKeywords = document.getElementsByClassName("FilterKeywords")[0];
                             if (domFilterKeywords) {
                                 clearInterval(t2);
@@ -19980,7 +20025,7 @@ function signSupplementary(group_id) {
     });
 }
 
-var curVersion = "2026.12.12.04";
+var curVersion = "2026.12.12.05";
 
 var isNeedUpdate = false;
 
@@ -20250,7 +20295,12 @@ function VideoTime_getVideoId() {
 }
 
 function initPkg_VideoTime() {
+    let attempts = 0;
     let timer = setInterval(() => {
+        if (++attempts > 60) {
+            clearInterval(timer);
+            return;
+        }
         let demandVideo = document.getElementsByTagName("demand-video")[0];
         if (!demandVideo || !demandVideo.shadowRoot) return;
         let videoDom = demandVideo.shadowRoot.getElementById("__video");
@@ -20514,8 +20564,13 @@ function initPkg_VideoTools_Camera_Func() {
 }
 
 function initPkg_VideoTools_Camera_Video() {
+    let attempts = 0;
     let timer = setInterval(() => {
-        liveVideoNode = document.getElementsByTagName("demand-video")[0].shadowRoot.getElementById("__video");
+        if (++attempts > 60) {
+            clearInterval(timer);
+            return;
+        }
+        liveVideoNode = document.getElementsByTagName("demand-video")[0]?.shadowRoot?.getElementById("__video");
         if (void 0 !== liveVideoNode && null !== liveVideoNode && liveVideoNode.videoWidth) {
             clearInterval(timer);
             camera_anchorName = document.getElementsByTagName("demand-video-anchor")[0].shadowRoot.querySelector(".anchor-name").innerText;
@@ -23544,40 +23599,60 @@ function initPkg_VideoTools_VideoZoom() {
     window.addEventListener("mouseup", VideoZoom_upHandler, true);
 }
 
+function VolumeMouseScrolling_getElement() {
+    return document.querySelector("#js-player-controlbar .volume-07c230") || document.querySelector(".volume-07c230") || document.querySelector('#js-player-controlbar [class^="volume-"]:not([class^="volume-bar-"])');
+}
+
 function initPkg_VolumeMouseScrolling() {
+    let attempts = 0;
     const volumeCheckInterval = setInterval(() => {
-        const volumeElement = document.querySelector(".volume-07c230");
+        if (++attempts > 60) {
+            clearInterval(volumeCheckInterval);
+            return;
+        }
+        const volumeElement = VolumeMouseScrolling_getElement();
         const video = douyuExMainVideo();
         if (volumeElement && video) {
             clearInterval(volumeCheckInterval);
+            if ("1" === volumeElement.dataset.exWheelBound) return;
+            volumeElement.dataset.exWheelBound = "1";
             volumeElement.addEventListener("wheel", function(e) {
+                const activeVideo = VolumeMouseScrolling_getCurrentVideo();
+                if (!activeVideo) return;
                 e.preventDefault();
                 e.stopPropagation();
-                let currentVol = video.volume;
-                let nextVol = e.deltaY < 0 ? Math.min(currentVol + .05, 1) : Math.max(currentVol - .05, 0);
+                let currentVol = Number.isFinite(activeVideo.volume) ? activeVideo.volume : 0;
+                let nextVol = e.deltaY < 0 ? Math.min(Math.round(100 * (currentVol + .05)) / 100, 1) : Math.max(Math.round(100 * (currentVol - .05)) / 100, 0);
                 VolumeMouseScrolling_Handler(nextVol);
             }, {
                 passive: false,
                 capture: true
             });
-            video.addEventListener("volumechange", () => {
-                VolumeMouseScrolling_SyncVolumeUI(video.volume);
-            });
-            VolumeMouseScrolling_SyncVolumeUI(video.volume);
+            const bindVideoSync = targetVideo => {
+                if (!targetVideo || "1" === targetVideo.dataset.exVolSyncBound) return;
+                targetVideo.dataset.exVolSyncBound = "1";
+                targetVideo.addEventListener("volumechange", () => {
+                    VolumeMouseScrolling_SyncVolumeUI(targetVideo.muted ? 0 : targetVideo.volume);
+                });
+            };
+            bindVideoSync(video);
+            VolumeMouseScrolling_SyncVolumeUI(video.muted ? 0 : video.volume);
         }
     }, 500);
 }
 
 function VolumeMouseScrolling_SyncVolumeUI(volume) {
     try {
-        const volumeElement = document.querySelector(".volume-07c230");
-        const volume_front = document.querySelector(".volume-bar-93f0b0 .front-99e2aa");
-        const volume_point = document.querySelector(".volume-bar-93f0b0 .point-6ef744");
-        const volume_tips_text = document.querySelector(".volume-bar-93f0b0 .tips2-9bb064");
-        if (volume_front) volume_front.style.height = 100 * volume + `px`;
-        if (volume_point) volume_point.style.bottom = 100 * volume + 7 + `px`;
-        if (volume_tips_text) volume_tips_text.textContent = `音量${Math.round(100 * volume)}%`;
-        if (volumeElement) if (0 === volume) {
+        const volumeElement = VolumeMouseScrolling_getElement();
+        const barRoot = volumeElement?.querySelector('.volume-bar-93f0b0, [class^="volume-bar-"]') || document.querySelector(".volume-bar-93f0b0");
+        const volume_front = barRoot?.querySelector('.front-99e2aa, [class^="front-"]');
+        const volume_point = barRoot?.querySelector('.point-6ef744, [class^="point-"]');
+        const volume_tips_text = barRoot?.querySelector('.tips2-9bb064, [class^="tips2-"]');
+        const pct = Math.max(0, Math.min(1, Number(volume) || 0));
+        if (volume_front) volume_front.style.height = 100 * pct + `px`;
+        if (volume_point) volume_point.style.bottom = 100 * pct + 7 + `px`;
+        if (volume_tips_text) volume_tips_text.textContent = `音量${Math.round(100 * pct)}%`;
+        if (volumeElement) if (0 === pct) {
             volumeElement.classList.add("custom-muted");
             volumeElement.classList.remove("custom-normal");
         } else {
@@ -23589,11 +23664,17 @@ function VolumeMouseScrolling_SyncVolumeUI(volume) {
 
 let _volumeSaveTimer = null;
 
+function VolumeMouseScrolling_getCurrentVideo() {
+    return douyuExMainVideo();
+}
+
 function VolumeMouseScrolling_Handler(volume) {
-    const video = douyuExMainVideo();
+    const video = VolumeMouseScrolling_getCurrentVideo();
     if (!video) return;
-    video.muted = 0 === volume;
-    video.volume = volume;
+    const clamped = Math.max(0, Math.min(1, Number(volume) || 0));
+    video.muted = 0 === clamped;
+    video.volume = clamped;
+    VolumeMouseScrolling_SyncVolumeUI(clamped);
     clearTimeout(_volumeSaveTimer);
     _volumeSaveTimer = setTimeout(() => {
         try {
@@ -23602,7 +23683,7 @@ function VolumeMouseScrolling_Handler(volume) {
                 let raw = localStorage.getItem(key);
                 if (raw) {
                     let data = JSON.parse(raw);
-                    data.v = volume;
+                    data.v = clamped;
                     localStorage.setItem(key, JSON.stringify(data));
                 }
             });
@@ -25362,12 +25443,18 @@ function initRouter_Motorcade() {
 
 function initRouter_DouyuRoom_Popup() {
     removeAD();
+    let attempts = 0;
     let intID = setInterval(() => {
-        if ("undefined" !== typeof document.querySelector("div.wfs-2a8e83")) {
-            document.querySelector("div.wfs-2a8e83").click();
-            document.querySelector("label.layout-Player-asidetoggleButton").click();
-            let l = document.querySelectorAll(".tip-e3420a > ul > li").length;
-            document.querySelectorAll(".tip-e3420a > ul > li")[l - 1].click();
+        if (++attempts > 60) {
+            clearInterval(intID);
+            return;
+        }
+        const wfs = document.querySelector("div.wfs-2a8e83");
+        if (wfs) {
+            wfs.click();
+            document.querySelector("label.layout-Player-asidetoggleButton")?.click();
+            let list = document.querySelectorAll(".tip-e3420a > ul > li");
+            if (list.length > 0) list[list.length - 1].click();
             clearInterval(intID);
         }
     }, 1e3);
@@ -25378,7 +25465,12 @@ function initRouter_DouyuRoom_Main() {
         if (location.hostname.endsWith("douyu.com")) document.domain = "douyu.com";
     } catch (e) {}
     init();
+    let attempts = 0;
     let intID = setInterval(() => {
+        if (++attempts > 90) {
+            clearInterval(intID);
+            return;
+        }
         let dom1 = document.getElementsByClassName("BackpackButton")[0];
         let dom2 = document.getElementsByClassName("Barrage-main")[0];
         let dom3 = document.querySelector("#js-backpack-enter");

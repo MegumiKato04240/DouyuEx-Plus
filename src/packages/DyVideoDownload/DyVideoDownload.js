@@ -1,6 +1,11 @@
 function initPkg_DyVideoDownload() {
+    let attempts = 0;
     let timer = setInterval(() => {
-        let toolBarShadow = document.getElementsByTagName("demand-video-toolbar")[0].shadowRoot;
+        if (++attempts > 60) {
+            clearInterval(timer);
+            return;
+        }
+        let toolBarShadow = document.getElementsByTagName("demand-video-toolbar")[0]?.shadowRoot;
         if (toolBarShadow) {
             clearInterval(timer);
             let toolbar = toolBarShadow.querySelector(".ToolBar-positiveUl");

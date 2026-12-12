@@ -17,7 +17,12 @@ function VideoTime_getVideoId() {
 }
 
 function initPkg_VideoTime() {
+    let attempts = 0;
     let timer = setInterval(() => {
+        if (++attempts > 60) {
+            clearInterval(timer);
+            return;
+        }
         let demandVideo = document.getElementsByTagName("demand-video")[0];
         if (!demandVideo || !demandVideo.shadowRoot) {
             return;

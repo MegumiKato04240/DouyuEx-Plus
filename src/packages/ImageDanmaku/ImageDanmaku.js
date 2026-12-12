@@ -32,8 +32,13 @@ function initPkg_ImageDanmaku_Func() {
     }
   });
 
+  let attempts1 = 0;
   let timer = setInterval(() => {
-    if (typeof document.getElementById("js-barrage-list") != "undefined") {
+    if (++attempts1 > 60) {
+      clearInterval(timer);
+      return;
+    }
+    if (document.getElementById("js-barrage-list")) {
       clearInterval(timer);
       new DomHook("#js-barrage-list", false, (m) => {
         if (m.length <= 0) return;
@@ -49,7 +54,12 @@ function initPkg_ImageDanmaku_Func() {
     }
   }, 1000);
 
+  let attempts2 = 0;
   let timer2 = setInterval(() => {
+    if (++attempts2 > 60) {
+      clearInterval(timer2);
+      return;
+    }
     if (typeof document.getElementsByClassName("danmu-fbb2a3")[0] != "undefined") {
       clearInterval(timer2);
       new DomHook(".danmu-fbb2a3", false, (m) => {

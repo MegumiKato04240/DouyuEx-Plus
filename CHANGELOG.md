@@ -2,6 +2,22 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 风格记录适配版（`adapted` 分支）的主要变更。版本号延续上游 `yyyy.MM.dd.xx` 格式。
 
+## [v2026.12.12.05](https://github.com/MegumiKato04240/douyuEx/releases/tag/v2026.12.12.05) - 2026-12-12
+
+### 新增
+- **GitHub Actions 自动发版工作流**（[.github/workflows/release.yml](.github/workflows/release.yml) + [tools/extract-release-notes.cjs](tools/extract-release-notes.cjs)）：推送 `vYYYY.MM.DD.NN` 标签后自动校验版本号一致、执行构建与全部单元测试、从 `CHANGELOG.md` 提取本版说明并自动附带 SHA-256 发布 GitHub Release 与 `douyuex.user.js`。
+- 新增 3 项发版说明提取单元测试（总计 49 项通过）。
+
+### 优化
+- **消灭无上限 DOM 等待型僵尸定时器**：为 `VolumeMouseScrolling`、`BarragePanel`、`DanmakuCollect`、`FollowList`、`ImageDanmaku`、`BarrageSendCheck`、`RemoveAD`、`Shield`、`DyVideoDownload`、`DyVideoBarrageLine`、`VideoTime`、`Camera/Video` 及 `router` 中共 14 处初始化 `setInterval` 加上有界超时自动清理，消除斗鱼新版页面因旧类名变更造成的后台永久空转。
+- **新版滚轮调音升级**：支持新版控制栏音量前缀兜底选择器，每次滚轮动态获取当前主视频节点（播放器刷新重建后不失效），保留 300ms 防抖批量落盘并即时同步滑块 UI。
+
+### 修复
+- 修复 `ImageDanmaku.js`、`BarrageSendCheck.js` 与 `router.js` 中 `typeof document.getElementById(...) != "undefined"` 对 `null` 恒为真的历史判空错误。
+- 修复 `FollowList.js` 在未找到 `.Header-follow-content` 时误挂 `DomHook` 的潜在异常，并为视频页 shadowRoot 查询补齐可选链防护。
+
+---
+
 ## [v2026.12.12.04](https://github.com/MegumiKato04240/douyuEx/releases/tag/v2026.12.12.04) - 2026-12-12
 
 > 本次版本多项底层优化与缺陷排查思路参考并致谢 [xayahcore/DouyuEx-RL](https://github.com/xayahcore/DouyuEx-RL) 及其全体 [Contributors](https://github.com/xayahcore/DouyuEx-RL/graphs/contributors)。

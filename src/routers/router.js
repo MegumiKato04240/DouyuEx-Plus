@@ -62,12 +62,18 @@ function initRouter_Motorcade() {
 function initRouter_DouyuRoom_Popup() {
     // 画中画
     removeAD();
+    let attempts = 0;
     let intID = setInterval(() => {
-        if (typeof (document.querySelector('div.wfs-2a8e83')) !== "undefined") {
-            document.querySelector('div.wfs-2a8e83').click();
-            document.querySelector('label.layout-Player-asidetoggleButton').click();
-            let l = document.querySelectorAll(".tip-e3420a > ul > li").length;
-            document.querySelectorAll(".tip-e3420a > ul > li")[l - 1].click();
+        if (++attempts > 60) {
+            clearInterval(intID);
+            return;
+        }
+        const wfs = document.querySelector('div.wfs-2a8e83');
+        if (wfs) {
+            wfs.click();
+            document.querySelector('label.layout-Player-asidetoggleButton')?.click();
+            let list = document.querySelectorAll(".tip-e3420a > ul > li");
+            if (list.length > 0) list[list.length - 1].click();
             clearInterval(intID);
         }
     }, 1000);
@@ -78,7 +84,12 @@ function initRouter_DouyuRoom_Main() {
     // 主要
     try { if (location.hostname.endsWith("douyu.com")) document.domain = "douyu.com"; } catch (e) {}
     init();
+    let attempts = 0;
     let intID = setInterval(() => {
+        if (++attempts > 90) {
+            clearInterval(intID);
+            return;
+        }
         let dom1 = document.getElementsByClassName("BackpackButton")[0];
         let dom2 = document.getElementsByClassName("Barrage-main")[0];
         let dom3 = document.querySelector("#js-backpack-enter")

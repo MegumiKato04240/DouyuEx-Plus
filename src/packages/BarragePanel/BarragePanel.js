@@ -1,5 +1,10 @@
 function initPkg_BarragePanel() {
+	let attempts = 0;
 	let timer = setInterval(() => {
+        if (++attempts > 40) {
+            clearInterval(timer);
+            return;
+        }
         if (document.getElementsByClassName("danmuTips-1ee820").length > 0) {
             clearInterval(timer);
             document.getElementsByClassName("danmuTips-1ee820")[0].parentElement.id = "Ex_BarragePanel";

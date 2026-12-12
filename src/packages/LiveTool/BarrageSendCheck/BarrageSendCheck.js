@@ -3,8 +3,13 @@ let barrageSendCheckTimer = 0;
 let barrageSendCheckTimer2 = 0;
 async function initPkg_LiveTool_BarrageSendCheck() {
   myName = await getUserName();
+  let attempts = 0;
   let timer = setInterval(() => {
-    if (typeof document.getElementById("js-barrage-list") != "undefined") {
+    if (++attempts > 60) {
+      clearInterval(timer);
+      return;
+    }
+    if (document.getElementById("js-barrage-list")) {
       clearInterval(timer);
       new DomHook("#js-barrage-list", false, (m) => {
         if (m.length <= 0) return;

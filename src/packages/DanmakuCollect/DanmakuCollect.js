@@ -51,7 +51,12 @@ function initPkg_DanmakuCollect() {
 }
 
 function initPkg_DanmakuCollect_Dom() {
+  let attempts = 0;
   let timer = setInterval(() => {
+    if (++attempts > 60) {
+      clearInterval(timer);
+      return;
+    }
     if (typeof document.getElementsByClassName("ChatBarrageCollect")[0] != "undefined") {
       clearInterval(timer);
       new DomHook(".ChatBarrageCollect", false, (m) => {

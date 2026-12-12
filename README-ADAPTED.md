@@ -49,7 +49,13 @@
    node --check dist/douyuex.user.js
    npm test
    ```
-4. 更新 `CHANGELOG.md`，提交变更并推送分支与标签（例如 `v2026.12.12.xx`），最后创建 GitHub Release 并附带上传 `dist/douyuex.user.js`。
+4. 更新 `CHANGELOG.md`（添加对应的 `## [vYYYY.MM.DD.NN]` 章节），提交并推送 `adapted` 分支与标签：
+   ```bash
+   git tag -a v2026.12.12.xx -m "DouyuEx adapted 2026.12.12.xx"
+   git push fork adapted
+   git push fork v2026.12.12.xx
+   ```
+5. 推送 `v*` 标签后，`.github/workflows/release.yml` 会自动完成构建、全量单元测试、版本一致性校验、提取 `CHANGELOG.md` 说明与 SHA-256，并自动发布带 `douyuex.user.js` 附件的 GitHub Release。
 
 ## 归属与许可
 

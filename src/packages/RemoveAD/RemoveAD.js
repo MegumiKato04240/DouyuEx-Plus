@@ -1,5 +1,10 @@
 function initPkg_RemoveAD() {
+    let attempts = 0;
     let t = setInterval(() => {
+        if (++attempts > 60) {
+            clearInterval(t);
+            return;
+        }
         let a = getValidDom([".PlayerToolbar-ContentCell .PlayerToolbar-Wealth", "#js-backpack-enter"]);
         if (a != undefined) {
             clearInterval(t);
