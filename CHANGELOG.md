@@ -2,6 +2,21 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 风格记录适配版（`adapted` 分支）的主要变更。版本号延续上游 `yyyy.MM.dd.xx` 格式。
 
+## [v2026.12.12.07](https://github.com/MegumiKato04240/douyuEx/releases/tag/v2026.12.12.07) - 2026-12-12
+
+### 新增
+- **内置 CS 赛事解说音效引擎（玩机器丶Machine 6657 回放实测校准）**（[tools/cs-audio.js](tools/cs-audio.js) + [src/packages/VideoTools/CsAudio/CsAudio.js](src/packages/VideoTools/CsAudio/CsAudio.js)）：
+  - 基于玩机器（6657）两场近期直播回放（`2026-12-11` 与 `2026-12-04`，48 kHz 850 帧实测频谱）针对性校准，纯原生 Web Audio API 零外部 CDN/WASM 依赖，不污染全局 `AudioContext`；
+  - 提供 4 档 CS 赛事预设 + 无损原声直通：**6657 解说专调**（24 dB/oct 115 Hz 高通切 `60–95 Hz` 低频轰鸣、`-3.2 dB @ 550 Hz` 去桶味闷感、`+3.6 dB @ 2.8 kHz` 提亮解说、`+1.5 dB @ 8.5 kHz` 补回斗鱼 AAC 高频滚降 + 动态压限与 `-1.0 dBFS` 软限幅防爆麦）、**深夜防爆麦护耳**（强压残局嘶吼/大狙与 `5.8 kHz` 闪光尖刺）、**枪声脚步细节**（强化 `2.3k / 4.2kHz` 脚步与拆包细节）、**赛事现场氛围**；
+  - 播放器控制栏精灵球菜单新增「CS 赛事音效」入口：开关支持一键启停，点击菜单项向左侧视频区展开紧凑 2×2 毛玻璃预设面板（与画面滤镜互斥），支持防爆麦限幅开关、输出响度补偿滑块（`70%–140%`）与本地记忆；
+  - 内置自动播放防静音保护与 `<video>` 重建自动跟进；回放 A/B 实测：原声 `+0.36 dBFS` 爆麦削波（`8/180` 帧）降至 `0/180` 帧（`-1.51 / -5.27 dBFS`），动态落差从 `17.64 dB` 收敛至 `9.92 / 7.08 dB`，`60–95 Hz` 低频轰鸣直降 `5.1–9.8 dB`。
+- 新增 5 项 CS 音效 DSP 参数、软限幅曲线与持久化单元测试（[tools/cs-audio.test.cjs](tools/cs-audio.test.cjs)，全量单测增至 58 项通过）。
+
+### 移除
+- 彻底移除旧版外部 `Joysound` 联动入口（`src/packages/VideoTools/Joysound/` 及对 `src.douyuex.com/src/joysound.user.js` 的跳转引用），并在 `tools/check-release.cjs` 加入防回流校验。
+
+---
+
 ## [v2026.12.12.06](https://github.com/MegumiKato04240/douyuEx/releases/tag/v2026.12.12.06) - 2026-12-12
 
 ### 新增

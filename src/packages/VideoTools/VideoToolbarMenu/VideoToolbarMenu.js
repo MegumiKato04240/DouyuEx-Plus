@@ -1,5 +1,6 @@
 let VideoToolbarMenu_isOpen = false;
 let VideoToolbarMenu_filterExpanded = false;
+let VideoToolbarMenu_audioExpanded = false;
 let VideoToolbarMenu_closeTimer = null;
 
 function initPkg_VideoTools_VideoToolbarMenu() {
@@ -16,12 +17,14 @@ function VideoToolbarMenu_insertDom() {
             ${VideoToolbarMenu_pokeballSvg}
         </button>
         <div class="vtoolbar-menu__dropdown" role="menu" aria-label="DouyuEx Ver${curVersion}">
-            <button type="button" class="vtoolbar-menu__item" id="vtoolbar-menu-joysound" role="menuitem">
-                <span class="vtoolbar-menu__item-icon" id="vtoolbar-joysound-icon"></span>
-                <span class="vtoolbar-menu__item-label">Joysound 音效</span>
-                <span class="vtoolbar-menu__switch" id="vtoolbar-joysound-switch" aria-hidden="true">
+            <button type="button" class="vtoolbar-menu__item vtoolbar-menu__item--csaudio" id="vtoolbar-menu-csaudio" role="menuitem" aria-expanded="false">
+                <span class="vtoolbar-menu__item-icon" id="vtoolbar-csaudio-icon">${VideoToolbarMenu_iconCsAudio}</span>
+                <span class="vtoolbar-menu__item-label">CS 赛事音效</span>
+                <span class="vtoolbar-menu__badge" id="vtoolbar-csaudio-badge"></span>
+                <span class="vtoolbar-menu__switch vtoolbar-menu__switch--interactive" id="vtoolbar-csaudio-switch" role="switch" aria-checked="false" title="一键开关 CS 赛事音效">
                     <span class="vtoolbar-menu__switch-thumb"></span>
                 </span>
+                ${VideoToolbarMenu_iconChevron}
             </button>
             <button type="button" class="vtoolbar-menu__item vtoolbar-menu__item--filter" id="vtoolbar-menu-filter" role="menuitem" aria-expanded="false">
                 <span class="vtoolbar-menu__item-icon">${VideoToolbarMenu_iconFilter}</span>
@@ -45,6 +48,7 @@ function VideoToolbarMenu_insertDom() {
                 <span class="vtoolbar-menu__item-icon">${VideoToolbarMenu_pokeballSvg}</span>
                 <span class="vtoolbar-menu__item-label">DouyuEx 工具条</span>
             </button>
+            <div class="vtoolbar-menu__audio-host" id="ex-vtoolbar-audio-host"></div>
         </div>
         <div class="vtoolbar-menu__filter-host" id="ex-vtoolbar-filter-host"></div>
     `;
@@ -110,6 +114,8 @@ function VideoToolbarMenu_bindEvents() {
     const trigger = root.querySelector(".vtoolbar-menu__trigger");
     const dropdown = root.querySelector(".vtoolbar-menu__dropdown");
     const filterHost = document.getElementById("ex-vtoolbar-filter-host");
+    const audioHost = document.getElementById("ex-vtoolbar-audio-host");
+    const csAudioBtn = document.getElementById("vtoolbar-menu-csaudio");
     const filterBtn = document.getElementById("vtoolbar-menu-filter");
     const copyLiveBtn = document.getElementById("vtoolbar-menu-copy-live");
     const audioLineBtn = document.getElementById("vtoolbar-menu-audio-line");
@@ -120,6 +126,7 @@ function VideoToolbarMenu_bindEvents() {
     VideoToolbarMenu_bindHoverTarget(trigger, true);
     VideoToolbarMenu_bindHoverTarget(dropdown, false);
     VideoToolbarMenu_bindHoverTarget(filterHost, false);
+    VideoToolbarMenu_bindHoverTarget(audioHost, false);
     // Let focused menu buttons activate before the player's page-wide shortcuts.
     for (const type of ["keydown", "keyup"]) {
         root.addEventListener(type, event => {
@@ -132,6 +139,13 @@ function VideoToolbarMenu_bindEvents() {
         VideoToolbarMenu_open();
         dropdown.querySelector('[role="menuitem"]')?.focus({preventScroll:true});
     });
+
+    if (csAudioBtn) {
+        csAudioBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            VideoToolbarMenu_toggleAudioPanel();
+        });
+    }
 
     filterBtn.addEventListener("click", (e) => {
         e.stopPropagation();
@@ -178,6 +192,7 @@ function VideoToolbarMenu_onKeydown(e) {
         }
         VideoToolbarMenu_close();
         VideoToolbarMenu_hideFilterPanel();
+        VideoToolbarMenu_hideAudioPanel();
     }
 }
 
@@ -203,6 +218,47 @@ function VideoToolbarMenu_close() {
     const trigger = root.querySelector(".vtoolbar-menu__trigger");
     trigger.setAttribute("aria-expanded", "false");
     VideoToolbarMenu_hideFilterPanel();
+    VideoToolbarMenu_hideAudioPanel();
+}
+
+function VideoToolbarMenu_toggleAudioPanel() {
+    if (VideoToolbarMenu_audioExpanded) {
+        VideoToolbarMenu_hideAudioPanel();
+    } else {
+        VideoToolbarMenu_showAudioPanel();
+    }
+}
+
+function VideoToolbarMenu_showAudioPanel() {
+    VideoToolbarMenu_hideFilterPanel();
+    const host = document.getElementById("ex-vtoolbar-audio-host");
+    const audioBtn = document.getElementById("vtoolbar-menu-csaudio");
+    if (!host) {
+        return;
+    }
+    VideoToolbarMenu_audioExpanded = true;
+    host.classList.add("is-visible");
+    if (audioBtn) {
+        audioBtn.classList.add("is-active");
+        audioBtn.setAttribute("aria-expanded", "true");
+    }
+}
+
+function VideoToolbarMenu_hideAudioPanel() {
+    const host = document.getElementById("ex-vtoolbar-audio-host");
+    const audioBtn = document.getElementById("vtoolbar-menu-csaudio");
+    VideoToolbarMenu_audioExpanded = false;
+    if (host) {
+        host.classList.remove("is-visible");
+    }
+    if (audioBtn) {
+        audioBtn.classList.remove("is-active");
+        audioBtn.setAttribute("aria-expanded", "false");
+    }
+}
+
+function VideoToolbarMenu_getAudioHost() {
+    return document.getElementById("ex-vtoolbar-audio-host");
 }
 
 function VideoToolbarMenu_toggleFilterPanel() {
@@ -214,6 +270,7 @@ function VideoToolbarMenu_toggleFilterPanel() {
 }
 
 function VideoToolbarMenu_showFilterPanel() {
+    VideoToolbarMenu_hideAudioPanel();
     const host = document.getElementById("ex-vtoolbar-filter-host");
     const filterBtn = document.getElementById("vtoolbar-menu-filter");
     if (!host) {

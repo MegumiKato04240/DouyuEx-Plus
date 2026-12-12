@@ -22,7 +22,7 @@ function initPkg_VideoTools() {
 function initPkg_VideoTools_Module() {
     // 添加模块
     initPkg_VideoTools_VideoToolbarMenu();
-    initPkg_VideoTools_Joysound();
+    initPkg_VideoTools_CsAudio();
     initPkg_VideoTools_VideoSpeed();
     initPkg_VideoTools_Cinema();
     initPkg_VideoTools_VideoSync();
@@ -40,6 +40,9 @@ function initPkg_VideoTools_Func() {
             VideoToolbarMenu_hideFilterPanel();
         } else if (typeof Filter_hidePanel === "function") {
             Filter_hidePanel();
+        }
+        if (typeof VideoToolbarMenu_hideAudioPanel === "function") {
+            VideoToolbarMenu_hideAudioPanel();
         }
     };
     document.getElementById("js-player-toolbar").addEventListener("mouseover", hideFilterOnLeave);

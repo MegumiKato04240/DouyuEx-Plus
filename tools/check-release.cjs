@@ -22,6 +22,7 @@ assert.doesNotMatch(script, /hm\.baidu\.com|initPkg_Statistics/i);
 assert.doesNotMatch(script, /^\/\/ @antifeature\b/m);
 assert.doesNotMatch(script, /https:\/\/html\.douyuex\.com\/install\/web\.html/);
 assert.doesNotMatch(script, /https:\/\/src\.douyuex\.com\/src\/douyuex_version\.txt/);
+assert.doesNotMatch(script, /src\.douyuex\.com\/src\/joysound\.user\.js|hasInstalledJoysound/);
 const ownerMatch = metadata("updateURL").match(/^https:\/\/github\.com\/([\w.-]+)\/douyuEx\//);
 if (ownerMatch) {
   assert.match(script, /^\/\/ @connect\s+api\.github\.com$/m, "GitHub API @connect exists");
@@ -31,6 +32,7 @@ if (ownerMatch) {
 }
 assert.ok(script.includes("douyuExSeamlessQuality"), "seamless quality module included");
 assert.ok(script.includes("douyuExArenaPerf"), "arena perf module included");
+assert.ok(script.includes("douyuExCsAudio"), "cs audio module included");
 assert.ok(script.includes("GracefulP2PBlocker"), "graceful P2P blocker included");
 assert.ok(script.includes("ex-viewing-dialog"));
 assert.match(script, /function Arena_enter\(/);

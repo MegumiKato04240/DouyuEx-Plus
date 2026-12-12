@@ -1,0 +1,254 @@
+/* 用途：CS 赛事解说音效侧边预设面板样式（复用精灵球菜单暗色毛玻璃风格，向左侧视频区展开防裁切） */
+.vtoolbar-menu__audio-host {
+    display: none;
+    position: absolute;
+    right: 100%;
+    bottom: 0;
+    padding-right: 10px;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.vtoolbar-menu__audio-host.is-visible {
+    display: block;
+    pointer-events: auto;
+}
+
+.vtoolbar-menu__item--csaudio.is-active {
+    background-color: rgba(255, 119, 0, 0.15);
+}
+
+.vtoolbar-menu__item--csaudio.is-active .vtoolbar-menu__chevron {
+    transform: rotate(90deg);
+    color: #ff7700;
+}
+
+#vtoolbar-csaudio-icon.is-on svg {
+    color: #f0cb95;
+}
+
+.vtoolbar-menu__badge {
+    display: none;
+    padding: 1px 5px;
+    border-radius: 999px;
+    font-size: 10px;
+    line-height: 14px;
+    color: #1e1b4b;
+    background: linear-gradient(90deg, #f0cb95, #e9be80);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.vtoolbar-menu__badge.is-visible {
+    display: inline-block;
+}
+
+.vtoolbar-menu__switch--interactive {
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+.csaudio__panel {
+    width: 304px;
+    padding: 9px 10px;
+    border-radius: 10px;
+    background: rgba(15, 15, 35, 0.96);
+    border: 1px solid rgba(67, 56, 202, 0.38);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+    backdrop-filter: blur(8px);
+    color: #f8fafc;
+    font-size: 12px;
+    box-sizing: border-box;
+    text-align: left;
+}
+
+.csaudio__header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 7px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.csaudio__title {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #f8fafc;
+    line-height: 16px;
+}
+
+.csaudio__subtitle {
+    font-size: 10.5px;
+    color: #94a3b8;
+    line-height: 14px;
+}
+
+.csaudio__presets {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+    margin-bottom: 5px;
+}
+
+.csaudio__preset {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    width: 100%;
+    padding: 6px 7px;
+    border-radius: 7px;
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    background: rgba(30, 41, 59, 0.5);
+    color: #e2e8f0;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+    box-sizing: border-box;
+}
+
+.csaudio__preset--off {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 8px;
+    margin-bottom: 7px;
+}
+
+.csaudio__preset:hover {
+    background: rgba(67, 56, 202, 0.3);
+    border-color: rgba(129, 140, 248, 0.5);
+}
+
+.csaudio__preset.is-selected {
+    background: rgba(240, 203, 149, 0.14);
+    border-color: #f0cb95;
+}
+
+.csaudio__preset-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+}
+
+.csaudio__preset-name {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #f8fafc;
+    white-space: nowrap;
+}
+
+.csaudio__preset.is-selected .csaudio__preset-name {
+    color: #f0cb95;
+}
+
+.csaudio__preset-tag {
+    padding: 0 4px;
+    border-radius: 4px;
+    background: rgba(255, 119, 0, 0.25);
+    color: #fdba74;
+    font-size: 9.5px;
+    line-height: 15px;
+    flex-shrink: 0;
+}
+
+.csaudio__preset-desc {
+    font-size: 10px;
+    color: #94a3b8;
+    line-height: 13px;
+}
+
+.csaudio__controls {
+    padding-top: 6px;
+    border-top: 1px solid rgba(148, 163, 184, 0.18);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.csaudio__toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.csaudio__toggle-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.csaudio__toggle-text strong {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #f1f5f9;
+}
+
+.csaudio__toggle-text small {
+    font-size: 10px;
+    color: #94a3b8;
+}
+
+.csaudio__checkbox {
+    width: 15px;
+    height: 15px;
+    accent-color: #f0cb95;
+    cursor: pointer;
+}
+
+.csaudio__slider-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.csaudio__slider-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #cbd5e1;
+}
+
+.csaudio__range {
+    width: 100%;
+    height: 4px;
+    accent-color: #f0cb95;
+    cursor: pointer;
+}
+
+.csaudio__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 2px;
+}
+
+.csaudio__status {
+    font-size: 10.5px;
+    color: #94a3b8;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.csaudio__reset {
+    padding: 3px 8px;
+    border-radius: 5px;
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    background: transparent;
+    color: #cbd5e1;
+    font-size: 11px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.csaudio__reset:hover {
+    border-color: #f0cb95;
+    color: #f0cb95;
+}

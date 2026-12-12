@@ -3,8 +3,8 @@
 // @name         DouyuEx-斗鱼直播间增强插件
 // @namespace    https://github.com/qianjiachun
 // @icon         data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iMTA4cHgiIGhlaWdodD0iMTA4cHgiIHZpZXdCb3g9IjAgMCAxMDggMTA4IiB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiPgogICAgPHRpdGxlPueyvueBteeQgzwvdGl0bGU+CiAgICA8ZyBpZD0i6aG16Z2iLTEiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPgogICAgICAgIDxnIGlkPSLnsr7ngbXnkIMiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuODMwNzY5LCAwLjgzMDc2OSkiIGZpbGwtcnVsZT0ibm9uemVybyI+CiAgICAgICAgICAgIDxwYXRoIGQ9Ik01My4xNjkyMzA3LDEwNi4zMzg0NjEgQzIzLjgyNzY5MjIsMTA2LjMzODQ2MSAwLDgyLjUxMDc2OTIgMCw1My4xNjkyMzA3IEMwLDUxLjAwMzA3NjkgMS43NzIzMDc3NSw0OS4yMzA3NjkyIDMuOTM4NDYxNSw0OS4yMzA3NjkyIEwzMy40NzY5MjMsNDkuMjMwNzY5MiBDMzUuNjQzMDc2OSw0OS4yMzA3NjkyIDM3LjQxNTM4NDUsNTEuMDAzMDc3IDM3LjQxNTM4NDYsNTMuMTY5MjMwNyBDMzcuNDE1Mzg0Niw2MS44MzM4NDYxIDQ0LjUwNDYxNTQsNjguOTIzMDc2OSA1My4xNjkyMzA3LDY4LjkyMzA3NjkgQzYxLjgzMzg0NjEsNjguOTIzMDc2OSA2OC45MjMwNzY5LDYxLjgzMzg0NjEgNjguOTIzMDc2OSw1My4xNjkyMzA3IEM2OC45MjMwNzY5LDUxLjAwMzA3NjkgNzAuNjk1Mzg0Niw0OS4yMzA3NjkyIDcyLjg2MTUzODUsNDkuMjMwNzY5MiBMMTAyLjQsNDkuMjMwNzY5MiBDMTA0LjU2NjE1NCw0OS4yMzA3NjkyIDEwNi4zMzg0NjEsNTEuMDAzMDc3IDEwNi4zMzg0NjEsNTMuMTY5MjMwNyBDMTA2LjMzODQ2MSw4Mi41MTA3NjkyIDgyLjUxMDc2OTIsMTA2LjMzODQ2MSA1My4xNjkyMzA3LDEwNi4zMzg0NjEgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iIzMzMzYzQSI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNOC4wNzM4NDYxMiw1Ny4xMDc2OTIyIEMxMC4wNDMwNzY5LDgwLjI0NjE1MzcgMjkuNTM4NDYxNSw5OC40NjE1Mzg1IDUzLjE2OTIzMDcsOTguNDYxNTM4NSBDNzYuOCw5OC40NjE1Mzg1IDk2LjI5NTM4NDYsODAuMjQ2MTUzOSA5OC4yNjQ2MTU0LDU3LjEwNzY5MjIgTDc2LjUwNDYxNTQsNTcuMTA3NjkyMiBDNzQuNjMzODQ2MSw2OC4yMzM4NDYxIDY0Ljg4NjE1MzksNzYuOCA1My4xNjkyMzA3LDc2LjggQzQxLjQ1MjMwNzYsNzYuOCAzMS43MDQ2MTU0LDY4LjIzMzg0NjEgMjkuODMzODQ2MSw1Ny4xMDc2OTIyIEw4LjA3Mzg0NjEyLDU3LjEwNzY5MjIgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iI0ZGRkZGRiI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNNTMuMTY5MjMwOCwzLjkzODQ2MTUgQzI1Ljk5Mzg0NjEsMy45Mzg0NjE1IDMuOTM4NDYxNSwyNS45OTM4NDYxIDMuOTM4NDYxNSw1My4xNjkyMzA3IEwzMy40NzY5MjMsNTMuMTY5MjMwNyBDMzMuNDc2OTIzLDQyLjMzODQ2MTUgNDIuMzM4NDYxNSwzMy40NzY5MjMgNTMuMTY5MjMwOCwzMy40NzY5MjMgQzY0LDMzLjQ3NjkyMyA3Mi44NjE1Mzg1LDQyLjMzODQ2MTUgNzIuODYxNTM4NSw1My4xNjkyMzA3IEwxMDIuNCw1My4xNjkyMzA3IEMxMDIuNCwyNS45OTM4NDYxIDgwLjM0NDYxNTQsMy45Mzg0NjE1IDUzLjE2OTIzMDgsMy45Mzg0NjE1IFoiIGlkPSLot6/lvoQiIGZpbGw9IiNENjA5MDkiPjwvcGF0aD4KICAgICAgICAgICAgPHBhdGggZD0iTTEwMi40LDU3LjEwNzY5MjIgTDcyLjg2MTUzODUsNTcuMTA3NjkyMiBDNzAuNjk1Mzg0Niw1Ny4xMDc2OTIyIDY4LjkyMzA3Nyw1NS4zMzUzODQ1IDY4LjkyMzA3NjksNTMuMTY5MjMwNyBDNjguOTIzMDc2OSw0NC41MDQ2MTU0IDYxLjgzMzg0NjEsMzcuNDE1Mzg0NiA1My4xNjkyMzA3LDM3LjQxNTM4NDYgQzQ0LjUwNDYxNTQsMzcuNDE1Mzg0NiAzNy40MTUzODQ2LDQ0LjUwNDYxNTQgMzcuNDE1Mzg0Niw1My4xNjkyMzA3IEMzNy40MTUzODQ2LDU1LjMzNTM4NDYgMzUuNjQzMDc2OSw1Ny4xMDc2OTIyIDMzLjQ3NjkyMyw1Ny4xMDc2OTIyIEwzLjkzODQ2MTUsNTcuMTA3NjkyMiBDMS43NzIzMDc2Miw1Ny4xMDc2OTIyIDAsNTUuMzM1Mzg0NSAwLDUzLjE2OTIzMDcgQzAsMjMuODI3NjkyMiAyMy44Mjc2OTIzLDAgNTMuMTY5MjMwNywwIEM4Mi41MTA3NjkyLDAgMTA2LjMzODQ2MSwyMy44Mjc2OTIyIDEwNi4zMzg0NjEsNTMuMTY5MjMwNyBDMTA2LjMzODQ2MSw1NS4zMzUzODQ2IDEwNC41NjYxNTQsNTcuMTA3NjkyMiAxMDIuNCw1Ny4xMDc2OTIyIFoiIGlkPSLot6/lvoQiIGZpbGw9IiMzMzM2M0EiPjwvcGF0aD4KICAgICAgICAgICAgPHBhdGggZD0iTTc2LjUwNDYxNTQsNDkuMjMwNzY5MyBMOTguMzYzMDc2OSw0OS4yMzA3NjkzIEM5Ni4yOTUzODQ2LDI2LjA5MjMwNzYgNzYuOCw3Ljg3NjkyMyA1My4xNjkyMzA3LDcuODc2OTIzIEMyOS41Mzg0NjE1LDcuODc2OTIzIDEwLjA0MzA3NjksMjYuMDkyMzA3NiA4LjA3Mzg0NjEyLDQ5LjIzMDc2OTMgTDI5LjkzMjMwNzYsNDkuMjMwNzY5MyBDMzEuNzA0NjE1NCwzOC4xMDQ2MTU0IDQxLjQ1MjMwNzYsMjkuNTM4NDYxNSA1My4xNjkyMzA3LDI5LjUzODQ2MTUgQzY0Ljg4NjE1MzksMjkuNTM4NDYxNSA3NC42MzM4NDYxLDM4LjEwNDYxNTQgNzYuNTA0NjE1NCw0OS4yMzA3NjkzIEw3Ni41MDQ2MTU0LDQ5LjIzMDc2OTMgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iI0Q2MDkwOSI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNNTMuMTY5MjMwNyw3Ni44IEM0MC4xNzIzMDc2LDc2LjggMjkuNTM4NDYxNSw2Ni4xNjYxNTM5IDI5LjUzODQ2MTUsNTMuMTY5MjMwNyBDMjkuNTM4NDYxNSw0MC4xNzIzMDc2IDQwLjE3MjMwNzYsMjkuNTM4NDYxNSA1My4xNjkyMzA3LDI5LjUzODQ2MTUgQzY2LjE2NjE1MzksMjkuNTM4NDYxNSA3Ni44LDQwLjE3MjMwNzYgNzYuOCw1My4xNjkyMzA3IEM3Ni44LDY2LjE2NjE1MzkgNjYuMTY2MTUzOSw3Ni44IDUzLjE2OTIzMDcsNzYuOCBaIiBpZD0i6Lev5b6EIiBmaWxsPSIjMzMzNjNBIj48L3BhdGg+CiAgICAgICAgICAgIDxwYXRoIGQ9Ik01My4xNjkyMzA3LDM3LjQxNTM4NDYgQzQ0LjUwNDYxNTQsMzcuNDE1Mzg0NiAzNy40MTUzODQ2LDQ0LjUwNDYxNTQgMzcuNDE1Mzg0Niw1My4xNjkyMzA3IEMzNy40MTUzODQ2LDYxLjgzMzg0NjEgNDQuNTA0NjE1NCw2OC45MjMwNzY5IDUzLjE2OTIzMDcsNjguOTIzMDc2OSBDNjEuODMzODQ2MSw2OC45MjMwNzY5IDY4LjkyMzA3NjksNjEuODMzODQ2MSA2OC45MjMwNzY5LDUzLjE2OTIzMDcgQzY4LjkyMzA3NjksNDQuNTA0NjE1NCA2MS44MzM4NDYxLDM3LjQxNTM4NDYgNTMuMTY5MjMwNywzNy40MTUzODQ2IEw1My4xNjkyMzA3LDM3LjQxNTM4NDYgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iI0ZGRkZGRiI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNNDMuMzIzMDc2OSw1My4xNjkyMzA3IEM0My4zMjMwNzY5LDU4LjYwNzExMTQgNDcuNzMxMzUwMSw2My4wMTUzODQ2IDUzLjE2OTIzMDcsNjMuMDE1Mzg0NiBDNTguNjA3MTExNCw2My4wMTUzODQ2IDYzLjAxNTM4NDYsNTguNjA3MTExNCA2My4wMTUzODQ2LDUzLjE2OTIzMDcgQzYzLjAxNTM4NDYsNDcuNzMxMzUwMSA1OC42MDcxMTE0LDQzLjMyMzA3NjkgNTMuMTY5MjMwNyw0My4zMjMwNzY5IEM0Ny43MzEzNTAxLDQzLjMyMzA3NjkgNDMuMzIzMDc2OSw0Ny43MzEzNTAxIDQzLjMyMzA3NjksNTMuMTY5MjMwNyBaIiBpZD0i6Lev5b6EIiBmaWxsPSIjMzMzNjNBIj48L3BhdGg+CiAgICAgICAgPC9nPgogICAgPC9nPgo8L3N2Zz4=
-// @version      2026.12.12.06
-// @description  弹幕循环发送 一键续牌 查看真实人数/查看主播数据 已播时长 一键签到(直播间/车队/鱼吧/客户端) 一键领取鱼粮(宝箱/气泡/任务) 一键寻宝 送出指定数量的礼物 一键清空背包 屏蔽广告 调节弹幕大小 自动更新 同屏画中画/多直播间小窗观看/可在斗鱼看多个平台直播 获取真实直播流地址 自动抢礼物红包 背包信息扩展 简洁模式 夜间模式 开播提醒 幻神模式 关键词回复 关键词禁言 自动谢礼物 自动抢宝箱 弹幕右键信息扩展 防止下播自动跳转 影院模式 直播时间流控制 弹幕投票 直播滤镜 直播音频流 账号多开/切换 显示粉丝牌获取日期 月消费数据显示 弹幕时速 相机截图录制gif 全景播放器 斗鱼视频下载/弹幕ass下载 直播画面局部缩放 全站抽奖信息 直播音效增强 阻止P2P上传 显示贡献榜贡献值 恢复弹幕显示 斗鱼视频弹幕高能进度条 检测弹幕是否发送成功 查看主播配置信息 自动网页全屏 自动最高画质 弹幕无限收藏 收藏弹幕搜索 支持弹幕带图片 屏蔽弹幕背景 弹幕+1 房间VIP到期提醒 自动钓鱼 防止自动暂停直播 恢复已关闭鱼吧 弹幕小尾巴 屏蔽重复弹幕 画质增强 画中画增强
+// @version      2026.12.12.07
+// @description  弹幕循环发送 一键续牌 查看真实人数/查看主播数据 已播时长 一键签到(直播间/车队/鱼吧/客户端) 一键领取鱼粮(宝箱/气泡/任务) 一键寻宝 送出指定数量的礼物 一键清空背包 屏蔽广告 调节弹幕大小 自动更新 同屏画中画/多直播间小窗观看/可在斗鱼看多个平台直播 获取真实直播流地址 自动抢礼物红包 背包信息扩展 简洁模式 夜间模式 开播提醒 幻神模式 关键词回复 关键词禁言 自动谢礼物 自动抢宝箱 弹幕右键信息扩展 防止下播自动跳转 影院模式 直播时间流控制 弹幕投票 直播滤镜 直播音频流 账号多开/切换 显示粉丝牌获取日期 月消费数据显示 弹幕时速 相机截图录制gif 全景播放器 斗鱼视频下载/弹幕ass下载 直播画面局部缩放 全站抽奖信息 CS赛事解说音效增强 阻止P2P上传 显示贡献榜贡献值 恢复弹幕显示 斗鱼视频弹幕高能进度条 检测弹幕是否发送成功 查看主播配置信息 自动网页全屏 自动最高画质 弹幕无限收藏 收藏弹幕搜索 支持弹幕带图片 屏蔽弹幕背景 弹幕+1 房间VIP到期提醒 自动钓鱼 防止自动暂停直播 恢复已关闭鱼吧 弹幕小尾巴 屏蔽重复弹幕 画质增强 画中画增强
 // @author       小淳
 // @match			*://*.douyu.com/0*
 // @match			*://*.douyu.com/1*
@@ -2021,7 +2021,260 @@ function initStyles() {
 
 .cinema__panel li:hover {
     background-color: rgb(85, 85, 85);
-}  /* Joysound 控件已并入 VideoToolbarMenu，样式见 VideoToolbarMenu.css */
+}  /* 用途：CS 赛事解说音效侧边预设面板样式（复用精灵球菜单暗色毛玻璃风格，向左侧视频区展开防裁切） */
+.vtoolbar-menu__audio-host {
+    display: none;
+    position: absolute;
+    right: 100%;
+    bottom: 0;
+    padding-right: 10px;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.vtoolbar-menu__audio-host.is-visible {
+    display: block;
+    pointer-events: auto;
+}
+
+.vtoolbar-menu__item--csaudio.is-active {
+    background-color: rgba(255, 119, 0, 0.15);
+}
+
+.vtoolbar-menu__item--csaudio.is-active .vtoolbar-menu__chevron {
+    transform: rotate(90deg);
+    color: #ff7700;
+}
+
+#vtoolbar-csaudio-icon.is-on svg {
+    color: #f0cb95;
+}
+
+.vtoolbar-menu__badge {
+    display: none;
+    padding: 1px 5px;
+    border-radius: 999px;
+    font-size: 10px;
+    line-height: 14px;
+    color: #1e1b4b;
+    background: linear-gradient(90deg, #f0cb95, #e9be80);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.vtoolbar-menu__badge.is-visible {
+    display: inline-block;
+}
+
+.vtoolbar-menu__switch--interactive {
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+.csaudio__panel {
+    width: 304px;
+    padding: 9px 10px;
+    border-radius: 10px;
+    background: rgba(15, 15, 35, 0.96);
+    border: 1px solid rgba(67, 56, 202, 0.38);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+    backdrop-filter: blur(8px);
+    color: #f8fafc;
+    font-size: 12px;
+    box-sizing: border-box;
+    text-align: left;
+}
+
+.csaudio__header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 7px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.csaudio__title {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #f8fafc;
+    line-height: 16px;
+}
+
+.csaudio__subtitle {
+    font-size: 10.5px;
+    color: #94a3b8;
+    line-height: 14px;
+}
+
+.csaudio__presets {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+    margin-bottom: 5px;
+}
+
+.csaudio__preset {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    width: 100%;
+    padding: 6px 7px;
+    border-radius: 7px;
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    background: rgba(30, 41, 59, 0.5);
+    color: #e2e8f0;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+    box-sizing: border-box;
+}
+
+.csaudio__preset--off {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 8px;
+    margin-bottom: 7px;
+}
+
+.csaudio__preset:hover {
+    background: rgba(67, 56, 202, 0.3);
+    border-color: rgba(129, 140, 248, 0.5);
+}
+
+.csaudio__preset.is-selected {
+    background: rgba(240, 203, 149, 0.14);
+    border-color: #f0cb95;
+}
+
+.csaudio__preset-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+}
+
+.csaudio__preset-name {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #f8fafc;
+    white-space: nowrap;
+}
+
+.csaudio__preset.is-selected .csaudio__preset-name {
+    color: #f0cb95;
+}
+
+.csaudio__preset-tag {
+    padding: 0 4px;
+    border-radius: 4px;
+    background: rgba(255, 119, 0, 0.25);
+    color: #fdba74;
+    font-size: 9.5px;
+    line-height: 15px;
+    flex-shrink: 0;
+}
+
+.csaudio__preset-desc {
+    font-size: 10px;
+    color: #94a3b8;
+    line-height: 13px;
+}
+
+.csaudio__controls {
+    padding-top: 6px;
+    border-top: 1px solid rgba(148, 163, 184, 0.18);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.csaudio__toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.csaudio__toggle-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.csaudio__toggle-text strong {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #f1f5f9;
+}
+
+.csaudio__toggle-text small {
+    font-size: 10px;
+    color: #94a3b8;
+}
+
+.csaudio__checkbox {
+    width: 15px;
+    height: 15px;
+    accent-color: #f0cb95;
+    cursor: pointer;
+}
+
+.csaudio__slider-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.csaudio__slider-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #cbd5e1;
+}
+
+.csaudio__range {
+    width: 100%;
+    height: 4px;
+    accent-color: #f0cb95;
+    cursor: pointer;
+}
+
+.csaudio__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 2px;
+}
+
+.csaudio__status {
+    font-size: 10.5px;
+    color: #94a3b8;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.csaudio__reset {
+    padding: 3px 8px;
+    border-radius: 5px;
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    background: transparent;
+    color: #cbd5e1;
+    font-size: 11px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.csaudio__reset:hover {
+    border-color: #f0cb95;
+    color: #f0cb95;
+}
 #exVideoDivFake {
   display: none;
 }
@@ -19772,7 +20025,7 @@ function signSupplementary(group_id) {
     });
 }
 
-var curVersion = "2026.12.12.06";
+var curVersion = "2026.12.12.07";
 
 var isNeedUpdate = false;
 
@@ -20356,47 +20609,409 @@ function setVideoCinemaMode(fit) {
     StyleHook_set("Ex_Style_Cinema", style);
 }
 
-let icon_joysound_on = `<img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iMjJweCIgaGVpZ2h0PSIyMHB4IiB2aWV3Qm94PSIwIDAgMjIgMjAiIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+CiAgICA8dGl0bGU+am95c291bmQvc2VsZWN0ZWQ8L3RpdGxlPgogICAgPGRlZnM+CiAgICAgICAgPGxpbmVhckdyYWRpZW50IHgxPSI1MCUiIHkxPSIwJSIgeDI9IjUwJSIgeTI9IjEwMCUiIGlkPSJsaW5lYXJHcmFkaWVudC0xIj4KICAgICAgICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI0YwQ0I5NSIgb2Zmc2V0PSIwJSI+PC9zdG9wPgogICAgICAgICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjRTlCRTgwIiBvZmZzZXQ9IjEwMCUiPjwvc3RvcD4KICAgICAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPC9kZWZzPgogICAgPGcgaWQ9ImpveXNvdW5kL3NlbGVjdGVkIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMSIgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIj4KICAgICAgICA8ZyBpZD0i57yW57uEIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyLjc4NTc1MCwgMC43MTQyMjUpIiBmaWxsPSJ1cmwoI2xpbmVhckdyYWRpZW50LTEpIiBmaWxsLXJ1bGU9Im5vbnplcm8iPgogICAgICAgICAgICA8cGF0aCBkPSJNMTYuNDI4NiwwIEwxNi40Mjg2LDkuNjQzIEMxNi40Mjg2LDE0LjEzNDU1MjcgMTIuODIzMzY2NywxNy43ODQyODggOC4zNDg5MzYxOCwxNy44NTYxNjk2IEw4LjE4NzE4MTUzLDE3Ljg1NzI1NjEgTDguMTg3MTgxNTMsMTcuODU3MjU2MSBMNy44NTcxLDE3Ljg1NzI1NjEgTDcuODU3MTM4OTYsMTcuODQ5NjQxIEMzLjQ5MjM4MDEzLDE3LjY2MjA3NDQgMCwxNC4wNTMxMzQxIDAsOS42NDMwNSBDMCw1LjExMzExNTA1IDMuNjg0NDAwMiwxLjQyODU1IDguMjE0MjUsMS40Mjg1NSBDOS43MDA3OTkxMywxLjQyODU1IDExLjA5NjI5ODUsMS44MjUzNTUwMiAxMi4zMDA0MTUxLDIuNTE4NjIzMzEgQzEyLjc0OTU2ODcsMS4wNjAxNjYwMSAxNC4xMDgyMjM2LDAgMTUuNzE0MzUsMCBMMTYuNDI4NiwwIFogTTguMjE0MjUsMi40Mjg1NSBDNC4yMzY2OTQ5NiwyLjQyODU1IDEsNS42NjUzODk3OCAxLDkuNjQzMDUgQzEsMTMuNTAwNzUwOCA0LjA0NDc3MzgsMTYuNjYxNzMzMyA3Ljg1NzA4ODk5LDE2Ljg0ODU2NjggTDcuODU3MDYyNTQsMTQuNTc1MDE3IEM2Ljc3Mjk4NjcxLDE0LjQ5NzMxMDMgNS43ODQ2MTcxOSwxNC4wNjg3NDc3IDUuMDA1MTgzMTEsMTMuNDAyNTU3OCBMNC45MjI0NzY5NywxMy4zMzAyNzYyIEw0LjgwNDkyNDY4LDEzLjIyMTc5NDEgQzMuODU5Mjk3NTksMTIuMzIwNjI4MyAzLjI2OTI1LDExLjA0OTU0OTYgMy4yNjkyNSw5LjY0MzAyNSBDMy4yNjkyNSw2LjkxNTg4MjYzIDUuNDg3MTA3NjMsNC42OTgwMjUgOC4yMTQyNSw0LjY5ODAyNSBDOS44MTQwMDc1Niw0LjY5ODAyNSAxMS4yMzg0NTI3LDUuNDYxMjEyMzMgMTIuMTQyNzY0NSw2LjY0MjcxMjE1IEwxMi4xNDI3NjQ1LDMuNTk0NjQ0OTEgQzExLjAxMTU4OTYsMi44NTczNjc2NSA5LjY2MTk5NDQ5LDIuNDI4NTUgOC4yMTQyNSwyLjQyODU1IFogTTguMjE0MjUsNS42OTgwMjUgQzYuMDM5MzkyMzcsNS42OTgwMjUgNC4yNjkyNSw3LjQ2ODE2NzM3IDQuMjY5MjUsOS42NDMwMjUgQzQuMjY5MjUsMTEuNjY5NTM3MyA1LjgwNjQ4MjY0LDEzLjM0NDc0OTggNy43NzU4ODgxNSwxMy41NjM1NjcyIEw3Ljg1NzEsMTMuNTcxNSBMOC4yMTQzNSwxMy41NzE1IEMxMC4zNDk2LDEzLjU3MTUgMTIuMDg2ODUsMTEuODY4IDEyLjE0MTYsOS43NDYgTDEyLjE0MjY0NjgsOS42NDMgTDEyLjE0MjY0NjgsOS4yODIzMzIzMyBDMTEuOTU5ODU4NSw3LjI3NTc1MDI2IDEwLjI2NzQ4MjMsNS42OTgwMjUgOC4yMTQyNSw1LjY5ODAyNSBaIE04LjIxNDI1LDcuNTAwMDI1IEM5LjM5NjE5Mjg0LDcuNTAwMDI1IDEwLjM1Nyw4LjQ2MDkzMzA5IDEwLjM1Nyw5LjY0MzAyNSBDMTAuMzU3LDEwLjgyNDkxNzQgOS4zOTYxNDIzNywxMS43ODU3NzUgOC4yMTQyNSwxMS43ODU3NzUgQzcuMDMyMTgyMTUsMTEuNzg1Nzc1IDYuMDcxNSwxMC44MjQ5OTE5IDYuMDcxNSw5LjY0MzAyNSBDNi4wNzE1LDguNDYwODU4NTUgNy4wMzIxMzE2OSw3LjUwMDAyNSA4LjIxNDI1LDcuNTAwMDI1IFogTTguMjE0MjUsOC41MDAwMjUgQzcuNTg0NDYzNDgsOC41MDAwMjUgNy4wNzE1LDkuMDEzMDk2MjcgNy4wNzE1LDkuNjQzMDI1IEM3LjA3MTUsMTAuMjcyNzMwNyA3LjU4NDQ5MDQyLDEwLjc4NTc3NSA4LjIxNDI1LDEwLjc4NTc3NSBDOC44NDM4NTc2MywxMC43ODU3NzUgOS4zNTcsMTAuMjcyNjMyNiA5LjM1Nyw5LjY0MzAyNSBDOS4zNTcsOS4wMTMxOTQzMyA4Ljg0Mzg4NDU3LDguNTAwMDI1IDguMjE0MjUsOC41MDAwMjUgWiIgaWQ9IuW9oueKtiI+PC9wYXRoPgogICAgICAgIDwvZz4KICAgIDwvZz4KPC9zdmc+" alt="joysound-on"/>`;
+let CsAudio_config = null;
 
-let icon_joysound_off = `<img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iMjJweCIgaGVpZ2h0PSIyMHB4IiB2aWV3Qm94PSIwIDAgMjIgMjAiIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+CiAgICA8dGl0bGU+am95c291bmQvbm9ybWFsPC90aXRsZT4KICAgIDxnIGlkPSJqb3lzb3VuZC9ub3JtYWwiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPgogICAgICAgIDxnIGlkPSLnvJbnu4QiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIuNzg1NzUwLCAwLjcxNDIyNSkiIGZpbGw9IiNGRkZGRkYiIGZpbGwtcnVsZT0ibm9uemVybyI+CiAgICAgICAgICAgIDxwYXRoIGQ9Ik0xNi40Mjg2LDAgTDE2LjQyODYsOS42NDMgQzE2LjQyODYsMTQuMTM0NTUyNyAxMi44MjMzNjY3LDE3Ljc4NDI4OCA4LjM0ODkzNjE4LDE3Ljg1NjE2OTYgTDguMTg3MTgxNTMsMTcuODU3MjU2MSBMOC4xODcxODE1MywxNy44NTcyNTYxIEw3Ljg1NzEsMTcuODU3MjU2MSBMNy44NTcxMzg5NiwxNy44NDk2NDEgQzMuNDkyMzgwMTMsMTcuNjYyMDc0NCAwLDE0LjA1MzEzNDEgMCw5LjY0MzA1IEMwLDUuMTEzMTE1MDUgMy42ODQ0MDAyLDEuNDI4NTUgOC4yMTQyNSwxLjQyODU1IEM5LjcwMDc5OTEzLDEuNDI4NTUgMTEuMDk2Mjk4NSwxLjgyNTM1NTAyIDEyLjMwMDQxNTEsMi41MTg2MjMzMSBDMTIuNzQ5NTY4NywxLjA2MDE2NjAxIDE0LjEwODIyMzYsMCAxNS43MTQzNSwwIEwxNi40Mjg2LDAgWiBNOC4yMTQyNSwyLjQyODU1IEM0LjIzNjY5NDk2LDIuNDI4NTUgMSw1LjY2NTM4OTc4IDEsOS42NDMwNSBDMSwxMy41MDA3NTA4IDQuMDQ0NzczOCwxNi42NjE3MzMzIDcuODU3MDg4OTksMTYuODQ4NTY2OCBMNy44NTcwNjI1NCwxNC41NzUwMTcgQzYuNzcyOTg2NzEsMTQuNDk3MzEwMyA1Ljc4NDYxNzE5LDE0LjA2ODc0NzcgNS4wMDUxODMxMSwxMy40MDI1NTc4IEw0LjkyMjQ3Njk3LDEzLjMzMDI3NjIgTDQuODA0OTI0NjgsMTMuMjIxNzk0MSBDMy44NTkyOTc1OSwxMi4zMjA2MjgzIDMuMjY5MjUsMTEuMDQ5NTQ5NiAzLjI2OTI1LDkuNjQzMDI1IEMzLjI2OTI1LDYuOTE1ODgyNjMgNS40ODcxMDc2Myw0LjY5ODAyNSA4LjIxNDI1LDQuNjk4MDI1IEM5LjgxNDAwNzU2LDQuNjk4MDI1IDExLjIzODQ1MjcsNS40NjEyMTIzMyAxMi4xNDI3NjQ1LDYuNjQyNzEyMTUgTDEyLjE0Mjc2NDUsMy41OTQ2NDQ5MSBDMTEuMDExNTg5NiwyLjg1NzM2NzY1IDkuNjYxOTk0NDksMi40Mjg1NSA4LjIxNDI1LDIuNDI4NTUgWiBNOC4yMTQyNSw1LjY5ODAyNSBDNi4wMzkzOTIzNyw1LjY5ODAyNSA0LjI2OTI1LDcuNDY4MTY3MzcgNC4yNjkyNSw5LjY0MzAyNSBDNC4yNjkyNSwxMS42Njk1MzczIDUuODA2NDgyNjQsMTMuMzQ0NzQ5OCA3Ljc3NTg4ODE1LDEzLjU2MzU2NzIgTDcuODU3MSwxMy41NzE1IEw4LjIxNDM1LDEzLjU3MTUgQzEwLjM0OTYsMTMuNTcxNSAxMi4wODY4NSwxMS44NjggMTIuMTQxNiw5Ljc0NiBMMTIuMTQyNjQ2OCw5LjY0MyBMMTIuMTQyNjQ2OCw5LjI4MjMzMjMzIEMxMS45NTk4NTg1LDcuMjc1NzUwMjYgMTAuMjY3NDgyMyw1LjY5ODAyNSA4LjIxNDI1LDUuNjk4MDI1IFogTTguMjE0MjUsNy41MDAwMjUgQzkuMzk2MTkyODQsNy41MDAwMjUgMTAuMzU3LDguNDYwOTMzMDkgMTAuMzU3LDkuNjQzMDI1IEMxMC4zNTcsMTAuODI0OTE3NCA5LjM5NjE0MjM3LDExLjc4NTc3NSA4LjIxNDI1LDExLjc4NTc3NSBDNy4wMzIxODIxNSwxMS43ODU3NzUgNi4wNzE1LDEwLjgyNDk5MTkgNi4wNzE1LDkuNjQzMDI1IEM2LjA3MTUsOC40NjA4NTg1NSA3LjAzMjEzMTY5LDcuNTAwMDI1IDguMjE0MjUsNy41MDAwMjUgWiBNOC4yMTQyNSw4LjUwMDAyNSBDNy41ODQ0NjM0OCw4LjUwMDAyNSA3LjA3MTUsOS4wMTMwOTYyNyA3LjA3MTUsOS42NDMwMjUgQzcuMDcxNSwxMC4yNzI3MzA3IDcuNTg0NDkwNDIsMTAuNzg1Nzc1IDguMjE0MjUsMTAuNzg1Nzc1IEM4Ljg0Mzg1NzYzLDEwLjc4NTc3NSA5LjM1NywxMC4yNzI2MzI2IDkuMzU3LDkuNjQzMDI1IEM5LjM1Nyw5LjAxMzE5NDMzIDguODQzODg0NTcsOC41MDAwMjUgOC4yMTQyNSw4LjUwMDAyNSBaIiBpZD0i5b2i54q2Ij48L3BhdGg+CiAgICAgICAgPC9nPgogICAgPC9nPgo8L3N2Zz4=" alt="joysound-off"/>`;
+let CsAudio_ctx = null;
 
-function initPkg_VideoTools_Joysound() {
-    initPkg_VideoTools_Joysound_Menu();
-    initPkg_VideoTools_Joysound_Func();
+let CsAudio_graph = null;
+
+let CsAudio_sourceMap = "function" === typeof WeakMap ? new WeakMap() : null;
+
+let CsAudio_boundVideo = null;
+
+let CsAudio_boundSource = null;
+
+let CsAudio_videoObserver = null;
+
+let CsAudio_pendingGesture = false;
+
+let CsAudio_gestureListenersBound = false;
+
+function CsAudio_helper() {
+    return globalThis.douyuExCsAudio || null;
 }
 
-function Joysound_isEnabled() {
-    return unsafeWindow.hasInstalledJoysound && 1 == localStorage.getItem("Ex_isJoysound");
+function CsAudio_findVideo() {
+    if ("function" === typeof douyuExMainVideo) {
+        const mainVideo = douyuExMainVideo();
+        if (mainVideo) return mainVideo;
+    }
+    if ("undefined" !== typeof liveVideoNode && liveVideoNode && liveVideoNode.isConnected) return liveVideoNode;
+    const direct = document.querySelector("video");
+    if (direct) return direct;
+    const stack = [ document ];
+    while (stack.length) {
+        const root = stack.pop();
+        if (!root || !root.querySelectorAll) continue;
+        const found = root.querySelector("video");
+        if (found) return found;
+        const hosts = root.querySelectorAll("*");
+        for (let i = 0; i < hosts.length; i++) if (hosts[i].shadowRoot) stack.push(hosts[i].shadowRoot);
+    }
+    return null;
 }
 
-function Joysound_updateMenuUI() {
-    const switchEl = document.getElementById("vtoolbar-joysound-switch");
-    const iconEl = document.getElementById("vtoolbar-joysound-icon");
-    if (!switchEl) return;
-    const enabled = Joysound_isEnabled();
-    if (enabled) {
-        switchEl.classList.add("is-on");
-        if (iconEl) iconEl.innerHTML = icon_joysound_on;
-    } else {
-        switchEl.classList.remove("is-on");
-        if (iconEl) iconEl.innerHTML = icon_joysound_off;
+function CsAudio_ensureGraph() {
+    if (CsAudio_graph && CsAudio_ctx) return CsAudio_graph;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return null;
+    if (!CsAudio_ctx) CsAudio_ctx = new AudioCtx();
+    const ctx = CsAudio_ctx;
+    const bypassGain = ctx.createGain();
+    const wetGain = ctx.createGain();
+    const hpf1 = ctx.createBiquadFilter();
+    const hpf2 = ctx.createBiquadFilter();
+    hpf1.type = "highpass";
+    hpf2.type = "highpass";
+    const filters = [ ctx.createBiquadFilter(), ctx.createBiquadFilter(), ctx.createBiquadFilter(), ctx.createBiquadFilter() ];
+    const compressor = ctx.createDynamicsCompressor();
+    const makeupGain = ctx.createGain();
+    const limiter = ctx.createDynamicsCompressor();
+    const shaper = ctx.createWaveShaper();
+    shaper.oversample = "2x";
+    bypassGain.gain.value = 1;
+    wetGain.gain.value = 0;
+    bypassGain.connect(ctx.destination);
+    wetGain.connect(hpf1);
+    hpf1.connect(hpf2);
+    hpf2.connect(filters[0]);
+    filters[0].connect(filters[1]);
+    filters[1].connect(filters[2]);
+    filters[2].connect(filters[3]);
+    filters[3].connect(compressor);
+    compressor.connect(makeupGain);
+    makeupGain.connect(limiter);
+    limiter.connect(shaper);
+    shaper.connect(ctx.destination);
+    CsAudio_graph = {
+        ctx: ctx,
+        bypassGain: bypassGain,
+        wetGain: wetGain,
+        hpf1: hpf1,
+        hpf2: hpf2,
+        filters: filters,
+        compressor: compressor,
+        makeupGain: makeupGain,
+        limiter: limiter,
+        shaper: shaper,
+        lastCeiling: null
+    };
+    return CsAudio_graph;
+}
+
+function CsAudio_attachVideo(video) {
+    if (!video || !CsAudio_graph || !CsAudio_ctx) return false;
+    if (CsAudio_boundVideo === video && CsAudio_boundSource) return true;
+    try {
+        if (CsAudio_boundSource) try {
+            CsAudio_boundSource.disconnect();
+        } catch {}
+        let source = CsAudio_sourceMap ? CsAudio_sourceMap.get(video) : null;
+        if (!source) {
+            source = CsAudio_ctx.createMediaElementSource(video);
+            if (CsAudio_sourceMap) CsAudio_sourceMap.set(video, source);
+        }
+        source.connect(CsAudio_graph.bypassGain);
+        source.connect(CsAudio_graph.wetGain);
+        CsAudio_boundVideo = video;
+        CsAudio_boundSource = source;
+        return true;
+    } catch (err) {
+        console.warn("[DouyuEx][CsAudio] 绑定播放器音频失败，保持原声播放:", err);
+        return false;
     }
 }
 
-function initPkg_VideoTools_Joysound_Menu() {
-    Joysound_updateMenuUI();
+function CsAudio_applyNodeParams(params) {
+    if (!CsAudio_graph || !CsAudio_ctx) return;
+    const now = CsAudio_ctx.currentTime;
+    const tc = .025;
+    const g = CsAudio_graph;
+    g.bypassGain.gain.setTargetAtTime(params.bypassGain, now, tc);
+    g.wetGain.gain.setTargetAtTime(params.wetGain, now, tc);
+    g.hpf1.type = "highpass";
+    g.hpf2.type = "highpass";
+    g.hpf1.frequency.setTargetAtTime(params.hpf.frequency, now, tc);
+    g.hpf1.Q.setTargetAtTime(params.hpf.Q, now, tc);
+    g.hpf2.frequency.setTargetAtTime(params.hpf.frequency, now, tc);
+    g.hpf2.Q.setTargetAtTime(params.hpf.Q, now, tc);
+    for (let i = 0; i < g.filters.length; i++) {
+        const node = g.filters[i];
+        const spec = params.filters[i];
+        if (!spec) continue;
+        if (node.type !== spec.type) node.type = spec.type;
+        node.frequency.setTargetAtTime(spec.frequency, now, tc);
+        node.Q.setTargetAtTime(spec.Q, now, tc);
+        node.gain.setTargetAtTime(spec.gain, now, tc);
+    }
+    g.compressor.threshold.setTargetAtTime(params.compressor.threshold, now, tc);
+    g.compressor.knee.setTargetAtTime(params.compressor.knee, now, tc);
+    g.compressor.ratio.setTargetAtTime(params.compressor.ratio, now, tc);
+    g.compressor.attack.setTargetAtTime(params.compressor.attack, now, tc);
+    g.compressor.release.setTargetAtTime(params.compressor.release, now, tc);
+    g.makeupGain.gain.setTargetAtTime(params.makeupGain, now, tc);
+    g.limiter.threshold.setTargetAtTime(params.limiter.threshold, now, tc);
+    g.limiter.knee.setTargetAtTime(params.limiter.knee, now, tc);
+    g.limiter.ratio.setTargetAtTime(params.limiter.ratio, now, tc);
+    g.limiter.attack.setTargetAtTime(params.limiter.attack, now, tc);
+    g.limiter.release.setTargetAtTime(params.limiter.release, now, tc);
+    const targetCeiling = params.limiterActive ? params.ceiling : null;
+    if (g.lastCeiling !== targetCeiling) {
+        g.lastCeiling = targetCeiling;
+        const helper = CsAudio_helper();
+        g.shaper.curve = targetCeiling && helper?.buildSoftLimiterCurve ? helper.buildSoftLimiterCurve(targetCeiling, Math.max(.55, targetCeiling - .18), 2048) : null;
+    }
 }
 
-function initPkg_VideoTools_Joysound_Func() {
-    const menuBtn = document.getElementById("vtoolbar-menu-joysound");
-    if (!menuBtn) return;
-    menuBtn.addEventListener("click", e => {
-        e.stopPropagation();
-        if (unsafeWindow.hasInstalledJoysound) {
-            if (1 == localStorage.getItem("Ex_isJoysound")) unsafeWindow.disableJoysound(); else unsafeWindow.enableJoysound();
-            Joysound_updateMenuUI();
-        } else openPage("https://src.douyuex.com/src/joysound.user.js");
+function CsAudio_bindGestureUnlock() {
+    if (CsAudio_gestureListenersBound) return;
+    CsAudio_gestureListenersBound = true;
+    const unlock = () => {
+        if (!CsAudio_pendingGesture) return;
+        CsAudio_pendingGesture = false;
+        void CsAudio_apply(true);
+    };
+    window.addEventListener("pointerdown", unlock, {
+        capture: true,
+        passive: true
     });
+    window.addEventListener("keydown", unlock, {
+        capture: true,
+        passive: true
+    });
+}
+
+function CsAudio_watchVideoLifecycle() {
+    if (CsAudio_videoObserver) return;
+    const videoEl = CsAudio_findVideo();
+    const target = videoEl?.closest?.("#js-player-video-first, #js-player-video, .layout-Player-videoEntity") || document.getElementById("js-player-video-first") || document.getElementById("js-player-video") || document.body;
+    if (!target || "function" !== typeof MutationObserver) return;
+    let timer = null;
+    CsAudio_videoObserver = new MutationObserver(() => {
+        if (!CsAudio_config || "off" === CsAudio_config.preset) return;
+        if (timer) return;
+        timer = setTimeout(() => {
+            timer = null;
+            const current = CsAudio_findVideo();
+            if (current && current !== CsAudio_boundVideo) void CsAudio_apply(false);
+        }, 250);
+    });
+    CsAudio_videoObserver.observe(target, {
+        childList: true,
+        subtree: true
+    });
+}
+
+async function CsAudio_apply(fromUserGesture = false) {
+    const helper = CsAudio_helper();
+    if (!helper || !CsAudio_config) return false;
+    const params = helper.computeGraphParams(CsAudio_config);
+    if (params.bypass) {
+        CsAudio_pendingGesture = false;
+        if (CsAudio_graph) CsAudio_applyNodeParams(params);
+        CsAudio_updateUI();
+        return true;
+    }
+    const graph = CsAudio_ensureGraph();
+    if (!graph || !CsAudio_ctx) {
+        CsAudio_updateUI();
+        return false;
+    }
+    if ("suspended" === CsAudio_ctx.state) try {
+        await Promise.race([ CsAudio_ctx.resume(), new Promise(resolve => setTimeout(resolve, fromUserGesture ? 800 : 250)) ]);
+    } catch {}
+    if ("running" !== CsAudio_ctx.state) {
+        CsAudio_pendingGesture = true;
+        CsAudio_bindGestureUnlock();
+        CsAudio_updateUI();
+        return false;
+    }
+    CsAudio_pendingGesture = false;
+    const video = CsAudio_findVideo();
+    if (!video) {
+        CsAudio_updateUI();
+        return false;
+    }
+    if (!CsAudio_attachVideo(video)) {
+        CsAudio_updateUI();
+        return false;
+    }
+    CsAudio_applyNodeParams(params);
+    CsAudio_watchVideoLifecycle();
+    CsAudio_updateUI();
+    return true;
+}
+
+function CsAudio_saveAndApply(nextConfig, fromUserGesture = true, toastText = "") {
+    const helper = CsAudio_helper();
+    if (!helper) return;
+    CsAudio_config = helper.writeConfig(localStorage, nextConfig);
+    void CsAudio_apply(fromUserGesture);
+    CsAudio_updateUI();
+    if (toastText && "function" === typeof showMessage) showMessage(toastText, "info");
+}
+
+function CsAudio_getPanelHtml() {
+    const helper = CsAudio_helper();
+    const activePresets = helper.PRESET_ORDER.filter(id => "off" !== id);
+    const gridButtons = activePresets.map(id => {
+        const p = helper.PRESETS[id];
+        return `
+            <button type="button" class="csaudio__preset" data-preset="${p.id}" title="${p.desc}">
+                <span class="csaudio__preset-head">
+                    <span class="csaudio__preset-name">${p.name}</span>
+                    ${"machine-caster" === p.id ? '<span class="csaudio__preset-tag">推荐</span>' : ""}
+                </span>
+                <span class="csaudio__preset-desc">${p.desc}</span>
+            </button>
+        `;
+    }).join("");
+    const offPreset = helper.PRESETS.off;
+    return `
+        <div class="csaudio__panel" id="ex-csaudio-panel" role="region" aria-label="CS 赛事音效设置">
+            <div class="csaudio__header">
+                <span class="csaudio__title">CS 赛事解说音效</span>
+                <span class="csaudio__subtitle">6657 玩机器实测校准</span>
+            </div>
+            <div class="csaudio__presets">
+                ${gridButtons}
+            </div>
+            <button type="button" class="csaudio__preset csaudio__preset--off" data-preset="off">
+                <span class="csaudio__preset-name">${offPreset.name}</span>
+                <span class="csaudio__preset-desc">${offPreset.desc}</span>
+            </button>
+            <div class="csaudio__controls">
+                <label class="csaudio__toggle-row">
+                    <span class="csaudio__toggle-text">
+                        <strong>防爆麦限幅保护</strong>
+                        <small>硬顶 -1dB，消除喊麦/大狙破音</small>
+                    </span>
+                    <input type="checkbox" id="ex-csaudio-limiter" class="csaudio__checkbox" />
+                </label>
+                <div class="csaudio__slider-row">
+                    <div class="csaudio__slider-head">
+                        <span>输出响度补偿</span>
+                        <span id="ex-csaudio-gain-val">100%</span>
+                    </div>
+                    <input type="range" id="ex-csaudio-gain" class="csaudio__range" min="${helper.MIN_GAIN_PERCENT}" max="${helper.MAX_GAIN_PERCENT}" step="5" value="100" />
+                </div>
+                <div class="csaudio__footer">
+                    <span class="csaudio__status" id="ex-csaudio-status">原声直通</span>
+                    <button type="button" class="csaudio__reset" id="ex-csaudio-reset">恢复默认</button>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+function CsAudio_insertPanel() {
+    const host = "function" === typeof VideoToolbarMenu_getAudioHost ? VideoToolbarMenu_getAudioHost() : null;
+    if (!host || document.getElementById("ex-csaudio-panel")) return;
+    host.innerHTML = CsAudio_getPanelHtml();
+}
+
+function CsAudio_updateUI() {
+    const helper = CsAudio_helper();
+    if (!helper || !CsAudio_config) return;
+    const preset = helper.PRESETS[CsAudio_config.preset] || helper.PRESETS.off;
+    const isEnabled = "off" !== CsAudio_config.preset;
+    const switchEl = document.getElementById("vtoolbar-csaudio-switch");
+    const iconEl = document.getElementById("vtoolbar-csaudio-icon");
+    const badgeEl = document.getElementById("vtoolbar-csaudio-badge");
+    if (switchEl) {
+        switchEl.classList.toggle("is-on", isEnabled);
+        switchEl.setAttribute("aria-checked", isEnabled ? "true" : "false");
+    }
+    if (iconEl) iconEl.classList.toggle("is-on", isEnabled);
+    if (badgeEl) {
+        badgeEl.textContent = isEnabled ? preset.shortName : "";
+        badgeEl.classList.toggle("is-visible", isEnabled);
+    }
+    const panel = document.getElementById("ex-csaudio-panel");
+    if (!panel) return;
+    panel.querySelectorAll(".csaudio__preset").forEach(btn => {
+        btn.classList.toggle("is-selected", btn.dataset.preset === CsAudio_config.preset);
+    });
+    const limiterInput = document.getElementById("ex-csaudio-limiter");
+    if (limiterInput) limiterInput.checked = Boolean(CsAudio_config.limiter);
+    const gainInput = document.getElementById("ex-csaudio-gain");
+    const gainVal = document.getElementById("ex-csaudio-gain-val");
+    if (gainInput) gainInput.value = String(CsAudio_config.gainPercent);
+    if (gainVal) gainVal.textContent = CsAudio_config.gainPercent + `%`;
+    const statusEl = document.getElementById("ex-csaudio-status");
+    if (statusEl) if (!isEnabled) statusEl.textContent = "原声直通（零性能开销）"; else if (CsAudio_pendingGesture) statusEl.textContent = preset.shortName + `（点击画面后自动激活）`; else statusEl.textContent = `已启用：` + preset.shortName;
+}
+
+function CsAudio_bindEvents() {
+    const helper = CsAudio_helper();
+    const switchEl = document.getElementById("vtoolbar-csaudio-switch");
+    if (switchEl && helper) switchEl.addEventListener("click", e => {
+        e.stopPropagation();
+        const next = helper.toggleConfig(CsAudio_config);
+        const label = helper.PRESETS[next.preset]?.name || next.preset;
+        CsAudio_saveAndApply(next, true, "off" === next.preset ? "【CS 音效】已切回原声直通" : `【CS 音效】已开启：` + label);
+    });
+    const panel = document.getElementById("ex-csaudio-panel");
+    if (!panel || !helper) return;
+    panel.addEventListener("click", e => {
+        e.stopPropagation();
+        const presetBtn = e.target.closest(".csaudio__preset");
+        if (presetBtn && presetBtn.dataset.preset) {
+            const next = helper.selectPreset(CsAudio_config, presetBtn.dataset.preset);
+            const label = helper.PRESETS[next.preset]?.name || next.preset;
+            CsAudio_saveAndApply(next, true, "off" === next.preset ? "【CS 音效】已切回原声直通" : `【CS 音效】已切换：` + label);
+        }
+    });
+    const limiterInput = document.getElementById("ex-csaudio-limiter");
+    if (limiterInput) limiterInput.addEventListener("change", e => {
+        e.stopPropagation();
+        CsAudio_saveAndApply({
+            ...CsAudio_config,
+            limiter: Boolean(limiterInput.checked)
+        }, true);
+    });
+    const gainInput = document.getElementById("ex-csaudio-gain");
+    if (gainInput) gainInput.addEventListener("input", e => {
+        e.stopPropagation();
+        CsAudio_saveAndApply({
+            ...CsAudio_config,
+            gainPercent: Number(gainInput.value)
+        }, true);
+    });
+    const resetBtn = document.getElementById("ex-csaudio-reset");
+    if (resetBtn) resetBtn.addEventListener("click", e => {
+        e.stopPropagation();
+        CsAudio_saveAndApply({
+            ...helper.DEFAULT_CONFIG
+        }, true, "【CS 音效】已恢复默认原声设置");
+    });
+}
+
+function CsAudio_getRuntimeState() {
+    const helper = CsAudio_helper();
+    return {
+        config: CsAudio_config ? {
+            ...CsAudio_config
+        } : null,
+        params: helper && CsAudio_config ? helper.computeGraphParams(CsAudio_config) : null,
+        ctxState: CsAudio_ctx ? CsAudio_ctx.state : "uninitialized",
+        sampleRate: CsAudio_ctx ? CsAudio_ctx.sampleRate : 0,
+        hasBoundVideo: Boolean(CsAudio_boundVideo && CsAudio_boundVideo.isConnected),
+        pendingGesture: CsAudio_pendingGesture
+    };
+}
+
+function initPkg_VideoTools_CsAudio() {
+    const helper = CsAudio_helper();
+    if (!helper) return;
+    CsAudio_config = helper.readConfig(localStorage);
+    CsAudio_insertPanel();
+    CsAudio_bindEvents();
+    CsAudio_updateUI();
+    globalThis.douyuExCsAudioRuntime = {
+        getState: CsAudio_getRuntimeState
+    };
+    if ("off" !== CsAudio_config.preset) void CsAudio_apply(false);
 }
 
 let videoMetaData = null;
@@ -22840,6 +23455,8 @@ let VideoToolbarMenu_isOpen = false;
 
 let VideoToolbarMenu_filterExpanded = false;
 
+let VideoToolbarMenu_audioExpanded = false;
+
 let VideoToolbarMenu_closeTimer = null;
 
 function initPkg_VideoTools_VideoToolbarMenu() {
@@ -22856,12 +23473,14 @@ function VideoToolbarMenu_insertDom() {
             ${VideoToolbarMenu_pokeballSvg}
         </button>
         <div class="vtoolbar-menu__dropdown" role="menu" aria-label="DouyuEx Ver${curVersion}">
-            <button type="button" class="vtoolbar-menu__item" id="vtoolbar-menu-joysound" role="menuitem">
-                <span class="vtoolbar-menu__item-icon" id="vtoolbar-joysound-icon"></span>
-                <span class="vtoolbar-menu__item-label">Joysound 音效</span>
-                <span class="vtoolbar-menu__switch" id="vtoolbar-joysound-switch" aria-hidden="true">
+            <button type="button" class="vtoolbar-menu__item vtoolbar-menu__item--csaudio" id="vtoolbar-menu-csaudio" role="menuitem" aria-expanded="false">
+                <span class="vtoolbar-menu__item-icon" id="vtoolbar-csaudio-icon">${VideoToolbarMenu_iconCsAudio}</span>
+                <span class="vtoolbar-menu__item-label">CS 赛事音效</span>
+                <span class="vtoolbar-menu__badge" id="vtoolbar-csaudio-badge"></span>
+                <span class="vtoolbar-menu__switch vtoolbar-menu__switch--interactive" id="vtoolbar-csaudio-switch" role="switch" aria-checked="false" title="一键开关 CS 赛事音效">
                     <span class="vtoolbar-menu__switch-thumb"></span>
                 </span>
+                ${VideoToolbarMenu_iconChevron}
             </button>
             <button type="button" class="vtoolbar-menu__item vtoolbar-menu__item--filter" id="vtoolbar-menu-filter" role="menuitem" aria-expanded="false">
                 <span class="vtoolbar-menu__item-icon">${VideoToolbarMenu_iconFilter}</span>
@@ -22885,6 +23504,7 @@ function VideoToolbarMenu_insertDom() {
                 <span class="vtoolbar-menu__item-icon">${VideoToolbarMenu_pokeballSvg}</span>
                 <span class="vtoolbar-menu__item-label">DouyuEx 工具条</span>
             </button>
+            <div class="vtoolbar-menu__audio-host" id="ex-vtoolbar-audio-host"></div>
         </div>
         <div class="vtoolbar-menu__filter-host" id="ex-vtoolbar-filter-host"></div>
     `;
@@ -22942,6 +23562,8 @@ function VideoToolbarMenu_bindEvents() {
     const trigger = root.querySelector(".vtoolbar-menu__trigger");
     const dropdown = root.querySelector(".vtoolbar-menu__dropdown");
     const filterHost = document.getElementById("ex-vtoolbar-filter-host");
+    const audioHost = document.getElementById("ex-vtoolbar-audio-host");
+    const csAudioBtn = document.getElementById("vtoolbar-menu-csaudio");
     const filterBtn = document.getElementById("vtoolbar-menu-filter");
     const copyLiveBtn = document.getElementById("vtoolbar-menu-copy-live");
     const audioLineBtn = document.getElementById("vtoolbar-menu-audio-line");
@@ -22951,6 +23573,7 @@ function VideoToolbarMenu_bindEvents() {
     VideoToolbarMenu_bindHoverTarget(trigger, true);
     VideoToolbarMenu_bindHoverTarget(dropdown, false);
     VideoToolbarMenu_bindHoverTarget(filterHost, false);
+    VideoToolbarMenu_bindHoverTarget(audioHost, false);
     for (var type of [ "keydown", "keyup" ]) root.addEventListener(type, event => {
         if (("Enter" === event.key || " " === event.key) && event.target.closest("button")) event.stopPropagation();
     });
@@ -22959,6 +23582,10 @@ function VideoToolbarMenu_bindEvents() {
         dropdown.querySelector('[role="menuitem"]')?.focus({
             preventScroll: true
         });
+    });
+    if (csAudioBtn) csAudioBtn.addEventListener("click", e => {
+        e.stopPropagation();
+        VideoToolbarMenu_toggleAudioPanel();
     });
     filterBtn.addEventListener("click", e => {
         e.stopPropagation();
@@ -22992,6 +23619,7 @@ function VideoToolbarMenu_onKeydown(e) {
         });
         VideoToolbarMenu_close();
         VideoToolbarMenu_hideFilterPanel();
+        VideoToolbarMenu_hideAudioPanel();
     }
 }
 
@@ -23013,6 +23641,39 @@ function VideoToolbarMenu_close() {
     const trigger = root.querySelector(".vtoolbar-menu__trigger");
     trigger.setAttribute("aria-expanded", "false");
     VideoToolbarMenu_hideFilterPanel();
+    VideoToolbarMenu_hideAudioPanel();
+}
+
+function VideoToolbarMenu_toggleAudioPanel() {
+    if (VideoToolbarMenu_audioExpanded) VideoToolbarMenu_hideAudioPanel(); else VideoToolbarMenu_showAudioPanel();
+}
+
+function VideoToolbarMenu_showAudioPanel() {
+    VideoToolbarMenu_hideFilterPanel();
+    const host = document.getElementById("ex-vtoolbar-audio-host");
+    const audioBtn = document.getElementById("vtoolbar-menu-csaudio");
+    if (!host) return;
+    VideoToolbarMenu_audioExpanded = true;
+    host.classList.add("is-visible");
+    if (audioBtn) {
+        audioBtn.classList.add("is-active");
+        audioBtn.setAttribute("aria-expanded", "true");
+    }
+}
+
+function VideoToolbarMenu_hideAudioPanel() {
+    const host = document.getElementById("ex-vtoolbar-audio-host");
+    const audioBtn = document.getElementById("vtoolbar-menu-csaudio");
+    VideoToolbarMenu_audioExpanded = false;
+    if (host) host.classList.remove("is-visible");
+    if (audioBtn) {
+        audioBtn.classList.remove("is-active");
+        audioBtn.setAttribute("aria-expanded", "false");
+    }
+}
+
+function VideoToolbarMenu_getAudioHost() {
+    return document.getElementById("ex-vtoolbar-audio-host");
 }
 
 function VideoToolbarMenu_toggleFilterPanel() {
@@ -23020,6 +23681,7 @@ function VideoToolbarMenu_toggleFilterPanel() {
 }
 
 function VideoToolbarMenu_showFilterPanel() {
+    VideoToolbarMenu_hideAudioPanel();
     const host = document.getElementById("ex-vtoolbar-filter-host");
     const filterBtn = document.getElementById("vtoolbar-menu-filter");
     if (!host) return;
@@ -23060,6 +23722,8 @@ const VideoToolbarMenu_iconAudioLine = `<svg class="icon" viewBox="0 0 1024 1024
 
 const VideoToolbarMenu_iconEnhancedPip = `<svg class="icon vtoolbar-menu__icon-pip" viewBox="3 5 18 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2" stroke="#ffffff" stroke-width="1.5"/><path d="M7 10h5.5M7 13h3.5" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/></svg>`;
 
+const VideoToolbarMenu_iconCsAudio = `<svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 13.5V12a8 8 0 0 1 16 0v1.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="3" y="13" width="4" height="6.5" rx="1.8" stroke="currentColor" stroke-width="1.7"/><rect x="17" y="13" width="4" height="6.5" rx="1.8" stroke="currentColor" stroke-width="1.7"/><path d="M9.5 14v-3M12 15.5V9.5M14.5 14v-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>`;
+
 var liveVideoNode;
 
 var isInput = false;
@@ -23084,7 +23748,7 @@ function initPkg_VideoTools() {
 
 function initPkg_VideoTools_Module() {
     initPkg_VideoTools_VideoToolbarMenu();
-    initPkg_VideoTools_Joysound();
+    initPkg_VideoTools_CsAudio();
     initPkg_VideoTools_VideoSpeed();
     initPkg_VideoTools_Cinema();
     initPkg_VideoTools_VideoSync();
@@ -23099,6 +23763,7 @@ function initPkg_VideoTools_Module() {
 function initPkg_VideoTools_Func() {
     const hideFilterOnLeave = () => {
         if ("function" === typeof VideoToolbarMenu_hideFilterPanel) VideoToolbarMenu_hideFilterPanel(); else if ("function" === typeof Filter_hidePanel) Filter_hidePanel();
+        if ("function" === typeof VideoToolbarMenu_hideAudioPanel) VideoToolbarMenu_hideAudioPanel();
     };
     document.getElementById("js-player-toolbar").addEventListener("mouseover", hideFilterOnLeave);
     document.getElementById("js-player-asideMain").addEventListener("mouseover", hideFilterOnLeave);
