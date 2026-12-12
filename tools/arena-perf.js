@@ -131,12 +131,36 @@
         return closest;
     }
 
+    /**
+     * 计算近景高模观众的增量变更计划，并按单帧预算限制新建数量，避免满馆飞行时一帧爆建 14 个高模卡顿。
+     */
+    function planNearCrowdDiff({ currentNear, desiredNear, people, maxAdds = 2 }) {
+        const limit = Math.max(1, Number(maxAdds) || 2);
+        const remove = [];
+        for (const [id, rig] of currentNear) {
+            if (!desiredNear.has(id) || people.get(id) !== rig.profile) {
+                remove.push(id);
+            }
+        }
+        const pendingAdd = [];
+        for (const id of desiredNear.keys()) {
+            const cur = currentNear.get(id);
+            if (!cur || people.get(id) !== cur.profile) {
+                pendingAdd.push(id);
+            }
+        }
+        const add = pendingAdd.slice(0, limit);
+        const hasMore = pendingAdd.length > limit;
+        return { remove, add, hasMore };
+    }
+
     const api = {
         createQualityController,
         targetFramePeriod,
         dampValue,
         buildBlockBounds,
         findClosestPeople,
+        planNearCrowdDiff,
     };
 
     if (typeof module !== "undefined" && module.exports) {

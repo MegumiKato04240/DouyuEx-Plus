@@ -9,7 +9,11 @@ function Arena_cartoonMesh(key,create){
     return arenaCartoonMeshes.get(key);
 }
 
+const arenaFacePaintCache = new Map();
 function Arena_facePaint(skin,dye,female,playing){
+    const key = skin + "_" + dye + "_" + (female ? 1 : 0) + "_" + (playing ? 1 : 0);
+    const cached = arenaFacePaintCache.get(key);
+    if (cached) return cached;
     const canvas=document.createElement("canvas");canvas.width=1024;canvas.height=512;
     const ctx=canvas.getContext("2d");ctx.scale(2,2);
     const tone=new THREE.Color(skin),tint=c=>"#"+c.getHexString();
@@ -62,7 +66,9 @@ function Arena_facePaint(skin,dye,female,playing){
     const mouth=playing?2:female?6:4;
     line(pigment(0x814755,.88),1.9,()=>{ctx.moveTo(117,183);ctx.quadraticCurveTo(126,184+mouth,138,180);});
     line(pigment(0xe29593,.58),1.3,()=>{ctx.moveTo(124,189);ctx.quadraticCurveTo(129,190,133,187);});
-    const texture=new THREE.Texture(canvas);texture.needsUpdate=true;return texture;
+    const texture=new THREE.Texture(canvas);texture.needsUpdate=true;texture.arenaShared=true;
+    arenaFacePaintCache.set(key, texture);
+    return texture;
 }
 
 // A shallow cheek plane carries the drawings around the eyes. The nose is
@@ -100,7 +106,10 @@ function Arena_animeFace(female){
     head.computeFaceNormals();head.computeVertexNormals();return head;
 }
 
+const arenaAnimeSkinCache = typeof WeakMap === "function" ? new WeakMap() : null;
 function Arena_animeSkin(texture){
+    const cached = arenaAnimeSkinCache && arenaAnimeSkinCache.get(texture);
+    if (cached) return cached;
     const mat=new THREE.ShaderMaterial({
         uniforms:{art:{value:texture}},
         vertexShader:`varying vec2 inkUV;varying vec3 n;
@@ -115,7 +124,10 @@ function Arena_animeSkin(texture){
                 gl_FragColor=vec4(base*shade*(1.-.14*edge),1.);
             }`
     });
-    mat.map=texture;return mat;
+    mat.map=texture;
+    mat.arenaShared=true;
+    if (arenaAnimeSkinCache) arenaAnimeSkinCache.set(texture, mat);
+    return mat;
 }
 function Arena_cartoonHair(style){
     const geometry=new THREE.Geometry(),colors=[];
@@ -186,6 +198,15 @@ function Arena_cartoonHand(skin,sign,playing=false){
 
 
 // Merge small clothing and accessory details so each batch has one draw call.
+let arenaFigureSharedMat = null;
+function Arena_sharedFigureMaterial() {
+    if (!arenaFigureSharedMat) {
+        arenaFigureSharedMat = new THREE.MeshLambertMaterial({ vertexColors: THREE.FaceColors });
+        arenaFigureSharedMat.arenaShared = true;
+    }
+    return arenaFigureSharedMat;
+}
+
 function Arena_figureBatch(parent,build){
     const geometry=new THREE.Geometry(),transform=new THREE.Object3D();
     const add=(form,x,y,z,w,h,d,tint,roll=0,pitch=0,yaw=0)=>{
@@ -197,7 +218,7 @@ function Arena_figureBatch(parent,build){
     };
     build(add);
     const buffer=new THREE.BufferGeometry().fromGeometry(geometry);geometry.dispose();
-    const mesh=new THREE.Mesh(buffer,new THREE.MeshLambertMaterial({vertexColors:THREE.FaceColors}));parent.add(mesh);return mesh;
+    const mesh=new THREE.Mesh(buffer,Arena_sharedFigureMaterial());parent.add(mesh);return mesh;
 }
 
 function Arena_portrait(upper,profile,headset){
@@ -317,25 +338,37 @@ function Arena_matchPlayer(parent,profile){
     return {model,face,hands};
 }
 
+const arenaTrouserCache = Object.create(null);
 function Arena_trousers(root,seated){
-    return Arena_figureBatch(root,g=>{
-        g("round",0,seated?.478:.74,-.026,.432,.181,.248,0x2a3445);
-        for(const s of [-1,1]){
-            const leg=seated?[
-                [s*.097,.515,-.087,.113,.098],[s*.099,.497,-.029,.121,.108],
-                [s*.112,.477,.072,.111,.103],[s*.128,.450,.206,.094,.090],[s*.144,.427,.304,.083,.079],
-                [s*.145,.394,.332,.079,.076],[s*.144,.323,.326,.070,.073],[s*.147,.267,.308,.071,.067],
-                [s*.147,.179,.294,.054,.053],[s*.147,.120,.290,.049,.051],[s*.147,.111,.288,.047,.049]
-            ]:[[s*.102,.779,0,.110,.12],[s*.114,.666,0,.107,.11],[s*.124,.416,.016,.078,.076],
-                [s*.13,.306,.007,.072,.07],[s*.14,.112,0,.048,.05]];
-            g(Arena_tailoredLimb(leg),0,0,0,1,1,1,0x2a3445);
-            const x=s*.147,z=seated?.295:0;
-            const shoe=Arena_contour([[.021,.060,.122,.033],[.029,.072,.142,.040],[.044,.075,.147,.044],[.052,.073,.143,.043]],20);
-            g(shoe,x,0,z,1,1,1,0xd7d5c9);
-            g(Arena_contour([[.046,.072,.141,.042],[.066,.072,.134,.037],[.084,.068,.121,.029],
-                [.105,.063,.091,.007],[.132,.055,.071,-.010],[.145,.05,.054,-.012]],20),x,0,z,1,1,1,0x333f52);
-            for(let i=0;i<3;i++)g("round",x,.114+i*.007,z+.080-i*.016,.080,.009,.011,0xcac8c2,s*.12);
-            g("round",x+s*.064,.071,z+.028,.014,.022,.119,0x65818d,0,.21);
-        }
-    });
+    const key = seated ? "seated" : "standing";
+    let buffer = arenaTrouserCache[key];
+    if (!buffer) {
+        const tmp = new THREE.Group();
+        const built = Arena_figureBatch(tmp, g => {
+            g("round",0,seated?.478:.74,-.026,.432,.181,.248,0x2a3445);
+            for(const s of [-1,1]){
+                const leg=seated?[
+                    [s*.097,.515,-.087,.113,.098],[s*.099,.497,-.029,.121,.108],
+                    [s*.112,.477,.072,.111,.103],[s*.128,.450,.206,.094,.090],[s*.144,.427,.304,.083,.079],
+                    [s*.145,.394,.332,.079,.076],[s*.144,.323,.326,.070,.073],[s*.147,.267,.308,.071,.067],
+                    [s*.147,.179,.294,.054,.053],[s*.147,.120,.290,.049,.051],[s*.147,.111,.288,.047,.049]
+                ]:[[s*.102,.779,0,.110,.12],[s*.114,.666,0,.107,.11],[s*.124,.416,.016,.078,.076],
+                    [s*.13,.306,.007,.072,.07],[s*.14,.112,0,.048,.05]];
+                g(Arena_tailoredLimb(leg),0,0,0,1,1,1,0x2a3445);
+                const x=s*.147,z=seated?.295:0;
+                const shoe=Arena_contour([[.021,.060,.122,.033],[.029,.072,.142,.040],[.044,.075,.147,.044],[.052,.073,.143,.043]],20);
+                g(shoe,x,0,z,1,1,1,0xd7d5c9);
+                g(Arena_contour([[.046,.072,.141,.042],[.066,.072,.134,.037],[.084,.068,.121,.029],
+                    [.105,.063,.091,.007],[.132,.055,.071,-.010],[.145,.05,.054,-.012]],20),x,0,z,1,1,1,0x333f52);
+                for(let i=0;i<3;i++)g("round",x,.114+i*.007,z+.080-i*.016,.080,.009,.011,0xcac8c2,s*.12);
+                g("round",x+s*.064,.071,z+.028,.014,.022,.119,0x65818d,0,.21);
+            }
+        });
+        buffer = built.geometry;
+        buffer.arenaFigureShared = true;
+        arenaTrouserCache[key] = buffer;
+    }
+    const mesh = new THREE.Mesh(buffer, Arena_sharedFigureMaterial());
+    root.add(mesh);
+    return mesh;
 }

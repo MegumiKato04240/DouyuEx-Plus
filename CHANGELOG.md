@@ -2,6 +2,20 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 风格记录适配版（`adapted` 分支）的主要变更。版本号延续上游 `yyyy.MM.dd.xx` 格式。
 
+## [v2026.12.12.08](https://github.com/MegumiKato04240/douyuEx/releases/tag/v2026.12.12.08) - 2026-12-12
+
+### 修复与优化
+- **彻底解决 Arena 场馆离线模式（9,800 人）自由 WASD 飞行每隔几秒卡顿 & 换装卡顿问题**（零画质损失、不减人数）：
+  - **人物高模与贴图全链路共享缓存**（[ArenaAvatar.js](src/packages/Arena/ArenaAvatar.js)、[ArenaFigures.js](src/packages/Arena/ArenaFigures.js)）：预烘焙共享织物底纹 Canvas（用 1 次 `drawImage` 替代每人 1,971 次 `fillRect`）；缓存 1024×512 人脸贴图与 `ShaderMaterial`、男女 2 套球衣几何、坐/站姿腿鞋几何、荧光棒几何以及手臂骨骼几何模板与共享蒙皮材质。
+  - **O(1) 增量近/远景观众切换 + 分帧预算**（[ArenaScene.js](src/packages/Arena/ArenaScene.js)、[arena-perf.js](tools/arena-perf.js)）：自由镜头移动触发 `rebuildCrowd(true)` 时改为增量尾部交换/追加，告别每飞 4 米全量重扫重传全部 9,800 名观众的 7 个 GPU 顶点缓冲；并限制单帧最多新建 2 名近景高模观众（未轮到的平滑由远景精灵顶替，零闪烁）。
+  - **精细座椅分帧细化**：`updateDetail()` 限制自由飞行期每帧最多构建 1 块 `part.makeFine()`，消除飞进新看台区域时多块并发拼接引发的主线程长帧。
+- **6657 静音压测前后实测对比**：
+  - 自由镜头 + WASD/Space/C 8.3 秒巡航：`>60ms` 卡顿 **`18 次 → 0 次`**，`>35ms` 抖动 **`39 次 → 2 次`**（-95%），`maxDt` **`140 ms → 50 ms`**；
+  - 我的形象换装（含 3 次随机形象）：`>60ms` 卡顿 **`8 次 → 2 次`**（3 次随机切换均 `≤ 30 ms`）；
+  - 二次入馆 `>60ms` 卡顿 **`12 次 → 3 次`**，全量单测增至 **59 项通过**（新增 `planNearCrowdDiff` 单测）。
+
+---
+
 ## [v2026.12.12.07](https://github.com/MegumiKato04240/douyuEx/releases/tag/v2026.12.12.07) - 2026-12-12
 
 ### 新增

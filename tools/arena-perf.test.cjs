@@ -6,6 +6,7 @@ const {
     targetFramePeriod,
     dampValue,
     findClosestPeople,
+    planNearCrowdDiff,
 } = require("./arena-perf.js");
 
 test("createQualityController ignores boot jank, steps down under load, and recovers when smooth", () => {
@@ -113,4 +114,25 @@ test("findClosestPeople matches brute-force scan exactly while pruning distant b
     brute.sort((a, b) => a.distance - b.distance || a.id - b.id);
     assert.deepEqual(pruned, brute.slice(0, limit));
     assert.ok(lookups < people.size / 4, `expected heavy pruning, got ${lookups} lookups out of ${people.size}`);
+});
+
+test("planNearCrowdDiff computes incremental removals, profile replacements, and per-frame spawn budget", () => {
+    const p1 = { name: "A" }, p2 = { name: "B" }, p2New = { name: "B2" }, p3 = { name: "C" }, p4 = { name: "D" }, p5 = { name: "E" };
+    const people = new Map([[1, p1], [2, p2New], [3, p3], [4, p4], [5, p5]]);
+    const currentNear = new Map([[1, { profile: p1 }], [2, { profile: p2 }], [9, { profile: { name: "Gone" } }]]);
+    const desiredNear = new Map([[1, 0], [2, 0], [3, 0], [4, 0], [5, 0]]);
+
+    const diff1 = planNearCrowdDiff({ currentNear, desiredNear, people, maxAdds: 2 });
+    assert.deepEqual(diff1.remove, [2, 9]);
+    assert.deepEqual(diff1.add, [2, 3]);
+    assert.equal(diff1.hasMore, true);
+
+    // 模拟第一帧已应用 diff1，第二帧应继续补建剩余 4、5
+    currentNear.delete(9);
+    currentNear.set(2, { profile: p2New });
+    currentNear.set(3, { profile: p3 });
+    const diff2 = planNearCrowdDiff({ currentNear, desiredNear, people, maxAdds: 2 });
+    assert.deepEqual(diff2.remove, []);
+    assert.deepEqual(diff2.add, [4, 5]);
+    assert.equal(diff2.hasMore, false);
 });

@@ -3,7 +3,7 @@
 // @name         DouyuEx-斗鱼直播间增强插件
 // @namespace    https://github.com/qianjiachun
 // @icon         data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iMTA4cHgiIGhlaWdodD0iMTA4cHgiIHZpZXdCb3g9IjAgMCAxMDggMTA4IiB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiPgogICAgPHRpdGxlPueyvueBteeQgzwvdGl0bGU+CiAgICA8ZyBpZD0i6aG16Z2iLTEiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPgogICAgICAgIDxnIGlkPSLnsr7ngbXnkIMiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuODMwNzY5LCAwLjgzMDc2OSkiIGZpbGwtcnVsZT0ibm9uemVybyI+CiAgICAgICAgICAgIDxwYXRoIGQ9Ik01My4xNjkyMzA3LDEwNi4zMzg0NjEgQzIzLjgyNzY5MjIsMTA2LjMzODQ2MSAwLDgyLjUxMDc2OTIgMCw1My4xNjkyMzA3IEMwLDUxLjAwMzA3NjkgMS43NzIzMDc3NSw0OS4yMzA3NjkyIDMuOTM4NDYxNSw0OS4yMzA3NjkyIEwzMy40NzY5MjMsNDkuMjMwNzY5MiBDMzUuNjQzMDc2OSw0OS4yMzA3NjkyIDM3LjQxNTM4NDUsNTEuMDAzMDc3IDM3LjQxNTM4NDYsNTMuMTY5MjMwNyBDMzcuNDE1Mzg0Niw2MS44MzM4NDYxIDQ0LjUwNDYxNTQsNjguOTIzMDc2OSA1My4xNjkyMzA3LDY4LjkyMzA3NjkgQzYxLjgzMzg0NjEsNjguOTIzMDc2OSA2OC45MjMwNzY5LDYxLjgzMzg0NjEgNjguOTIzMDc2OSw1My4xNjkyMzA3IEM2OC45MjMwNzY5LDUxLjAwMzA3NjkgNzAuNjk1Mzg0Niw0OS4yMzA3NjkyIDcyLjg2MTUzODUsNDkuMjMwNzY5MiBMMTAyLjQsNDkuMjMwNzY5MiBDMTA0LjU2NjE1NCw0OS4yMzA3NjkyIDEwNi4zMzg0NjEsNTEuMDAzMDc3IDEwNi4zMzg0NjEsNTMuMTY5MjMwNyBDMTA2LjMzODQ2MSw4Mi41MTA3NjkyIDgyLjUxMDc2OTIsMTA2LjMzODQ2MSA1My4xNjkyMzA3LDEwNi4zMzg0NjEgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iIzMzMzYzQSI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNOC4wNzM4NDYxMiw1Ny4xMDc2OTIyIEMxMC4wNDMwNzY5LDgwLjI0NjE1MzcgMjkuNTM4NDYxNSw5OC40NjE1Mzg1IDUzLjE2OTIzMDcsOTguNDYxNTM4NSBDNzYuOCw5OC40NjE1Mzg1IDk2LjI5NTM4NDYsODAuMjQ2MTUzOSA5OC4yNjQ2MTU0LDU3LjEwNzY5MjIgTDc2LjUwNDYxNTQsNTcuMTA3NjkyMiBDNzQuNjMzODQ2MSw2OC4yMzM4NDYxIDY0Ljg4NjE1MzksNzYuOCA1My4xNjkyMzA3LDc2LjggQzQxLjQ1MjMwNzYsNzYuOCAzMS43MDQ2MTU0LDY4LjIzMzg0NjEgMjkuODMzODQ2MSw1Ny4xMDc2OTIyIEw4LjA3Mzg0NjEyLDU3LjEwNzY5MjIgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iI0ZGRkZGRiI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNNTMuMTY5MjMwOCwzLjkzODQ2MTUgQzI1Ljk5Mzg0NjEsMy45Mzg0NjE1IDMuOTM4NDYxNSwyNS45OTM4NDYxIDMuOTM4NDYxNSw1My4xNjkyMzA3IEwzMy40NzY5MjMsNTMuMTY5MjMwNyBDMzMuNDc2OTIzLDQyLjMzODQ2MTUgNDIuMzM4NDYxNSwzMy40NzY5MjMgNTMuMTY5MjMwOCwzMy40NzY5MjMgQzY0LDMzLjQ3NjkyMyA3Mi44NjE1Mzg1LDQyLjMzODQ2MTUgNzIuODYxNTM4NSw1My4xNjkyMzA3IEwxMDIuNCw1My4xNjkyMzA3IEMxMDIuNCwyNS45OTM4NDYxIDgwLjM0NDYxNTQsMy45Mzg0NjE1IDUzLjE2OTIzMDgsMy45Mzg0NjE1IFoiIGlkPSLot6/lvoQiIGZpbGw9IiNENjA5MDkiPjwvcGF0aD4KICAgICAgICAgICAgPHBhdGggZD0iTTEwMi40LDU3LjEwNzY5MjIgTDcyLjg2MTUzODUsNTcuMTA3NjkyMiBDNzAuNjk1Mzg0Niw1Ny4xMDc2OTIyIDY4LjkyMzA3Nyw1NS4zMzUzODQ1IDY4LjkyMzA3NjksNTMuMTY5MjMwNyBDNjguOTIzMDc2OSw0NC41MDQ2MTU0IDYxLjgzMzg0NjEsMzcuNDE1Mzg0NiA1My4xNjkyMzA3LDM3LjQxNTM4NDYgQzQ0LjUwNDYxNTQsMzcuNDE1Mzg0NiAzNy40MTUzODQ2LDQ0LjUwNDYxNTQgMzcuNDE1Mzg0Niw1My4xNjkyMzA3IEMzNy40MTUzODQ2LDU1LjMzNTM4NDYgMzUuNjQzMDc2OSw1Ny4xMDc2OTIyIDMzLjQ3NjkyMyw1Ny4xMDc2OTIyIEwzLjkzODQ2MTUsNTcuMTA3NjkyMiBDMS43NzIzMDc2Miw1Ny4xMDc2OTIyIDAsNTUuMzM1Mzg0NSAwLDUzLjE2OTIzMDcgQzAsMjMuODI3NjkyMiAyMy44Mjc2OTIzLDAgNTMuMTY5MjMwNywwIEM4Mi41MTA3NjkyLDAgMTA2LjMzODQ2MSwyMy44Mjc2OTIyIDEwNi4zMzg0NjEsNTMuMTY5MjMwNyBDMTA2LjMzODQ2MSw1NS4zMzUzODQ2IDEwNC41NjYxNTQsNTcuMTA3NjkyMiAxMDIuNCw1Ny4xMDc2OTIyIFoiIGlkPSLot6/lvoQiIGZpbGw9IiMzMzM2M0EiPjwvcGF0aD4KICAgICAgICAgICAgPHBhdGggZD0iTTc2LjUwNDYxNTQsNDkuMjMwNzY5MyBMOTguMzYzMDc2OSw0OS4yMzA3NjkzIEM5Ni4yOTUzODQ2LDI2LjA5MjMwNzYgNzYuOCw3Ljg3NjkyMyA1My4xNjkyMzA3LDcuODc2OTIzIEMyOS41Mzg0NjE1LDcuODc2OTIzIDEwLjA0MzA3NjksMjYuMDkyMzA3NiA4LjA3Mzg0NjEyLDQ5LjIzMDc2OTMgTDI5LjkzMjMwNzYsNDkuMjMwNzY5MyBDMzEuNzA0NjE1NCwzOC4xMDQ2MTU0IDQxLjQ1MjMwNzYsMjkuNTM4NDYxNSA1My4xNjkyMzA3LDI5LjUzODQ2MTUgQzY0Ljg4NjE1MzksMjkuNTM4NDYxNSA3NC42MzM4NDYxLDM4LjEwNDYxNTQgNzYuNTA0NjE1NCw0OS4yMzA3NjkzIEw3Ni41MDQ2MTU0LDQ5LjIzMDc2OTMgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iI0Q2MDkwOSI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNNTMuMTY5MjMwNyw3Ni44IEM0MC4xNzIzMDc2LDc2LjggMjkuNTM4NDYxNSw2Ni4xNjYxNTM5IDI5LjUzODQ2MTUsNTMuMTY5MjMwNyBDMjkuNTM4NDYxNSw0MC4xNzIzMDc2IDQwLjE3MjMwNzYsMjkuNTM4NDYxNSA1My4xNjkyMzA3LDI5LjUzODQ2MTUgQzY2LjE2NjE1MzksMjkuNTM4NDYxNSA3Ni44LDQwLjE3MjMwNzYgNzYuOCw1My4xNjkyMzA3IEM3Ni44LDY2LjE2NjE1MzkgNjYuMTY2MTUzOSw3Ni44IDUzLjE2OTIzMDcsNzYuOCBaIiBpZD0i6Lev5b6EIiBmaWxsPSIjMzMzNjNBIj48L3BhdGg+CiAgICAgICAgICAgIDxwYXRoIGQ9Ik01My4xNjkyMzA3LDM3LjQxNTM4NDYgQzQ0LjUwNDYxNTQsMzcuNDE1Mzg0NiAzNy40MTUzODQ2LDQ0LjUwNDYxNTQgMzcuNDE1Mzg0Niw1My4xNjkyMzA3IEMzNy40MTUzODQ2LDYxLjgzMzg0NjEgNDQuNTA0NjE1NCw2OC45MjMwNzY5IDUzLjE2OTIzMDcsNjguOTIzMDc2OSBDNjEuODMzODQ2MSw2OC45MjMwNzY5IDY4LjkyMzA3NjksNjEuODMzODQ2MSA2OC45MjMwNzY5LDUzLjE2OTIzMDcgQzY4LjkyMzA3NjksNDQuNTA0NjE1NCA2MS44MzM4NDYxLDM3LjQxNTM4NDYgNTMuMTY5MjMwNywzNy40MTUzODQ2IEw1My4xNjkyMzA3LDM3LjQxNTM4NDYgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iI0ZGRkZGRiI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNNDMuMzIzMDc2OSw1My4xNjkyMzA3IEM0My4zMjMwNzY5LDU4LjYwNzExMTQgNDcuNzMxMzUwMSw2My4wMTUzODQ2IDUzLjE2OTIzMDcsNjMuMDE1Mzg0NiBDNTguNjA3MTExNCw2My4wMTUzODQ2IDYzLjAxNTM4NDYsNTguNjA3MTExNCA2My4wMTUzODQ2LDUzLjE2OTIzMDcgQzYzLjAxNTM4NDYsNDcuNzMxMzUwMSA1OC42MDcxMTE0LDQzLjMyMzA3NjkgNTMuMTY5MjMwNyw0My4zMjMwNzY5IEM0Ny43MzEzNTAxLDQzLjMyMzA3NjkgNDMuMzIzMDc2OSw0Ny43MzEzNTAxIDQzLjMyMzA3NjksNTMuMTY5MjMwNyBaIiBpZD0i6Lev5b6EIiBmaWxsPSIjMzMzNjNBIj48L3BhdGg+CiAgICAgICAgPC9nPgogICAgPC9nPgo8L3N2Zz4=
-// @version      2026.12.12.07
+// @version      2026.12.12.08
 // @description  弹幕循环发送 一键续牌 查看真实人数/查看主播数据 已播时长 一键签到(直播间/车队/鱼吧/客户端) 一键领取鱼粮(宝箱/气泡/任务) 一键寻宝 送出指定数量的礼物 一键清空背包 屏蔽广告 调节弹幕大小 自动更新 同屏画中画/多直播间小窗观看/可在斗鱼看多个平台直播 获取真实直播流地址 自动抢礼物红包 背包信息扩展 简洁模式 夜间模式 开播提醒 幻神模式 关键词回复 关键词禁言 自动谢礼物 自动抢宝箱 弹幕右键信息扩展 防止下播自动跳转 影院模式 直播时间流控制 弹幕投票 直播滤镜 直播音频流 账号多开/切换 显示粉丝牌获取日期 月消费数据显示 弹幕时速 相机截图录制gif 全景播放器 斗鱼视频下载/弹幕ass下载 直播画面局部缩放 全站抽奖信息 CS赛事解说音效增强 阻止P2P上传 显示贡献榜贡献值 恢复弹幕显示 斗鱼视频弹幕高能进度条 检测弹幕是否发送成功 查看主播配置信息 自动网页全屏 自动最高画质 弹幕无限收藏 收藏弹幕搜索 支持弹幕带图片 屏蔽弹幕背景 弹幕+1 房间VIP到期提醒 自动钓鱼 防止自动暂停直播 恢复已关闭鱼吧 弹幕小尾巴 屏蔽重复弹幕 画质增强 画中画增强
 // @author       小淳
 // @match			*://*.douyu.com/0*
@@ -5462,6 +5462,134 @@ function Arena_randomShirtNumber() {
     return 1 + Math.floor(99 * Math.random());
 }
 
+let Arena_weaveCanvasCache = null;
+
+function Arena_weaveOverlay() {
+    if (Arena_weaveCanvasCache) return Arena_weaveCanvasCache;
+    const canvas = document.createElement("canvas");
+    canvas.width = 512;
+    canvas.height = 256;
+    const ctx = canvas.getContext("2d");
+    for (let x = 0; x < 512; x += 7) for (let y = 24; y < 235; y += 8) {
+        ctx.fillStyle = "rgba(255,255,255," + (.016 + .038 * (1 + Math.sin(.042 * x + .067 * y)) / 2) + ")";
+        ctx.fillRect(x + (y % 16 ? 2 : 0), y, 3, 1);
+    }
+    Arena_weaveCanvasCache = canvas;
+    return canvas;
+}
+
+const Arena_jerseyShellCache = Object.create(null);
+
+function Arena_jerseyShell(fitted) {
+    const key = fitted ? "f" : "m";
+    if (Arena_jerseyShellCache[key]) return Arena_jerseyShellCache[key];
+    const geo = Arena_contour([ [ .704, .185, .134, .002 ], [ .722, .211, .147, .008 ], [ .759, .216, .157, .008 ], [ .8, .209, .144, .009 ], [ .84, .215, .151, .012 ], [ .95, fitted ? .179 : .202, .139, .006 ], [ 1.07, fitted ? .193 : .218, .143, .008 ], [ 1.146, fitted ? .224 : .248, .15, .01 ], [ 1.205, .254, .137, .002 ], [ 1.242, .239, .126, -.004 ], [ 1.275, .196, .103, -.005 ], [ 1.305, .092, .078, .001 ], [ 1.305, .044, .036, .006 ] ]);
+    const buf = new THREE.BufferGeometry().fromGeometry(geo);
+    geo.dispose();
+    buf.arenaFigureShared = true;
+    Arena_jerseyShellCache[key] = buf;
+    return buf;
+}
+
+let Arena_glowStickGeoCache = null;
+
+function Arena_glowStickGeometry() {
+    if (!Arena_glowStickGeoCache) {
+        Arena_glowStickGeoCache = new THREE.PlaneBufferGeometry(1, 1);
+        Arena_glowStickGeoCache.arenaFigureShared = true;
+    }
+    return Arena_glowStickGeoCache;
+}
+
+let Arena_armMaterialCache = null;
+
+function Arena_armMaterial() {
+    if (!Arena_armMaterialCache) {
+        Arena_armMaterialCache = new THREE.MeshLambertMaterial({
+            vertexColors: THREE.VertexColors,
+            skinning: true
+        });
+        Arena_armMaterialCache.arenaShared = true;
+    }
+    return Arena_armMaterialCache;
+}
+
+let Arena_armTemplateCache = null;
+
+const Arena_armGeometryCache = new Map();
+
+function Arena_armTemplate() {
+    if (Arena_armTemplateCache) return Arena_armTemplateCache;
+    const segments = 12;
+    const rings = [ [ -.379, .033, .027, .016 ], [ -.365, .034, .029, .015 ], [ -.341, .038, .038, .012 ], [ -.301, .049, .048, .006 ], [ -.265, .052, .052, .002 ], [ -.234, .051, .049, -.003 ], [ -.209, .056, .054, -.001 ], [ -.166, .062, .059, 0 ], [ -.143, .064, .062, 0 ], [ -.142, .074, .071, 0 ], [ -.128, .076, .074, 0 ], [ -.111, .079, .077, 0 ], [ -.055, .089, .089, 0 ], [ -.012, .084, .085, 0 ], [ .022, .061, .062, 0 ], [ .041, .012, .014, 0 ] ];
+    const geometry = Arena_contour(rings, segments);
+    const faceZones = new Uint8Array(geometry.faces.length);
+    for (let row = 0; row < rings.length; row++) {
+        const y = rings[row][0];
+        const t = THREE.Math.clamp((-.2 - y) / .074, 0, 1), weight = t * t * (3 - 2 * t);
+        for (let i = 0; i <= segments; i++) {
+            geometry.skinIndices.push(new THREE.Vector4(0, 1, 0, 0));
+            geometry.skinWeights.push(new THREE.Vector4(1 - weight, weight, 0, 0));
+        }
+        if (!row) continue;
+        const zone = y <= -.143 ? 0 : y <= -.128 ? 1 : 2;
+        const start = (row - 1) * segments * 2;
+        for (let i = start; i < start + 2 * segments; i++) {
+            faceZones[i] = zone;
+            geometry.faces[i].color.setHex(16777215);
+        }
+    }
+    const base = new THREE.BufferGeometry().fromGeometry(geometry);
+    geometry.dispose();
+    base.boundingSphere = new THREE.Sphere(new THREE.Vector3(), .52);
+    const vertCount = base.attributes.position.count;
+    const vertZones = new Uint8Array(vertCount);
+    for (let f = 0; f < faceZones.length; f++) {
+        const z = faceZones[f];
+        const v0 = 3 * f;
+        if (v0 + 2 < vertCount) {
+            vertZones[v0] = z;
+            vertZones[v0 + 1] = z;
+            vertZones[v0 + 2] = z;
+        }
+    }
+    Arena_armTemplateCache = {
+        base: base,
+        vertZones: vertZones,
+        vertCount: vertCount
+    };
+    return Arena_armTemplateCache;
+}
+
+function Arena_armGeometry(shirt, skin) {
+    const key = shirt + "_" + skin;
+    const cached = Arena_armGeometryCache.get(key);
+    if (cached) return cached;
+    const tpl = Arena_armTemplate();
+    const buffer = new THREE.BufferGeometry();
+    buffer.addAttribute("position", tpl.base.attributes.position);
+    buffer.addAttribute("normal", tpl.base.attributes.normal);
+    buffer.addAttribute("skinIndex", tpl.base.attributes.skinIndex);
+    buffer.addAttribute("skinWeight", tpl.base.attributes.skinWeight);
+    const colors = new Float32Array(3 * tpl.vertCount);
+    const cSkin = new THREE.Color(skin);
+    const cShirt = new THREE.Color(shirt);
+    const cCuff = cShirt.clone().multiplyScalar(.73);
+    const palette = [ cSkin, cCuff, cShirt ];
+    for (let i = 0; i < tpl.vertCount; i++) {
+        const c = palette[tpl.vertZones[i]];
+        const o = 3 * i;
+        colors[o] = c.r;
+        colors[o + 1] = c.g;
+        colors[o + 2] = c.b;
+    }
+    buffer.addAttribute("color", new THREE.BufferAttribute(colors, 3));
+    buffer.boundingSphere = tpl.base.boundingSphere;
+    buffer.arenaFigureShared = true;
+    Arena_armGeometryCache.set(key, buffer);
+    return buffer;
+}
+
 function Arena_clothing(upper, shirt, profile) {
     const canvas = document.createElement("canvas");
     canvas.width = 512;
@@ -5479,10 +5607,7 @@ function Arena_clothing(upper, shirt, profile) {
     weave.addColorStop(1, "#101b3248");
     ctx.fillStyle = weave;
     ctx.fillRect(0, 0, 512, 256);
-    for (let x = 0; x < 512; x += 7) for (let y = 24; y < 235; y += 8) {
-        ctx.fillStyle = "rgba(255,255,255," + (.016 + .038 * (1 + Math.sin(.042 * x + .067 * y)) / 2) + ")";
-        ctx.fillRect(x + (y % 16 ? 2 : 0), y, 3, 1);
-    }
+    ctx.drawImage(Arena_weaveOverlay(), 0, 0);
     for (var x of [ 128, 384 ]) {
         ctx.fillStyle = "#192437";
         ctx.beginPath();
@@ -5548,8 +5673,7 @@ function Arena_clothing(upper, shirt, profile) {
     const tex = new THREE.Texture(canvas);
     tex.needsUpdate = true;
     const fitted = 1 === profile.gender;
-    const shell = Arena_contour([ [ .704, .185, .134, .002 ], [ .722, .211, .147, .008 ], [ .759, .216, .157, .008 ], [ .8, .209, .144, .009 ], [ .84, .215, .151, .012 ], [ .95, fitted ? .179 : .202, .139, .006 ], [ 1.07, fitted ? .193 : .218, .143, .008 ], [ 1.146, fitted ? .224 : .248, .15, .01 ], [ 1.205, .254, .137, .002 ], [ 1.242, .239, .126, -.004 ], [ 1.275, .196, .103, -.005 ], [ 1.305, .092, .078, .001 ], [ 1.305, .044, .036, .006 ] ]);
-    upper.add(new THREE.Mesh(shell, new THREE.MeshLambertMaterial({
+    upper.add(new THREE.Mesh(Arena_jerseyShell(fitted), new THREE.MeshLambertMaterial({
         map: tex
     })));
 }
@@ -5591,38 +5715,14 @@ function Arena_glowStick(profile) {
                 gl_FragColor=vec4(mix(tint,vec3(1.),core*mix(.67,.40,closeSeat)),max(core,mix(.54,.28,closeSeat)*halo*halo));
             }`
     });
-    const stick = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), material);
+    const stick = new THREE.Mesh(Arena_glowStickGeometry(), material);
     stick.position.set(0, -.22, .02);
     return stick;
 }
 
 function Arena_arm(sign, shirt, skin) {
-    const segments = 12;
-    const rings = [ [ -.379, .033, .027, .016 ], [ -.365, .034, .029, .015 ], [ -.341, .038, .038, .012 ], [ -.301, .049, .048, .006 ], [ -.265, .052, .052, .002 ], [ -.234, .051, .049, -.003 ], [ -.209, .056, .054, -.001 ], [ -.166, .062, .059, 0 ], [ -.143, .064, .062, 0 ], [ -.142, .074, .071, 0 ], [ -.128, .076, .074, 0 ], [ -.111, .079, .077, 0 ], [ -.055, .089, .089, 0 ], [ -.012, .084, .085, 0 ], [ .022, .061, .062, 0 ], [ .041, .012, .014, 0 ] ];
-    const geometry = Arena_contour(rings, segments);
-    const cuff = new THREE.Color(shirt).multiplyScalar(.73);
-    for (let row = 0; row < rings.length; row++) {
-        const y = rings[row][0];
-        const t = THREE.Math.clamp((-.2 - y) / .074, 0, 1), weight = t * t * (3 - 2 * t);
-        for (let i = 0; i <= segments; i++) {
-            geometry.skinIndices.push(new THREE.Vector4(0, 1, 0, 0));
-            geometry.skinWeights.push(new THREE.Vector4(1 - weight, weight, 0, 0));
-        }
-        if (!row) continue;
-        const tint = y <= -.143 ? skin : y <= -.128 ? cuff.getHex() : shirt;
-        const start = (row - 1) * segments * 2;
-        for (let i = start; i < start + 2 * segments; i++) geometry.faces[i].color.setHex(tint);
-    }
-    geometry.computeFaceNormals();
-    geometry.computeVertexNormals();
-    const buffer = new THREE.BufferGeometry().fromGeometry(geometry);
-    buffer.boundingSphere = new THREE.Sphere(new THREE.Vector3(), .52);
-    geometry.dispose();
-    const material = new THREE.MeshLambertMaterial({
-        vertexColors: THREE.FaceColors,
-        skinning: true
-    });
-    const mesh = new THREE.SkinnedMesh(buffer, material);
+    const buffer = Arena_armGeometry(shirt, skin);
+    const mesh = new THREE.SkinnedMesh(buffer, Arena_armMaterial());
     const arm = new THREE.Bone(), elbow = new THREE.Bone();
     elbow.position.y = -.235;
     arm.add(elbow);
@@ -6381,7 +6481,12 @@ function Arena_cartoonMesh(key, create) {
     return arenaCartoonMeshes.get(key);
 }
 
+const arenaFacePaintCache = new Map();
+
 function Arena_facePaint(skin, dye, female, playing) {
+    const key = skin + "_" + dye + "_" + (female ? 1 : 0) + "_" + (playing ? 1 : 0);
+    const cached = arenaFacePaintCache.get(key);
+    if (cached) return cached;
     const canvas = document.createElement("canvas");
     canvas.width = 1024;
     canvas.height = 512;
@@ -6490,6 +6595,8 @@ function Arena_facePaint(skin, dye, female, playing) {
     });
     const texture = new THREE.Texture(canvas);
     texture.needsUpdate = true;
+    texture.arenaShared = true;
+    arenaFacePaintCache.set(key, texture);
     return texture;
 }
 
@@ -6515,7 +6622,11 @@ function Arena_animeFace(female) {
     return head;
 }
 
+const arenaAnimeSkinCache = "function" === typeof WeakMap ? new WeakMap() : null;
+
 function Arena_animeSkin(texture) {
+    const cached = arenaAnimeSkinCache && arenaAnimeSkinCache.get(texture);
+    if (cached) return cached;
     const mat = new THREE.ShaderMaterial({
         uniforms: {
             art: {
@@ -6535,6 +6646,8 @@ function Arena_animeSkin(texture) {
             }`
     });
     mat.map = texture;
+    mat.arenaShared = true;
+    if (arenaAnimeSkinCache) arenaAnimeSkinCache.set(texture, mat);
     return mat;
 }
 
@@ -6611,6 +6724,18 @@ function Arena_cartoonHand(skin, sign, playing = false) {
     return hand;
 }
 
+let arenaFigureSharedMat = null;
+
+function Arena_sharedFigureMaterial() {
+    if (!arenaFigureSharedMat) {
+        arenaFigureSharedMat = new THREE.MeshLambertMaterial({
+            vertexColors: THREE.FaceColors
+        });
+        arenaFigureSharedMat.arenaShared = true;
+    }
+    return arenaFigureSharedMat;
+}
+
 function Arena_figureBatch(parent, build) {
     const geometry = new THREE.Geometry(), transform = new THREE.Object3D();
     const add = (form, x, y, z, w, h, d, tint, roll = 0, pitch = 0, yaw = 0) => {
@@ -6626,9 +6751,7 @@ function Arena_figureBatch(parent, build) {
     build(add);
     const buffer = new THREE.BufferGeometry().fromGeometry(geometry);
     geometry.dispose();
-    const mesh = new THREE.Mesh(buffer, new THREE.MeshLambertMaterial({
-        vertexColors: THREE.FaceColors
-    }));
+    const mesh = new THREE.Mesh(buffer, Arena_sharedFigureMaterial());
     parent.add(mesh);
     return mesh;
 }
@@ -6768,20 +6891,33 @@ function Arena_matchPlayer(parent, profile) {
     };
 }
 
+const arenaTrouserCache = Object.create(null);
+
 function Arena_trousers(root, seated) {
-    return Arena_figureBatch(root, g => {
-        g("round", 0, seated ? .478 : .74, -.026, .432, .181, .248, 2765893);
-        for (var s of [ -1, 1 ]) {
-            const leg = seated ? [ [ .097 * s, .515, -.087, .113, .098 ], [ .099 * s, .497, -.029, .121, .108 ], [ .112 * s, .477, .072, .111, .103 ], [ .128 * s, .45, .206, .094, .09 ], [ .144 * s, .427, .304, .083, .079 ], [ .145 * s, .394, .332, .079, .076 ], [ .144 * s, .323, .326, .07, .073 ], [ .147 * s, .267, .308, .071, .067 ], [ .147 * s, .179, .294, .054, .053 ], [ .147 * s, .12, .29, .049, .051 ], [ .147 * s, .111, .288, .047, .049 ] ] : [ [ .102 * s, .779, 0, .11, .12 ], [ .114 * s, .666, 0, .107, .11 ], [ .124 * s, .416, .016, .078, .076 ], [ .13 * s, .306, .007, .072, .07 ], [ .14 * s, .112, 0, .048, .05 ] ];
-            g(Arena_tailoredLimb(leg), 0, 0, 0, 1, 1, 1, 2765893);
-            const x = .147 * s, z = seated ? .295 : 0;
-            const shoe = Arena_contour([ [ .021, .06, .122, .033 ], [ .029, .072, .142, .04 ], [ .044, .075, .147, .044 ], [ .052, .073, .143, .043 ] ], 20);
-            g(shoe, x, 0, z, 1, 1, 1, 14144969);
-            g(Arena_contour([ [ .046, .072, .141, .042 ], [ .066, .072, .134, .037 ], [ .084, .068, .121, .029 ], [ .105, .063, .091, .007 ], [ .132, .055, .071, -.01 ], [ .145, .05, .054, -.012 ] ], 20), x, 0, z, 1, 1, 1, 3358546);
-            for (let i = 0; i < 3; i++) g("round", x, .114 + .007 * i, z + .08 - .016 * i, .08, .009, .011, 13289666, .12 * s);
-            g("round", x + .064 * s, .071, z + .028, .014, .022, .119, 6652301, 0, .21);
-        }
-    });
+    const key = seated ? "seated" : "standing";
+    let buffer = arenaTrouserCache[key];
+    if (!buffer) {
+        const tmp = new THREE.Group();
+        const built = Arena_figureBatch(tmp, g => {
+            g("round", 0, seated ? .478 : .74, -.026, .432, .181, .248, 2765893);
+            for (var s of [ -1, 1 ]) {
+                const leg = seated ? [ [ .097 * s, .515, -.087, .113, .098 ], [ .099 * s, .497, -.029, .121, .108 ], [ .112 * s, .477, .072, .111, .103 ], [ .128 * s, .45, .206, .094, .09 ], [ .144 * s, .427, .304, .083, .079 ], [ .145 * s, .394, .332, .079, .076 ], [ .144 * s, .323, .326, .07, .073 ], [ .147 * s, .267, .308, .071, .067 ], [ .147 * s, .179, .294, .054, .053 ], [ .147 * s, .12, .29, .049, .051 ], [ .147 * s, .111, .288, .047, .049 ] ] : [ [ .102 * s, .779, 0, .11, .12 ], [ .114 * s, .666, 0, .107, .11 ], [ .124 * s, .416, .016, .078, .076 ], [ .13 * s, .306, .007, .072, .07 ], [ .14 * s, .112, 0, .048, .05 ] ];
+                g(Arena_tailoredLimb(leg), 0, 0, 0, 1, 1, 1, 2765893);
+                const x = .147 * s, z = seated ? .295 : 0;
+                const shoe = Arena_contour([ [ .021, .06, .122, .033 ], [ .029, .072, .142, .04 ], [ .044, .075, .147, .044 ], [ .052, .073, .143, .043 ] ], 20);
+                g(shoe, x, 0, z, 1, 1, 1, 14144969);
+                g(Arena_contour([ [ .046, .072, .141, .042 ], [ .066, .072, .134, .037 ], [ .084, .068, .121, .029 ], [ .105, .063, .091, .007 ], [ .132, .055, .071, -.01 ], [ .145, .05, .054, -.012 ] ], 20), x, 0, z, 1, 1, 1, 3358546);
+                for (let i = 0; i < 3; i++) g("round", x, .114 + .007 * i, z + .08 - .016 * i, .08, .009, .011, 13289666, .12 * s);
+                g("round", x + .064 * s, .071, z + .028, .014, .022, .119, 6652301, 0, .21);
+            }
+        });
+        buffer = built.geometry;
+        buffer.arenaFigureShared = true;
+        arenaTrouserCache[key] = buffer;
+    }
+    const mesh = new THREE.Mesh(buffer, Arena_sharedFigureMaterial());
+    root.add(mesh);
+    return mesh;
 }
 
 const Arena_createCatalog = function() {
@@ -8781,6 +8917,8 @@ class ArenaScene {
         this.detailOrigin = camera.position.clone();
         this.detailScale = scale;
         const fineRange = this.lowDetail ? 10 : 16;
+        const maxFine = "fly" === this.mode ? 1 : 2;
+        let fineBuilt = 0, moreFine = false;
         for (var bank of this.hall.seatBanks) {
             const distance = Math.max(1, camera.position.distanceTo(bank.bounds.center) - bank.bounds.radius);
             const detailed = "overview" !== this.mode && "focus" !== this.mode && distance < fineRange;
@@ -8791,10 +8929,18 @@ class ArenaScene {
             for (var part of bank.parts) {
                 const d = Math.max(1, camera.position.distanceTo(part.sphere.center) - part.sphere.radius);
                 const fine = d < fineRange && .56 * scale / d > 10;
-                if (fine && !part.fine) bank.detail.add(part.fine = part.makeFine());
-                if (part.fine) part.fine.visible = fine;
-                part.medium.visible = !fine;
+                if (fine && !part.fine) if (fineBuilt < maxFine) {
+                    bank.detail.add(part.fine = part.makeFine());
+                    fineBuilt++;
+                } else moreFine = true;
+                const showFine = fine && !!part.fine;
+                if (part.fine) part.fine.visible = showFine;
+                part.medium.visible = !showFine;
             }
+        }
+        if (moreFine) {
+            this.detailOrigin = null;
+            this.dirty = true;
         }
     }
     location(id) {
@@ -9062,13 +9208,72 @@ class ArenaScene {
         }
         const previousFlagSeats = this.flagSeats;
         this.flagSeats = flagSeats;
-        if (cameraOnly && near.size === this.near.size && [ ...near.keys() ].every(id => this.near.has(id))) {
+        if (cameraOnly && (this.ids.length > 0 || this.near.size > 0)) {
             for (const id of new Set([ ...previousFlagSeats, ...flagSeats ])) {
                 const index = this.indices.get(id);
                 if (void 0 === index || "flag" !== this.actions.get(id)?.kind || previousFlagSeats.has(id) === flagSeats.has(id)) continue;
                 this.attributes.animation.setY(index, flagSeats.has(id) ? 5 : 4);
                 this.dirtyRange("animation", index);
             }
+            const maxAdds = "fly" === this.mode ? 2 : 6;
+            const diff = this.perf?.planNearCrowdDiff ? this.perf.planNearCrowdDiff({
+                currentNear: this.near,
+                desiredNear: near,
+                people: this.people,
+                maxAdds: maxAdds
+            }) : (() => {
+                const remove = [], pendingAdd = [];
+                for (var [ id, rig ] of this.near) if (!near.has(id) || this.people.get(id) !== rig.profile) remove.push(id);
+                for (const id of near.keys()) {
+                    const cur = this.near.get(id);
+                    if (!cur || this.people.get(id) !== cur.profile) pendingAdd.push(id);
+                }
+                return {
+                    remove: remove,
+                    add: pendingAdd.slice(0, maxAdds),
+                    hasMore: pendingAdd.length > maxAdds
+                };
+            })();
+            const attrNames = Object.keys(this.attributes);
+            for (const id of diff.remove) {
+                const rig = this.near.get(id);
+                if (rig) {
+                    Arena_disposeObject(rig.root);
+                    this.near.delete(id);
+                }
+                const profile = this.people.get(id);
+                if (profile && !(id === this.seat && "first" === this.mode) && !this.indices.has(id)) {
+                    const idx = this.ids.length;
+                    this.writeFar(idx, id, profile);
+                    for (var name of attrNames) this.dirtyRange(name, idx);
+                }
+            }
+            for (const id of diff.add) {
+                const profile = this.people.get(id);
+                if (!profile) continue;
+                const idx = this.indices.get(id);
+                if (void 0 !== idx) {
+                    this.indices.delete(id);
+                    const last = this.ids.pop();
+                    if (last !== id) {
+                        const moved = this.people.get(last);
+                        if (moved) {
+                            this.writeFar(idx, last, moved);
+                            for (const name of attrNames) this.dirtyRange(name, idx);
+                        }
+                    }
+                }
+                const p = this.location(id);
+                const actor = Arena_actor(profile, true);
+                actor.profile = profile;
+                actor.root.position.set(p.x, p.y, p.z);
+                actor.root.rotation.y = p.angle + Math.PI;
+                this.world.add(actor.root);
+                this.near.set(id, actor);
+            }
+            for (const [ id, rig ] of this.near) if (near.has(id)) rig.closeSeat = near.get(id);
+            if (diff.remove.length || diff.add.length) this.crowd.geometry.setDrawRange(0, this.ids.length);
+            if (diff.hasMore) this.flightDetailDirty = true;
             return;
         }
         for (const [ id, rig ] of this.near) if (!near.has(id) || this.people.get(id) !== rig.profile) {
@@ -9077,10 +9282,11 @@ class ArenaScene {
         }
         this.indices.clear();
         this.ids.length = 0;
-        let i = 0;
+        let i = 0, spawned = 0, moreNear = false;
+        const maxSpawn = "fly" === this.mode ? 2 : 4;
         const attr = this.attributes;
         for (const [ id, profile ] of this.people) if (near.has(id)) {
-            if (!this.near.has(id)) {
+            if (!this.near.has(id)) if (spawned < maxSpawn) {
                 const p = this.location(id);
                 const actor = Arena_actor(profile, true);
                 actor.profile = profile;
@@ -9088,6 +9294,11 @@ class ArenaScene {
                 actor.root.rotation.y = p.angle + Math.PI;
                 this.world.add(actor.root);
                 this.near.set(id, actor);
+                spawned++;
+            } else {
+                moreNear = true;
+                this.writeFar(i++, id, profile);
+                continue;
             }
             this.near.get(id).closeSeat = near.get(id);
         } else if (!(id === this.seat && "first" === this.mode)) this.writeFar(i++, id, profile);
@@ -9098,6 +9309,7 @@ class ArenaScene {
         }
         this.crowd.geometry.setDrawRange(0, i);
         this.crowdDirty = false;
+        if (moreNear) this.flightDetailDirty = true;
     }
     drawDistantFlags(seconds, wave) {
         let used = 0;
@@ -9177,7 +9389,7 @@ class ArenaScene {
             cam.fov += (this.transition.fov - cam.fov) * (1 - mix);
             if (1 === t) this.transition = null;
         }
-        if ("fly" === this.mode && (!this.flightAnchor || this.flightAnchor.distanceToSquared(cam.position) > 16)) {
+        if ("fly" === this.mode && (!this.flightAnchor || this.flightAnchor.distanceToSquared(cam.position) > 20)) {
             const previous = this.flightAnchor;
             this.flightAnchor = cam.position.clone();
             if (!previous || this.near.size || cam.position.y < 32 && Math.hypot(cam.position.x, cam.position.z) > 16) this.flightDetailDirty = true;
@@ -9305,7 +9517,7 @@ class ArenaScene {
         clearTimeout(this.glowTimer);
         this.frame = 0;
         if (this.closed || document.hidden) return;
-        const interactive = Boolean(this.drag?.moved || this.damping || this.flyKeys.size || this.transition || this.dirty);
+        const interactive = Boolean(this.drag?.moved || this.damping || this.flyKeys.size || this.transition || this.dirty || this.flightDetailDirty);
         const roofGoal = this.showRoof ? 1 : 0;
         const hasActiveEffects = Boolean(now < (this.until || 0) || this.throws?.animating() || this.hasWave || void 0 !== this.stageSweepAt && now - this.stageSweepAt < 900 || Math.abs(roofGoal - this.hall.roof.material.opacity) > .001);
         const period = this.perf ? this.perf.targetFramePeriod({
@@ -9327,8 +9539,11 @@ class ArenaScene {
         if ("fly" === this.mode) this.advanceFlight(now);
         if (this.damping) this.advanceDamping(now);
         if (this.dirty || this.transition) this.cameraPosition();
-        if (this.crowdDirty || this.flightDetailDirty) this.rebuildCrowd(!this.crowdDirty);
-        this.flightDetailDirty = false;
+        if (this.crowdDirty || this.flightDetailDirty) {
+            const camOnly = !this.crowdDirty;
+            this.flightDetailDirty = false;
+            this.rebuildCrowd(camOnly);
+        }
         const seconds = now / 1e3;
         this.uniforms.now.value = seconds;
         const waveAge = seconds - this.uniforms.wave.value;
@@ -9404,7 +9619,7 @@ class ArenaScene {
         }
         this.last = now;
         const movingCrowd = "focus" !== this.mode && !this.hall.grounds.visible && (this.ids.length > 0 || this.near.size > 0);
-        this.wasAnimating = !!(movingCrowd || this.damping || this.flyKeys.size || now < this.until || this.throws?.animating() || sweeping || this.transition || roof.material.opacity !== goal);
+        this.wasAnimating = !!(movingCrowd || this.damping || this.flyKeys.size || this.flightDetailDirty || this.dirty || now < this.until || this.throws?.animating() || sweeping || this.transition || roof.material.opacity !== goal);
         if (!this.frame && this.wasAnimating) this.frame = requestAnimationFrame(this.draw); else if (!this.frame) {
             const idle = "focus" === this.mode ? 1 / 0 : this.lowDetail || !this.people.size ? 185 : 105;
             const delay = Math.min(idle, (this.throws?.impacts?.nextExpiry ?? 1 / 0) - now);
@@ -20025,7 +20240,7 @@ function signSupplementary(group_id) {
     });
 }
 
-var curVersion = "2026.12.12.07";
+var curVersion = "2026.12.12.08";
 
 var isNeedUpdate = false;
 

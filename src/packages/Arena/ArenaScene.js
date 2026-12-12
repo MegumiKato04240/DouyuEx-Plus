@@ -306,6 +306,8 @@ class ArenaScene {
         if(this.detailOrigin && this.detailOrigin.distanceToSquared(camera.position)<1 && this.detailScale===scale)return;
         this.detailOrigin=camera.position.clone();this.detailScale=scale;
         const fineRange=this.lowDetail?10:16;
+        const maxFine=this.mode==="fly"?1:2;
+        let fineBuilt=0, moreFine=false;
         for (const bank of this.hall.seatBanks) {
             const distance=Math.max(1,camera.position.distanceTo(bank.bounds.center)-bank.bounds.radius);
             const detailed=this.mode!=="overview" && this.mode!=="focus" && distance<fineRange;
@@ -316,10 +318,22 @@ class ArenaScene {
             for (const part of bank.parts) {
                 const d=Math.max(1,camera.position.distanceTo(part.sphere.center)-part.sphere.radius);
                 const fine=d<fineRange && .56*scale/d>10;
-                if (fine && !part.fine) bank.detail.add(part.fine=part.makeFine());
-                if (part.fine) part.fine.visible=fine;
-                part.medium.visible=!fine;
+                if (fine && !part.fine) {
+                    if (fineBuilt < maxFine) {
+                        bank.detail.add(part.fine=part.makeFine());
+                        fineBuilt++;
+                    } else {
+                        moreFine=true;
+                    }
+                }
+                const showFine=fine && !!part.fine;
+                if (part.fine) part.fine.visible=showFine;
+                part.medium.visible=!showFine;
             }
+        }
+        if (moreFine) {
+            this.detailOrigin=null;
+            this.dirty=true;
         }
     }
     location(id) {
@@ -524,28 +538,83 @@ class ArenaScene {
         }
         const previousFlagSeats=this.flagSeats;
         this.flagSeats=flagSeats;
-        if(cameraOnly && near.size===this.near.size && [...near.keys()].every(id=>this.near.has(id))){
+        if(cameraOnly && (this.ids.length>0 || this.near.size>0)){
             for(const id of new Set([...previousFlagSeats,...flagSeats])){
                 const index=this.indices.get(id);
                 if(index===undefined || this.actions.get(id)?.kind!=="flag" || previousFlagSeats.has(id)===flagSeats.has(id))continue;
                 this.attributes.animation.setY(index,flagSeats.has(id)?5:4);
                 this.dirtyRange("animation",index);
             }
+            const maxAdds=this.mode==="fly"?2:6;
+            const diff=this.perf?.planNearCrowdDiff
+                ? this.perf.planNearCrowdDiff({currentNear:this.near,desiredNear:near,people:this.people,maxAdds})
+                : (() => {
+                    const remove=[], pendingAdd=[];
+                    for(const [id,rig] of this.near) if(!near.has(id)||this.people.get(id)!==rig.profile) remove.push(id);
+                    for(const id of near.keys()){ const cur=this.near.get(id); if(!cur||this.people.get(id)!==cur.profile) pendingAdd.push(id); }
+                    return {remove,add:pendingAdd.slice(0,maxAdds),hasMore:pendingAdd.length>maxAdds};
+                })();
+            const attrNames=Object.keys(this.attributes);
+            for(const id of diff.remove){
+                const rig=this.near.get(id);
+                if(rig){Arena_disposeObject(rig.root);this.near.delete(id);}
+                const profile=this.people.get(id);
+                if(profile && !(id===this.seat && this.mode==="first") && !this.indices.has(id)){
+                    const idx=this.ids.length;
+                    this.writeFar(idx,id,profile);
+                    for(const name of attrNames)this.dirtyRange(name,idx);
+                }
+            }
+            for(const id of diff.add){
+                const profile=this.people.get(id);
+                if(!profile)continue;
+                const idx=this.indices.get(id);
+                if(idx!==undefined){
+                    this.indices.delete(id);
+                    const last=this.ids.pop();
+                    if(last!==id){
+                        const moved=this.people.get(last);
+                        if(moved){
+                            this.writeFar(idx,last,moved);
+                            for(const name of attrNames)this.dirtyRange(name,idx);
+                        }
+                    }
+                }
+                const p=this.location(id);
+                const actor=Arena_actor(profile,true); actor.profile=profile;
+                actor.root.position.set(p.x,p.y,p.z);actor.root.rotation.y=p.angle+Math.PI;
+                this.world.add(actor.root);this.near.set(id,actor);
+            }
+            for(const [id,rig] of this.near){
+                if(near.has(id))rig.closeSeat=near.get(id);
+            }
+            if(diff.remove.length || diff.add.length){
+                this.crowd.geometry.setDrawRange(0,this.ids.length);
+            }
+            if(diff.hasMore)this.flightDetailDirty=true;
             return;
         }
         for(const [id,rig] of this.near) if(!near.has(id)||this.people.get(id)!==rig.profile) {
             Arena_disposeObject(rig.root);this.near.delete(id);
         }
         this.indices.clear();this.ids.length=0;
-        let i=0;
+        let i=0, spawned=0, moreNear=false;
+        const maxSpawn=this.mode==="fly"?2:4;
         const attr=this.attributes;
         for(const [id,profile] of this.people) {
             if(near.has(id)){
                 if(!this.near.has(id)){
-                    const p=this.location(id);
-                    const actor=Arena_actor(profile,true); actor.profile=profile;
-                    actor.root.position.set(p.x,p.y,p.z);actor.root.rotation.y=p.angle+Math.PI;
-                    this.world.add(actor.root);this.near.set(id,actor);
+                    if(spawned<maxSpawn){
+                        const p=this.location(id);
+                        const actor=Arena_actor(profile,true); actor.profile=profile;
+                        actor.root.position.set(p.x,p.y,p.z);actor.root.rotation.y=p.angle+Math.PI;
+                        this.world.add(actor.root);this.near.set(id,actor);
+                        spawned++;
+                    }else{
+                        moreNear=true;
+                        this.writeFar(i++,id,profile);
+                        continue;
+                    }
                 }
                 this.near.get(id).closeSeat=near.get(id);
             } else if (!(id===this.seat&&this.mode==="first")){
@@ -554,6 +623,7 @@ class ArenaScene {
         }
         for(const a of Object.values(attr)) { a.updateRange.offset=0;a.updateRange.count=Math.max(i*a.itemSize,1);a.needsUpdate=true; }
         this.crowd.geometry.setDrawRange(0,i); this.crowdDirty=false;
+        if(moreNear)this.flightDetailDirty=true;
     }
     drawDistantFlags(seconds,wave){
         let used=0;
@@ -627,7 +697,7 @@ class ArenaScene {
             cam.fov+=(this.transition.fov-cam.fov)*(1-mix);
             if(t===1)this.transition=null;
         }
-        if(this.mode==="fly" && (!this.flightAnchor || this.flightAnchor.distanceToSquared(cam.position)>16)){
+        if(this.mode==="fly" && (!this.flightAnchor || this.flightAnchor.distanceToSquared(cam.position)>20)){
             const previous=this.flightAnchor;this.flightAnchor=cam.position.clone();
             if(!previous || this.near.size || (cam.position.y<32 && Math.hypot(cam.position.x,cam.position.z)>16))this.flightDetailDirty=true;
         }
@@ -731,7 +801,7 @@ class ArenaScene {
     draw(now) {
         clearTimeout(this.glowTimer);
         this.frame=0;if(this.closed||document.hidden)return;
-        const interactive=Boolean(this.drag?.moved||this.damping||this.flyKeys.size||this.transition||this.dirty);
+        const interactive=Boolean(this.drag?.moved||this.damping||this.flyKeys.size||this.transition||this.dirty||this.flightDetailDirty);
         const roofGoal=this.showRoof?1:0;
         const hasActiveEffects=Boolean(now<(this.until||0)||this.throws?.animating()||this.hasWave||
             (this.stageSweepAt!==undefined && now-this.stageSweepAt<900)||
@@ -746,8 +816,11 @@ class ArenaScene {
         if(this.mode==="fly")this.advanceFlight(now);
         if(this.damping)this.advanceDamping(now);
         if(this.dirty||this.transition)this.cameraPosition();
-        if(this.crowdDirty || this.flightDetailDirty)this.rebuildCrowd(!this.crowdDirty);
-        this.flightDetailDirty=false;
+        if(this.crowdDirty || this.flightDetailDirty){
+            const camOnly=!this.crowdDirty;
+            this.flightDetailDirty=false;
+            this.rebuildCrowd(camOnly);
+        }
         const seconds=now/1000;
         this.uniforms.now.value=seconds;
         const waveAge=seconds-this.uniforms.wave.value;
@@ -815,7 +888,7 @@ class ArenaScene {
         if(this.onFirstFrame){const ready=this.onFirstFrame;this.onFirstFrame=null;ready();}
         this.last=now;
         const movingCrowd=this.mode!=="focus" && !this.hall.grounds.visible && (this.ids.length>0 || this.near.size>0);
-        this.wasAnimating=!!(movingCrowd||this.damping||this.flyKeys.size||now<this.until||this.throws?.animating()||sweeping||this.transition||roof.material.opacity!==goal);
+        this.wasAnimating=!!(movingCrowd||this.damping||this.flyKeys.size||this.flightDetailDirty||this.dirty||now<this.until||this.throws?.animating()||sweeping||this.transition||roof.material.opacity!==goal);
         if(!this.frame && this.wasAnimating)this.frame=requestAnimationFrame(this.draw);
         else if(!this.frame){
             // Focus view can sleep until a settled throw starts fading out.

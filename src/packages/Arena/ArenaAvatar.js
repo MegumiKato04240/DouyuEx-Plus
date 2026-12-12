@@ -40,6 +40,133 @@ function Arena_contour(rings,segments=24){
 
 function Arena_randomShirtNumber(){return 1+Math.floor(Math.random()*99);}
 
+let Arena_weaveCanvasCache = null;
+function Arena_weaveOverlay() {
+    if (Arena_weaveCanvasCache) return Arena_weaveCanvasCache;
+    const canvas = document.createElement("canvas");
+    canvas.width = 512;
+    canvas.height = 256;
+    const ctx = canvas.getContext("2d");
+    for (let x = 0; x < 512; x += 7) for (let y = 24; y < 235; y += 8) {
+        ctx.fillStyle = "rgba(255,255,255," + (.016 + .038 * (1 + Math.sin(x * .042 + y * .067)) / 2) + ")";
+        ctx.fillRect(x + (y % 16 ? 2 : 0), y, 3, 1);
+    }
+    Arena_weaveCanvasCache = canvas;
+    return canvas;
+}
+
+const Arena_jerseyShellCache = Object.create(null);
+function Arena_jerseyShell(fitted) {
+    const key = fitted ? "f" : "m";
+    if (Arena_jerseyShellCache[key]) return Arena_jerseyShellCache[key];
+    const geo = Arena_contour([[.704,.185,.134,.002],[.722,.211,.147,.008],[.759,.216,.157,.008],
+        [.80,.209,.144,.009],[.84,.215,.151,.012],[.95,fitted?.179:.202,.139,.006],
+        [1.07,fitted?.193:.218,.143,.008],[1.146,fitted?.224:.248,.15,.01],[1.205,.254,.137,.002],
+        [1.242,.239,.126,-.004],[1.275,.196,.103,-.005],[1.305,.092,.078,.001],
+        [1.305,.044,.036,.006]]);
+    const buf = new THREE.BufferGeometry().fromGeometry(geo);
+    geo.dispose();
+    buf.arenaFigureShared = true;
+    Arena_jerseyShellCache[key] = buf;
+    return buf;
+}
+
+let Arena_glowStickGeoCache = null;
+function Arena_glowStickGeometry() {
+    if (!Arena_glowStickGeoCache) {
+        Arena_glowStickGeoCache = new THREE.PlaneBufferGeometry(1, 1);
+        Arena_glowStickGeoCache.arenaFigureShared = true;
+    }
+    return Arena_glowStickGeoCache;
+}
+
+let Arena_armMaterialCache = null;
+function Arena_armMaterial() {
+    if (!Arena_armMaterialCache) {
+        Arena_armMaterialCache = new THREE.MeshLambertMaterial({ vertexColors: THREE.VertexColors, skinning: true });
+        Arena_armMaterialCache.arenaShared = true;
+    }
+    return Arena_armMaterialCache;
+}
+
+let Arena_armTemplateCache = null;
+const Arena_armGeometryCache = new Map();
+function Arena_armTemplate() {
+    if (Arena_armTemplateCache) return Arena_armTemplateCache;
+    const segments = 12;
+    const rings = [
+        [-.379,.033,.027,.016],[-.365,.034,.029,.015],[-.341,.038,.038,.012],
+        [-.301,.049,.048,.006],[-.265,.052,.052,.002],[-.234,.051,.049,-.003],
+        [-.209,.056,.054,-.001],[-.166,.062,.059,0],[-.143,.064,.062,0],
+        [-.142,.074,.071,0],[-.128,.076,.074,0],[-.111,.079,.077,0],
+        [-.055,.089,.089,0],[-.012,.084,.085,0],[.022,.061,.062,0],[.041,.012,.014,0]
+    ];
+    const geometry = Arena_contour(rings, segments);
+    const faceZones = new Uint8Array(geometry.faces.length);
+    for (let row = 0; row < rings.length; row++) {
+        const y = rings[row][0];
+        const t = THREE.Math.clamp((-.20 - y) / .074, 0, 1), weight = t * t * (3 - 2 * t);
+        for (let i = 0; i <= segments; i++) {
+            geometry.skinIndices.push(new THREE.Vector4(0, 1, 0, 0));
+            geometry.skinWeights.push(new THREE.Vector4(1 - weight, weight, 0, 0));
+        }
+        if (!row) continue;
+        // 0=肤色, 1=袖口深色, 2=球衣主色
+        const zone = y <= -.143 ? 0 : y <= -.128 ? 1 : 2;
+        const start = (row - 1) * segments * 2;
+        for (let i = start; i < start + segments * 2; i++) {
+            faceZones[i] = zone;
+            geometry.faces[i].color.setHex(0xffffff);
+        }
+    }
+    const base = new THREE.BufferGeometry().fromGeometry(geometry);
+    geometry.dispose();
+    base.boundingSphere = new THREE.Sphere(new THREE.Vector3(), .52);
+    // 每个面拆成 3 个非索引顶点，记录每个顶点的配色分区
+    const vertCount = base.attributes.position.count;
+    const vertZones = new Uint8Array(vertCount);
+    for (let f = 0; f < faceZones.length; f++) {
+        const z = faceZones[f];
+        const v0 = f * 3;
+        if (v0 + 2 < vertCount) {
+            vertZones[v0] = z;
+            vertZones[v0 + 1] = z;
+            vertZones[v0 + 2] = z;
+        }
+    }
+    Arena_armTemplateCache = { base, vertZones, vertCount };
+    return Arena_armTemplateCache;
+}
+
+function Arena_armGeometry(shirt, skin) {
+    const key = shirt + "_" + skin;
+    const cached = Arena_armGeometryCache.get(key);
+    if (cached) return cached;
+    const tpl = Arena_armTemplate();
+    const buffer = new THREE.BufferGeometry();
+    buffer.addAttribute("position", tpl.base.attributes.position);
+    buffer.addAttribute("normal", tpl.base.attributes.normal);
+    buffer.addAttribute("skinIndex", tpl.base.attributes.skinIndex);
+    buffer.addAttribute("skinWeight", tpl.base.attributes.skinWeight);
+    const colors = new Float32Array(tpl.vertCount * 3);
+    const cSkin = new THREE.Color(skin);
+    const cShirt = new THREE.Color(shirt);
+    const cCuff = cShirt.clone().multiplyScalar(.73);
+    const palette = [cSkin, cCuff, cShirt];
+    for (let i = 0; i < tpl.vertCount; i++) {
+        const c = palette[tpl.vertZones[i]];
+        const o = i * 3;
+        colors[o] = c.r;
+        colors[o + 1] = c.g;
+        colors[o + 2] = c.b;
+    }
+    buffer.addAttribute("color", new THREE.BufferAttribute(colors, 3));
+    buffer.boundingSphere = tpl.base.boundingSphere;
+    buffer.arenaFigureShared = true;
+    Arena_armGeometryCache.set(key, buffer);
+    return buffer;
+}
+
 function Arena_clothing(upper,shirt,profile){
     const canvas=document.createElement("canvas");canvas.width=512;canvas.height=256;
     const ctx=canvas.getContext("2d"),base=new THREE.Color(shirt);
@@ -50,10 +177,7 @@ function Arena_clothing(upper,shirt,profile){
     const weave=ctx.createLinearGradient(0,0,0,256);
     weave.addColorStop(0,"#09152c48");weave.addColorStop(.34,"#f7f5df0b");weave.addColorStop(.75,"#15223d13");weave.addColorStop(1,"#101b3248");
     ctx.fillStyle=weave;ctx.fillRect(0,0,512,256);
-    for(let x=0;x<512;x+=7)for(let y=24;y<235;y+=8){
-        ctx.fillStyle="rgba(255,255,255,"+(.016+.038*(1+Math.sin(x*.042+y*.067))/2)+")";
-        ctx.fillRect(x+(y%16?2:0),y,3,1);
-    }
+    ctx.drawImage(Arena_weaveOverlay(),0,0);
     for(const x of [128,384]){
         ctx.fillStyle="#192437";ctx.beginPath();ctx.moveTo(x-128,0);ctx.lineTo(x+128,0);ctx.lineTo(x+128,46);
         ctx.lineTo(x+77,29);ctx.lineTo(x+51,13);ctx.lineTo(x+23,25);ctx.lineTo(x-23,25);ctx.lineTo(x-51,13);ctx.lineTo(x-77,29);ctx.lineTo(x-128,46);ctx.closePath();ctx.fill();
@@ -79,12 +203,7 @@ function Arena_clothing(upper,shirt,profile){
     ctx.beginPath();ctx.moveTo(92,71);ctx.lineTo(104,74);ctx.lineTo(104,81);ctx.lineTo(98,87);ctx.lineTo(92,81);ctx.closePath();ctx.fill();
     const tex=new THREE.Texture(canvas);tex.needsUpdate=true;
     const fitted=profile.gender===1;
-    const shell=Arena_contour([[.704,.185,.134,.002],[.722,.211,.147,.008],[.759,.216,.157,.008],
-        [.80,.209,.144,.009],[.84,.215,.151,.012],[.95,fitted?.179:.202,.139,.006],
-        [1.07,fitted?.193:.218,.143,.008],[1.146,fitted?.224:.248,.15,.01],[1.205,.254,.137,.002],
-        [1.242,.239,.126,-.004],[1.275,.196,.103,-.005],[1.305,.092,.078,.001],
-        [1.305,.044,.036,.006]]);
-    upper.add(new THREE.Mesh(shell,new THREE.MeshLambertMaterial({map:tex})));
+    upper.add(new THREE.Mesh(Arena_jerseyShell(fitted),new THREE.MeshLambertMaterial({map:tex})));
 }
 
 // The scarf index is already shared by every client, including legacy profiles.
@@ -119,7 +238,7 @@ function Arena_glowStick(profile) {
                 gl_FragColor=vec4(mix(tint,vec3(1.),core*mix(.67,.40,closeSeat)),max(core,mix(.54,.28,closeSeat)*halo*halo));
             }`
     });
-    const stick=new THREE.Mesh(new THREE.PlaneGeometry(1,1),material);
+    const stick=new THREE.Mesh(Arena_glowStickGeometry(),material);
     stick.position.set(0,-.22,.02);
     return stick;
 }
@@ -127,44 +246,17 @@ function Arena_glowStick(profile) {
 // One continuous surface blends across the elbow. The sleeve seam is a colour
 // boundary on the same mesh, so raising an arm cannot open a gap in the skin.
 function Arena_arm(sign, shirt, skin) {
-    const segments=12;
-    const rings=[
-        [-.379,.033,.027,.016],[-.365,.034,.029,.015],[-.341,.038,.038,.012],
-        [-.301,.049,.048,.006],[-.265,.052,.052,.002],[-.234,.051,.049,-.003],
-        [-.209,.056,.054,-.001],[-.166,.062,.059,0],[-.143,.064,.062,0],
-        [-.142,.074,.071,0],[-.128,.076,.074,0],[-.111,.079,.077,0],
-        [-.055,.089,.089,0],[-.012,.084,.085,0],[.022,.061,.062,0],[.041,.012,.014,0]
-    ];
-    const geometry=Arena_contour(rings,segments);
-    const cuff=new THREE.Color(shirt).multiplyScalar(.73);
-    for(let row=0;row<rings.length;row++){
-        const y=rings[row][0];
-        const t=THREE.Math.clamp((-.20-y)/.074,0,1), weight=t*t*(3-2*t);
-        for(let i=0;i<=segments;i++){
-            geometry.skinIndices.push(new THREE.Vector4(0,1,0,0));
-            geometry.skinWeights.push(new THREE.Vector4(1-weight,weight,0,0));
-        }
-        if(!row)continue;
-        const tint=y<=-.143?skin:y<=-.128?cuff.getHex():shirt;
-        const start=(row-1)*segments*2;
-        for(let i=start;i<start+segments*2;i++)geometry.faces[i].color.setHex(tint);
-    }
-    geometry.computeFaceNormals();geometry.computeVertexNormals();
-    const buffer=new THREE.BufferGeometry().fromGeometry(geometry);
-    // Every pose stays within arm's reach of the shoulder.
-    buffer.boundingSphere=new THREE.Sphere(new THREE.Vector3(),.52);
-    geometry.dispose();
-    const material=new THREE.MeshLambertMaterial({vertexColors:THREE.FaceColors,skinning:true});
-    const mesh=new THREE.SkinnedMesh(buffer,material);
-    const arm=new THREE.Bone(),elbow=new THREE.Bone();
-    elbow.position.y=-.235;arm.add(elbow);mesh.add(arm);
-    mesh.bind(new THREE.Skeleton([arm,elbow]));
-    mesh.frustumCulled=true;
-    mesh.position.set(sign*.224,1.213,0);
-    const hand=Arena_cartoonHand(skin,sign);
-    hand.position.set(0,-.135,.017);
+    const buffer = Arena_armGeometry(shirt, skin);
+    const mesh = new THREE.SkinnedMesh(buffer, Arena_armMaterial());
+    const arm = new THREE.Bone(), elbow = new THREE.Bone();
+    elbow.position.y = -.235; arm.add(elbow); mesh.add(arm);
+    mesh.bind(new THREE.Skeleton([arm, elbow]));
+    mesh.frustumCulled = true;
+    mesh.position.set(sign * .224, 1.213, 0);
+    const hand = Arena_cartoonHand(skin, sign);
+    hand.position.set(0, -.135, .017);
     elbow.add(hand);
-    return {mesh,arm,elbow};
+    return { mesh, arm, elbow };
 }
 
 // All close-up views use the same rig.
