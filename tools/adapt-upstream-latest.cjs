@@ -37,11 +37,124 @@ edit('"use strict";\n// ==UserScript==', '// ==UserScript==');
 const githubOwner = process.env.DOUYUEX_GITHUB_OWNER || '';
 if (githubOwner && !/^[a-z\d](?:[a-z\d-]{0,37}[a-z\d])?$/i.test(githubOwner)) throw Error('Invalid GitHub owner');
 const releaseURL = githubOwner ? `https://github.com/${githubOwner}/douyuEx/releases/latest/download/douyuex.user.js` : 'none';
-edit('// ==/UserScript==', `// @downloadURL  ${releaseURL}\n// @updateURL    ${releaseURL}\n// ==/UserScript==\n"use strict";`);
+const releasePageURL = githubOwner ? `https://github.com/${githubOwner}/douyuEx/releases/latest` : '';
+const releaseApiURL = githubOwner ? `https://api.github.com/repos/${githubOwner}/douyuEx/releases/latest` : '';
+const extraConnect = githubOwner ? '// @connect      api.github.com\n' : '';
+edit('// ==/UserScript==', `${extraConnect}// @downloadURL  ${releaseURL}\n// @updateURL    ${releaseURL}\n// ==/UserScript==\n"use strict";`);
 edit(`// @version      ${upstreamVersion}`, `// @version      ${version}`);
 edit(`var curVersion = "${upstreamVersion}";`, `var curVersion = "${version}";`);
-between('async function Update_checkVersion(', '\n}\n', `async function Update_checkVersion(isShowNotUpdate = false) {
-    if (isShowNotUpdate) showMessage("DouyuEx " + curVersion + "（本地适配版）");`);
+const forkUpdateHelper = fs.readFileSync(path.join(__dirname, 'fork-update.js'), 'utf8').replace(/\r\n/g, '\n');
+const updateConfigJson = JSON.stringify({
+  owner: githubOwner,
+  downloadURL: githubOwner ? releaseURL : '',
+  releasePageURL,
+  apiURL: releaseApiURL,
+});
+between('function checkUpdate_Src() {', '\nfunction Update_showTip(a) {', `${forkUpdateHelper}
+const douyuExUpdateConfig = ${updateConfigJson};
+let douyuExUpdateInFlight = null;
+
+function douyuExFetchLatestRelease() {
+    if (!douyuExUpdateConfig.apiURL) return Promise.resolve({ ok: false, reason: "no-remote" });
+    if (douyuExUpdateInFlight) return douyuExUpdateInFlight;
+    douyuExUpdateInFlight = new Promise(resolve => {
+        try {
+            GM_xmlhttpRequest({
+                method: "GET",
+                url: douyuExUpdateConfig.apiURL,
+                headers: { Accept: "application/vnd.github+json" },
+                responseType: "text",
+                timeout: 8000,
+                onload: function(response) {
+                    const status = Number(response?.status || 0);
+                    const text = response?.responseText ?? response?.response ?? "";
+                    if (status >= 200 && status < 300) {
+                        const parsed = globalThis.douyuExForkUpdate?.parseLatestRelease(text);
+                        if (parsed) {
+                            resolve({ ok: true, version: parsed.version, tagName: parsed.tagName });
+                            return;
+                        }
+                    }
+                    resolve({ ok: false, reason: status ? "http-" + status : "invalid-response" });
+                },
+                onerror: function() { resolve({ ok: false, reason: "network-error" }); },
+                ontimeout: function() { resolve({ ok: false, reason: "timeout" }); },
+            });
+        } catch {
+            resolve({ ok: false, reason: "exception" });
+        }
+    }).finally(() => {
+        douyuExUpdateInFlight = null;
+    });
+    return douyuExUpdateInFlight;
+}
+
+async function Update_checkVersion(isShowNotUpdate = false, openIfAvailable = false) {
+    const helper = globalThis.douyuExForkUpdate;
+    if (!douyuExUpdateConfig.owner || !helper) {
+        if (isShowNotUpdate || openIfAvailable) {
+            showMessage("【版本更新】当前版本 " + curVersion + "（本地适配版，未配置远端更新源）", "info");
+        }
+        return false;
+    }
+    const force = Boolean(isShowNotUpdate || openIfAvailable);
+    const now = Date.now();
+    if (!force) {
+        let cached = null;
+        try { cached = helper.readFreshCache(GM_getValue("Ex_ForkUpdateCache", null), now); } catch {}
+        if (cached) {
+            const need = helper.compareVersions(cached.latestVersion, curVersion) > 0;
+            isNeedUpdate = need;
+            lastestVersion = cached.latestVersion;
+            if (need) {
+                Update_showMessage();
+                Update_showTip(true);
+            }
+            return need;
+        }
+    }
+    const res = await douyuExFetchLatestRelease();
+    if (!res.ok) {
+        if (force) {
+            showMessage(\`【版本更新】检查更新失败，可点击<a href="\${douyuExUpdateConfig.downloadURL}" target="_blank">直接安装最新脚本</a>或<a href="\${douyuExUpdateConfig.releasePageURL}" target="_blank">查看Release</a>\`, "warning", { timeout: 80 });
+        }
+        return false;
+    }
+    try { GM_setValue("Ex_ForkUpdateCache", { checkedAt: now, latestVersion: res.version }); } catch {}
+    const need = helper.compareVersions(res.version, curVersion) > 0;
+    isNeedUpdate = need;
+    lastestVersion = res.version;
+    if (need) {
+        Update_showTip(true);
+        Update_showMessage();
+        if (openIfAvailable) openPage(douyuExUpdateConfig.downloadURL, true);
+        return true;
+    }
+    Update_showTip(false);
+    if (force) {
+        showMessage(\`【版本更新】当前版本 \${curVersion} 已为最新，<a href="\${douyuExUpdateConfig.releasePageURL}" target="_blank">查看Release</a> | <a href="\${douyuExUpdateConfig.downloadURL}" target="_blank">重新安装</a>\`, "success", { timeout: 80 });
+    }
+    return false;
+}
+
+function Update_openUpdatePage() {
+    if (!douyuExUpdateConfig.owner) {
+        showMessage("【版本更新】当前版本 " + curVersion + "（本地适配版，未配置远端更新源）", "info");
+        return;
+    }
+    if (isNeedUpdate) {
+        openPage(douyuExUpdateConfig.downloadURL, true);
+        return;
+    }
+    Update_checkVersion(true, true);
+}
+`);
+between('function Update_showMessage() {', '\n}\n', `function Update_showMessage() {
+    if (!douyuExUpdateConfig.owner) return;
+    let msg = \`【版本更新】发现新版本 \${lastestVersion}，点击<a href="\${douyuExUpdateConfig.downloadURL}" target="_blank">直接更新</a>或<a href="\${douyuExUpdateConfig.releasePageURL}" target="_blank">查看Release说明</a>\`;
+    showMessage(msg, "error", {
+        timeout: 100
+    });`);
 
 const roomHelpers = previousHelpers('function douyuExRoomId(value)', '\nvar B=douyuExCurrentRoomId()')
   .replace('const hide=!GM_getValue(setting,true);', 'if (douyuExViewingTools) { douyuExViewingTools.toggleSidebar(); return; } const hide=!GM_getValue(setting,true);')

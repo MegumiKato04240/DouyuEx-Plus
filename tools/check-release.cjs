@@ -17,6 +17,13 @@ assert.ok(metadata("namespace"));
 assert.equal(metadata("downloadURL"), metadata("updateURL"));
 assert.match(metadata("updateURL"), /^(none|https:\/\/github\.com\/[\w.-]+\/douyuEx\/releases\/latest\/download\/douyuex\.user\.js)$/);
 assert.doesNotMatch(script, /fkbuff|CS饰品议价交流工具/i);
+assert.doesNotMatch(script, /https:\/\/html\.douyuex\.com\/install\/web\.html/);
+assert.doesNotMatch(script, /https:\/\/src\.douyuex\.com\/src\/douyuex_version\.txt/);
+const ownerMatch = metadata("updateURL").match(/^https:\/\/github\.com\/([\w.-]+)\/douyuEx\//);
+if (ownerMatch) {
+  assert.match(script, /^\/\/ @connect\s+api\.github\.com$/m, "GitHub API @connect exists");
+  assert.ok(script.includes(`https://api.github.com/repos/${ownerMatch[1]}/douyuEx/releases/latest`), "Fork release API URL exists");
+}
 assert.ok(script.includes("ex-viewing-dialog"));
 assert.match(script, /function Arena_enter\(/);
 

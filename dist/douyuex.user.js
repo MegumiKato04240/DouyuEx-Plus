@@ -2,7 +2,7 @@
 // @name         DouyuEx-斗鱼直播间增强插件
 // @namespace    https://github.com/qianjiachun
 // @icon         data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iMTA4cHgiIGhlaWdodD0iMTA4cHgiIHZpZXdCb3g9IjAgMCAxMDggMTA4IiB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiPgogICAgPHRpdGxlPueyvueBteeQgzwvdGl0bGU+CiAgICA8ZyBpZD0i6aG16Z2iLTEiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPgogICAgICAgIDxnIGlkPSLnsr7ngbXnkIMiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuODMwNzY5LCAwLjgzMDc2OSkiIGZpbGwtcnVsZT0ibm9uemVybyI+CiAgICAgICAgICAgIDxwYXRoIGQ9Ik01My4xNjkyMzA3LDEwNi4zMzg0NjEgQzIzLjgyNzY5MjIsMTA2LjMzODQ2MSAwLDgyLjUxMDc2OTIgMCw1My4xNjkyMzA3IEMwLDUxLjAwMzA3NjkgMS43NzIzMDc3NSw0OS4yMzA3NjkyIDMuOTM4NDYxNSw0OS4yMzA3NjkyIEwzMy40NzY5MjMsNDkuMjMwNzY5MiBDMzUuNjQzMDc2OSw0OS4yMzA3NjkyIDM3LjQxNTM4NDUsNTEuMDAzMDc3IDM3LjQxNTM4NDYsNTMuMTY5MjMwNyBDMzcuNDE1Mzg0Niw2MS44MzM4NDYxIDQ0LjUwNDYxNTQsNjguOTIzMDc2OSA1My4xNjkyMzA3LDY4LjkyMzA3NjkgQzYxLjgzMzg0NjEsNjguOTIzMDc2OSA2OC45MjMwNzY5LDYxLjgzMzg0NjEgNjguOTIzMDc2OSw1My4xNjkyMzA3IEM2OC45MjMwNzY5LDUxLjAwMzA3NjkgNzAuNjk1Mzg0Niw0OS4yMzA3NjkyIDcyLjg2MTUzODUsNDkuMjMwNzY5MiBMMTAyLjQsNDkuMjMwNzY5MiBDMTA0LjU2NjE1NCw0OS4yMzA3NjkyIDEwNi4zMzg0NjEsNTEuMDAzMDc3IDEwNi4zMzg0NjEsNTMuMTY5MjMwNyBDMTA2LjMzODQ2MSw4Mi41MTA3NjkyIDgyLjUxMDc2OTIsMTA2LjMzODQ2MSA1My4xNjkyMzA3LDEwNi4zMzg0NjEgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iIzMzMzYzQSI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNOC4wNzM4NDYxMiw1Ny4xMDc2OTIyIEMxMC4wNDMwNzY5LDgwLjI0NjE1MzcgMjkuNTM4NDYxNSw5OC40NjE1Mzg1IDUzLjE2OTIzMDcsOTguNDYxNTM4NSBDNzYuOCw5OC40NjE1Mzg1IDk2LjI5NTM4NDYsODAuMjQ2MTUzOSA5OC4yNjQ2MTU0LDU3LjEwNzY5MjIgTDc2LjUwNDYxNTQsNTcuMTA3NjkyMiBDNzQuNjMzODQ2MSw2OC4yMzM4NDYxIDY0Ljg4NjE1MzksNzYuOCA1My4xNjkyMzA3LDc2LjggQzQxLjQ1MjMwNzYsNzYuOCAzMS43MDQ2MTU0LDY4LjIzMzg0NjEgMjkuODMzODQ2MSw1Ny4xMDc2OTIyIEw4LjA3Mzg0NjEyLDU3LjEwNzY5MjIgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iI0ZGRkZGRiI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNNTMuMTY5MjMwOCwzLjkzODQ2MTUgQzI1Ljk5Mzg0NjEsMy45Mzg0NjE1IDMuOTM4NDYxNSwyNS45OTM4NDYxIDMuOTM4NDYxNSw1My4xNjkyMzA3IEwzMy40NzY5MjMsNTMuMTY5MjMwNyBDMzMuNDc2OTIzLDQyLjMzODQ2MTUgNDIuMzM4NDYxNSwzMy40NzY5MjMgNTMuMTY5MjMwOCwzMy40NzY5MjMgQzY0LDMzLjQ3NjkyMyA3Mi44NjE1Mzg1LDQyLjMzODQ2MTUgNzIuODYxNTM4NSw1My4xNjkyMzA3IEwxMDIuNCw1My4xNjkyMzA3IEMxMDIuNCwyNS45OTM4NDYxIDgwLjM0NDYxNTQsMy45Mzg0NjE1IDUzLjE2OTIzMDgsMy45Mzg0NjE1IFoiIGlkPSLot6/lvoQiIGZpbGw9IiNENjA5MDkiPjwvcGF0aD4KICAgICAgICAgICAgPHBhdGggZD0iTTEwMi40LDU3LjEwNzY5MjIgTDcyLjg2MTUzODUsNTcuMTA3NjkyMiBDNzAuNjk1Mzg0Niw1Ny4xMDc2OTIyIDY4LjkyMzA3Nyw1NS4zMzUzODQ1IDY4LjkyMzA3NjksNTMuMTY5MjMwNyBDNjguOTIzMDc2OSw0NC41MDQ2MTU0IDYxLjgzMzg0NjEsMzcuNDE1Mzg0NiA1My4xNjkyMzA3LDM3LjQxNTM4NDYgQzQ0LjUwNDYxNTQsMzcuNDE1Mzg0NiAzNy40MTUzODQ2LDQ0LjUwNDYxNTQgMzcuNDE1Mzg0Niw1My4xNjkyMzA3IEMzNy40MTUzODQ2LDU1LjMzNTM4NDYgMzUuNjQzMDc2OSw1Ny4xMDc2OTIyIDMzLjQ3NjkyMyw1Ny4xMDc2OTIyIEwzLjkzODQ2MTUsNTcuMTA3NjkyMiBDMS43NzIzMDc2Miw1Ny4xMDc2OTIyIDAsNTUuMzM1Mzg0NSAwLDUzLjE2OTIzMDcgQzAsMjMuODI3NjkyMiAyMy44Mjc2OTIzLDAgNTMuMTY5MjMwNywwIEM4Mi41MTA3NjkyLDAgMTA2LjMzODQ2MSwyMy44Mjc2OTIyIDEwNi4zMzg0NjEsNTMuMTY5MjMwNyBDMTA2LjMzODQ2MSw1NS4zMzUzODQ2IDEwNC41NjYxNTQsNTcuMTA3NjkyMiAxMDIuNCw1Ny4xMDc2OTIyIFoiIGlkPSLot6/lvoQiIGZpbGw9IiMzMzM2M0EiPjwvcGF0aD4KICAgICAgICAgICAgPHBhdGggZD0iTTc2LjUwNDYxNTQsNDkuMjMwNzY5MyBMOTguMzYzMDc2OSw0OS4yMzA3NjkzIEM5Ni4yOTUzODQ2LDI2LjA5MjMwNzYgNzYuOCw3Ljg3NjkyMyA1My4xNjkyMzA3LDcuODc2OTIzIEMyOS41Mzg0NjE1LDcuODc2OTIzIDEwLjA0MzA3NjksMjYuMDkyMzA3NiA4LjA3Mzg0NjEyLDQ5LjIzMDc2OTMgTDI5LjkzMjMwNzYsNDkuMjMwNzY5MyBDMzEuNzA0NjE1NCwzOC4xMDQ2MTU0IDQxLjQ1MjMwNzYsMjkuNTM4NDYxNSA1My4xNjkyMzA3LDI5LjUzODQ2MTUgQzY0Ljg4NjE1MzksMjkuNTM4NDYxNSA3NC42MzM4NDYxLDM4LjEwNDYxNTQgNzYuNTA0NjE1NCw0OS4yMzA3NjkzIEw3Ni41MDQ2MTU0LDQ5LjIzMDc2OTMgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iI0Q2MDkwOSI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNNTMuMTY5MjMwNyw3Ni44IEM0MC4xNzIzMDc2LDc2LjggMjkuNTM4NDYxNSw2Ni4xNjYxNTM5IDI5LjUzODQ2MTUsNTMuMTY5MjMwNyBDMjkuNTM4NDYxNSw0MC4xNzIzMDc2IDQwLjE3MjMwNzYsMjkuNTM4NDYxNSA1My4xNjkyMzA3LDI5LjUzODQ2MTUgQzY2LjE2NjE1MzksMjkuNTM4NDYxNSA3Ni44LDQwLjE3MjMwNzYgNzYuOCw1My4xNjkyMzA3IEM3Ni44LDY2LjE2NjE1MzkgNjYuMTY2MTUzOSw3Ni44IDUzLjE2OTIzMDcsNzYuOCBaIiBpZD0i6Lev5b6EIiBmaWxsPSIjMzMzNjNBIj48L3BhdGg+CiAgICAgICAgICAgIDxwYXRoIGQ9Ik01My4xNjkyMzA3LDM3LjQxNTM4NDYgQzQ0LjUwNDYxNTQsMzcuNDE1Mzg0NiAzNy40MTUzODQ2LDQ0LjUwNDYxNTQgMzcuNDE1Mzg0Niw1My4xNjkyMzA3IEMzNy40MTUzODQ2LDYxLjgzMzg0NjEgNDQuNTA0NjE1NCw2OC45MjMwNzY5IDUzLjE2OTIzMDcsNjguOTIzMDc2OSBDNjEuODMzODQ2MSw2OC45MjMwNzY5IDY4LjkyMzA3NjksNjEuODMzODQ2MSA2OC45MjMwNzY5LDUzLjE2OTIzMDcgQzY4LjkyMzA3NjksNDQuNTA0NjE1NCA2MS44MzM4NDYxLDM3LjQxNTM4NDYgNTMuMTY5MjMwNywzNy40MTUzODQ2IEw1My4xNjkyMzA3LDM3LjQxNTM4NDYgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iI0ZGRkZGRiI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNNDMuMzIzMDc2OSw1My4xNjkyMzA3IEM0My4zMjMwNzY5LDU4LjYwNzExMTQgNDcuNzMxMzUwMSw2My4wMTUzODQ2IDUzLjE2OTIzMDcsNjMuMDE1Mzg0NiBDNTguNjA3MTExNCw2My4wMTUzODQ2IDYzLjAxNTM4NDYsNTguNjA3MTExNCA2My4wMTUzODQ2LDUzLjE2OTIzMDcgQzYzLjAxNTM4NDYsNDcuNzMxMzUwMSA1OC42MDcxMTE0LDQzLjMyMzA3NjkgNTMuMTY5MjMwNyw0My4zMjMwNzY5IEM0Ny43MzEzNTAxLDQzLjMyMzA3NjkgNDMuMzIzMDc2OSw0Ny43MzEzNTAxIDQzLjMyMzA3NjksNTMuMTY5MjMwNyBaIiBpZD0i6Lev5b6EIiBmaWxsPSIjMzMzNjNBIj48L3BhdGg+CiAgICAgICAgPC9nPgogICAgPC9nPgo8L3N2Zz4=
-// @version      2026.12.12.02
+// @version      2026.12.12.03
 // @description  弹幕循环发送 一键续牌 查看真实人数/查看主播数据 已播时长 一键签到(直播间/车队/鱼吧/客户端) 一键领取鱼粮(宝箱/气泡/任务) 一键寻宝 送出指定数量的礼物 一键清空背包 屏蔽广告 调节弹幕大小 自动更新 同屏画中画/多直播间小窗观看/可在斗鱼看多个平台直播 获取真实直播流地址 自动抢礼物红包 背包信息扩展 简洁模式 夜间模式 开播提醒 幻神模式 关键词回复 关键词禁言 自动谢礼物 自动抢宝箱 弹幕右键信息扩展 防止下播自动跳转 影院模式 直播时间流控制 弹幕投票 直播滤镜 直播音频流 账号多开/切换 显示粉丝牌获取日期 月消费数据显示 弹幕时速 相机截图录制gif 全景播放器 斗鱼视频下载/弹幕ass下载 直播画面局部缩放 全站抽奖信息 直播音效增强 阻止P2P上传 显示贡献榜贡献值 恢复弹幕显示 斗鱼视频弹幕高能进度条 检测弹幕是否发送成功 查看主播配置信息 自动网页全屏 自动最高画质 弹幕无限收藏 收藏弹幕搜索 支持弹幕带图片 屏蔽弹幕背景 弹幕+1 房间VIP到期提醒 自动钓鱼 防止自动暂停直播 恢复已关闭鱼吧 弹幕小尾巴 屏蔽重复弹幕 画质增强 画中画增强
 // @author       小淳
 // @match			*://*.douyu.com/0*
@@ -54,6 +54,7 @@
 // @connect      toubang.tv
 // @connect      doseeing.com
 // @antifeature  tracking
+// @connect      api.github.com
 // @downloadURL  https://github.com/MegumiKato04240/douyuEx/releases/latest/download/douyuex.user.js
 // @updateURL    https://github.com/MegumiKato04240/douyuEx/releases/latest/download/douyuex.user.js
 // ==/UserScript==
@@ -19318,7 +19319,7 @@ function initPkg_Statistics() {
     s.parentNode.insertBefore(hm, s);
 }
 
-var curVersion = "2026.12.12.02";
+var curVersion = "2026.12.12.03";
 
 var isNeedUpdate = false;
 
@@ -19346,31 +19347,175 @@ function initPkg_Update_Func() {
     document.getElementsByClassName("ex-update")[0].addEventListener("click", Update_openUpdatePage);
 }
 
-function checkUpdate_Src() {
-    return new Promise((resolve, reject) => {
-        GM_xmlhttpRequest({
-            method: "GET",
-            url: `https://src.douyuex.com/src/douyuex_version.txt?t=` + new Date().getTime(),
-            responseType: "text",
-            onload: function(response) {
-                const txt = response.response;
-                if (void 0 != txt) if (txt != curVersion) resolve([ true, txt ]);
-                resolve(false);
-            },
-            onerror: function(err) {
-                console.error("请求失败", err);
-                reject();
+// 用途：DouyuEx 适配版 GitHub Fork Release 更新检查、版本比对与缓存判定逻辑；属于工具栏更新按钮优化。
+(function (root) {
+    "use strict";
+
+    const VERSION_RE = /^v?(\d+(?:\.\d+)+)$/i;
+    const DEFAULT_COOLDOWN_MS = 30 * 60 * 1000;
+
+    function normalizeVersion(raw) {
+        if (typeof raw !== "string") return "";
+        const m = raw.trim().match(VERSION_RE);
+        return m ? m[1] : "";
+    }
+
+    function compareVersions(a, b) {
+        const na = normalizeVersion(a);
+        const nb = normalizeVersion(b);
+        if (!na || !nb) return 0;
+        const pa = na.split(".").map(Number);
+        const pb = nb.split(".").map(Number);
+        const len = Math.max(pa.length, pb.length);
+        for (let i = 0; i < len; i++) {
+            const va = pa[i] || 0;
+            const vb = pb[i] || 0;
+            if (va > vb) return 1;
+            if (va < vb) return -1;
+        }
+        return 0;
+    }
+
+    function parseLatestRelease(payload, assetName = "douyuex.user.js") {
+        let data = payload;
+        if (typeof payload === "string") {
+            try {
+                data = JSON.parse(payload);
+            } catch {
+                return null;
             }
-        });
+        }
+        if (!data || typeof data !== "object") return null;
+        if (data.draft === true || data.prerelease === true) return null;
+        const version = normalizeVersion(data.tag_name);
+        if (!version) return null;
+        if (Array.isArray(data.assets) && data.assets.length > 0) {
+            const hasAsset = data.assets.some(a => a && a.name === assetName && (!a.state || a.state === "uploaded"));
+            if (!hasAsset) return null;
+        }
+        return { version, tagName: data.tag_name.trim() };
+    }
+
+    function readFreshCache(cache, now, cooldownMs = DEFAULT_COOLDOWN_MS) {
+        if (!cache || typeof cache !== "object") return null;
+        const checkedAt = Number(cache.checkedAt);
+        const latestVersion = normalizeVersion(cache.latestVersion);
+        if (!Number.isFinite(checkedAt) || !latestVersion) return null;
+        if (now < checkedAt || now - checkedAt >= cooldownMs) return null;
+        return { checkedAt, latestVersion };
+    }
+
+    const api = {
+        DEFAULT_COOLDOWN_MS,
+        normalizeVersion,
+        compareVersions,
+        parseLatestRelease,
+        readFreshCache,
+    };
+
+    if (typeof module !== "undefined" && module.exports) {
+        module.exports = api;
+    } else if (root) {
+        root.douyuExForkUpdate = api;
+    }
+})(typeof globalThis !== "undefined" ? globalThis : this);
+
+const douyuExUpdateConfig = {"owner":"MegumiKato04240","downloadURL":"https://github.com/MegumiKato04240/douyuEx/releases/latest/download/douyuex.user.js","releasePageURL":"https://github.com/MegumiKato04240/douyuEx/releases/latest","apiURL":"https://api.github.com/repos/MegumiKato04240/douyuEx/releases/latest"};
+let douyuExUpdateInFlight = null;
+
+function douyuExFetchLatestRelease() {
+    if (!douyuExUpdateConfig.apiURL) return Promise.resolve({ ok: false, reason: "no-remote" });
+    if (douyuExUpdateInFlight) return douyuExUpdateInFlight;
+    douyuExUpdateInFlight = new Promise(resolve => {
+        try {
+            GM_xmlhttpRequest({
+                method: "GET",
+                url: douyuExUpdateConfig.apiURL,
+                headers: { Accept: "application/vnd.github+json" },
+                responseType: "text",
+                timeout: 8000,
+                onload: function(response) {
+                    const status = Number(response?.status || 0);
+                    const text = response?.responseText ?? response?.response ?? "";
+                    if (status >= 200 && status < 300) {
+                        const parsed = globalThis.douyuExForkUpdate?.parseLatestRelease(text);
+                        if (parsed) {
+                            resolve({ ok: true, version: parsed.version, tagName: parsed.tagName });
+                            return;
+                        }
+                    }
+                    resolve({ ok: false, reason: status ? "http-" + status : "invalid-response" });
+                },
+                onerror: function() { resolve({ ok: false, reason: "network-error" }); },
+                ontimeout: function() { resolve({ ok: false, reason: "timeout" }); },
+            });
+        } catch {
+            resolve({ ok: false, reason: "exception" });
+        }
+    }).finally(() => {
+        douyuExUpdateInFlight = null;
     });
+    return douyuExUpdateInFlight;
 }
 
-async function Update_checkVersion(isShowNotUpdate = false) {
-    if (isShowNotUpdate) showMessage("DouyuEx " + curVersion + "（本地适配版）");
+async function Update_checkVersion(isShowNotUpdate = false, openIfAvailable = false) {
+    const helper = globalThis.douyuExForkUpdate;
+    if (!douyuExUpdateConfig.owner || !helper) {
+        if (isShowNotUpdate || openIfAvailable) {
+            showMessage("【版本更新】当前版本 " + curVersion + "（本地适配版，未配置远端更新源）", "info");
+        }
+        return false;
+    }
+    const force = Boolean(isShowNotUpdate || openIfAvailable);
+    const now = Date.now();
+    if (!force) {
+        let cached = null;
+        try { cached = helper.readFreshCache(GM_getValue("Ex_ForkUpdateCache", null), now); } catch {}
+        if (cached) {
+            const need = helper.compareVersions(cached.latestVersion, curVersion) > 0;
+            isNeedUpdate = need;
+            lastestVersion = cached.latestVersion;
+            if (need) {
+                Update_showMessage();
+                Update_showTip(true);
+            }
+            return need;
+        }
+    }
+    const res = await douyuExFetchLatestRelease();
+    if (!res.ok) {
+        if (force) {
+            showMessage(`【版本更新】检查更新失败，可点击<a href="${douyuExUpdateConfig.downloadURL}" target="_blank">直接安装最新脚本</a>或<a href="${douyuExUpdateConfig.releasePageURL}" target="_blank">查看Release</a>`, "warning", { timeout: 80 });
+        }
+        return false;
+    }
+    try { GM_setValue("Ex_ForkUpdateCache", { checkedAt: now, latestVersion: res.version }); } catch {}
+    const need = helper.compareVersions(res.version, curVersion) > 0;
+    isNeedUpdate = need;
+    lastestVersion = res.version;
+    if (need) {
+        Update_showTip(true);
+        Update_showMessage();
+        if (openIfAvailable) openPage(douyuExUpdateConfig.downloadURL, true);
+        return true;
+    }
+    Update_showTip(false);
+    if (force) {
+        showMessage(`【版本更新】当前版本 ${curVersion} 已为最新，<a href="${douyuExUpdateConfig.releasePageURL}" target="_blank">查看Release</a> | <a href="${douyuExUpdateConfig.downloadURL}" target="_blank">重新安装</a>`, "success", { timeout: 80 });
+    }
+    return false;
 }
 
 function Update_openUpdatePage() {
-    openPage("https://html.douyuex.com/install/web.html", true);
+    if (!douyuExUpdateConfig.owner) {
+        showMessage("【版本更新】当前版本 " + curVersion + "（本地适配版，未配置远端更新源）", "info");
+        return;
+    }
+    if (isNeedUpdate) {
+        openPage(douyuExUpdateConfig.downloadURL, true);
+        return;
+    }
+    Update_checkVersion(true, true);
 }
 
 function Update_showTip(a) {
@@ -19389,9 +19534,10 @@ function Update_showTip(a) {
 }
 
 function Update_showMessage() {
-    let msg = `【版本更新】最新版本：${lastestVersion}，点击<a href="https://html.douyuex.com/install/web.html" target="_blank">官方源</a>或者<a href="https://greasyfork.org/zh-CN/scripts/394497" target="_blank">GreasyFork源</a>更新，<a href="https://html.douyuex.com/update/" target="_blank">点击查看更新内容</a>`;
+    if (!douyuExUpdateConfig.owner) return;
+    let msg = `【版本更新】发现新版本 ${lastestVersion}，点击<a href="${douyuExUpdateConfig.downloadURL}" target="_blank">直接更新</a>或<a href="${douyuExUpdateConfig.releasePageURL}" target="_blank">查看Release说明</a>`;
     showMessage(msg, "error", {
-        timeout: 50
+        timeout: 100
     });
 }
 
