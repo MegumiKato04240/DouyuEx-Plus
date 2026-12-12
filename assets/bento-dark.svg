@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="432" viewBox="0 0 1200 432" fill="none">
+  <defs>
+    <linearGradient id="b-bg" x1="0" y1="0" x2="1200" y2="432" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070b14"/>
+      <stop offset="100%" stop-color="#0a1020"/>
+    </linearGradient>
+
+    <linearGradient id="card-fill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.11"/>
+      <stop offset="48%" stop-color="#ffffff" stop-opacity="0.045"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.065"/>
+    </linearGradient>
+    <linearGradient id="rim-amber" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fde68a" stop-opacity="0.72"/>
+      <stop offset="35%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.34"/>
+    </linearGradient>
+    <linearGradient id="rim-cyan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.72"/>
+      <stop offset="35%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.34"/>
+    </linearGradient>
+    <linearGradient id="rim-emerald" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#a7f3d0" stop-opacity="0.7"/>
+      <stop offset="35%" stop-color="#ffffff" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0.34"/>
+    </linearGradient>
+    <linearGradient id="rim-violet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ddd6fe" stop-opacity="0.7"/>
+      <stop offset="35%" stop-color="#ffffff" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0.34"/>
+    </linearGradient>
+
+    <radialGradient id="glow-amber" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(110 70) scale(250 150)">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-cyan" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1060 70) scale(260 150)">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-emerald" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(140 365) scale(250 150)">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-violet" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1060 365) scale(260 150)">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+
+    <clipPath id="bento-clip">
+      <rect width="1200" height="432" rx="28"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#bento-clip)" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect width="1200" height="432" fill="url(#b-bg)"/>
+    <ellipse cx="110" cy="70" rx="250" ry="150" fill="url(#glow-amber)"/>
+    <ellipse cx="1060" cy="70" rx="260" ry="150" fill="url(#glow-cyan)"/>
+    <ellipse cx="140" cy="365" rx="250" ry="150" fill="url(#glow-emerald)"/>
+    <ellipse cx="1060" cy="365" rx="260" ry="150" fill="url(#glow-violet)"/>
+
+    <!-- 卡片 1：CS 赛事解说音效 -->
+    <g transform="translate(24, 24)">
+      <rect width="564" height="184" rx="22" fill="url(#card-fill)" stroke="url(#rim-amber)" stroke-width="1.35"/>
+      <line x1="36" y1="1" x2="260" y2="1" stroke="#fef3c7" stroke-opacity="0.65" stroke-width="1.2"/>
+      <rect x="24" y="20" width="198" height="26" rx="13" fill="#f59e0b" fill-opacity="0.2" stroke="#fbbf24" stroke-opacity="0.45"/>
+      <text x="123" y="37.5" fill="#fde68a" font-size="12" font-weight="600" text-anchor="middle">CS 赛事解说音效 · 6657 专调</text>
+
+      <text x="24" y="98" fill="#fef3c7" font-size="40" font-weight="700">0 削波</text>
+      <text x="166" y="88" fill="#f8fafc" font-size="16" font-weight="600">原声 +0.36 dBFS 爆麦 → -1.51 dBFS</text>
+      <text x="166" y="111" fill="#94a3b8" font-size="13.5">60–95Hz 低频轰鸣 -9.8 dB · 动态落差 17.6 → 7.1 dB</text>
+
+      <line x1="24" y1="134" x2="540" y2="134" stroke="#ffffff" stroke-opacity="0.1"/>
+      <text x="24" y="160" fill="#cbd5e1" font-size="13">纯原生 Web Audio · 玩机器回放 48kHz 实测校准 · 4 档预设零外链</text>
+    </g>
+
+    <!-- 卡片 2：Arena 场馆零损提速 -->
+    <g transform="translate(612, 24)">
+      <rect width="564" height="184" rx="22" fill="url(#card-fill)" stroke="url(#rim-cyan)" stroke-width="1.35"/>
+      <line x1="36" y1="1" x2="260" y2="1" stroke="#e0f2fe" stroke-opacity="0.65" stroke-width="1.2"/>
+      <rect x="24" y="20" width="204" height="26" rx="13" fill="#38bdf8" fill-opacity="0.2" stroke="#7dd3fc" stroke-opacity="0.45"/>
+      <text x="126" y="37.5" fill="#bae6fd" font-size="12" font-weight="600" text-anchor="middle">ARENA 场馆 · 零画质损失提速</text>
+
+      <text x="24" y="98" fill="#e0f2fe" font-size="40" font-weight="700">-93%</text>
+      <text x="150" y="88" fill="#f8fafc" font-size="16" font-weight="600">每帧矩阵重算 408 → 28 · 独立材质 -86%</text>
+      <text x="150" y="111" fill="#94a3b8" font-size="13.5">交互满血 60 FPS / 静看自动 30 FPS · 冷启动清晰度保护</text>
+
+      <line x1="24" y1="134" x2="540" y2="134" stroke="#ffffff" stroke-opacity="0.1"/>
+      <text x="24" y="160" fill="#cbd5e1" font-size="13">4.5s 自动隐身 HUD · 双击大屏 / F 聚焦 / V 视角 / R 回正 / M 静音</text>
+    </g>
+
+    <!-- 卡片 3：新版观赛与原画秒开 -->
+    <g transform="translate(24, 224)">
+      <rect width="564" height="184" rx="22" fill="url(#card-fill)" stroke="url(#rim-emerald)" stroke-width="1.35"/>
+      <line x1="36" y1="1" x2="260" y2="1" stroke="#d1fae5" stroke-opacity="0.6" stroke-width="1.2"/>
+      <rect x="24" y="20" width="194" height="26" rx="13" fill="#10b981" fill-opacity="0.2" stroke="#6ee7b7" stroke-opacity="0.45"/>
+      <text x="121" y="37.5" fill="#a7f3d0" font-size="12" font-weight="600" text-anchor="middle">NEXT 新版观赛 · 秒开与自愈</text>
+
+      <text x="24" y="98" fill="#d1fae5" font-size="40" font-weight="700">12s</text>
+      <text x="122" y="88" fill="#f8fafc" font-size="16" font-weight="600">卡顿停滞自动恢复 · document-start 原画秒开</text>
+      <text x="122" y="111" fill="#94a3b8" font-size="13.5">一键纯净观赛 · 按真实房号隔离记忆 · 滚轮防抖调音</text>
+
+      <line x1="24" y1="134" x2="540" y2="134" stroke="#ffffff" stroke-opacity="0.1"/>
+      <text x="24" y="160" fill="#cbd5e1" font-size="13">优雅 P2P 拦截 · 新版 SVG 网页全屏 · 可关闭实时性能状态面板</text>
+    </g>
+
+    <!-- 卡片 4：纯净工程与自动更新 -->
+    <g transform="translate(612, 224)">
+      <rect width="564" height="184" rx="22" fill="url(#card-fill)" stroke="url(#rim-violet)" stroke-width="1.35"/>
+      <line x1="36" y1="1" x2="260" y2="1" stroke="#ede9fe" stroke-opacity="0.6" stroke-width="1.2"/>
+      <rect x="24" y="20" width="192" height="26" rx="13" fill="#8b5cf6" fill-opacity="0.22" stroke="#c4b5fd" stroke-opacity="0.45"/>
+      <text x="120" y="37.5" fill="#ddd6fe" font-size="12" font-weight="600" text-anchor="middle">纯净工程化 · 抗限流自动更新</text>
+
+      <text x="24" y="98" fill="#ede9fe" font-size="40" font-weight="700">58/58</text>
+      <text x="164" y="88" fill="#f8fafc" font-size="16" font-weight="600">单元测试全绿 · Actions 自动打包与校验</text>
+      <text x="164" y="111" fill="#94a3b8" font-size="13.5">移除 FKBUFF 推广、百度统计追踪与旧版失效外链</text>
+
+      <line x1="24" y1="134" x2="540" y2="134" stroke="#ffffff" stroke-opacity="0.1"/>
+      <text x="24" y="160" fill="#cbd5e1" font-size="13">蓝色云朵按钮一键升级 · API 限流自动回退 raw 兜底 · SHA-256</text>
+    </g>
+  </g>
+</svg>

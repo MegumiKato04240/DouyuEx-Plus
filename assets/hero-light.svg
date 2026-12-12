@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="328" viewBox="0 0 1200 328" fill="none">
+  <defs>
+    <!-- 浅色 Apple Liquid Glass 氛围底 -->
+    <linearGradient id="bg-light" x1="0" y1="0" x2="1200" y2="328" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e8f1fc"/>
+      <stop offset="50%" stop-color="#f3f1fb"/>
+      <stop offset="100%" stop-color="#fdf4ea"/>
+    </linearGradient>
+
+    <radialGradient id="orb-cyan-l" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(210 65) rotate(28) scale(340 210)">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb-amber-l" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1030 260) rotate(-18) scale(360 220)">
+      <stop offset="0%" stop-color="#fb923c" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#fb923c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb-violet-l" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(650 30) rotate(12) scale(320 180)">
+      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="glass-surface-l" x1="28" y1="24" x2="1172" y2="304" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.82"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.64"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.72"/>
+    </linearGradient>
+
+    <linearGradient id="glass-rim-l" x1="28" y1="24" x2="1172" y2="304" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.98"/>
+      <stop offset="50%" stop-color="#cbd5e1" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.9"/>
+    </linearGradient>
+
+    <linearGradient id="dock-bg-l" x1="68" y1="88" x2="216" y2="236" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#e0f2fe" stop-opacity="0.65"/>
+    </linearGradient>
+
+    <filter id="shadow-l" x="-8%" y="-12%" width="116%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <clipPath id="outer-clip-l">
+      <rect x="0" y="0" width="1200" height="328" rx="28"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#outer-clip-l)">
+    <rect width="1200" height="328" fill="url(#bg-light)"/>
+    <ellipse cx="210" cy="65" rx="340" ry="210" fill="url(#orb-cyan-l)"/>
+    <ellipse cx="650" cy="30" rx="320" ry="180" fill="url(#orb-violet-l)"/>
+    <ellipse cx="1030" cy="260" rx="360" ry="220" fill="url(#orb-amber-l)"/>
+
+    <rect x="28" y="24" width="1144" height="280" rx="26" fill="url(#glass-surface-l)" stroke="url(#glass-rim-l)" stroke-width="1.6" filter="url(#shadow-l)"/>
+    <line x1="68" y1="25.5" x2="640" y2="25.5" stroke="#ffffff" stroke-opacity="0.95" stroke-width="1.5" stroke-linecap="round"/>
+
+    <!-- 左侧玻璃底座 -->
+    <rect x="68" y="88" width="148" height="148" rx="34" fill="url(#dock-bg-l)" stroke="#ffffff" stroke-width="1.8" filter="url(#shadow-l)"/>
+    <g transform="translate(94, 114) scale(0.89)">
+      <path d="M53.17,106.34 C23.83,106.34 0,82.51 0,53.17 C0,51.00 1.77,49.23 3.94,49.23 L33.48,49.23 C35.64,49.23 37.42,51.00 37.42,53.17 C37.42,61.83 44.50,68.92 53.17,68.92 C61.83,68.92 68.92,61.83 68.92,53.17 C68.92,51.00 70.70,49.23 72.86,49.23 L102.40,49.23 C104.57,49.23 106.34,51.00 106.34,53.17 C106.34,82.51 82.51,106.34 53.17,106.34 Z" fill="#1e293b"/>
+      <path d="M8.07,57.11 C10.04,80.25 29.54,98.46 53.17,98.46 C76.80,98.46 96.30,80.25 98.26,57.11 L76.50,57.11 C74.63,68.23 64.89,76.80 53.17,76.80 C41.45,76.80 31.70,68.23 29.83,57.11 L8.07,57.11 Z" fill="#ffffff"/>
+      <path d="M53.17,3.94 C25.99,3.94 3.94,25.99 3.94,53.17 L33.48,53.17 C33.48,42.34 42.34,33.48 53.17,33.48 C64.00,33.48 72.86,42.34 72.86,53.17 L102.40,53.17 C102.40,25.99 80.34,3.94 53.17,3.94 Z" fill="#e11d48"/>
+      <path d="M102.40,57.11 L72.86,57.11 C70.70,57.11 68.92,55.34 68.92,53.17 C68.92,44.50 61.83,37.42 53.17,37.42 C44.50,37.42 37.42,44.50 37.42,53.17 C37.42,55.34 35.64,57.11 33.48,57.11 L3.94,57.11 C1.77,57.11 0,55.34 0,53.17 C0,23.83 23.83,0 53.17,0 C82.51,0 106.34,23.83 106.34,53.17 C106.34,55.34 104.57,57.11 102.40,57.11 Z" fill="#1e293b"/>
+      <path d="M76.50,49.23 L98.36,49.23 C96.30,26.09 76.80,7.88 53.17,7.88 C29.54,7.88 10.04,26.09 8.07,49.23 L29.93,49.23 C31.70,38.10 41.45,29.54 53.17,29.54 C64.89,29.54 74.63,38.10 76.50,49.23 Z" fill="#e11d48"/>
+      <circle cx="53.17" cy="53.17" r="23.63" fill="#1e293b"/>
+      <circle cx="53.17" cy="53.17" r="15.75" fill="#ffffff"/>
+      <circle cx="53.17" cy="53.17" r="9.85" fill="#1e293b"/>
+    </g>
+
+    <rect x="256" y="64" width="332" height="30" rx="15" fill="#fff7ed" stroke="#fdba74" stroke-width="1"/>
+    <circle cx="274" cy="79" r="4" fill="#ea580c"/>
+    <text x="287" y="84" fill="#c2410c" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" letter-spacing="0.4">TAMPERMONKEY · 斗鱼 NEXT 布局深度适配版</text>
+
+    <text x="256" y="152" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="52" font-weight="700" letter-spacing="-0.8">DouyuEx</text>
+    <text x="488" y="150" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="28" font-weight="500">斗鱼观赛增强版</text>
+
+    <text x="256" y="192" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400">专为高帧沉浸观赛打磨 · 6657 玩机器实测校准音效 · 场馆零损提速 · 协议级原画秒开</text>
+
+    <g font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="600">
+      <rect x="256" y="220" width="212" height="38" rx="19" fill="#ffffff" fill-opacity="0.82" stroke="#fdba74" stroke-width="1"/>
+      <text x="362" y="244" fill="#9a3412" text-anchor="middle">CS 赛事解说音效专调</text>
+
+      <rect x="482" y="220" width="212" height="38" rx="19" fill="#ffffff" fill-opacity="0.82" stroke="#7dd3fc" stroke-width="1"/>
+      <text x="588" y="244" fill="#075985" text-anchor="middle">Arena 场馆零损提速</text>
+
+      <rect x="708" y="220" width="204" height="38" rx="19" fill="#ffffff" fill-opacity="0.82" stroke="#6ee7b7" stroke-width="1"/>
+      <text x="810" y="244" fill="#065f46" text-anchor="middle">原画秒开 · 卡顿自愈</text>
+
+      <rect x="926" y="220" width="206" height="38" rx="19" fill="#ffffff" fill-opacity="0.82" stroke="#c4b5fd" stroke-width="1"/>
+      <text x="1029" y="244" fill="#4c1d95" text-anchor="middle">去推广 · 双通道更新</text>
+    </g>
+  </g>
+</svg>
