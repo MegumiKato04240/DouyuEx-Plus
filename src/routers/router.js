@@ -76,7 +76,7 @@ function initRouter_DouyuRoom_Popup() {
 
 function initRouter_DouyuRoom_Main() {
     // 主要
-    document.domain = "douyu.com";
+    try { if (location.hostname.endsWith("douyu.com")) document.domain = "douyu.com"; } catch (e) {}
     init();
     let intID = setInterval(() => {
         let dom1 = document.getElementsByClassName("BackpackButton")[0];
@@ -103,7 +103,7 @@ function initPkgSpecial() {
 // }
 
 function initRouter_Yuba() {
-    document.domain = "douyu.com";
+    try { if (location.hostname.endsWith("douyu.com")) document.domain = "douyu.com"; } catch (e) {}
     RestoreYuba_checkRedirect();
 }
 

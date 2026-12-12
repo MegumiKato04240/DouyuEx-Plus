@@ -3,7 +3,7 @@
 // @name         DouyuEx-斗鱼直播间增强插件
 // @namespace    https://github.com/qianjiachun
 // @icon         data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iMTA4cHgiIGhlaWdodD0iMTA4cHgiIHZpZXdCb3g9IjAgMCAxMDggMTA4IiB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiPgogICAgPHRpdGxlPueyvueBteeQgzwvdGl0bGU+CiAgICA8ZyBpZD0i6aG16Z2iLTEiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPgogICAgICAgIDxnIGlkPSLnsr7ngbXnkIMiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuODMwNzY5LCAwLjgzMDc2OSkiIGZpbGwtcnVsZT0ibm9uemVybyI+CiAgICAgICAgICAgIDxwYXRoIGQ9Ik01My4xNjkyMzA3LDEwNi4zMzg0NjEgQzIzLjgyNzY5MjIsMTA2LjMzODQ2MSAwLDgyLjUxMDc2OTIgMCw1My4xNjkyMzA3IEMwLDUxLjAwMzA3NjkgMS43NzIzMDc3NSw0OS4yMzA3NjkyIDMuOTM4NDYxNSw0OS4yMzA3NjkyIEwzMy40NzY5MjMsNDkuMjMwNzY5MiBDMzUuNjQzMDc2OSw0OS4yMzA3NjkyIDM3LjQxNTM4NDUsNTEuMDAzMDc3IDM3LjQxNTM4NDYsNTMuMTY5MjMwNyBDMzcuNDE1Mzg0Niw2MS44MzM4NDYxIDQ0LjUwNDYxNTQsNjguOTIzMDc2OSA1My4xNjkyMzA3LDY4LjkyMzA3NjkgQzYxLjgzMzg0NjEsNjguOTIzMDc2OSA2OC45MjMwNzY5LDYxLjgzMzg0NjEgNjguOTIzMDc2OSw1My4xNjkyMzA3IEM2OC45MjMwNzY5LDUxLjAwMzA3NjkgNzAuNjk1Mzg0Niw0OS4yMzA3NjkyIDcyLjg2MTUzODUsNDkuMjMwNzY5MiBMMTAyLjQsNDkuMjMwNzY5MiBDMTA0LjU2NjE1NCw0OS4yMzA3NjkyIDEwNi4zMzg0NjEsNTEuMDAzMDc3IDEwNi4zMzg0NjEsNTMuMTY5MjMwNyBDMTA2LjMzODQ2MSw4Mi41MTA3NjkyIDgyLjUxMDc2OTIsMTA2LjMzODQ2MSA1My4xNjkyMzA3LDEwNi4zMzg0NjEgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iIzMzMzYzQSI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNOC4wNzM4NDYxMiw1Ny4xMDc2OTIyIEMxMC4wNDMwNzY5LDgwLjI0NjE1MzcgMjkuNTM4NDYxNSw5OC40NjE1Mzg1IDUzLjE2OTIzMDcsOTguNDYxNTM4NSBDNzYuOCw5OC40NjE1Mzg1IDk2LjI5NTM4NDYsODAuMjQ2MTUzOSA5OC4yNjQ2MTU0LDU3LjEwNzY5MjIgTDc2LjUwNDYxNTQsNTcuMTA3NjkyMiBDNzQuNjMzODQ2MSw2OC4yMzM4NDYxIDY0Ljg4NjE1MzksNzYuOCA1My4xNjkyMzA3LDc2LjggQzQxLjQ1MjMwNzYsNzYuOCAzMS43MDQ2MTU0LDY4LjIzMzg0NjEgMjkuODMzODQ2MSw1Ny4xMDc2OTIyIEw4LjA3Mzg0NjEyLDU3LjEwNzY5MjIgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iI0ZGRkZGRiI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNNTMuMTY5MjMwOCwzLjkzODQ2MTUgQzI1Ljk5Mzg0NjEsMy45Mzg0NjE1IDMuOTM4NDYxNSwyNS45OTM4NDYxIDMuOTM4NDYxNSw1My4xNjkyMzA3IEwzMy40NzY5MjMsNTMuMTY5MjMwNyBDMzMuNDc2OTIzLDQyLjMzODQ2MTUgNDIuMzM4NDYxNSwzMy40NzY5MjMgNTMuMTY5MjMwOCwzMy40NzY5MjMgQzY0LDMzLjQ3NjkyMyA3Mi44NjE1Mzg1LDQyLjMzODQ2MTUgNzIuODYxNTM4NSw1My4xNjkyMzA3IEwxMDIuNCw1My4xNjkyMzA3IEMxMDIuNCwyNS45OTM4NDYxIDgwLjM0NDYxNTQsMy45Mzg0NjE1IDUzLjE2OTIzMDgsMy45Mzg0NjE1IFoiIGlkPSLot6/lvoQiIGZpbGw9IiNENjA5MDkiPjwvcGF0aD4KICAgICAgICAgICAgPHBhdGggZD0iTTEwMi40LDU3LjEwNzY5MjIgTDcyLjg2MTUzODUsNTcuMTA3NjkyMiBDNzAuNjk1Mzg0Niw1Ny4xMDc2OTIyIDY4LjkyMzA3Nyw1NS4zMzUzODQ1IDY4LjkyMzA3NjksNTMuMTY5MjMwNyBDNjguOTIzMDc2OSw0NC41MDQ2MTU0IDYxLjgzMzg0NjEsMzcuNDE1Mzg0NiA1My4xNjkyMzA3LDM3LjQxNTM4NDYgQzQ0LjUwNDYxNTQsMzcuNDE1Mzg0NiAzNy40MTUzODQ2LDQ0LjUwNDYxNTQgMzcuNDE1Mzg0Niw1My4xNjkyMzA3IEMzNy40MTUzODQ2LDU1LjMzNTM4NDYgMzUuNjQzMDc2OSw1Ny4xMDc2OTIyIDMzLjQ3NjkyMyw1Ny4xMDc2OTIyIEwzLjkzODQ2MTUsNTcuMTA3NjkyMiBDMS43NzIzMDc2Miw1Ny4xMDc2OTIyIDAsNTUuMzM1Mzg0NSAwLDUzLjE2OTIzMDcgQzAsMjMuODI3NjkyMiAyMy44Mjc2OTIzLDAgNTMuMTY5MjMwNywwIEM4Mi41MTA3NjkyLDAgMTA2LjMzODQ2MSwyMy44Mjc2OTIyIDEwNi4zMzg0NjEsNTMuMTY5MjMwNyBDMTA2LjMzODQ2MSw1NS4zMzUzODQ2IDEwNC41NjYxNTQsNTcuMTA3NjkyMiAxMDIuNCw1Ny4xMDc2OTIyIFoiIGlkPSLot6/lvoQiIGZpbGw9IiMzMzM2M0EiPjwvcGF0aD4KICAgICAgICAgICAgPHBhdGggZD0iTTc2LjUwNDYxNTQsNDkuMjMwNzY5MyBMOTguMzYzMDc2OSw0OS4yMzA3NjkzIEM5Ni4yOTUzODQ2LDI2LjA5MjMwNzYgNzYuOCw3Ljg3NjkyMyA1My4xNjkyMzA3LDcuODc2OTIzIEMyOS41Mzg0NjE1LDcuODc2OTIzIDEwLjA0MzA3NjksMjYuMDkyMzA3NiA4LjA3Mzg0NjEyLDQ5LjIzMDc2OTMgTDI5LjkzMjMwNzYsNDkuMjMwNzY5MyBDMzEuNzA0NjE1NCwzOC4xMDQ2MTU0IDQxLjQ1MjMwNzYsMjkuNTM4NDYxNSA1My4xNjkyMzA3LDI5LjUzODQ2MTUgQzY0Ljg4NjE1MzksMjkuNTM4NDYxNSA3NC42MzM4NDYxLDM4LjEwNDYxNTQgNzYuNTA0NjE1NCw0OS4yMzA3NjkzIEw3Ni41MDQ2MTU0LDQ5LjIzMDc2OTMgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iI0Q2MDkwOSI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNNTMuMTY5MjMwNyw3Ni44IEM0MC4xNzIzMDc2LDc2LjggMjkuNTM4NDYxNSw2Ni4xNjYxNTM5IDI5LjUzODQ2MTUsNTMuMTY5MjMwNyBDMjkuNTM4NDYxNSw0MC4xNzIzMDc2IDQwLjE3MjMwNzYsMjkuNTM4NDYxNSA1My4xNjkyMzA3LDI5LjUzODQ2MTUgQzY2LjE2NjE1MzksMjkuNTM4NDYxNSA3Ni44LDQwLjE3MjMwNzYgNzYuOCw1My4xNjkyMzA3IEM3Ni44LDY2LjE2NjE1MzkgNjYuMTY2MTUzOSw3Ni44IDUzLjE2OTIzMDcsNzYuOCBaIiBpZD0i6Lev5b6EIiBmaWxsPSIjMzMzNjNBIj48L3BhdGg+CiAgICAgICAgICAgIDxwYXRoIGQ9Ik01My4xNjkyMzA3LDM3LjQxNTM4NDYgQzQ0LjUwNDYxNTQsMzcuNDE1Mzg0NiAzNy40MTUzODQ2LDQ0LjUwNDYxNTQgMzcuNDE1Mzg0Niw1My4xNjkyMzA3IEMzNy40MTUzODQ2LDYxLjgzMzg0NjEgNDQuNTA0NjE1NCw2OC45MjMwNzY5IDUzLjE2OTIzMDcsNjguOTIzMDc2OSBDNjEuODMzODQ2MSw2OC45MjMwNzY5IDY4LjkyMzA3NjksNjEuODMzODQ2MSA2OC45MjMwNzY5LDUzLjE2OTIzMDcgQzY4LjkyMzA3NjksNDQuNTA0NjE1NCA2MS44MzM4NDYxLDM3LjQxNTM4NDYgNTMuMTY5MjMwNywzNy40MTUzODQ2IEw1My4xNjkyMzA3LDM3LjQxNTM4NDYgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iI0ZGRkZGRiI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNNDMuMzIzMDc2OSw1My4xNjkyMzA3IEM0My4zMjMwNzY5LDU4LjYwNzExMTQgNDcuNzMxMzUwMSw2My4wMTUzODQ2IDUzLjE2OTIzMDcsNjMuMDE1Mzg0NiBDNTguNjA3MTExNCw2My4wMTUzODQ2IDYzLjAxNTM4NDYsNTguNjA3MTExNCA2My4wMTUzODQ2LDUzLjE2OTIzMDcgQzYzLjAxNTM4NDYsNDcuNzMxMzUwMSA1OC42MDcxMTE0LDQzLjMyMzA3NjkgNTMuMTY5MjMwNyw0My4zMjMwNzY5IEM0Ny43MzEzNTAxLDQzLjMyMzA3NjkgNDMuMzIzMDc2OSw0Ny43MzEzNTAxIDQzLjMyMzA3NjksNTMuMTY5MjMwNyBaIiBpZD0i6Lev5b6EIiBmaWxsPSIjMzMzNjNBIj48L3BhdGg+CiAgICAgICAgPC9nPgogICAgPC9nPgo8L3N2Zz4=
-// @version      2026.12.12.03
+// @version      2026.12.12.04
 // @description  弹幕循环发送 一键续牌 查看真实人数/查看主播数据 已播时长 一键签到(直播间/车队/鱼吧/客户端) 一键领取鱼粮(宝箱/气泡/任务) 一键寻宝 送出指定数量的礼物 一键清空背包 屏蔽广告 调节弹幕大小 自动更新 同屏画中画/多直播间小窗观看/可在斗鱼看多个平台直播 获取真实直播流地址 自动抢礼物红包 背包信息扩展 简洁模式 夜间模式 开播提醒 幻神模式 关键词回复 关键词禁言 自动谢礼物 自动抢宝箱 弹幕右键信息扩展 防止下播自动跳转 影院模式 直播时间流控制 弹幕投票 直播滤镜 直播音频流 账号多开/切换 显示粉丝牌获取日期 月消费数据显示 弹幕时速 相机截图录制gif 全景播放器 斗鱼视频下载/弹幕ass下载 直播画面局部缩放 全站抽奖信息 直播音效增强 阻止P2P上传 显示贡献榜贡献值 恢复弹幕显示 斗鱼视频弹幕高能进度条 检测弹幕是否发送成功 查看主播配置信息 自动网页全屏 自动最高画质 弹幕无限收藏 收藏弹幕搜索 支持弹幕带图片 屏蔽弹幕背景 弹幕+1 房间VIP到期提醒 自动钓鱼 防止自动暂停直播 恢复已关闭鱼吧 弹幕小尾巴 屏蔽重复弹幕 画质增强 画中画增强
 // @author       小淳
 // @match			*://*.douyu.com/0*
@@ -40,6 +40,7 @@
 // @grant        GM_cookie
 // @grant        GM_registerMenuCommand
 // @grant        unsafeWindow
+// @run-at       document-start
 // @connect      douyucdn.cn
 // @connect      douyu.com
 // @connect      122.51.5.63
@@ -54,7 +55,6 @@
 // @connect      fz996.com
 // @connect      toubang.tv
 // @connect      doseeing.com
-// @antifeature  tracking
 // ==/UserScript==
 
 /*
@@ -287,27 +287,34 @@ Apache License
    See the License for the specific language governing permissions and
    limitations under the License.
 */
+function initPkg_Safe(name, fn) {
+    try {
+        if ("function" === typeof fn) fn();
+    } catch (e) {
+        console.error("[DouyuEx] 初始化失败：" + name, e);
+    }
+}
+
 function init() {
-    startRepeatedDanmaku();
-    initPkg_ShowDanmaku_ScriptHook();
-    initScriptHook();
-    initPkg_Night_Set_Fast();
-    initResponseHook();
-    initPkg_ShowDanmaku();
-    Update_checkVersion();
-    initKillP2P();
-    initFullScreen();
-    initHighestVideoQuality();
-    initPkg_NoLogin();
-    removeAD();
-    initPkg_Statistics();
-    initPkg_Console();
-    initPkg_Menu();
-    initPkg_Reset();
-    initPkg_FollowList();
+    initPkg_Safe("RepeatedDanmaku", startRepeatedDanmaku);
+    initPkg_Safe("ShowDanmaku_ScriptHook", initPkg_ShowDanmaku_ScriptHook);
+    initPkg_Safe("ScriptHook", initScriptHook);
+    initPkg_Safe("Night_Set_Fast", initPkg_Night_Set_Fast);
+    initPkg_Safe("ResponseHook", initResponseHook);
+    initPkg_Safe("ShowDanmaku", initPkg_ShowDanmaku);
+    initPkg_Safe("Update_checkVersion", Update_checkVersion);
+    initPkg_Safe("KillP2P", initKillP2P);
+    initPkg_Safe("HighestVideoQuality", initHighestVideoQuality);
+    initPkg_Safe("NoLogin", initPkg_NoLogin);
+    initPkg_Safe("RemoveAD", removeAD);
+    initPkg_Safe("Console", initPkg_Console);
+    initPkg_Safe("Menu", initPkg_Menu);
+    initPkg_Safe("Reset", initPkg_Reset);
+    initPkg_Safe("FollowList", initPkg_FollowList);
 }
 
 function initPkg() {
+    initPkg_Safe("FullScreen", initFullScreen);
     initPkg_DanmakuTail();
     initPkg_Night();
     initPkg_ExIcon();
@@ -354,6 +361,13 @@ function initTimer() {
 }
 
 function initStyles() {
+    let host = document.head || document.documentElement;
+    if (!host) {
+        document.addEventListener("DOMContentLoaded", initStyles, {
+            once: true
+        });
+        return;
+    }
     let style = document.createElement("style");
     style.appendChild(document.createTextNode(`
 		body{position:relative;}
@@ -3024,7 +3038,7 @@ hr {
     position: relative;
 }
 		`));
-    document.head.appendChild(style);
+    host.appendChild(style);
 }
 
 var url = document.getElementsByTagName("html")[0].innerHTML;
@@ -3143,6 +3157,12 @@ function getUID() {
 }
 
 function showMessage(msg, type = "success", options) {
+    if (!document.body) {
+        document.addEventListener("DOMContentLoaded", () => showMessage(msg, type, options), {
+            once: true
+        });
+        return;
+    }
     let option = {
         text: msg,
         type: type,
@@ -11190,7 +11210,7 @@ function initPkg_BarrageLoop_Func() {
         let index = select_bloop.options[select_bloop.selectedIndex];
         if (!index) return;
         let text = index.text;
-        barrageOptions = barrageOptions.filter(item => item === text);
+        barrageOptions = barrageOptions.filter(item => item.replace(/\n/g, "\\r") !== text);
         select_bloop.options.remove(select_bloop.selectedIndex);
         saveData_BarrageLoop();
     });
@@ -12805,26 +12825,69 @@ function initPkg_ExpandTool_FullScreen_Set() {
 
 function initFullScreen() {
     let ret = localStorage.getItem("ExSave_FullScreen");
-    if (null != ret) {
-        let retJson = JSON.parse(ret);
-        if (retJson.isFullScreen) fullScreen();
+    if (null == ret) return;
+    let retJson = null;
+    try {
+        retJson = JSON.parse(ret);
+    } catch (e) {
+        return;
     }
+    if (retJson && retJson.isFullScreen) fullScreen();
+}
+
+const DOUYUEX_WFS_ICON_SIGN = "M20 25h6v-6";
+
+const DOUYUEX_WFS_WAIT_MS = 1e4;
+
+const DOUYUEX_WFS_VERIFY_MS = 450;
+
+function ExpandTool_isWebFullScreen() {
+    if (document.body && document.body.classList.contains("is-fullScreen")) return true;
+    return !!document.querySelector(".layout-Main.is-fullScreen, #js-player-main.is-fullScreen, .layout-Player.is-fullScreen");
+}
+
+function ExpandTool_fullScreenCandidates() {
+    const list = [];
+    const seen = new Set();
+    const push = el => {
+        if (el && !seen.has(el)) {
+            seen.add(el);
+            list.push(el);
+        }
+    };
+    const controlBar = document.querySelector("#js-player-controlbar") || document;
+    const iconNodes = Array.prototype.slice.call(controlBar.querySelectorAll(".icon-c8be96, i, button"));
+    iconNodes.forEach(el => {
+        const svg = el.querySelector("svg");
+        if (svg && String(svg.innerHTML).indexOf(DOUYUEX_WFS_ICON_SIGN) >= 0) push(el);
+    });
+    push(document.querySelector("div.wfs-2a8e83"));
+    const legacyIcons = Array.prototype.slice.call(controlBar.querySelectorAll(".icon-c8be96"));
+    if (legacyIcons.length >= 2) push(legacyIcons[legacyIcons.length - 2]);
+    return list;
 }
 
 function fullScreen() {
-    let count = 0;
-    let intID1 = setInterval(() => {
-        count++;
-        if (count > 100) clearInterval(intID1);
-        if (getValidDom([ ".wfs-2a8e83", ".icon-c8be96" ])) {
-            clearInterval(intID1);
-            let dom = document.querySelector("div.wfs-2a8e83");
-            if (dom) dom.click(); else {
-                dom = document.querySelectorAll(".icon-c8be96");
-                if (dom.length >= 2) dom[dom.length - 2].click();
-            }
+    const deadline = Date.now() + DOUYUEX_WFS_WAIT_MS;
+    const tried = new Set();
+    !function tick() {
+        if (ExpandTool_isWebFullScreen()) return;
+        if (Date.now() > deadline) return;
+        const candidate = ExpandTool_fullScreenCandidates().find(el => {
+            if (!el || tried.has(el)) return false;
+            const rect = el.getBoundingClientRect ? el.getBoundingClientRect() : null;
+            return !rect || rect.width > 0 && rect.height > 0;
+        });
+        if (!candidate) {
+            setTimeout(tick, 300);
+            return;
         }
-    }, 1e3);
+        tried.add(candidate);
+        try {
+            candidate.click();
+        } catch (e) {}
+        setTimeout(tick, DOUYUEX_WFS_VERIFY_MS);
+    }();
 }
 
 function getHighestVideoQuality() {
@@ -13141,20 +13204,130 @@ function initPkg_ExpandTool_P2P_Set() {
 function initKillP2P() {
     let ret = localStorage.getItem("ExSave_P2P");
     if (null != ret) {
-        let retJson = JSON.parse(ret);
+        let retJson = null;
+        try {
+            retJson = JSON.parse(ret);
+        } catch (e) {
+            return;
+        }
+        if (!retJson || "object" !== typeof retJson) return;
         if (retJson.isKillP2P) killP2P();
     }
 }
 
+function GracefulP2PBlocker_fail(message) {
+    const rejected = Promise.reject(new DOMException(message, "NotSupportedError"));
+    try {
+        rejected.catch(function() {});
+    } catch (e) {}
+    return rejected;
+}
+
+class GracefulP2PBlocker {
+    constructor() {
+        Object.defineProperties(this, {
+            connectionState: {
+                value: "failed",
+                writable: true,
+                enumerable: true,
+                configurable: true
+            },
+            iceConnectionState: {
+                value: "failed",
+                writable: true,
+                enumerable: true,
+                configurable: true
+            },
+            signalingState: {
+                value: "closed",
+                writable: true,
+                enumerable: true,
+                configurable: true
+            },
+            iceGatheringState: {
+                value: "complete",
+                writable: true,
+                enumerable: true,
+                configurable: true
+            },
+            localDescription: {
+                value: null,
+                writable: true,
+                enumerable: true,
+                configurable: true
+            },
+            remoteDescription: {
+                value: null,
+                writable: true,
+                enumerable: true,
+                configurable: true
+            },
+            onicecandidate: {
+                value: null,
+                writable: true,
+                enumerable: true,
+                configurable: true
+            },
+            ontrack: {
+                value: null,
+                writable: true,
+                enumerable: true,
+                configurable: true
+            },
+            ondatachannel: {
+                value: null,
+                writable: true,
+                enumerable: true,
+                configurable: true
+            }
+        });
+    }
+    createDataChannel() {
+        return {
+            send: function() {},
+            close: function() {},
+            addEventListener: function() {},
+            removeEventListener: function() {},
+            readyState: "closed"
+        };
+    }
+    createOffer() {
+        return GracefulP2PBlocker_fail("WebRTC P2P disabled by user policy");
+    }
+    createAnswer() {
+        return GracefulP2PBlocker_fail("WebRTC P2P disabled by user policy");
+    }
+    setLocalDescription() {
+        return Promise.resolve();
+    }
+    setRemoteDescription() {
+        return Promise.resolve();
+    }
+    addIceCandidate() {
+        return Promise.resolve();
+    }
+    addEventListener() {}
+    removeEventListener() {}
+    dispatchEvent() {
+        return false;
+    }
+    close() {}
+    getStats() {
+        return Promise.resolve(new Map());
+    }
+}
+
 function killP2P() {
-    let funNameList = [ "RTCPeerConnection", "webkitRTCPeerConnection", "mozRTCPeerConnection", "msRTCPeerConnectio" ];
+    let funNameList = [ "RTCPeerConnection", "webkitRTCPeerConnection", "mozRTCPeerConnection", "msRTCPeerConnection" ];
     funNameList.forEach(name => {
         if ("undefined" === typeof unsafeWindow.RTCPeerConnection) unsafeWindow.RTCPeerConnection = unsafeWindow[name];
-        if ("undefined" !== typeof unsafeWindow[name]) unsafeWindow[name] = MyPeerConnection;
+        try {
+            if ("undefined" !== typeof unsafeWindow[name] || "RTCPeerConnection" === name) unsafeWindow[name] = GracefulP2PBlocker;
+        } catch (e) {}
+        try {
+            if ("undefined" !== typeof window[name] || "RTCPeerConnection" === name) window[name] = GracefulP2PBlocker;
+        } catch (e) {}
     });
-    function MyPeerConnection() {
-        return void 0;
-    }
 }
 
 let redpackets_room_arr = [];
@@ -13501,7 +13674,7 @@ function getTreasure_Existing() {
 }
 
 function getTslist(callback) {
-    unsafeWindow.socketProxy.socketStream.subscribe("tslist", callback);
+    unsafeWindow.socketProxy?.socketStream?.subscribe?.("tslist", callback);
 }
 
 let ExPanel_anchorParent = null;
@@ -13523,6 +13696,17 @@ function initPkg_ExPanel() {
         e.stopPropagation();
         hideExPanel();
     });
+    if (!window.__douyuExOutsideCloseBound) {
+        window.__douyuExOutsideCloseBound = true;
+        const protectedSelectors = ".ex-panel, .ex-icon, #ex-vtoolbar-menu, #ex-viewing-dialog, .postbird-box-container, .extool, .livetool, .bloop, .exlottery, .ChatToolBar-DanmakuTail, .ChatToolBar-DanmakuTail-Panel";
+        document.addEventListener("click", event => {
+            const panel = document.querySelector(".ex-panel.ex-panel--open");
+            if (!panel) return;
+            const target = event.target;
+            if (target && "function" === typeof target.closest && target.closest(protectedSelectors)) return;
+            hideExPanel();
+        }, true);
+    }
 }
 
 function ExPanel_getGiftBarAnchor() {
@@ -13714,6 +13898,7 @@ function initPkg_FansContinue_Func() {
 
 function FansContinue_startSend(sendNum) {
     let giftId = 0;
+    let count = 0;
     getBagGifts(rid, ret => {
         let chunkNum = ret.data?.list?.length || 0;
         if (0 == chunkNum) {
@@ -14238,17 +14423,23 @@ function LiveTool_Enter_insertFunc() {
             title: "请输入json文本（会覆盖原来的设置）",
             okBtn: "确定",
             onConfirm: function(data) {
-                let select_wordList = document.getElementById("enter__select");
-                let obj = JSON.parse(data || "{}") || {};
-                if ("object" == typeof obj) {
-                    enterWordList = {
-                        ...obj
-                    };
-                    select_wordList.options.length = 0;
-                    for (var key in enterWordList) if (enterWordList.hasOwnProperty(key)) select_wordList.options.add(new Option(key, ""));
+                try {
+                    const parsed = JSON.parse(data || "[]");
+                    const list = Array.isArray(parsed) ? parsed : parsed && "object" === typeof parsed ? Object.keys(parsed).map(k => ({
+                        level: parsed[k]?.level ?? parsed[k]?.enter ?? k,
+                        word: parsed[k]?.word ?? parsed[k]
+                    })) : null;
+                    if (!list) throw new Error("配置格式无效");
+                    enterWordList = list.filter(item => item && "object" === typeof item && null != item.word && null != item.level).map(item => ({
+                        level: String(item.level),
+                        word: String(item.word)
+                    })).sort((a, b) => Number(b.level) - Number(a.level));
+                    refreshEnterSelectOptions();
                     saveData_Enter();
+                    showMessage("【进场欢迎】导入完毕", "success");
+                } catch (err) {
+                    showMessage("【进场欢迎】导入失败：JSON 格式无效", "error");
                 }
-                showMessage("【进场欢迎】导入完毕", "success");
             },
             onCancel: function(data) {}
         });
@@ -14371,7 +14562,7 @@ function initPkg_LiveTool_Enter_Handle(text) {
         let nn = getStrMiddle(text, "nn@=", "/");
         let level = getStrMiddle(text, "level@=", "/");
         for (var item of enterWordList) if (Number(level) >= Number(item.level)) {
-            reply = String(item.word).replace(/<id>/g, nn);
+            let reply = String(item.word).replace(/<id>/g, nn);
             sendBarrage(reply);
             break;
         }
@@ -15552,20 +15743,18 @@ function LiveTool_Vote_insertDom_VotePanel() {
         event.stopPropagation();
         let xx = event.clientX - box.offsetLeft;
         let yy = event.clientY - box.offsetTop;
-        let mouseX;
-        let mouseY;
-        document.onmousemove = function(event) {
-            event.stopPropagation();
-            mouseX = event.clientX - xx;
-            mouseY = event.clientY - yy;
-            box.style.left = mouseX + "px";
-            box.style.top = mouseY + "px";
+        const onMove = function(ev) {
+            ev.stopPropagation();
+            box.style.left = ev.clientX - xx + "px";
+            box.style.top = ev.clientY - yy + "px";
         };
-        document.onmouseup = function(event) {
-            event.stopPropagation();
-            document.onmousemove = null;
-            document.onmouseup = null;
+        const onUp = function(ev) {
+            ev.stopPropagation();
+            document.removeEventListener("mousemove", onMove);
+            document.removeEventListener("mouseup", onUp);
         };
+        document.addEventListener("mousemove", onMove);
+        document.addEventListener("mouseup", onUp);
     };
     document.getElementById("vote__result-close").addEventListener("click", () => {
         document.getElementsByClassName("vote__result")[0].style.display = "none";
@@ -16639,24 +16828,24 @@ function setElementResize(id) {
             x: e.clientX,
             y: e.clientY
         };
-        let w;
-        let h;
-        document.onmousemove = function(ev) {
+        const onMove = function(ev) {
             ev.stopPropagation();
             ev.preventDefault();
-            w = Math.max(400, ev.clientX - pos.x + pos.w);
-            h = Math.max(0, ev.clientY - pos.y + pos.h);
-            w = w >= document.offsetWidth - box.offsetLeft ? document.offsetWidth - box.offsetLeft : w;
-            h = h >= document.offsetHeight - box.offsetTop ? document.offsetHeight - box.offsetTop : h;
+            let maxW = Math.max(400, (document.documentElement?.clientWidth || window.innerWidth) - box.offsetLeft);
+            let maxH = Math.max(0, (document.documentElement?.clientHeight || window.innerHeight) - box.offsetTop);
+            let w = Math.min(maxW, Math.max(400, ev.clientX - pos.x + pos.w));
+            let h = Math.min(maxH, Math.max(0, ev.clientY - pos.y + pos.h));
             box.style.width = w + "px";
             box.style.height = h + "px";
         };
-        document.onmouseup = function(e) {
-            e.stopPropagation();
-            e.preventDefault();
-            document.onmousemove = null;
-            document.onmouseup = null;
+        const onUp = function(ev) {
+            ev.stopPropagation();
+            ev.preventDefault();
+            document.removeEventListener("mousemove", onMove);
+            document.removeEventListener("mouseup", onUp);
         };
+        document.addEventListener("mousemove", onMove);
+        document.addEventListener("mouseup", onUp);
     };
 }
 
@@ -16666,20 +16855,18 @@ function setElementDrag(id) {
         event.stopPropagation();
         let xx = event.clientX - box.offsetLeft;
         let yy = event.clientY - box.offsetTop;
-        let mouseX;
-        let mouseY;
-        document.onmousemove = function(event) {
-            event.stopPropagation();
-            mouseX = event.clientX - xx;
-            mouseY = event.clientY - yy;
-            box.style.left = mouseX + "px";
-            box.style.top = mouseY + "px";
+        const onMove = function(ev) {
+            ev.stopPropagation();
+            box.style.left = ev.clientX - xx + "px";
+            box.style.top = ev.clientY - yy + "px";
         };
-        document.onmouseup = function(event) {
-            event.stopPropagation();
-            document.onmousemove = null;
-            document.onmouseup = null;
+        const onUp = function(ev) {
+            ev.stopPropagation();
+            document.removeEventListener("mousemove", onMove);
+            document.removeEventListener("mouseup", onUp);
         };
+        document.addEventListener("mousemove", onMove);
+        document.addEventListener("mouseup", onUp);
     };
 }
 
@@ -19296,14 +19483,7 @@ function signSupplementary(group_id) {
     });
 }
 
-function initPkg_Statistics() {
-    let hm = document.createElement("script");
-    hm.src = "https://hm.baidu.com/hm.js?4dc4fb0549a56fe03ba53c022b1ff455";
-    let s = document.getElementsByTagName("script")[0];
-    s.parentNode.insertBefore(hm, s);
-}
-
-var curVersion = "2026.12.12.03";
+var curVersion = "2026.12.12.04";
 
 var isNeedUpdate = false;
 
@@ -22751,22 +22931,27 @@ function VolumeMouseScrolling_SyncVolumeUI(volume) {
     } catch (e) {}
 }
 
+let _volumeSaveTimer = null;
+
 function VolumeMouseScrolling_Handler(volume) {
     const video = document.getElementById("__video2");
     if (!video) return;
     video.muted = 0 === volume;
     video.volume = volume;
-    try {
-        const keys = [ "volume_muted_before_key", "player_storage_volume_h5p_room" ];
-        keys.forEach(key => {
-            let raw = localStorage.getItem(key);
-            if (raw) {
-                let data = JSON.parse(raw);
-                data.v = volume;
-                localStorage.setItem(key, JSON.stringify(data));
-            }
-        });
-    } catch (e) {}
+    clearTimeout(_volumeSaveTimer);
+    _volumeSaveTimer = setTimeout(() => {
+        try {
+            const keys = [ "volume_muted_before_key", "player_storage_volume_h5p_room" ];
+            keys.forEach(key => {
+                let raw = localStorage.getItem(key);
+                if (raw) {
+                    let data = JSON.parse(raw);
+                    data.v = volume;
+                    localStorage.setItem(key, JSON.stringify(data));
+                }
+            });
+        } catch (e) {}
+    }, 300);
 }
 
 function initPkg_WeeklyPanel() {
@@ -24299,15 +24484,15 @@ function initScriptHook() {
     const originalAppendChild = Node.prototype.appendChild;
     const originalInsertBefore = Node.prototype.insertBefore;
     Node.prototype.appendChild = function(node) {
-        if ("SCRIPT" === node.tagName) {
-            if (node.src && handleExternalScript(node, originalAppendChild, this)) return document.createDocumentFragment();
+        if (node && "SCRIPT" === node.tagName) {
+            if (node.src && handleExternalScript(node, originalAppendChild, this)) return node;
             node = applyInlineScriptHooks(node);
         }
         return originalAppendChild.call(this, node);
     };
     Node.prototype.insertBefore = function(node, referenceNode) {
-        if ("SCRIPT" === node.tagName) {
-            if (node.src && handleExternalScript(node, originalInsertBefore, this)) return document.createDocumentFragment();
+        if (node && "SCRIPT" === node.tagName) {
+            if (node.src && handleExternalScript(node, originalInsertBefore, this)) return node;
             node = applyInlineScriptHooks(node);
         }
         return originalInsertBefore.call(this, node, referenceNode);
@@ -24352,12 +24537,18 @@ function stt_deserialize(raw) {
 }
 
 function StyleHook_set(styleName, styleText) {
-    if (null == document.getElementById(styleName)) {
-        let styleElement = document.createElement("style");
-        styleElement.id = styleName;
-        styleElement.innerHTML = styleText;
-        document.body.append(styleElement);
+    if (null != document.getElementById(styleName)) return;
+    let host = document.head || document.body || document.documentElement;
+    if (!host) {
+        document.addEventListener("DOMContentLoaded", () => StyleHook_set(styleName, styleText), {
+            once: true
+        });
+        return;
     }
+    let styleElement = document.createElement("style");
+    styleElement.id = styleName;
+    styleElement.textContent = styleText;
+    host.append(styleElement);
 }
 
 function StyleHook_remove(styleName) {
@@ -24527,7 +24718,9 @@ function initRouter_DouyuRoom_Popup() {
 }
 
 function initRouter_DouyuRoom_Main() {
-    document.domain = "douyu.com";
+    try {
+        if (location.hostname.endsWith("douyu.com")) document.domain = "douyu.com";
+    } catch (e) {}
     init();
     let intID = setInterval(() => {
         let dom1 = document.getElementsByClassName("BackpackButton")[0];
@@ -24547,7 +24740,9 @@ function initRouter_DouyuRoom_Main() {
 function initPkgSpecial() {}
 
 function initRouter_Yuba() {
-    document.domain = "douyu.com";
+    try {
+        if (location.hostname.endsWith("douyu.com")) document.domain = "douyu.com";
+    } catch (e) {}
     RestoreYuba_checkRedirect();
 }
 
@@ -24624,18 +24819,30 @@ function initRouter_FansBadgeList() {
 }
 
 (async () => {
-    if ("www.douyu.com" === location.hostname && /^\/[a-z][\w-]*\/?$/i.test(location.pathname) && !document.querySelector("#js-player-video-case,.layout-Player-videoEntity")) {
-        const observer = new MutationObserver(() => {
-            if (!document.querySelector("#js-player-video-case,.layout-Player-videoEntity")) return;
-            observer.disconnect();
-            clearTimeout(timeout);
-            initRouter(location.href);
-        });
-        observer.observe(document.body, {
-            childList: true,
-            subtree: true
-        });
-        const timeout = setTimeout(() => observer.disconnect(), 3e4);
+    if (!location.hostname.endsWith("douyu.com")) return;
+    if ("www.douyu.com" === location.hostname && /^\/[a-z][\w-]*\/?$/i.test(location.pathname)) {
+        const startAliasWatcher = () => {
+            if (document.querySelector("#js-player-video-case,.layout-Player-videoEntity")) {
+                initRouter(location.href);
+                return;
+            }
+            const target = document.body || document.documentElement;
+            if (!target) return;
+            const observer = new MutationObserver(() => {
+                if (!document.querySelector("#js-player-video-case,.layout-Player-videoEntity")) return;
+                observer.disconnect();
+                clearTimeout(timeout);
+                initRouter(location.href);
+            });
+            observer.observe(target, {
+                childList: true,
+                subtree: true
+            });
+            const timeout = setTimeout(() => observer.disconnect(), 3e4);
+        };
+        if ("loading" === document.readyState) document.addEventListener("DOMContentLoaded", startAliasWatcher, {
+            once: true
+        }); else startAliasWatcher();
         return;
     }
     initRouter(window.location.href);

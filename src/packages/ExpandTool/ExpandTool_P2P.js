@@ -47,11 +47,58 @@ function initPkg_ExpandTool_P2P_Set() {
 function initKillP2P() {
 	let ret = localStorage.getItem("ExSave_P2P");
 	if (ret != null) {
-		let retJson = JSON.parse(ret);
+		let retJson = null;
+		try {
+			retJson = JSON.parse(ret);
+		} catch (e) {
+			return;
+		}
+		if (!retJson || typeof retJson !== "object") return;
         if (retJson.isKillP2P) {
             killP2P();
         }
 	}
+}
+
+function GracefulP2PBlocker_fail(message) {
+    const rejected = Promise.reject(new DOMException(message, "NotSupportedError"));
+    try { rejected.catch(function () {}); } catch (e) {}
+    return rejected;
+}
+
+class GracefulP2PBlocker {
+    constructor() {
+        Object.defineProperties(this, {
+            connectionState: { value: "failed", writable: true, enumerable: true, configurable: true },
+            iceConnectionState: { value: "failed", writable: true, enumerable: true, configurable: true },
+            signalingState: { value: "closed", writable: true, enumerable: true, configurable: true },
+            iceGatheringState: { value: "complete", writable: true, enumerable: true, configurable: true },
+            localDescription: { value: null, writable: true, enumerable: true, configurable: true },
+            remoteDescription: { value: null, writable: true, enumerable: true, configurable: true },
+            onicecandidate: { value: null, writable: true, enumerable: true, configurable: true },
+            ontrack: { value: null, writable: true, enumerable: true, configurable: true },
+            ondatachannel: { value: null, writable: true, enumerable: true, configurable: true },
+        });
+    }
+    createDataChannel() {
+        return {
+            send: function () {},
+            close: function () {},
+            addEventListener: function () {},
+            removeEventListener: function () {},
+            readyState: "closed"
+        };
+    }
+    createOffer() { return GracefulP2PBlocker_fail("WebRTC P2P disabled by user policy"); }
+    createAnswer() { return GracefulP2PBlocker_fail("WebRTC P2P disabled by user policy"); }
+    setLocalDescription() { return Promise.resolve(); }
+    setRemoteDescription() { return Promise.resolve(); }
+    addIceCandidate() { return Promise.resolve(); }
+    addEventListener() {}
+    removeEventListener() {}
+    dispatchEvent() { return false; }
+    close() {}
+    getStats() { return Promise.resolve(new Map()); }
 }
 
 function killP2P() {
@@ -59,14 +106,19 @@ function killP2P() {
         'RTCPeerConnection',
         'webkitRTCPeerConnection',
         'mozRTCPeerConnection',
-        'msRTCPeerConnectio',
-    ]
+        'msRTCPeerConnection',
+    ];
     funNameList.forEach(name => {
         if (typeof unsafeWindow.RTCPeerConnection === "undefined") unsafeWindow.RTCPeerConnection = unsafeWindow[name];
-        if (typeof unsafeWindow[name] !== "undefined") unsafeWindow[name] = MyPeerConnection;
-    })
-
-    function MyPeerConnection() {
-        return undefined;
-    }
+        try {
+            if (typeof unsafeWindow[name] !== "undefined" || name === "RTCPeerConnection") {
+                unsafeWindow[name] = GracefulP2PBlocker;
+            }
+        } catch (e) {}
+        try {
+            if (typeof window[name] !== "undefined" || name === "RTCPeerConnection") {
+                window[name] = GracefulP2PBlocker;
+            }
+        } catch (e) {}
+    });
 }

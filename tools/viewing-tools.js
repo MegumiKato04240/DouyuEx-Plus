@@ -83,11 +83,12 @@ function douyuExCreateViewingTools() {
         const control = nativeDanmaku();
         if (control && control.visible !== visible) (visible ? control.off : control.on).click();
     }
-    function apply() {
+    function apply(isInitial = false) {
         if (destroyed) return;
         applying = douyuExViewingApplying = true;
         try {
             active = store.getSettings();
+            globalThis.douyuExSeamlessQuality?.rememberRoomAlias?.(localStorage, location.pathname, store.getRoomId());
             syncLegacyDefaults();
             hide('Ex_Style_SidebarAds', sidebarSelector, active.watchMode || active.hideSidebarAds);
             hide('Ex_Style_WatchDecorations', decorationSelector, active.watchMode);
@@ -97,7 +98,11 @@ function douyuExCreateViewingTools() {
             performancePanel.setVisible(active.performance);
             if (lastQuality !== active.highestQuality) {
                 lastQuality = active.highestQuality;
-                if (active.highestQuality) highestVideoQuality();
+                try { unsafeWindow.__exQualitySetEnabled?.(active.highestQuality); } catch {}
+                if (active.highestQuality) {
+                    const protocolHandled = isInitial && Boolean(unsafeWindow.__exQualityActive);
+                    if (!protocolHandled) highestVideoQuality();
+                }
             }
         } finally { applying = douyuExViewingApplying = false; }
     }
@@ -276,7 +281,7 @@ function douyuExCreateViewingTools() {
         dialog.remove();
     }
     listen(window, 'pagehide', event => { if (!event.persisted) destroy(); });
-    mountButtons(); apply(); render(); updateRoomState();
+    mountButtons(); apply(true); render(); updateRoomState();
     function captureRefresh(data) {
         if (applying || destroyed) return;
         const hidden = data.video?.status === true;

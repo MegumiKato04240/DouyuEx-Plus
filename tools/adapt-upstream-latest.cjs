@@ -39,8 +39,10 @@ if (githubOwner && !/^[a-z\d](?:[a-z\d-]{0,37}[a-z\d])?$/i.test(githubOwner)) th
 const releaseURL = githubOwner ? `https://github.com/${githubOwner}/douyuEx/releases/latest/download/douyuex.user.js` : 'none';
 const releasePageURL = githubOwner ? `https://github.com/${githubOwner}/douyuEx/releases/latest` : '';
 const releaseApiURL = githubOwner ? `https://api.github.com/repos/${githubOwner}/douyuEx/releases/latest` : '';
-const extraConnect = githubOwner ? '// @connect      api.github.com\n' : '';
-edit('// ==/UserScript==', `${extraConnect}// @downloadURL  ${releaseURL}\n// @updateURL    ${releaseURL}\n// ==/UserScript==\n"use strict";`);
+const fallbackVersionURL = githubOwner ? `https://raw.githubusercontent.com/${githubOwner}/douyuEx/adapted/dist/douyuex_version.txt` : '';
+const extraConnect = githubOwner ? '// @connect      api.github.com\n// @connect      raw.githubusercontent.com\n' : '';
+const seamlessQualityCode = fs.readFileSync(path.join(__dirname, 'seamless-quality.js'), 'utf8').replace(/\r\n/g, '\n');
+edit('// ==/UserScript==', `${extraConnect}// @downloadURL  ${releaseURL}\n// @updateURL    ${releaseURL}\n// ==/UserScript==\n"use strict";\n${seamlessQualityCode}\ntry { globalThis.douyuExSeamlessQuality?.bootSeamlessQuality({ getValue: typeof GM_getValue === "function" ? GM_getValue : null, storage: localStorage, locationObj: location, doc: document }); } catch {}\n`);
 edit(`// @version      ${upstreamVersion}`, `// @version      ${version}`);
 edit(`var curVersion = "${upstreamVersion}";`, `var curVersion = "${version}";`);
 const forkUpdateHelper = fs.readFileSync(path.join(__dirname, 'fork-update.js'), 'utf8').replace(/\r\n/g, '\n');
@@ -49,41 +51,60 @@ const updateConfigJson = JSON.stringify({
   downloadURL: githubOwner ? releaseURL : '',
   releasePageURL,
   apiURL: releaseApiURL,
+  fallbackVersionURL,
 });
 between('function checkUpdate_Src() {', '\nfunction Update_showTip(a) {', `${forkUpdateHelper}
 const douyuExUpdateConfig = ${updateConfigJson};
 let douyuExUpdateInFlight = null;
 
-function douyuExFetchLatestRelease() {
-    if (!douyuExUpdateConfig.apiURL) return Promise.resolve({ ok: false, reason: "no-remote" });
-    if (douyuExUpdateInFlight) return douyuExUpdateInFlight;
-    douyuExUpdateInFlight = new Promise(resolve => {
+function douyuExRequestText(url, headers) {
+    return new Promise(resolve => {
         try {
             GM_xmlhttpRequest({
                 method: "GET",
-                url: douyuExUpdateConfig.apiURL,
-                headers: { Accept: "application/vnd.github+json" },
+                url,
+                headers,
                 responseType: "text",
                 timeout: 8000,
                 onload: function(response) {
-                    const status = Number(response?.status || 0);
-                    const text = response?.responseText ?? response?.response ?? "";
-                    if (status >= 200 && status < 300) {
-                        const parsed = globalThis.douyuExForkUpdate?.parseLatestRelease(text);
-                        if (parsed) {
-                            resolve({ ok: true, version: parsed.version, tagName: parsed.tagName });
-                            return;
-                        }
-                    }
-                    resolve({ ok: false, reason: status ? "http-" + status : "invalid-response" });
+                    resolve({
+                        status: Number(response?.status || 0),
+                        text: response?.responseText ?? response?.response ?? "",
+                    });
                 },
-                onerror: function() { resolve({ ok: false, reason: "network-error" }); },
-                ontimeout: function() { resolve({ ok: false, reason: "timeout" }); },
+                onerror: function() { resolve({ status: 0, text: "", reason: "network-error" }); },
+                ontimeout: function() { resolve({ status: 0, text: "", reason: "timeout" }); },
             });
         } catch {
-            resolve({ ok: false, reason: "exception" });
+            resolve({ status: 0, text: "", reason: "exception" });
         }
-    }).finally(() => {
+    });
+}
+
+function douyuExFetchLatestRelease() {
+    if (!douyuExUpdateConfig.apiURL && !douyuExUpdateConfig.fallbackVersionURL) {
+        return Promise.resolve({ ok: false, reason: "no-remote" });
+    }
+    if (douyuExUpdateInFlight) return douyuExUpdateInFlight;
+    douyuExUpdateInFlight = (async () => {
+        const helper = globalThis.douyuExForkUpdate;
+        if (douyuExUpdateConfig.apiURL) {
+            const primary = await douyuExRequestText(douyuExUpdateConfig.apiURL, { Accept: "application/vnd.github+json" });
+            if (primary.status >= 200 && primary.status < 300) {
+                const parsed = helper?.parseLatestRelease(primary.text);
+                if (parsed) return { ok: true, version: parsed.version, tagName: parsed.tagName, source: "api" };
+            }
+        }
+        if (douyuExUpdateConfig.fallbackVersionURL) {
+            const sep = douyuExUpdateConfig.fallbackVersionURL.includes("?") ? "&" : "?";
+            const fallback = await douyuExRequestText(douyuExUpdateConfig.fallbackVersionURL + sep + "t=" + Date.now(), { Accept: "text/plain" });
+            if (fallback.status >= 200 && fallback.status < 300) {
+                const parsed = helper?.parseVersionText(fallback.text);
+                if (parsed) return { ok: true, version: parsed.version, tagName: parsed.tagName, source: "raw" };
+            }
+        }
+        return { ok: false, reason: "all-sources-failed" };
+    })().finally(() => {
         douyuExUpdateInFlight = null;
     });
     return douyuExUpdateInFlight;
@@ -157,6 +178,7 @@ between('function Update_showMessage() {', '\n}\n', `function Update_showMessage
     });`);
 
 const roomHelpers = previousHelpers('function douyuExRoomId(value)', '\nvar B=douyuExCurrentRoomId()')
+  .replace('document.documentElement.innerHTML', '(document.documentElement?.innerHTML || "")')
   .replace('const hide=!GM_getValue(setting,true);', 'if (douyuExViewingTools) { douyuExViewingTools.toggleSidebar(); return; } const hide=!GM_getValue(setting,true);')
   .replace(/\bU\(style\)/g, 'StyleHook_remove(style)').replace(/\btl\(style/g, 'StyleHook_set(style').replace(/\bT\(hide/g, 'showMessage(hide');
 between('var url = document.getElementsByTagName("html")[0].innerHTML;', 'var my_uid =', `${roomHelpers}\nvar rid = douyuExCurrentRoomId();\n\n`);
@@ -242,7 +264,7 @@ between('            dom_toolbar.style.visibility = "hidden";\n            dom_v
 `);
 
 // Local tools own the viewing preferences; legacy controls use the same save hooks.
-edit('    initHighestVideoQuality();', '    // Highest quality is restored by the room-aware viewing tools.');
+edit('    initPkg_Safe("HighestVideoQuality", initHighestVideoQuality);', '    // Highest quality is handled early by seamless-quality and room-aware viewing tools.');
 edit('localStorage.setItem("ExSave_Refresh", JSON.stringify(data));', 'douyuExPersistRefreshSettings(data);');
 edit('localStorage.setItem("ExSave_HighestVideoQuality", JSON.stringify(data));', 'douyuExPersistHighestQuality(data.isHighestVideoQuality);');
 edit('    function selectHighestQuality() {', '    function selectHighestQuality() {\n        if (douyuExViewingTools && !douyuExViewingTools.store.getSettings().highestQuality) { clearInterval(timer); return; }');
@@ -251,4 +273,5 @@ for (const file of ['viewing-settings.js','viewing-recovery.js','viewing-perform
   code += '\n' + fs.readFileSync(path.join(__dirname, file), 'utf8').replace(/\r\n/g, '\n');
 }
 if (/fkbuff|CS饰品议价交流工具/i.test(code)) throw Error('Unexpected promotional content in userscript');
+if (/hm\.baidu\.com|initPkg_Statistics/i.test(code)) throw Error('Unexpected analytics tracking code in userscript');
 fs.writeFileSync(output, code);

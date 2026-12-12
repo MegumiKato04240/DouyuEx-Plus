@@ -268,7 +268,7 @@ function initPkg_BarrageLoop_Func() {
     let index = select_bloop.options[select_bloop.selectedIndex];
     if (!index) return;
     let text = index.text;
-    barrageOptions = barrageOptions.filter(item => item === text);
+    barrageOptions = barrageOptions.filter(item => item.replace(/\n/g, "\\r") !== text);
     select_bloop.options.remove(select_bloop.selectedIndex);
     saveData_BarrageLoop();
 	});

@@ -5,12 +5,16 @@
 */
 function StyleHook_set(styleName, styleText) {
     // styleName：样式id名，建议以Ex_Style_大驼峰的形式命名
-    if (document.getElementById(styleName) == null) {
-        let styleElement = document.createElement("style");
-        styleElement.id = styleName;
-        styleElement.innerHTML = styleText;
-        document.body.append(styleElement);
+    if (document.getElementById(styleName) != null) return;
+    let host = document.head || document.body || document.documentElement;
+    if (!host) {
+        document.addEventListener("DOMContentLoaded", () => StyleHook_set(styleName, styleText), { once: true });
+        return;
     }
+    let styleElement = document.createElement("style");
+    styleElement.id = styleName;
+    styleElement.textContent = styleText;
+    host.append(styleElement);
 }
 
 function StyleHook_remove(styleName) {

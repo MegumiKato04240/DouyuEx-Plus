@@ -19,6 +19,17 @@ function initPkg_ExPanel() {
             hideExPanel();
         });
     }
+    if (!window.__douyuExOutsideCloseBound) {
+        window.__douyuExOutsideCloseBound = true;
+        const protectedSelectors = ".ex-panel, .ex-icon, #ex-vtoolbar-menu, #ex-viewing-dialog, .postbird-box-container, .extool, .livetool, .bloop, .exlottery, .ChatToolBar-DanmakuTail, .ChatToolBar-DanmakuTail-Panel";
+        document.addEventListener("click", (event) => {
+            const panel = document.querySelector(".ex-panel.ex-panel--open");
+            if (!panel) return;
+            const target = event.target;
+            if (target && typeof target.closest === "function" && target.closest(protectedSelectors)) return;
+            hideExPanel();
+        }, true);
+    }
 }
 
 function ExPanel_getGiftBarAnchor() {

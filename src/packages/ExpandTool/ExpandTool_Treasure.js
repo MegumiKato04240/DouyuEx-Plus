@@ -119,5 +119,5 @@ function getTreasure_Existing() {
 }
 
 function getTslist(callback) {
-    unsafeWindow.socketProxy.socketStream.subscribe('tslist', callback);
+    unsafeWindow.socketProxy?.socketStream?.subscribe?.('tslist', callback);
 }

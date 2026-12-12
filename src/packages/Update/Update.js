@@ -1,6 +1,6 @@
 // 版本号
 // 格式 yyyy.MM.dd.**
-var curVersion = "2026.12.12.03"
+var curVersion = "2026.12.12.04"
 var isNeedUpdate = false
 var lastestVersion = ""
 function initPkg_Update() {

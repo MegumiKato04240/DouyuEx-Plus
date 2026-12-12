@@ -148,26 +148,24 @@ function setElementResize(id) {
             'x': e.clientX,
             'y': e.clientY
         };
-        let w;
-        let h;
-        document.onmousemove = function (ev) {
+        const onMove = function (ev) {
             ev.stopPropagation();
             ev.preventDefault();
-            w = Math.max(400, ev.clientX - pos.x + pos.w)
-            h = Math.max(0, ev.clientY - pos.y + pos.h)
-            w = w >= document.offsetWidth - box.offsetLeft ? document.offsetWidth - box.offsetLeft : w
-            h = h >= document.offsetHeight - box.offsetTop ? document.offsetHeight - box.offsetTop : h
+            let maxW = Math.max(400, (document.documentElement?.clientWidth || window.innerWidth) - box.offsetLeft);
+            let maxH = Math.max(0, (document.documentElement?.clientHeight || window.innerHeight) - box.offsetTop);
+            let w = Math.min(maxW, Math.max(400, ev.clientX - pos.x + pos.w));
+            let h = Math.min(maxH, Math.max(0, ev.clientY - pos.y + pos.h));
             box.style.width = w + 'px';
             box.style.height = h + 'px';
-        }
-        document.onmouseup = function (e) {
-            e.stopPropagation();
-            e.preventDefault();
-            
-            
-            document.onmousemove = null;
-            document.onmouseup = null;
-        }
+        };
+        const onUp = function (ev) {
+            ev.stopPropagation();
+            ev.preventDefault();
+            document.removeEventListener("mousemove", onMove);
+            document.removeEventListener("mouseup", onUp);
+        };
+        document.addEventListener("mousemove", onMove);
+        document.addEventListener("mouseup", onUp);
     }
 
 }
@@ -178,20 +176,18 @@ function setElementDrag(id) {
         event.stopPropagation();
         let xx = event.clientX - box.offsetLeft;
         let yy = event.clientY - box.offsetTop;
-        let mouseX;
-        let mouseY;
-        document.onmousemove = function (event) {
-            event.stopPropagation();
-            mouseX = event.clientX - xx;
-            mouseY = event.clientY - yy;
-            box.style.left = mouseX + "px";
-            box.style.top = mouseY + "px";
-        }
-        document.onmouseup = function (event) {
-            event.stopPropagation();
-            document.onmousemove = null;
-            document.onmouseup = null;
-        }
+        const onMove = function (ev) {
+            ev.stopPropagation();
+            box.style.left = (ev.clientX - xx) + "px";
+            box.style.top = (ev.clientY - yy) + "px";
+        };
+        const onUp = function (ev) {
+            ev.stopPropagation();
+            document.removeEventListener("mousemove", onMove);
+            document.removeEventListener("mouseup", onUp);
+        };
+        document.addEventListener("mousemove", onMove);
+        document.addEventListener("mouseup", onUp);
     }
 }
 

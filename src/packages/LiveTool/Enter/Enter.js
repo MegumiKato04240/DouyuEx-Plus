@@ -52,19 +52,24 @@ function LiveTool_Enter_insertFunc() {
             'title': "请输入json文本（会覆盖原来的设置）",
             'okBtn': '确定',
             onConfirm: function (data) {
-                let select_wordList = document.getElementById("enter__select");
-                let obj = JSON.parse(data || "{}") || {};
-                if (typeof obj == "object") {
-                    enterWordList = {...obj};
-                    select_wordList.options.length = 0;
-                    for (let key in enterWordList) {
-                        if (enterWordList.hasOwnProperty(key)) {
-                            select_wordList.options.add(new Option(key, ""));
-                        }
-                    }
+                try {
+                    const parsed = JSON.parse(data || "[]");
+                    const list = Array.isArray(parsed)
+                        ? parsed
+                        : (parsed && typeof parsed === "object"
+                            ? Object.keys(parsed).map(k => ({ level: parsed[k]?.level ?? parsed[k]?.enter ?? k, word: parsed[k]?.word ?? parsed[k] }))
+                            : null);
+                    if (!list) throw new Error("配置格式无效");
+                    enterWordList = list
+                        .filter(item => item && typeof item === "object" && item.word != null && item.level != null)
+                        .map(item => ({ level: String(item.level), word: String(item.word) }))
+                        .sort((a, b) => Number(b.level) - Number(a.level));
+                    refreshEnterSelectOptions();
                     saveData_Enter();
+                    showMessage("【进场欢迎】导入完毕", "success");
+                } catch (err) {
+                    showMessage("【进场欢迎】导入失败：JSON 格式无效", "error");
                 }
-                showMessage("【进场欢迎】导入完毕", "success");
             },
             onCancel: function (data) {
             },
@@ -259,7 +264,7 @@ function initPkg_LiveTool_Enter_Handle(text) {
         let level = getStrMiddle(text, "level@=", "/");
         for (const item of enterWordList) {
             if (Number(level) >= Number(item.level)) {
-                reply = String(item.word).replace(/<id>/g, nn);
+                let reply = String(item.word).replace(/<id>/g, nn);
                 sendBarrage(reply);
                 break;
             }

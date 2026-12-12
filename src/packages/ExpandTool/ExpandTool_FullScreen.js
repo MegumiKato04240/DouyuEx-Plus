@@ -48,33 +48,69 @@ function initPkg_ExpandTool_FullScreen_Set() {
 
 function initFullScreen() {
 	let ret = localStorage.getItem("ExSave_FullScreen");
-	if (ret != null) {
-		let retJson = JSON.parse(ret);
-        if (retJson.isFullScreen) {
-            fullScreen();
-        }
+	if (ret == null) return;
+	let retJson = null;
+	try {
+		retJson = JSON.parse(ret);
+	} catch (e) {
+		return;
+	}
+	if (retJson && retJson.isFullScreen) {
+		fullScreen();
 	}
 }
 
+const DOUYUEX_WFS_ICON_SIGN = "M20 25h6v-6";
+const DOUYUEX_WFS_WAIT_MS = 10000;
+const DOUYUEX_WFS_VERIFY_MS = 450;
+
+function ExpandTool_isWebFullScreen() {
+	if (document.body && document.body.classList.contains("is-fullScreen")) return true;
+	return !!document.querySelector(".layout-Main.is-fullScreen, #js-player-main.is-fullScreen, .layout-Player.is-fullScreen");
+}
+
+function ExpandTool_fullScreenCandidates() {
+	const list = [];
+	const seen = new Set();
+	const push = (el) => {
+		if (el && !seen.has(el)) {
+			seen.add(el);
+			list.push(el);
+		}
+	};
+	const controlBar = document.querySelector("#js-player-controlbar") || document;
+	const iconNodes = Array.prototype.slice.call(controlBar.querySelectorAll(".icon-c8be96, i, button"));
+	iconNodes.forEach((el) => {
+		const svg = el.querySelector("svg");
+		if (svg && String(svg.innerHTML).indexOf(DOUYUEX_WFS_ICON_SIGN) >= 0) push(el);
+	});
+	push(document.querySelector("div.wfs-2a8e83"));
+	const legacyIcons = Array.prototype.slice.call(controlBar.querySelectorAll(".icon-c8be96"));
+	if (legacyIcons.length >= 2) push(legacyIcons[legacyIcons.length - 2]);
+	return list;
+}
+
 function fullScreen() {
-    let count = 0;
-    let intID1 = setInterval(() => {
-        count++;
-        if (count > 100) clearInterval(intID1);
-        if (getValidDom([".wfs-2a8e83", ".icon-c8be96"])) {
-            clearInterval(intID1);
-            let dom = document.querySelector("div.wfs-2a8e83");
-            if (dom) {
-                dom.click();
-            } else {
-                dom = document.querySelectorAll(".icon-c8be96");
-                if (dom.length >= 2) {
-                    // 因为网页全屏按钮在倒数第二个
-                    dom[dom.length - 2].click();
-                }
-            }
-        }
-    }, 1000);
+	const deadline = Date.now() + DOUYUEX_WFS_WAIT_MS;
+	const tried = new Set();
+	(function tick() {
+		if (ExpandTool_isWebFullScreen()) return;
+		if (Date.now() > deadline) return;
+		const candidate = ExpandTool_fullScreenCandidates().find((el) => {
+			if (!el || tried.has(el)) return false;
+			const rect = el.getBoundingClientRect ? el.getBoundingClientRect() : null;
+			return !rect || (rect.width > 0 && rect.height > 0);
+		});
+		if (!candidate) {
+			setTimeout(tick, 300);
+			return;
+		}
+		tried.add(candidate);
+		try {
+			candidate.click();
+		} catch (e) {}
+		setTimeout(tick, DOUYUEX_WFS_VERIFY_MS);
+	})();
 }
 
 function getHighestVideoQuality() {

@@ -177,6 +177,10 @@ function getUID() {
 }
 
 function showMessage(msg, type="success", options) {
+	if (!document.body) {
+		document.addEventListener("DOMContentLoaded", () => showMessage(msg, type, options), { once: true });
+		return;
+	}
 	// type: success[green] error[red] warning[orange] info[blue]
 	let option = {
 		text: msg,

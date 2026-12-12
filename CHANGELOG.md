@@ -2,6 +2,35 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 风格记录适配版（`adapted` 分支）的主要变更。版本号延续上游 `yyyy.MM.dd.xx` 格式。
 
+## [v2026.12.12.04](https://github.com/MegumiKato04240/douyuEx/releases/tag/v2026.12.12.04) - 2026-12-12
+
+> 本次版本多项底层优化与缺陷排查思路参考并致谢 [xayahcore/DouyuEx-RL](https://github.com/xayahcore/DouyuEx-RL) 及其全体 [Contributors](https://github.com/xayahcore/DouyuEx-RL/graphs/contributors)。
+
+### 新增
+- **协议级最高画质秒开**（[tools/seamless-quality.js](tools/seamless-quality.js)）：脚本升级为 `@run-at document-start`，在 12 秒起播窗口内早期拦截 `getH5Play` / `/super/stream/` 与首流函数、记录房间最高档基线并支持 2.2 秒预算内单次补取替换响应；完全兼容本分支「按直播间保存设置」（通过 `Ex_ViewingSettings` 与房间别名映射在 `document-start` 即时判定开关状态）。
+- **更新检查抗限流兜底源**：新增 `@connect raw.githubusercontent.com` 与 `parseVersionText()` 校验；当 `api.github.com` 遇到匿名 403 限流或失败时自动回退读取 `raw.githubusercontent.com/.../dist/douyuex_version.txt`。
+- 新增 6 项单元测试（总计 46 项通过）。
+
+### 优化
+- **新版自动网页全屏重写**：改用新版控制栏 SVG 图标签名（`M20 25h6v-6`）+ `is-fullScreen` 状态校验与防重复点击机制，并移至控制栏就绪后执行。
+- **优雅 P2P 拦截（`GracefulP2PBlocker`）**：替代原有粗暴覆写 `return undefined` 并修正 `msRTCPeerConnection` 拼写；使用 `Object.defineProperties` 免疫斗鱼页面脚本往原型注入只读 getter 引发的严格模式报错。
+- **滚轮调音防抖写盘**：视频音量即时调整，`localStorage` 落盘改为 300ms 防抖批量写入。
+- **点击工具条外部自动收起**：点击二级工具条与弹窗外部任意位置立即关闭工具条。
+- **`document-start` 全链路空 DOM 防护**：为 `StyleHook_set`、`initStyles`、`showMessage`、`douyuExCurrentRoomId`、`init()`（`initPkg_Safe` 隔离）及第三方 iframe 域名守卫补齐早期容错。
+
+### 修复
+- 修复 `BarrageLoop.js` 删除弹幕预设时过滤条件写反（`===` → `!==`）导致误清空其他预设的问题。
+- 修复 `FansContinue.js` 中 `let conut = 0` 拼写错误导致严格模式下一键续牌报 `ReferenceError` 的问题。
+- 修复 `LiveTool/Enter/Enter.js` 导入配置把数组变为对象导致崩溃，以及未声明 `reply` 在严格模式报错的问题。
+- 修复 `ExpandTool_Treasure.js` 裸调 `unsafeWindow.socketProxy.socketStream.subscribe` 未判空的问题。
+- 修复 `ScriptHook.js` 改写 `Node.prototype.appendChild` / `insertBefore` 返回 `DocumentFragment` 违反 DOM 规范的问题。
+- 修复 `PopupPlayer.js` 与 `Vote.js` 拖拽时粗暴覆写全局 `document.onmousemove` / `onmouseup` 的问题，改为成对事件监听。
+
+### 移除
+- 物理删除后台百度统计追踪模块 `src/packages/Statistics/Statistics.js`、移除 `initPkg_Statistics()` 调用与 `@antifeature tracking` 元数据，并在 `tools/check-release.cjs` 加入防回流守卫。
+
+---
+
 ## [v2026.12.12.03](https://github.com/MegumiKato04240/douyuEx/releases/tag/v2026.12.12.03) - 2026-12-12
 
 ### 新增

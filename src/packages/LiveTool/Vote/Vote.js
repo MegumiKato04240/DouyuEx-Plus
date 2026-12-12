@@ -233,20 +233,18 @@ function LiveTool_Vote_insertDom_VotePanel() {
         event.stopPropagation();
         let xx = event.clientX - box.offsetLeft;
         let yy = event.clientY - box.offsetTop;
-        let mouseX;
-        let mouseY;
-        document.onmousemove = function (event) {
-            event.stopPropagation();
-            mouseX = event.clientX - xx;
-            mouseY = event.clientY - yy;
-            box.style.left = mouseX + "px";
-            box.style.top = mouseY + "px";
-        }
-        document.onmouseup = function (event) {
-            event.stopPropagation();
-            document.onmousemove = null;
-            document.onmouseup = null;
-        }
+        const onMove = function (ev) {
+            ev.stopPropagation();
+            box.style.left = (ev.clientX - xx) + "px";
+            box.style.top = (ev.clientY - yy) + "px";
+        };
+        const onUp = function (ev) {
+            ev.stopPropagation();
+            document.removeEventListener("mousemove", onMove);
+            document.removeEventListener("mouseup", onUp);
+        };
+        document.addEventListener("mousemove", onMove);
+        document.addEventListener("mouseup", onUp);
     }
 
     document.getElementById("vote__result-close").addEventListener("click", () => {

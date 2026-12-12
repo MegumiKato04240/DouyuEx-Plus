@@ -47,6 +47,13 @@
         return { version, tagName: data.tag_name.trim() };
     }
 
+    function parseVersionText(text) {
+        if (typeof text !== "string" || text.length > 64) return null;
+        const version = normalizeVersion(text);
+        if (!version) return null;
+        return { version, tagName: "v" + version };
+    }
+
     function readFreshCache(cache, now, cooldownMs = DEFAULT_COOLDOWN_MS) {
         if (!cache || typeof cache !== "object") return null;
         const checkedAt = Number(cache.checkedAt);
@@ -61,6 +68,7 @@
         normalizeVersion,
         compareVersions,
         parseLatestRelease,
+        parseVersionText,
         readFreshCache,
     };
 

@@ -46,11 +46,12 @@
 
 ## ✨ 核心特性
 
-### 1. 斗鱼新版（Next）页面适配
-- **真实房号驱动**：自动识别新版直播间真实房号（例如短号 `6657` 解析为 `6979222`），保障依赖真实房号的功能正常工作。
-- **新版播放器与 DOM 兼容**：优先绑定 `#js-player-video-first` 主视频节点；适配新版聊天区、弹幕尾巴、标题区控件、侧栏与礼物栏挂载。
-- **布局与全屏修复**：修复隐藏礼物栏时的播放器尺寸与层级问题，保证全屏静止时控制栏正常自动隐藏、移动鼠标恢复显示。
-- **未登录状态容错**：修复游客模式下读取粉丝牌、用户名及等级任务时抛出的脚本异常。
+### 1. 斗鱼新版（Next）页面适配与底层优化
+- **协议级最高画质秒开**：脚本以 `@run-at document-start` 早期注入主世界，在 12 秒起播窗口内改写 `getH5Play` / `/super/stream/` 请求档位并记录每房间最高档基线（支持单次 2.2 秒预算补取与按房开关联动），尽量避免低清起播再二次切流黑屏；12 秒后完全放行手动切换清晰度。
+- **新版自动网页全屏**：基于新版控制栏 SVG 图标签名（`M20 25h6v-6`）+ 进入状态校验，替代已失效的旧版类名盲点。
+- **优雅 P2P 上传拦截**：使用符合规范的 `GracefulP2PBlocker`（以 `Object.defineProperties` 防御页面原型 getter 覆写），静默阻断 P2P 上传且不报 `TypeError` 或未处理 Promise 拒绝。
+- **真实房号与 DOM 兼容**：自动解析真实房号（如 `6657` → `6979222`），优先绑定 `#js-player-video-first` 主视频节点；修复隐藏礼物栏时的播放器尺寸与全屏控制栏自动隐藏，以及未登录用户的接口容错。
+- **体验与稳定性修复**：滚轮调音改为 300ms 防抖落盘、点击工具条外部自动收起、修复 6 处严格模式 / DOM 历史缺陷（弹幕预设反向删除、续牌与进场欢迎未声明变量、拖拽全局事件覆写、`ScriptHook` 返回值契约、开宝箱判空）。
 
 ### 2. 五项观赛增强工具
 在工具栏点击 **「观赛设置」** 即可统一管理：
@@ -65,8 +66,8 @@
 
 ### 3. 纯净体验与自动更新
 - **同步上游 Arena 场馆**：包含上游 `2026.12.10.01` 的主队选择、主队分布、举队旗与投掷批渲染优化。
-- **移除推广入口**：彻底去除工具栏独立推广模块 FKBUFF，并在构建守卫中阻断残留回流。
-- **双通道自动更新**：内置指向本仓库 Release 的 `@updateURL` / `@downloadURL`，同时将直播间工具栏最右侧蓝色云朵按钮与油猴菜单「检查更新」对接至本 Fork Release（自动检查含 30 分钟冷却，发现新版本时亮起红点并支持一键跳转油猴更新）。
+- **移除推广与统计追踪**：彻底去除工具栏独立推广模块 FKBUFF 与后台百度统计代码（去除 `@antifeature tracking`），并在构建守卫中阻断残留回流。
+- **抗限流双通道自动更新**：内置指向本仓库 Release 的 `@updateURL` / `@downloadURL`，工具栏最右侧蓝色云朵按钮与油猴菜单「检查更新」对接本 Fork Release API，并在遇到 GitHub 匿名 403 限流时自动回退至 `raw.githubusercontent.com` 版本文件兜底。
 
 ---
 
@@ -127,13 +128,18 @@ npm test
 ## 🔒 隐私与安全边界
 
 - **备份范围受控**：设置导入/导出仅包含观赛与视觉偏好，不包含斗鱼账号信息、Cookie、凭据、自动发言、送礼或签到配置。
-- **最小网络访问**：更新检查仅通过 `@connect api.github.com` 请求本仓库公开的 `releases/latest` 接口，默认 30 分钟冷却，网络异常静默降级。
+- **最小网络访问**：已移除后台百度统计追踪；更新检查仅通过 `@connect api.github.com` / `raw.githubusercontent.com` 请求本仓库公开版本信息，默认 30 分钟冷却，网络异常静默降级。
 - **无第三方推广**：构建校验脚本 `tools/check-release.cjs` 在每次打包与 CI 中强制拦截推广残留与失效旧源。
 
 ---
 
 ## 🙏 致谢与开源协议
 
-- 原项目与核心架构归属于原作者 [qianjiachun](https://github.com/qianjiachun) 及其开源仓库 [qianjiachun/douyuEx](https://github.com/qianjiachun/douyuEx)。
-- 本仓库代码遵循 [MIT License](./LICENSE) 开源。
-- 脚本内嵌的 Arena 场馆互动音频素材沿用上游标注的原始许可（包含 CC BY-SA 等），完整声明保留在脚本文件头部与 `src/packages/Arena/assets/` 中。
+- **原项目与原作者**：本项目的核心架构与基础功能归属于原作者 [qianjiachun](https://github.com/qianjiachun) 及其开源仓库 [qianjiachun/douyuEx](https://github.com/qianjiachun/douyuEx)。
+- **社区优化参考致谢**：特别感谢 [xayahcore/DouyuEx-RL](https://github.com/xayahcore/DouyuEx-RL) 项目及其全体 [Contributors](https://github.com/xayahcore/DouyuEx-RL/graphs/contributors) 的优秀工程实践，本分支在以下方向参考并借鉴了其公开方案与缺陷排查思路：
+  - 协议级最高画质拦截与房间档位基线设计；
+  - 优雅 WebRTC P2P 拦截（`GracefulP2PBlocker`）思路；
+  - 新版自动网页全屏 SVG 图标签名匹配与状态校验；
+  - 严格模式 / 运行时历史缺陷排查、滚轮调音防抖写盘与点击工具条外部自动收起交互。
+- **开源协议**：本仓库代码遵循 [MIT License](./LICENSE) 开源。
+- **音频素材许可**：脚本内嵌的 Arena 场馆互动音频素材沿用上游标注的原始许可（包含 CC BY-SA 等），完整声明保留在脚本文件头部与 `src/packages/Arena/assets/` 中。

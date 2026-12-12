@@ -5,6 +5,7 @@ const {
     normalizeVersion,
     compareVersions,
     parseLatestRelease,
+    parseVersionText,
     readFreshCache,
 } = require("./fork-update.js");
 
@@ -56,4 +57,13 @@ test("readFreshCache honors cooldown window and rejects stale or invalid cache",
     assert.equal(readFreshCache({ checkedAt: now + 5_000, latestVersion: "2026.12.12.03" }, now, 60_000), null);
     assert.equal(readFreshCache({ checkedAt: now - 1_000, latestVersion: "<b>bad</b>" }, now, 60_000), null);
     assert.equal(readFreshCache(null, now, 60_000), null);
+});
+
+test("parseVersionText accepts plain version file and rejects HTML or oversized payloads", () => {
+    assert.deepEqual(parseVersionText("2026.12.12.04\n"), {
+        version: "2026.12.12.04",
+        tagName: "v2026.12.12.04",
+    });
+    assert.equal(parseVersionText("<html>404 Not Found</html>"), null);
+    assert.equal(parseVersionText("2026.12.12.04" + " ".repeat(80)), null);
 });
