@@ -1,0 +1,43 @@
+# 用途：标准 Bug 反馈表单模板，引导提交斗鱼房间号、环境版本与复现步骤。
+name: Bug 反馈
+description: 反馈新版页面兼容异常、观赛功能故障或更新问题
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！提交前请确认已更新至 [最新 Release](https://github.com/MegumiKato04240/douyuEx/releases/latest)，并勿在日志中包含 Cookie、Token 等个人凭据。
+  - type: input
+    id: version
+    attributes:
+      label: 脚本版本号
+      placeholder: 例如：2026.12.12.03
+    validations:
+      required: true
+  - type: input
+    id: room
+    attributes:
+      label: 斗鱼直播间链接或房间号
+      placeholder: 例如：https://www.douyu.com/6657
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: 浏览器与脚本管理器版本
+      placeholder: 例如：Edge 134 / Tampermonkey 5.3
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述与复现步骤
+      placeholder: 简述预期行为、实际现象和复现操作步骤
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 控制台报错或截图（可选）
+      placeholder: 按 F12 打开 Console，粘贴相关报错信息（注意脱敏）

@@ -1,17 +1,56 @@
-# DouyuEx adapted release
+# 维护、构建与上游同步指南
 
-This branch follows the upstream `master` branch and adds compatibility fixes for the current Douyu room layout. It also removes the FKBUFF toolbar promotion.
+本文档面向本 Fork（`adapted` 分支）的日常开发、构建验证、上游同步与版本发布。
 
-The adapted build includes one-click viewing mode, room-specific settings, player stall recovery, an optional performance panel, and settings backup and restore. It also carries the upstream arena improvements.
+## 环境要求
 
-## Build and test
+- Node.js 20+（CI 使用 Node.js 22 LTS）
+- npm（随 Node.js 附带）
 
-Install dependencies with `npm ci`, then run `npm run build` and `npm test`. The build regenerates the upstream bundle from `src/`, applies the compatibility adapter in `tools/`, and writes the installable script to `dist/douyuex.user.js`.
+## NPM 脚本说明
 
-Set `DOUYUEX_GITHUB_OWNER=MegumiKato04240` when building. The userscript metadata then points to the latest GitHub Release asset.
+| 命令 | 作用 |
+| :--- | :--- |
+| `npm run build:upstream` | 仅执行 `build.js`，从 `src/` 编译上游包体到 `dist/douyuex.js` 与 `dist/douyuex.user.js` |
+| `npm run build` | 依次执行上游编译、应用 `tools/adapt-upstream-latest.cjs` 适配器、运行 `tools/check-release.cjs` 发布守卫 |
+| `npm test` | 使用 `node --test` 运行全部单元测试（Arena 主队、观赛设置/恢复/性能面板、Fork 更新检查） |
 
-## Install
+## 环境变量
 
-Install `dist/douyuex.user.js` with Tampermonkey. Releases attach the same file as `douyuex.user.js`.
+- `DOUYUEX_GITHUB_OWNER`：指定发布仓库的 GitHub 用户名（例如 `MegumiKato04240`）。
+  - 设置后，构建产物会自动写入：
+    - `@connect api.github.com`
+    - `@downloadURL https://github.com/<owner>/douyuEx/releases/latest/download/douyuex.user.js`
+    - `@updateURL https://github.com/<owner>/douyuEx/releases/latest/download/douyuex.user.js`
+    - 工具栏云朵更新按钮与自动检查均指向该仓库的最新 Release。
+  - 未设置时，生成纯本地版（`@updateURL none`），不请求 GitHub API。
 
-The original project and its MIT license remain attributed to qianjiachun. This branch contains local compatibility and viewing tools. The FKBUFF promotional button and link are omitted.
+## 适配器与发布守卫机制
+
+适配逻辑集中在 `tools/` 下，尽量减少对 `src/` 的侵入，以降低同步上游 `master` 时的合并冲突：
+
+- `tools/adapt-upstream-latest.cjs`：对 `dist/douyuex.js` 施加精确补丁；若上游修改了目标函数签名或推广模块结构，脚本会主动抛出错误并中止构建，避免静默失效。
+- `tools/check-release.cjs`：构建后自动校验版本号一致性、元数据字段、无 FKBUFF 残留、无旧版 `douyuex.com` 更新地址残留、观赛与 Arena 关键入口存在。
+
+## 同步上游与发布流程
+
+1. 拉取上游 `master` 更新并合入 `adapted`：
+   ```bash
+   git fetch origin master
+   git checkout adapted
+   git merge origin/master
+   ```
+2. 若需递增适配版本号，同步更新两处版本号：
+   - `src/main.js` 中的 `// @version`
+   - `src/packages/Update/Update.js` 中的 `var curVersion`
+3. 执行完整构建、语法检查与测试：
+   ```bash
+   DOUYUEX_GITHUB_OWNER=MegumiKato04240 npm run build
+   node --check dist/douyuex.user.js
+   npm test
+   ```
+4. 更新 `CHANGELOG.md`，提交变更并推送分支与标签（例如 `v2026.12.12.xx`），最后创建 GitHub Release 并附带上传 `dist/douyuex.user.js`。
+
+## 归属与许可
+
+原项目及 MIT 许可归属于 [qianjiachun](https://github.com/qianjiachun/douyuEx)。`adapted` 分支包含本地斗鱼新版兼容修复、观赛增强工具与 Fork 更新链路，不包含 FKBUFF 推广入口。

@@ -1,0 +1,9 @@
+# 用途：配置 Issue 模板入口，提供直达最新 Release 的快捷链接。
+blank_issues_enabled: false
+contact_links:
+  - name: 下载最新版本（Releases）
+    url: https://github.com/MegumiKato04240/douyuEx/releases/latest
+    about: 查看适配版最新变更并一键安装 / 更新脚本
+  - name: 上游原仓库（qianjiachun/douyuEx）
+    url: https://github.com/qianjiachun/douyuEx
+    about: 查阅 DouyuEx 原版源码与历史文档

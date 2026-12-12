@@ -1,5 +1,6 @@
 {
   "name": "douyuEx",
+  "description": "DouyuEx 斗鱼新版直播间适配增强版（Tampermonkey）",
   "scripts": {
     "build:upstream": "node build.js",
     "build": "node build.js && node tools/adapt-upstream-latest.cjs dist/douyuex.js dist/douyuex.user.js && node tools/check-release.cjs dist/douyuex.user.js",
