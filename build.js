@@ -14,7 +14,7 @@ function handleFolder(folderPath, excludingFileName) {
       handleFolder(itemPath, excludingFileName);
     } else {
       if (item !== excludingFileName) {
-      if (item.endsWith(".css")) css += fs.readFileSync(itemPath, "utf8") + "\r\n";
+      if (item.endsWith(".css")) css += fs.readFileSync(itemPath, "utf8").replace(/\r\n/g, "\n");
       if (item.endsWith(".js")) js += fs.readFileSync(itemPath, "utf8") + "\r\n";
       }
     }

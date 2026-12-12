@@ -1,19 +1,21 @@
 {
   "name": "douyuEx",
   "scripts": {
-    "build": "node build.js"
+    "build:upstream": "node build.js",
+    "build": "node build.js && node tools/adapt-upstream-latest.cjs dist/douyuex.js dist/douyuex.user.js && node tools/check-release.cjs dist/douyuex.user.js",
+    "test": "node --test src/packages/Arena/ArenaTeams.test.mjs tools/viewing-settings.test.cjs tools/viewing-recovery.test.cjs tools/viewing-performance.test.cjs"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/qianjiachun/douyuEx.git"
+    "url": "git+https://github.com/MegumiKato04240/douyuEx.git"
   },
   "keywords": [],
   "author": "",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/qianjiachun/douyuEx/issues"
+    "url": "https://github.com/MegumiKato04240/douyuEx/issues"
   },
-  "homepage": "https://github.com/qianjiachun/douyuEx#readme",
+  "homepage": "https://github.com/MegumiKato04240/douyuEx#readme",
   "dependencies": {
     "uglify-js": "^3.17.4"
   }

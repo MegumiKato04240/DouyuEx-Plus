@@ -1,3 +1,6 @@
+> [!NOTE]
+> This is a user-maintained fork. The `adapted` branch publishes the Douyu-compatible build, includes local viewing tools, and removes the FKBUFF toolbar promotion. The original `master` branch follows upstream.
+
 > [!CAUTION]
 > **因斗鱼要求，2026-8-7起，DouyuEx 插件将无限期停止更新与发布，并关闭所有下载渠道。**
 
