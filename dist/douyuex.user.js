@@ -2,7 +2,7 @@
 // @name         DouyuEx-斗鱼直播间增强插件
 // @namespace    https://github.com/qianjiachun
 // @icon         data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iMTA4cHgiIGhlaWdodD0iMTA4cHgiIHZpZXdCb3g9IjAgMCAxMDggMTA4IiB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiPgogICAgPHRpdGxlPueyvueBteeQgzwvdGl0bGU+CiAgICA8ZyBpZD0i6aG16Z2iLTEiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPgogICAgICAgIDxnIGlkPSLnsr7ngbXnkIMiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuODMwNzY5LCAwLjgzMDc2OSkiIGZpbGwtcnVsZT0ibm9uemVybyI+CiAgICAgICAgICAgIDxwYXRoIGQ9Ik01My4xNjkyMzA3LDEwNi4zMzg0NjEgQzIzLjgyNzY5MjIsMTA2LjMzODQ2MSAwLDgyLjUxMDc2OTIgMCw1My4xNjkyMzA3IEMwLDUxLjAwMzA3NjkgMS43NzIzMDc3NSw0OS4yMzA3NjkyIDMuOTM4NDYxNSw0OS4yMzA3NjkyIEwzMy40NzY5MjMsNDkuMjMwNzY5MiBDMzUuNjQzMDc2OSw0OS4yMzA3NjkyIDM3LjQxNTM4NDUsNTEuMDAzMDc3IDM3LjQxNTM4NDYsNTMuMTY5MjMwNyBDMzcuNDE1Mzg0Niw2MS44MzM4NDYxIDQ0LjUwNDYxNTQsNjguOTIzMDc2OSA1My4xNjkyMzA3LDY4LjkyMzA3NjkgQzYxLjgzMzg0NjEsNjguOTIzMDc2OSA2OC45MjMwNzY5LDYxLjgzMzg0NjEgNjguOTIzMDc2OSw1My4xNjkyMzA3IEM2OC45MjMwNzY5LDUxLjAwMzA3NjkgNzAuNjk1Mzg0Niw0OS4yMzA3NjkyIDcyLjg2MTUzODUsNDkuMjMwNzY5MiBMMTAyLjQsNDkuMjMwNzY5MiBDMTA0LjU2NjE1NCw0OS4yMzA3NjkyIDEwNi4zMzg0NjEsNTEuMDAzMDc3IDEwNi4zMzg0NjEsNTMuMTY5MjMwNyBDMTA2LjMzODQ2MSw4Mi41MTA3NjkyIDgyLjUxMDc2OTIsMTA2LjMzODQ2MSA1My4xNjkyMzA3LDEwNi4zMzg0NjEgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iIzMzMzYzQSI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNOC4wNzM4NDYxMiw1Ny4xMDc2OTIyIEMxMC4wNDMwNzY5LDgwLjI0NjE1MzcgMjkuNTM4NDYxNSw5OC40NjE1Mzg1IDUzLjE2OTIzMDcsOTguNDYxNTM4NSBDNzYuOCw5OC40NjE1Mzg1IDk2LjI5NTM4NDYsODAuMjQ2MTUzOSA5OC4yNjQ2MTU0LDU3LjEwNzY5MjIgTDc2LjUwNDYxNTQsNTcuMTA3NjkyMiBDNzQuNjMzODQ2MSw2OC4yMzM4NDYxIDY0Ljg4NjE1MzksNzYuOCA1My4xNjkyMzA3LDc2LjggQzQxLjQ1MjMwNzYsNzYuOCAzMS43MDQ2MTU0LDY4LjIzMzg0NjEgMjkuODMzODQ2MSw1Ny4xMDc2OTIyIEw4LjA3Mzg0NjEyLDU3LjEwNzY5MjIgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iI0ZGRkZGRiI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNNTMuMTY5MjMwOCwzLjkzODQ2MTUgQzI1Ljk5Mzg0NjEsMy45Mzg0NjE1IDMuOTM4NDYxNSwyNS45OTM4NDYxIDMuOTM4NDYxNSw1My4xNjkyMzA3IEwzMy40NzY5MjMsNTMuMTY5MjMwNyBDMzMuNDc2OTIzLDQyLjMzODQ2MTUgNDIuMzM4NDYxNSwzMy40NzY5MjMgNTMuMTY5MjMwOCwzMy40NzY5MjMgQzY0LDMzLjQ3NjkyMyA3Mi44NjE1Mzg1LDQyLjMzODQ2MTUgNzIuODYxNTM4NSw1My4xNjkyMzA3IEwxMDIuNCw1My4xNjkyMzA3IEMxMDIuNCwyNS45OTM4NDYxIDgwLjM0NDYxNTQsMy45Mzg0NjE1IDUzLjE2OTIzMDgsMy45Mzg0NjE1IFoiIGlkPSLot6/lvoQiIGZpbGw9IiNENjA5MDkiPjwvcGF0aD4KICAgICAgICAgICAgPHBhdGggZD0iTTEwMi40LDU3LjEwNzY5MjIgTDcyLjg2MTUzODUsNTcuMTA3NjkyMiBDNzAuNjk1Mzg0Niw1Ny4xMDc2OTIyIDY4LjkyMzA3Nyw1NS4zMzUzODQ1IDY4LjkyMzA3NjksNTMuMTY5MjMwNyBDNjguOTIzMDc2OSw0NC41MDQ2MTU0IDYxLjgzMzg0NjEsMzcuNDE1Mzg0NiA1My4xNjkyMzA3LDM3LjQxNTM4NDYgQzQ0LjUwNDYxNTQsMzcuNDE1Mzg0NiAzNy40MTUzODQ2LDQ0LjUwNDYxNTQgMzcuNDE1Mzg0Niw1My4xNjkyMzA3IEMzNy40MTUzODQ2LDU1LjMzNTM4NDYgMzUuNjQzMDc2OSw1Ny4xMDc2OTIyIDMzLjQ3NjkyMyw1Ny4xMDc2OTIyIEwzLjkzODQ2MTUsNTcuMTA3NjkyMiBDMS43NzIzMDc2Miw1Ny4xMDc2OTIyIDAsNTUuMzM1Mzg0NSAwLDUzLjE2OTIzMDcgQzAsMjMuODI3NjkyMiAyMy44Mjc2OTIzLDAgNTMuMTY5MjMwNywwIEM4Mi41MTA3NjkyLDAgMTA2LjMzODQ2MSwyMy44Mjc2OTIyIDEwNi4zMzg0NjEsNTMuMTY5MjMwNyBDMTA2LjMzODQ2MSw1NS4zMzUzODQ2IDEwNC41NjYxNTQsNTcuMTA3NjkyMiAxMDIuNCw1Ny4xMDc2OTIyIFoiIGlkPSLot6/lvoQiIGZpbGw9IiMzMzM2M0EiPjwvcGF0aD4KICAgICAgICAgICAgPHBhdGggZD0iTTc2LjUwNDYxNTQsNDkuMjMwNzY5MyBMOTguMzYzMDc2OSw0OS4yMzA3NjkzIEM5Ni4yOTUzODQ2LDI2LjA5MjMwNzYgNzYuOCw3Ljg3NjkyMyA1My4xNjkyMzA3LDcuODc2OTIzIEMyOS41Mzg0NjE1LDcuODc2OTIzIDEwLjA0MzA3NjksMjYuMDkyMzA3NiA4LjA3Mzg0NjEyLDQ5LjIzMDc2OTMgTDI5LjkzMjMwNzYsNDkuMjMwNzY5MyBDMzEuNzA0NjE1NCwzOC4xMDQ2MTU0IDQxLjQ1MjMwNzYsMjkuNTM4NDYxNSA1My4xNjkyMzA3LDI5LjUzODQ2MTUgQzY0Ljg4NjE1MzksMjkuNTM4NDYxNSA3NC42MzM4NDYxLDM4LjEwNDYxNTQgNzYuNTA0NjE1NCw0OS4yMzA3NjkzIEw3Ni41MDQ2MTU0LDQ5LjIzMDc2OTMgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iI0Q2MDkwOSI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNNTMuMTY5MjMwNyw3Ni44IEM0MC4xNzIzMDc2LDc2LjggMjkuNTM4NDYxNSw2Ni4xNjYxNTM5IDI5LjUzODQ2MTUsNTMuMTY5MjMwNyBDMjkuNTM4NDYxNSw0MC4xNzIzMDc2IDQwLjE3MjMwNzYsMjkuNTM4NDYxNSA1My4xNjkyMzA3LDI5LjUzODQ2MTUgQzY2LjE2NjE1MzksMjkuNTM4NDYxNSA3Ni44LDQwLjE3MjMwNzYgNzYuOCw1My4xNjkyMzA3IEM3Ni44LDY2LjE2NjE1MzkgNjYuMTY2MTUzOSw3Ni44IDUzLjE2OTIzMDcsNzYuOCBaIiBpZD0i6Lev5b6EIiBmaWxsPSIjMzMzNjNBIj48L3BhdGg+CiAgICAgICAgICAgIDxwYXRoIGQ9Ik01My4xNjkyMzA3LDM3LjQxNTM4NDYgQzQ0LjUwNDYxNTQsMzcuNDE1Mzg0NiAzNy40MTUzODQ2LDQ0LjUwNDYxNTQgMzcuNDE1Mzg0Niw1My4xNjkyMzA3IEMzNy40MTUzODQ2LDYxLjgzMzg0NjEgNDQuNTA0NjE1NCw2OC45MjMwNzY5IDUzLjE2OTIzMDcsNjguOTIzMDc2OSBDNjEuODMzODQ2MSw2OC45MjMwNzY5IDY4LjkyMzA3NjksNjEuODMzODQ2MSA2OC45MjMwNzY5LDUzLjE2OTIzMDcgQzY4LjkyMzA3NjksNDQuNTA0NjE1NCA2MS44MzM4NDYxLDM3LjQxNTM4NDYgNTMuMTY5MjMwNywzNy40MTUzODQ2IEw1My4xNjkyMzA3LDM3LjQxNTM4NDYgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iI0ZGRkZGRiI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNNDMuMzIzMDc2OSw1My4xNjkyMzA3IEM0My4zMjMwNzY5LDU4LjYwNzExMTQgNDcuNzMxMzUwMSw2My4wMTUzODQ2IDUzLjE2OTIzMDcsNjMuMDE1Mzg0NiBDNTguNjA3MTExNCw2My4wMTUzODQ2IDYzLjAxNTM4NDYsNTguNjA3MTExNCA2My4wMTUzODQ2LDUzLjE2OTIzMDcgQzYzLjAxNTM4NDYsNDcuNzMxMzUwMSA1OC42MDcxMTE0LDQzLjMyMzA3NjkgNTMuMTY5MjMwNyw0My4zMjMwNzY5IEM0Ny43MzEzNTAxLDQzLjMyMzA3NjkgNDMuMzIzMDc2OSw0Ny43MzEzNTAxIDQzLjMyMzA3NjksNTMuMTY5MjMwNyBaIiBpZD0i6Lev5b6EIiBmaWxsPSIjMzMzNjNBIj48L3BhdGg+CiAgICAgICAgPC9nPgogICAgPC9nPgo8L3N2Zz4=
-// @version      2026.12.12.09-beta.1
+// @version      2026.12.12.09-beta.2
 // @description  弹幕循环发送 一键续牌 查看真实人数/查看主播数据 已播时长 一键签到(直播间/车队/鱼吧/客户端) 一键领取鱼粮(宝箱/气泡/任务) 一键寻宝 送出指定数量的礼物 一键清空背包 屏蔽广告 调节弹幕大小 自动更新 同屏画中画/多直播间小窗观看/可在斗鱼看多个平台直播 获取真实直播流地址 自动抢礼物红包 背包信息扩展 简洁模式 夜间模式 开播提醒 幻神模式 关键词回复 关键词禁言 自动谢礼物 自动抢宝箱 弹幕右键信息扩展 防止下播自动跳转 影院模式 直播时间流控制 弹幕投票 直播滤镜 直播音频流 账号多开/切换 显示粉丝牌获取日期 月消费数据显示 弹幕时速 相机截图录制gif 全景播放器 斗鱼视频下载/弹幕ass下载 直播画面局部缩放 全站抽奖信息 CS赛事解说音效增强 阻止P2P上传 显示贡献榜贡献值 恢复弹幕显示 斗鱼视频弹幕高能进度条 检测弹幕是否发送成功 查看主播配置信息 自动网页全屏 自动最高画质 弹幕无限收藏 收藏弹幕搜索 支持弹幕带图片 屏蔽弹幕背景 弹幕+1 房间VIP到期提醒 自动钓鱼 防止自动暂停直播 恢复已关闭鱼吧 弹幕小尾巴 屏蔽重复弹幕 画质增强 画中画增强
 // @author       小淳
 // @match			*://*.douyu.com/0*
@@ -21616,7 +21616,7 @@ function signSupplementary(group_id) {
     });
 }
 
-var curVersion = "2026.12.12.09-beta.1";
+var curVersion = "2026.12.12.09-beta.2";
 
 var isNeedUpdate = false;
 
@@ -25220,6 +25220,7 @@ const VideoSR_FRAG_SRC = `
 precision highp float;
 uniform sampler2D uTex;
 uniform vec2 uSrcSize;
+uniform vec2 uOutSize;
 uniform vec2 uTexel;
 uniform int uMode;
 uniform float uSharpness;
@@ -25232,36 +25233,52 @@ float luma(vec3 c) {
     return dot(c, vec3(0.299, 0.587, 0.114));
 }
 
-// AMD FidelityFX CAS（5-tap 十字锐化 + 3x3 软包络自适应防白边）
+// 针对压缩视频流优化的双尺度 AMD CAS（1x 显示像素细节锐化 + 1.8x 去压缩发糊微对比度，带软包络防白边）
 vec3 applyCAS(vec2 uv, float sharp) {
-    vec3 a = texture2D(uTex, uv + vec2(-uTexel.x, -uTexel.y)).rgb;
-    vec3 b = texture2D(uTex, uv + vec2(0.0, -uTexel.y)).rgb;
-    vec3 c = texture2D(uTex, uv + vec2(uTexel.x, -uTexel.y)).rgb;
-    vec3 d = texture2D(uTex, uv + vec2(-uTexel.x, 0.0)).rgb;
+    vec2 effSize = min(uSrcSize, max(uOutSize, vec2(1.0)));
+    vec2 st = 1.0 / effSize;
+
+    vec3 a = texture2D(uTex, uv + vec2(-st.x, -st.y)).rgb;
+    vec3 b = texture2D(uTex, uv + vec2(0.0, -st.y)).rgb;
+    vec3 c = texture2D(uTex, uv + vec2(st.x, -st.y)).rgb;
+    vec3 d = texture2D(uTex, uv + vec2(-st.x, 0.0)).rgb;
     vec3 e = texture2D(uTex, uv).rgb;
-    vec3 f = texture2D(uTex, uv + vec2(uTexel.x, 0.0)).rgb;
-    vec3 g = texture2D(uTex, uv + vec2(-uTexel.x, uTexel.y)).rgb;
-    vec3 h = texture2D(uTex, uv + vec2(0.0, uTexel.y)).rgb;
-    vec3 i = texture2D(uTex, uv + vec2(uTexel.x, uTexel.y)).rgb;
+    vec3 f = texture2D(uTex, uv + vec2(st.x, 0.0)).rgb;
+    vec3 g = texture2D(uTex, uv + vec2(-st.x, st.y)).rgb;
+    vec3 h = texture2D(uTex, uv + vec2(0.0, st.y)).rgb;
+    vec3 i = texture2D(uTex, uv + vec2(st.x, st.y)).rgb;
 
+    // 1. 高频细节自适应锐化（强于原版游戏 CAS，专治 H.264 压缩软糊）
     vec3 mnRGB = min(min(min(d, e), min(f, b)), h);
-    vec3 mnRGB2 = min(mnRGB, min(min(a, c), min(g, i)));
-    mnRGB += mnRGB2;
-
     vec3 mxRGB = max(max(max(d, e), max(f, b)), h);
-    vec3 mxRGB2 = max(mxRGB, max(max(a, c), max(g, i)));
-    mxRGB += mxRGB2;
+    vec3 mnAll = min(mnRGB, min(min(a, c), min(g, i)));
+    vec3 mxAll = max(mxRGB, max(max(a, c), max(g, i)));
 
-    vec3 rcpMRGB = 1.0 / max(mxRGB, vec3(1e-5));
-    vec3 ampRGB = clamp(min(mnRGB, 2.0 - mxRGB) * rcpMRGB, 0.0, 1.0);
-    ampRGB = sqrt(ampRGB);
+    // 软包络：高反差文字/准星边缘自动收敛，防过冲白边
+    float rangeL = luma(mxAll - mnAll);
+    float edgeGuard = 1.0 - smoothstep(0.32, 0.78, rangeL) * 0.55;
+    float fineStrength = mix(0.28, 1.45, sharp) * edgeGuard;
 
-    float peak = -1.0 / mix(8.0, 5.0, sharp);
-    vec3 wRGB = ampRGB * peak;
-    vec3 rcpWeight = 1.0 / (1.0 + 4.0 * wRGB);
+    vec3 blur1 = (b + d + f + h) * 0.175 + (a + c + g + i) * 0.075;
+    vec3 detail1 = e - blur1;
 
-    vec3 outCol = ((b + d + f + h) * wRGB + e) * rcpWeight;
-    return clamp(outCol, 0.0, 1.0);
+    // 2. 中尺度去雾/去压缩模糊（1.85px 半径，把发虚的人物轮廓和地面纹理拉通透）
+    vec2 st2 = st * 1.85;
+    vec3 b2 = texture2D(uTex, uv + vec2(0.0, -st2.y)).rgb;
+    vec3 d2 = texture2D(uTex, uv + vec2(-st2.x, 0.0)).rgb;
+    vec3 f2 = texture2D(uTex, uv + vec2(st2.x, 0.0)).rgb;
+    vec3 h2 = texture2D(uTex, uv + vec2(0.0, st2.y)).rgb;
+    vec3 blur2 = (b2 + d2 + f2 + h2) * 0.25;
+    vec3 detail2 = e - blur2;
+
+    // 噪点抑制：过滤极微弱码率颗粒，只放大人眼可见纹理与轮廓
+    float detailMag = abs(luma(detail1));
+    float denoise = smoothstep(0.006, 0.028, detailMag);
+    vec3 sharpened = e + detail1 * (fineStrength * denoise) + detail2 * (fineStrength * 0.34);
+
+    // 温和防振铃钳位（允许适度锐化超出邻域 12%，既显清晰又绝不炸白边）
+    vec3 pad = (mxAll - mnAll) * 0.14 + vec3(0.012);
+    return clamp(sharpened, max(vec3(0.0), mnAll - pad), min(vec3(1.0), mxAll + pad));
 }
 
 // 边缘自适应抗振铃 12-tap Lanczos2 重建 + RCAS 鲁棒自适应锐化（FSR 1.0 风格）
@@ -25325,27 +25342,24 @@ vec3 sampleEASU(vec2 uv) {
 }
 
 vec3 applyFSR(vec2 uv, float sharp) {
+    vec2 effSize = min(uSrcSize, max(uOutSize, vec2(1.0)));
+    vec2 st = 1.0 / effSize;
     vec3 e = sampleEASU(uv);
-    vec3 b = texture2D(uTex, uv + vec2(0.0, -uTexel.y)).rgb;
-    vec3 d = texture2D(uTex, uv + vec2(-uTexel.x, 0.0)).rgb;
-    vec3 f = texture2D(uTex, uv + vec2(uTexel.x, 0.0)).rgb;
-    vec3 h = texture2D(uTex, uv + vec2(0.0, uTexel.y)).rgb;
+    vec3 b = texture2D(uTex, uv + vec2(0.0, -st.y)).rgb;
+    vec3 d = texture2D(uTex, uv + vec2(-st.x, 0.0)).rgb;
+    vec3 f = texture2D(uTex, uv + vec2(st.x, 0.0)).rgb;
+    vec3 h = texture2D(uTex, uv + vec2(0.0, st.y)).rgb;
 
-    float eb = luma(b), ed = luma(d), ee = luma(e), ef = luma(f), eh = luma(h);
-    float mnL = min(min(min(ed, ef), min(eb, eh)), ee);
-    float mxL = max(max(max(ed, ef), max(eb, eh)), ee);
-
-    // 噪点检测：极低反差区域自动收敛，避免放大压缩色块
-    float nz = 0.25 * (eb + ed + ef + eh) - ee;
-    float rangeL = max(mxL - mnL, 1e-4);
-    float noiseAtten = 1.0 - clamp(abs(nz) / rangeL * 0.45, 0.0, 0.45);
-
-    float hitMin = mnL / max(4.0 * mxL, 1e-4);
-    float hitMax = (1.0 - mxL) / max(4.0 * mnL - 4.0, -1e-4);
-    float lobe = max(-hitMin, hitMax);
-    float w = clamp(lobe, -0.1875, 0.0) * sharp * noiseAtten * 1.45;
-    vec3 outCol = (e + (b + d + f + h) * w) / (1.0 + 4.0 * w);
-    return clamp(outCol, 0.0, 1.0);
+    vec3 mnRGB = min(min(min(d, f), min(b, h)), e);
+    vec3 mxRGB = max(max(max(d, f), max(b, h)), e);
+    float rangeL = luma(mxRGB - mnRGB);
+    float edgeGuard = 1.0 - smoothstep(0.35, 0.80, rangeL) * 0.5;
+    vec3 avg4 = (b + d + f + h) * 0.25;
+    vec3 diff = e - avg4;
+    float denoise = smoothstep(0.005, 0.025, abs(luma(diff)));
+    vec3 outCol = e + diff * (mix(0.35, 1.65, sharp) * edgeGuard * denoise);
+    vec3 pad = (mxRGB - mnRGB) * 0.16 + vec3(0.012);
+    return clamp(outCol, max(vec3(0.0), mnRGB - pad), min(vec3(1.0), mxRGB + pad));
 }
 
 vec3 applyClarityTone(vec3 col, float shadowLift, float vibrance) {
@@ -25441,6 +25455,7 @@ function VideoSR_initGL(canvas) {
     VideoSR_uniforms = {
         uTex: gl.getUniformLocation(prog, "uTex"),
         uSrcSize: gl.getUniformLocation(prog, "uSrcSize"),
+        uOutSize: gl.getUniformLocation(prog, "uOutSize"),
         uTexel: gl.getUniformLocation(prog, "uTexel"),
         uMode: gl.getUniformLocation(prog, "uMode"),
         uSharpness: gl.getUniformLocation(prog, "uSharpness"),
@@ -25547,6 +25562,7 @@ function VideoSR_renderOneFrame() {
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, VideoSR_video);
         gl.useProgram(VideoSR_prog);
         gl.uniform2f(VideoSR_uniforms.uSrcSize, VideoSR_video.videoWidth, VideoSR_video.videoHeight);
+        gl.uniform2f(VideoSR_uniforms.uOutSize, VideoSR_canvas.width, VideoSR_canvas.height);
         gl.uniform2f(VideoSR_uniforms.uTexel, 1 / VideoSR_video.videoWidth, 1 / VideoSR_video.videoHeight);
         gl.uniform1i(VideoSR_uniforms.uMode, u.shaderMode);
         gl.uniform1f(VideoSR_uniforms.uSharpness, u.sharpness);

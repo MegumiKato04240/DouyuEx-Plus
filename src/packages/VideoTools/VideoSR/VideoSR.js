@@ -40,11 +40,12 @@ void main() {
 }
 `;
 
-// AMD FidelityFX CAS + FSR 1.0 风格抗振铃边缘重建/RCAS + CS2 通透着色器
+// AMD FidelityFX CAS + 双尺度视频去糊（适配斗鱼 2K/1080p 压缩流）+ FSR 边缘重建着色器
 const VideoSR_FRAG_SRC = `
 precision highp float;
 uniform sampler2D uTex;
 uniform vec2 uSrcSize;
+uniform vec2 uOutSize;
 uniform vec2 uTexel;
 uniform int uMode;
 uniform float uSharpness;
@@ -57,36 +58,52 @@ float luma(vec3 c) {
     return dot(c, vec3(0.299, 0.587, 0.114));
 }
 
-// AMD FidelityFX CAS（5-tap 十字锐化 + 3x3 软包络自适应防白边）
+// 针对压缩视频流优化的双尺度 AMD CAS（1x 显示像素细节锐化 + 1.8x 去压缩发糊微对比度，带软包络防白边）
 vec3 applyCAS(vec2 uv, float sharp) {
-    vec3 a = texture2D(uTex, uv + vec2(-uTexel.x, -uTexel.y)).rgb;
-    vec3 b = texture2D(uTex, uv + vec2(0.0, -uTexel.y)).rgb;
-    vec3 c = texture2D(uTex, uv + vec2(uTexel.x, -uTexel.y)).rgb;
-    vec3 d = texture2D(uTex, uv + vec2(-uTexel.x, 0.0)).rgb;
+    vec2 effSize = min(uSrcSize, max(uOutSize, vec2(1.0)));
+    vec2 st = 1.0 / effSize;
+
+    vec3 a = texture2D(uTex, uv + vec2(-st.x, -st.y)).rgb;
+    vec3 b = texture2D(uTex, uv + vec2(0.0, -st.y)).rgb;
+    vec3 c = texture2D(uTex, uv + vec2(st.x, -st.y)).rgb;
+    vec3 d = texture2D(uTex, uv + vec2(-st.x, 0.0)).rgb;
     vec3 e = texture2D(uTex, uv).rgb;
-    vec3 f = texture2D(uTex, uv + vec2(uTexel.x, 0.0)).rgb;
-    vec3 g = texture2D(uTex, uv + vec2(-uTexel.x, uTexel.y)).rgb;
-    vec3 h = texture2D(uTex, uv + vec2(0.0, uTexel.y)).rgb;
-    vec3 i = texture2D(uTex, uv + vec2(uTexel.x, uTexel.y)).rgb;
+    vec3 f = texture2D(uTex, uv + vec2(st.x, 0.0)).rgb;
+    vec3 g = texture2D(uTex, uv + vec2(-st.x, st.y)).rgb;
+    vec3 h = texture2D(uTex, uv + vec2(0.0, st.y)).rgb;
+    vec3 i = texture2D(uTex, uv + vec2(st.x, st.y)).rgb;
 
+    // 1. 高频细节自适应锐化（强于原版游戏 CAS，专治 H.264 压缩软糊）
     vec3 mnRGB = min(min(min(d, e), min(f, b)), h);
-    vec3 mnRGB2 = min(mnRGB, min(min(a, c), min(g, i)));
-    mnRGB += mnRGB2;
-
     vec3 mxRGB = max(max(max(d, e), max(f, b)), h);
-    vec3 mxRGB2 = max(mxRGB, max(max(a, c), max(g, i)));
-    mxRGB += mxRGB2;
+    vec3 mnAll = min(mnRGB, min(min(a, c), min(g, i)));
+    vec3 mxAll = max(mxRGB, max(max(a, c), max(g, i)));
 
-    vec3 rcpMRGB = 1.0 / max(mxRGB, vec3(1e-5));
-    vec3 ampRGB = clamp(min(mnRGB, 2.0 - mxRGB) * rcpMRGB, 0.0, 1.0);
-    ampRGB = sqrt(ampRGB);
+    // 软包络：高反差文字/准星边缘自动收敛，防过冲白边
+    float rangeL = luma(mxAll - mnAll);
+    float edgeGuard = 1.0 - smoothstep(0.32, 0.78, rangeL) * 0.55;
+    float fineStrength = mix(0.28, 1.45, sharp) * edgeGuard;
 
-    float peak = -1.0 / mix(8.0, 5.0, sharp);
-    vec3 wRGB = ampRGB * peak;
-    vec3 rcpWeight = 1.0 / (1.0 + 4.0 * wRGB);
+    vec3 blur1 = (b + d + f + h) * 0.175 + (a + c + g + i) * 0.075;
+    vec3 detail1 = e - blur1;
 
-    vec3 outCol = ((b + d + f + h) * wRGB + e) * rcpWeight;
-    return clamp(outCol, 0.0, 1.0);
+    // 2. 中尺度去雾/去压缩模糊（1.85px 半径，把发虚的人物轮廓和地面纹理拉通透）
+    vec2 st2 = st * 1.85;
+    vec3 b2 = texture2D(uTex, uv + vec2(0.0, -st2.y)).rgb;
+    vec3 d2 = texture2D(uTex, uv + vec2(-st2.x, 0.0)).rgb;
+    vec3 f2 = texture2D(uTex, uv + vec2(st2.x, 0.0)).rgb;
+    vec3 h2 = texture2D(uTex, uv + vec2(0.0, st2.y)).rgb;
+    vec3 blur2 = (b2 + d2 + f2 + h2) * 0.25;
+    vec3 detail2 = e - blur2;
+
+    // 噪点抑制：过滤极微弱码率颗粒，只放大人眼可见纹理与轮廓
+    float detailMag = abs(luma(detail1));
+    float denoise = smoothstep(0.006, 0.028, detailMag);
+    vec3 sharpened = e + detail1 * (fineStrength * denoise) + detail2 * (fineStrength * 0.34);
+
+    // 温和防振铃钳位（允许适度锐化超出邻域 12%，既显清晰又绝不炸白边）
+    vec3 pad = (mxAll - mnAll) * 0.14 + vec3(0.012);
+    return clamp(sharpened, max(vec3(0.0), mnAll - pad), min(vec3(1.0), mxAll + pad));
 }
 
 // 边缘自适应抗振铃 12-tap Lanczos2 重建 + RCAS 鲁棒自适应锐化（FSR 1.0 风格）
@@ -150,27 +167,24 @@ vec3 sampleEASU(vec2 uv) {
 }
 
 vec3 applyFSR(vec2 uv, float sharp) {
+    vec2 effSize = min(uSrcSize, max(uOutSize, vec2(1.0)));
+    vec2 st = 1.0 / effSize;
     vec3 e = sampleEASU(uv);
-    vec3 b = texture2D(uTex, uv + vec2(0.0, -uTexel.y)).rgb;
-    vec3 d = texture2D(uTex, uv + vec2(-uTexel.x, 0.0)).rgb;
-    vec3 f = texture2D(uTex, uv + vec2(uTexel.x, 0.0)).rgb;
-    vec3 h = texture2D(uTex, uv + vec2(0.0, uTexel.y)).rgb;
+    vec3 b = texture2D(uTex, uv + vec2(0.0, -st.y)).rgb;
+    vec3 d = texture2D(uTex, uv + vec2(-st.x, 0.0)).rgb;
+    vec3 f = texture2D(uTex, uv + vec2(st.x, 0.0)).rgb;
+    vec3 h = texture2D(uTex, uv + vec2(0.0, st.y)).rgb;
 
-    float eb = luma(b), ed = luma(d), ee = luma(e), ef = luma(f), eh = luma(h);
-    float mnL = min(min(min(ed, ef), min(eb, eh)), ee);
-    float mxL = max(max(max(ed, ef), max(eb, eh)), ee);
-
-    // 噪点检测：极低反差区域自动收敛，避免放大压缩色块
-    float nz = 0.25 * (eb + ed + ef + eh) - ee;
-    float rangeL = max(mxL - mnL, 1e-4);
-    float noiseAtten = 1.0 - clamp(abs(nz) / rangeL * 0.45, 0.0, 0.45);
-
-    float hitMin = mnL / max(4.0 * mxL, 1e-4);
-    float hitMax = (1.0 - mxL) / max(4.0 * mnL - 4.0, -1e-4);
-    float lobe = max(-hitMin, hitMax);
-    float w = clamp(lobe, -0.1875, 0.0) * sharp * noiseAtten * 1.45;
-    vec3 outCol = (e + (b + d + f + h) * w) / (1.0 + 4.0 * w);
-    return clamp(outCol, 0.0, 1.0);
+    vec3 mnRGB = min(min(min(d, f), min(b, h)), e);
+    vec3 mxRGB = max(max(max(d, f), max(b, h)), e);
+    float rangeL = luma(mxRGB - mnRGB);
+    float edgeGuard = 1.0 - smoothstep(0.35, 0.80, rangeL) * 0.5;
+    vec3 avg4 = (b + d + f + h) * 0.25;
+    vec3 diff = e - avg4;
+    float denoise = smoothstep(0.005, 0.025, abs(luma(diff)));
+    vec3 outCol = e + diff * (mix(0.35, 1.65, sharp) * edgeGuard * denoise);
+    vec3 pad = (mxRGB - mnRGB) * 0.16 + vec3(0.012);
+    return clamp(outCol, max(vec3(0.0), mnRGB - pad), min(vec3(1.0), mxRGB + pad));
 }
 
 vec3 applyClarityTone(vec3 col, float shadowLift, float vibrance) {
@@ -261,6 +275,7 @@ function VideoSR_initGL(canvas) {
     VideoSR_uniforms = {
         uTex: gl.getUniformLocation(prog, "uTex"),
         uSrcSize: gl.getUniformLocation(prog, "uSrcSize"),
+        uOutSize: gl.getUniformLocation(prog, "uOutSize"),
         uTexel: gl.getUniformLocation(prog, "uTexel"),
         uMode: gl.getUniformLocation(prog, "uMode"),
         uSharpness: gl.getUniformLocation(prog, "uSharpness"),
@@ -380,6 +395,7 @@ function VideoSR_renderOneFrame() {
 
         gl.useProgram(VideoSR_prog);
         gl.uniform2f(VideoSR_uniforms.uSrcSize, VideoSR_video.videoWidth, VideoSR_video.videoHeight);
+        gl.uniform2f(VideoSR_uniforms.uOutSize, VideoSR_canvas.width, VideoSR_canvas.height);
         gl.uniform2f(VideoSR_uniforms.uTexel, 1 / VideoSR_video.videoWidth, 1 / VideoSR_video.videoHeight);
         gl.uniform1i(VideoSR_uniforms.uMode, u.shaderMode);
         gl.uniform1f(VideoSR_uniforms.uSharpness, u.sharpness);
