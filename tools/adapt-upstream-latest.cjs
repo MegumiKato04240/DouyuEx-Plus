@@ -44,7 +44,8 @@ const extraConnect = githubOwner ? '// @connect      api.github.com\n// @connect
 const seamlessQualityCode = fs.readFileSync(path.join(__dirname, 'seamless-quality.js'), 'utf8').replace(/\r\n/g, '\n');
 const arenaPerfCode = fs.readFileSync(path.join(__dirname, 'arena-perf.js'), 'utf8').replace(/\r\n/g, '\n');
 const csAudioCode = fs.readFileSync(path.join(__dirname, 'cs-audio.js'), 'utf8').replace(/\r\n/g, '\n');
-edit('// ==/UserScript==', `${extraConnect}// @downloadURL  ${releaseURL}\n// @updateURL    ${releaseURL}\n// ==/UserScript==\n"use strict";\n${seamlessQualityCode}\n${arenaPerfCode}\n${csAudioCode}\ntry { globalThis.douyuExSeamlessQuality?.bootSeamlessQuality({ getValue: typeof GM_getValue === "function" ? GM_getValue : null, storage: localStorage, locationObj: location, doc: document }); } catch {}\n`);
+const videoSRCode = fs.readFileSync(path.join(__dirname, 'video-sr.js'), 'utf8').replace(/\r\n/g, '\n');
+edit('// ==/UserScript==', `${extraConnect}// @downloadURL  ${releaseURL}\n// @updateURL    ${releaseURL}\n// ==/UserScript==\n"use strict";\n${seamlessQualityCode}\n${arenaPerfCode}\n${csAudioCode}\n${videoSRCode}\ntry { globalThis.douyuExSeamlessQuality?.bootSeamlessQuality({ getValue: typeof GM_getValue === "function" ? GM_getValue : null, storage: localStorage, locationObj: location, doc: document }); } catch {}\n`);
 edit(`// @version      ${upstreamVersion}`, `// @version      ${version}`);
 edit(`var curVersion = "${upstreamVersion}";`, `var curVersion = "${version}";`);
 const forkUpdateHelper = fs.readFileSync(path.join(__dirname, 'fork-update.js'), 'utf8').replace(/\r\n/g, '\n');

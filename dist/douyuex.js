@@ -3,7 +3,7 @@
 // @name         DouyuEx-斗鱼直播间增强插件
 // @namespace    https://github.com/qianjiachun
 // @icon         data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iMTA4cHgiIGhlaWdodD0iMTA4cHgiIHZpZXdCb3g9IjAgMCAxMDggMTA4IiB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiPgogICAgPHRpdGxlPueyvueBteeQgzwvdGl0bGU+CiAgICA8ZyBpZD0i6aG16Z2iLTEiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPgogICAgICAgIDxnIGlkPSLnsr7ngbXnkIMiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuODMwNzY5LCAwLjgzMDc2OSkiIGZpbGwtcnVsZT0ibm9uemVybyI+CiAgICAgICAgICAgIDxwYXRoIGQ9Ik01My4xNjkyMzA3LDEwNi4zMzg0NjEgQzIzLjgyNzY5MjIsMTA2LjMzODQ2MSAwLDgyLjUxMDc2OTIgMCw1My4xNjkyMzA3IEMwLDUxLjAwMzA3NjkgMS43NzIzMDc3NSw0OS4yMzA3NjkyIDMuOTM4NDYxNSw0OS4yMzA3NjkyIEwzMy40NzY5MjMsNDkuMjMwNzY5MiBDMzUuNjQzMDc2OSw0OS4yMzA3NjkyIDM3LjQxNTM4NDUsNTEuMDAzMDc3IDM3LjQxNTM4NDYsNTMuMTY5MjMwNyBDMzcuNDE1Mzg0Niw2MS44MzM4NDYxIDQ0LjUwNDYxNTQsNjguOTIzMDc2OSA1My4xNjkyMzA3LDY4LjkyMzA3NjkgQzYxLjgzMzg0NjEsNjguOTIzMDc2OSA2OC45MjMwNzY5LDYxLjgzMzg0NjEgNjguOTIzMDc2OSw1My4xNjkyMzA3IEM2OC45MjMwNzY5LDUxLjAwMzA3NjkgNzAuNjk1Mzg0Niw0OS4yMzA3NjkyIDcyLjg2MTUzODUsNDkuMjMwNzY5MiBMMTAyLjQsNDkuMjMwNzY5MiBDMTA0LjU2NjE1NCw0OS4yMzA3NjkyIDEwNi4zMzg0NjEsNTEuMDAzMDc3IDEwNi4zMzg0NjEsNTMuMTY5MjMwNyBDMTA2LjMzODQ2MSw4Mi41MTA3NjkyIDgyLjUxMDc2OTIsMTA2LjMzODQ2MSA1My4xNjkyMzA3LDEwNi4zMzg0NjEgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iIzMzMzYzQSI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNOC4wNzM4NDYxMiw1Ny4xMDc2OTIyIEMxMC4wNDMwNzY5LDgwLjI0NjE1MzcgMjkuNTM4NDYxNSw5OC40NjE1Mzg1IDUzLjE2OTIzMDcsOTguNDYxNTM4NSBDNzYuOCw5OC40NjE1Mzg1IDk2LjI5NTM4NDYsODAuMjQ2MTUzOSA5OC4yNjQ2MTU0LDU3LjEwNzY5MjIgTDc2LjUwNDYxNTQsNTcuMTA3NjkyMiBDNzQuNjMzODQ2MSw2OC4yMzM4NDYxIDY0Ljg4NjE1MzksNzYuOCA1My4xNjkyMzA3LDc2LjggQzQxLjQ1MjMwNzYsNzYuOCAzMS43MDQ2MTU0LDY4LjIzMzg0NjEgMjkuODMzODQ2MSw1Ny4xMDc2OTIyIEw4LjA3Mzg0NjEyLDU3LjEwNzY5MjIgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iI0ZGRkZGRiI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNNTMuMTY5MjMwOCwzLjkzODQ2MTUgQzI1Ljk5Mzg0NjEsMy45Mzg0NjE1IDMuOTM4NDYxNSwyNS45OTM4NDYxIDMuOTM4NDYxNSw1My4xNjkyMzA3IEwzMy40NzY5MjMsNTMuMTY5MjMwNyBDMzMuNDc2OTIzLDQyLjMzODQ2MTUgNDIuMzM4NDYxNSwzMy40NzY5MjMgNTMuMTY5MjMwOCwzMy40NzY5MjMgQzY0LDMzLjQ3NjkyMyA3Mi44NjE1Mzg1LDQyLjMzODQ2MTUgNzIuODYxNTM4NSw1My4xNjkyMzA3IEwxMDIuNCw1My4xNjkyMzA3IEMxMDIuNCwyNS45OTM4NDYxIDgwLjM0NDYxNTQsMy45Mzg0NjE1IDUzLjE2OTIzMDgsMy45Mzg0NjE1IFoiIGlkPSLot6/lvoQiIGZpbGw9IiNENjA5MDkiPjwvcGF0aD4KICAgICAgICAgICAgPHBhdGggZD0iTTEwMi40LDU3LjEwNzY5MjIgTDcyLjg2MTUzODUsNTcuMTA3NjkyMiBDNzAuNjk1Mzg0Niw1Ny4xMDc2OTIyIDY4LjkyMzA3Nyw1NS4zMzUzODQ1IDY4LjkyMzA3NjksNTMuMTY5MjMwNyBDNjguOTIzMDc2OSw0NC41MDQ2MTU0IDYxLjgzMzg0NjEsMzcuNDE1Mzg0NiA1My4xNjkyMzA3LDM3LjQxNTM4NDYgQzQ0LjUwNDYxNTQsMzcuNDE1Mzg0NiAzNy40MTUzODQ2LDQ0LjUwNDYxNTQgMzcuNDE1Mzg0Niw1My4xNjkyMzA3IEMzNy40MTUzODQ2LDU1LjMzNTM4NDYgMzUuNjQzMDc2OSw1Ny4xMDc2OTIyIDMzLjQ3NjkyMyw1Ny4xMDc2OTIyIEwzLjkzODQ2MTUsNTcuMTA3NjkyMiBDMS43NzIzMDc2Miw1Ny4xMDc2OTIyIDAsNTUuMzM1Mzg0NSAwLDUzLjE2OTIzMDcgQzAsMjMuODI3NjkyMiAyMy44Mjc2OTIzLDAgNTMuMTY5MjMwNywwIEM4Mi41MTA3NjkyLDAgMTA2LjMzODQ2MSwyMy44Mjc2OTIyIDEwNi4zMzg0NjEsNTMuMTY5MjMwNyBDMTA2LjMzODQ2MSw1NS4zMzUzODQ2IDEwNC41NjYxNTQsNTcuMTA3NjkyMiAxMDIuNCw1Ny4xMDc2OTIyIFoiIGlkPSLot6/lvoQiIGZpbGw9IiMzMzM2M0EiPjwvcGF0aD4KICAgICAgICAgICAgPHBhdGggZD0iTTc2LjUwNDYxNTQsNDkuMjMwNzY5MyBMOTguMzYzMDc2OSw0OS4yMzA3NjkzIEM5Ni4yOTUzODQ2LDI2LjA5MjMwNzYgNzYuOCw3Ljg3NjkyMyA1My4xNjkyMzA3LDcuODc2OTIzIEMyOS41Mzg0NjE1LDcuODc2OTIzIDEwLjA0MzA3NjksMjYuMDkyMzA3NiA4LjA3Mzg0NjEyLDQ5LjIzMDc2OTMgTDI5LjkzMjMwNzYsNDkuMjMwNzY5MyBDMzEuNzA0NjE1NCwzOC4xMDQ2MTU0IDQxLjQ1MjMwNzYsMjkuNTM4NDYxNSA1My4xNjkyMzA3LDI5LjUzODQ2MTUgQzY0Ljg4NjE1MzksMjkuNTM4NDYxNSA3NC42MzM4NDYxLDM4LjEwNDYxNTQgNzYuNTA0NjE1NCw0OS4yMzA3NjkzIEw3Ni41MDQ2MTU0LDQ5LjIzMDc2OTMgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iI0Q2MDkwOSI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNNTMuMTY5MjMwNyw3Ni44IEM0MC4xNzIzMDc2LDc2LjggMjkuNTM4NDYxNSw2Ni4xNjYxNTM5IDI5LjUzODQ2MTUsNTMuMTY5MjMwNyBDMjkuNTM4NDYxNSw0MC4xNzIzMDc2IDQwLjE3MjMwNzYsMjkuNTM4NDYxNSA1My4xNjkyMzA3LDI5LjUzODQ2MTUgQzY2LjE2NjE1MzksMjkuNTM4NDYxNSA3Ni44LDQwLjE3MjMwNzYgNzYuOCw1My4xNjkyMzA3IEM3Ni44LDY2LjE2NjE1MzkgNjYuMTY2MTUzOSw3Ni44IDUzLjE2OTIzMDcsNzYuOCBaIiBpZD0i6Lev5b6EIiBmaWxsPSIjMzMzNjNBIj48L3BhdGg+CiAgICAgICAgICAgIDxwYXRoIGQ9Ik01My4xNjkyMzA3LDM3LjQxNTM4NDYgQzQ0LjUwNDYxNTQsMzcuNDE1Mzg0NiAzNy40MTUzODQ2LDQ0LjUwNDYxNTQgMzcuNDE1Mzg0Niw1My4xNjkyMzA3IEMzNy40MTUzODQ2LDYxLjgzMzg0NjEgNDQuNTA0NjE1NCw2OC45MjMwNzY5IDUzLjE2OTIzMDcsNjguOTIzMDc2OSBDNjEuODMzODQ2MSw2OC45MjMwNzY5IDY4LjkyMzA3NjksNjEuODMzODQ2MSA2OC45MjMwNzY5LDUzLjE2OTIzMDcgQzY4LjkyMzA3NjksNDQuNTA0NjE1NCA2MS44MzM4NDYxLDM3LjQxNTM4NDYgNTMuMTY5MjMwNywzNy40MTUzODQ2IEw1My4xNjkyMzA3LDM3LjQxNTM4NDYgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iI0ZGRkZGRiI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNNDMuMzIzMDc2OSw1My4xNjkyMzA3IEM0My4zMjMwNzY5LDU4LjYwNzExMTQgNDcuNzMxMzUwMSw2My4wMTUzODQ2IDUzLjE2OTIzMDcsNjMuMDE1Mzg0NiBDNTguNjA3MTExNCw2My4wMTUzODQ2IDYzLjAxNTM4NDYsNTguNjA3MTExNCA2My4wMTUzODQ2LDUzLjE2OTIzMDcgQzYzLjAxNTM4NDYsNDcuNzMxMzUwMSA1OC42MDcxMTE0LDQzLjMyMzA3NjkgNTMuMTY5MjMwNyw0My4zMjMwNzY5IEM0Ny43MzEzNTAxLDQzLjMyMzA3NjkgNDMuMzIzMDc2OSw0Ny43MzEzNTAxIDQzLjMyMzA3NjksNTMuMTY5MjMwNyBaIiBpZD0i6Lev5b6EIiBmaWxsPSIjMzMzNjNBIj48L3BhdGg+CiAgICAgICAgPC9nPgogICAgPC9nPgo8L3N2Zz4=
-// @version      2026.12.12.08
+// @version      2026.12.12.09-beta.1
 // @description  弹幕循环发送 一键续牌 查看真实人数/查看主播数据 已播时长 一键签到(直播间/车队/鱼吧/客户端) 一键领取鱼粮(宝箱/气泡/任务) 一键寻宝 送出指定数量的礼物 一键清空背包 屏蔽广告 调节弹幕大小 自动更新 同屏画中画/多直播间小窗观看/可在斗鱼看多个平台直播 获取真实直播流地址 自动抢礼物红包 背包信息扩展 简洁模式 夜间模式 开播提醒 幻神模式 关键词回复 关键词禁言 自动谢礼物 自动抢宝箱 弹幕右键信息扩展 防止下播自动跳转 影院模式 直播时间流控制 弹幕投票 直播滤镜 直播音频流 账号多开/切换 显示粉丝牌获取日期 月消费数据显示 弹幕时速 相机截图录制gif 全景播放器 斗鱼视频下载/弹幕ass下载 直播画面局部缩放 全站抽奖信息 CS赛事解说音效增强 阻止P2P上传 显示贡献榜贡献值 恢复弹幕显示 斗鱼视频弹幕高能进度条 检测弹幕是否发送成功 查看主播配置信息 自动网页全屏 自动最高画质 弹幕无限收藏 收藏弹幕搜索 支持弹幕带图片 屏蔽弹幕背景 弹幕+1 房间VIP到期提醒 自动钓鱼 防止自动暂停直播 恢复已关闭鱼吧 弹幕小尾巴 屏蔽重复弹幕 画质增强 画中画增强
 // @author       小淳
 // @match			*://*.douyu.com/0*
@@ -2675,7 +2675,253 @@ function initStyles() {
 
 .videospeed__panel li:hover {
     background-color: rgb(85, 85, 85);
-}  #ex-videosync {
+}  /* 用途：WebGL 实时超分覆盖层（严格位于视频之上、弹幕之下）与精灵球超分设置面板样式 */
+.ex-videosr-canvas {
+    position: absolute;
+    pointer-events: none;
+    z-index: 0;
+    display: none;
+}
+
+.vtoolbar-menu__sr-host {
+    display: none;
+    position: absolute;
+    right: 100%;
+    bottom: 0;
+    padding-right: 10px;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.vtoolbar-menu__sr-host.is-visible {
+    display: block;
+    pointer-events: auto;
+}
+
+.vtoolbar-menu__item--videosr.is-active {
+    background-color: rgba(56, 189, 248, 0.16);
+}
+
+.vtoolbar-menu__item--videosr.is-active .vtoolbar-menu__chevron {
+    transform: rotate(90deg);
+    color: #38bdf8;
+}
+
+#vtoolbar-videosr-icon.is-on svg {
+    color: #7dd3fc;
+}
+
+.videosr__panel {
+    width: 286px;
+    padding: 9px 10px;
+    border-radius: 10px;
+    background: rgba(15, 15, 35, 0.96);
+    border: 1px solid rgba(56, 189, 248, 0.36);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+    backdrop-filter: blur(8px);
+    color: #f8fafc;
+    font-size: 12px;
+    box-sizing: border-box;
+    text-align: left;
+}
+
+.videosr__header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 7px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.videosr__title {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #f8fafc;
+}
+
+.videosr__beta {
+    font-style: normal;
+    margin-left: 3px;
+    padding: 0 4px;
+    border-radius: 4px;
+    background: rgba(56, 189, 248, 0.22);
+    color: #7dd3fc;
+    font-size: 9.5px;
+    font-weight: 600;
+}
+
+.videosr__subtitle {
+    font-size: 10.5px;
+    color: #94a3b8;
+}
+
+.videosr__presets {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 5px;
+}
+
+.videosr__preset {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    width: 100%;
+    padding: 6px 8px;
+    border-radius: 7px;
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    background: rgba(30, 41, 59, 0.5);
+    color: #e2e8f0;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+    box-sizing: border-box;
+}
+
+.videosr__preset--off {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 8px;
+    margin-bottom: 7px;
+}
+
+.videosr__preset:hover {
+    background: rgba(56, 189, 248, 0.2);
+    border-color: rgba(125, 211, 252, 0.55);
+}
+
+.videosr__preset.is-selected {
+    background: rgba(56, 189, 248, 0.16);
+    border-color: #7dd3fc;
+}
+
+.videosr__preset-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.videosr__preset-name {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #f8fafc;
+}
+
+.videosr__preset.is-selected .videosr__preset-name {
+    color: #7dd3fc;
+}
+
+.videosr__preset-tag {
+    padding: 0 4px;
+    border-radius: 4px;
+    background: rgba(56, 189, 248, 0.22);
+    color: #bae6fd;
+    font-size: 9.5px;
+    line-height: 15px;
+}
+
+.videosr__preset-desc {
+    font-size: 10px;
+    color: #94a3b8;
+    line-height: 13px;
+}
+
+.videosr__controls {
+    padding-top: 6px;
+    border-top: 1px solid rgba(148, 163, 184, 0.18);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.videosr__slider-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.videosr__slider-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #cbd5e1;
+}
+
+.videosr__range {
+    width: 100%;
+    height: 4px;
+    accent-color: #38bdf8;
+    cursor: pointer;
+}
+
+.videosr__toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.videosr__toggle-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.videosr__toggle-text strong {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #f1f5f9;
+}
+
+.videosr__toggle-text small {
+    font-size: 10px;
+    color: #94a3b8;
+}
+
+.videosr__checkbox {
+    width: 15px;
+    height: 15px;
+    accent-color: #38bdf8;
+    cursor: pointer;
+}
+
+.videosr__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.videosr__status {
+    font-size: 10px;
+    color: #94a3b8;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.videosr__reset {
+    padding: 3px 8px;
+    border-radius: 5px;
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    background: transparent;
+    color: #cbd5e1;
+    font-size: 11px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.videosr__reset:hover {
+    border-color: #7dd3fc;
+    color: #7dd3fc;
+}
+#ex-videosync {
     float: left;
     width: 24px;
     height: 24px;
@@ -20240,7 +20486,7 @@ function signSupplementary(group_id) {
     });
 }
 
-var curVersion = "2026.12.12.08";
+var curVersion = "2026.12.12.09-beta.1";
 
 var isNeedUpdate = false;
 
@@ -23627,6 +23873,671 @@ function initPkg_VideoTools_VideoSpeed_Func() {
     });
 }
 
+let VideoSR_config = null;
+
+let VideoSR_canvas = null;
+
+let VideoSR_gl = null;
+
+let VideoSR_prog = null;
+
+let VideoSR_tex = null;
+
+let VideoSR_uniforms = null;
+
+let VideoSR_video = null;
+
+let VideoSR_vfcId = 0;
+
+let VideoSR_rafId = 0;
+
+let VideoSR_observer = null;
+
+let VideoSR_resizeObserver = null;
+
+let VideoSR_lastDrawMs = 0;
+
+let VideoSR_avgDrawMs = 0;
+
+let VideoSR_frameCount = 0;
+
+let VideoSR_lastStatusAt = 0;
+
+let VideoSR_failedReason = "";
+
+function VideoSR_helper() {
+    return globalThis.douyuExVideoSR || null;
+}
+
+function VideoSR_findVideo() {
+    if ("function" === typeof douyuExMainVideo) {
+        const v = douyuExMainVideo();
+        if (v) return v;
+    }
+    if ("undefined" !== typeof liveVideoNode && liveVideoNode && liveVideoNode.isConnected) return liveVideoNode;
+    return document.querySelector("video");
+}
+
+const VideoSR_VERT_SRC = `
+attribute vec2 aPos;
+varying vec2 vUv;
+void main() {
+    vUv = vec2(aPos.x * 0.5 + 0.5, 0.5 - aPos.y * 0.5);
+    gl_Position = vec4(aPos, 0.0, 1.0);
+}
+`;
+
+const VideoSR_FRAG_SRC = `
+precision highp float;
+uniform sampler2D uTex;
+uniform vec2 uSrcSize;
+uniform vec2 uTexel;
+uniform int uMode;
+uniform float uSharpness;
+uniform float uShadowLift;
+uniform float uVibrance;
+uniform float uSplitPos;
+varying vec2 vUv;
+
+float luma(vec3 c) {
+    return dot(c, vec3(0.299, 0.587, 0.114));
+}
+
+// AMD FidelityFX CAS（5-tap 十字锐化 + 3x3 软包络自适应防白边）
+vec3 applyCAS(vec2 uv, float sharp) {
+    vec3 a = texture2D(uTex, uv + vec2(-uTexel.x, -uTexel.y)).rgb;
+    vec3 b = texture2D(uTex, uv + vec2(0.0, -uTexel.y)).rgb;
+    vec3 c = texture2D(uTex, uv + vec2(uTexel.x, -uTexel.y)).rgb;
+    vec3 d = texture2D(uTex, uv + vec2(-uTexel.x, 0.0)).rgb;
+    vec3 e = texture2D(uTex, uv).rgb;
+    vec3 f = texture2D(uTex, uv + vec2(uTexel.x, 0.0)).rgb;
+    vec3 g = texture2D(uTex, uv + vec2(-uTexel.x, uTexel.y)).rgb;
+    vec3 h = texture2D(uTex, uv + vec2(0.0, uTexel.y)).rgb;
+    vec3 i = texture2D(uTex, uv + vec2(uTexel.x, uTexel.y)).rgb;
+
+    vec3 mnRGB = min(min(min(d, e), min(f, b)), h);
+    vec3 mnRGB2 = min(mnRGB, min(min(a, c), min(g, i)));
+    mnRGB += mnRGB2;
+
+    vec3 mxRGB = max(max(max(d, e), max(f, b)), h);
+    vec3 mxRGB2 = max(mxRGB, max(max(a, c), max(g, i)));
+    mxRGB += mxRGB2;
+
+    vec3 rcpMRGB = 1.0 / max(mxRGB, vec3(1e-5));
+    vec3 ampRGB = clamp(min(mnRGB, 2.0 - mxRGB) * rcpMRGB, 0.0, 1.0);
+    ampRGB = sqrt(ampRGB);
+
+    float peak = -1.0 / mix(8.0, 5.0, sharp);
+    vec3 wRGB = ampRGB * peak;
+    vec3 rcpWeight = 1.0 / (1.0 + 4.0 * wRGB);
+
+    vec3 outCol = ((b + d + f + h) * wRGB + e) * rcpWeight;
+    return clamp(outCol, 0.0, 1.0);
+}
+
+// 边缘自适应抗振铃 12-tap Lanczos2 重建 + RCAS 鲁棒自适应锐化（FSR 1.0 风格）
+float lanczos2(float x) {
+    float ax = abs(x);
+    if (ax < 1e-4) return 1.0;
+    if (ax >= 2.0) return 0.0;
+    float pix = 3.14159265 * ax;
+    return (sin(pix) / pix) * (sin(pix * 0.5) / (pix * 0.5));
+}
+
+vec3 sampleEASU(vec2 uv) {
+    vec2 pos = uv * uSrcSize - 0.5;
+    vec2 fp = fract(pos);
+    vec2 tc = (floor(pos) + 0.5) * uTexel;
+
+    // 4 个最近源像素用于严格防振铃钳位
+    vec3 p00 = texture2D(uTex, tc).rgb;
+    vec3 p10 = texture2D(uTex, tc + vec2(uTexel.x, 0.0)).rgb;
+    vec3 p01 = texture2D(uTex, tc + vec2(0.0, uTexel.y)).rgb;
+    vec3 p11 = texture2D(uTex, tc + vec2(uTexel.x, uTexel.y)).rgb;
+    vec3 mn4 = min(min(p00, p10), min(p01, p11));
+    vec3 mx4 = max(max(p00, p10), max(p01, p11));
+
+    // 外围 8 个十字扩展采样构建 12-tap 圆形核
+    vec3 p_10 = texture2D(uTex, tc + vec2(-uTexel.x, 0.0)).rgb;
+    vec3 p20  = texture2D(uTex, tc + vec2(2.0 * uTexel.x, 0.0)).rgb;
+    vec3 p_11 = texture2D(uTex, tc + vec2(-uTexel.x, uTexel.y)).rgb;
+    vec3 p21  = texture2D(uTex, tc + vec2(2.0 * uTexel.x, uTexel.y)).rgb;
+    vec3 p0_1 = texture2D(uTex, tc + vec2(0.0, -uTexel.y)).rgb;
+    vec3 p1_1 = texture2D(uTex, tc + vec2(uTexel.x, -uTexel.y)).rgb;
+    vec3 p02  = texture2D(uTex, tc + vec2(0.0, 2.0 * uTexel.y)).rgb;
+    vec3 p12  = texture2D(uTex, tc + vec2(uTexel.x, 2.0 * uTexel.y)).rgb;
+
+    // 估算局部边缘方向并各向异性微调采样权重（沿边缘更平滑、跨边缘更锐利）
+    float gx = abs(luma(p10) - luma(p00)) + abs(luma(p11) - luma(p01));
+    float gy = abs(luma(p01) - luma(p00)) + abs(luma(p11) - luma(p10));
+    float aniso = clamp(abs(gx - gy) / max(gx + gy, 1e-4), 0.0, 0.65);
+    float sx = gx > gy ? (1.0 + aniso * 0.45) : (1.0 - aniso * 0.25);
+    float sy = gy > gx ? (1.0 + aniso * 0.45) : (1.0 - aniso * 0.25);
+
+    vec3 acc = vec3(0.0);
+    float wSum = 0.0;
+
+    float w;
+    w = lanczos2(length(vec2((0.0 - fp.x) * sx, (0.0 - fp.y) * sy))); acc += p00 * w; wSum += w;
+    w = lanczos2(length(vec2((1.0 - fp.x) * sx, (0.0 - fp.y) * sy))); acc += p10 * w; wSum += w;
+    w = lanczos2(length(vec2((0.0 - fp.x) * sx, (1.0 - fp.y) * sy))); acc += p01 * w; wSum += w;
+    w = lanczos2(length(vec2((1.0 - fp.x) * sx, (1.0 - fp.y) * sy))); acc += p11 * w; wSum += w;
+
+    w = lanczos2(length(vec2((-1.0 - fp.x) * sx, (0.0 - fp.y) * sy))); acc += p_10 * w; wSum += w;
+    w = lanczos2(length(vec2((2.0 - fp.x) * sx,  (0.0 - fp.y) * sy))); acc += p20  * w; wSum += w;
+    w = lanczos2(length(vec2((-1.0 - fp.x) * sx, (1.0 - fp.y) * sy))); acc += p_11 * w; wSum += w;
+    w = lanczos2(length(vec2((2.0 - fp.x) * sx,  (1.0 - fp.y) * sy))); acc += p21  * w; wSum += w;
+    w = lanczos2(length(vec2((0.0 - fp.x) * sx, (-1.0 - fp.y) * sy))); acc += p0_1 * w; wSum += w;
+    w = lanczos2(length(vec2((1.0 - fp.x) * sx, (-1.0 - fp.y) * sy))); acc += p1_1 * w; wSum += w;
+    w = lanczos2(length(vec2((0.0 - fp.x) * sx, (2.0 - fp.y) * sy)));  acc += p02  * w; wSum += w;
+    w = lanczos2(length(vec2((1.0 - fp.x) * sx, (2.0 - fp.y) * sy)));  acc += p12  * w; wSum += w;
+
+    return clamp(acc / max(wSum, 1e-5), mn4, mx4);
+}
+
+vec3 applyFSR(vec2 uv, float sharp) {
+    vec3 e = sampleEASU(uv);
+    vec3 b = texture2D(uTex, uv + vec2(0.0, -uTexel.y)).rgb;
+    vec3 d = texture2D(uTex, uv + vec2(-uTexel.x, 0.0)).rgb;
+    vec3 f = texture2D(uTex, uv + vec2(uTexel.x, 0.0)).rgb;
+    vec3 h = texture2D(uTex, uv + vec2(0.0, uTexel.y)).rgb;
+
+    float eb = luma(b), ed = luma(d), ee = luma(e), ef = luma(f), eh = luma(h);
+    float mnL = min(min(min(ed, ef), min(eb, eh)), ee);
+    float mxL = max(max(max(ed, ef), max(eb, eh)), ee);
+
+    // 噪点检测：极低反差区域自动收敛，避免放大压缩色块
+    float nz = 0.25 * (eb + ed + ef + eh) - ee;
+    float rangeL = max(mxL - mnL, 1e-4);
+    float noiseAtten = 1.0 - clamp(abs(nz) / rangeL * 0.45, 0.0, 0.45);
+
+    float hitMin = mnL / max(4.0 * mxL, 1e-4);
+    float hitMax = (1.0 - mxL) / max(4.0 * mnL - 4.0, -1e-4);
+    float lobe = max(-hitMin, hitMax);
+    float w = clamp(lobe, -0.1875, 0.0) * sharp * noiseAtten * 1.45;
+    vec3 outCol = (e + (b + d + f + h) * w) / (1.0 + 4.0 * w);
+    return clamp(outCol, 0.0, 1.0);
+}
+
+vec3 applyClarityTone(vec3 col, float shadowLift, float vibrance) {
+    if (shadowLift > 0.001) {
+        float y = luma(col);
+        float toe = (1.0 - smoothstep(0.0, 0.42, y)) * shadowLift;
+        col = clamp(col + vec3(toe) * (0.45 + 0.55 * col), 0.0, 1.0);
+    }
+    if (vibrance > 0.001) {
+        float avg = (col.r + col.g + col.b) * 0.333333;
+        float mx = max(col.r, max(col.g, col.b));
+        float sat = mx - min(col.r, min(col.g, col.b));
+        float amt = vibrance * (1.0 - sat);
+        col = clamp(mix(vec3(avg), col, 1.0 + amt), 0.0, 1.0);
+    }
+    return col;
+}
+
+void main() {
+    if (uSplitPos > 0.0) {
+        if (abs(vUv.x - uSplitPos) < 0.0014) {
+            gl_FragColor = vec4(0.58, 0.85, 1.0, 1.0);
+            return;
+        }
+        if (vUv.x > uSplitPos) {
+            gl_FragColor = vec4(texture2D(uTex, vUv).rgb, 1.0);
+            return;
+        }
+    }
+    vec3 col;
+    if (uMode == 2) {
+        col = applyFSR(vUv, uSharpness);
+    } else if (uMode == 1) {
+        col = applyCAS(vUv, uSharpness);
+    } else {
+        col = texture2D(uTex, vUv).rgb;
+    }
+    col = applyClarityTone(col, uShadowLift, uVibrance);
+    gl_FragColor = vec4(col, 1.0);
+}
+`;
+
+function VideoSR_compileShader(gl, type, src) {
+    const sh = gl.createShader(type);
+    gl.shaderSource(sh, src);
+    gl.compileShader(sh);
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+        const log = gl.getShaderInfoLog(sh) || "shader compile error";
+        gl.deleteShader(sh);
+        throw new Error(log);
+    }
+    return sh;
+}
+
+function VideoSR_initGL(canvas) {
+    const gl = canvas.getContext("webgl2", {
+        alpha: false,
+        antialias: false,
+        depth: false,
+        stencil: false,
+        powerPreference: "high-performance"
+    }) || canvas.getContext("webgl", {
+        alpha: false,
+        antialias: false,
+        depth: false,
+        stencil: false,
+        powerPreference: "high-performance"
+    });
+    if (!gl) throw new Error("浏览器未启用 WebGL");
+    const vs = VideoSR_compileShader(gl, gl.VERTEX_SHADER, VideoSR_VERT_SRC);
+    const fs = VideoSR_compileShader(gl, gl.FRAGMENT_SHADER, VideoSR_FRAG_SRC);
+    const prog = gl.createProgram();
+    gl.attachShader(prog, vs);
+    gl.attachShader(prog, fs);
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog) || "program link error");
+    gl.useProgram(prog);
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([ -1, -1, 1, -1, -1, 1, 1, 1 ]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, "aPos");
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    VideoSR_gl = gl;
+    VideoSR_prog = prog;
+    VideoSR_tex = tex;
+    VideoSR_uniforms = {
+        uTex: gl.getUniformLocation(prog, "uTex"),
+        uSrcSize: gl.getUniformLocation(prog, "uSrcSize"),
+        uTexel: gl.getUniformLocation(prog, "uTexel"),
+        uMode: gl.getUniformLocation(prog, "uMode"),
+        uSharpness: gl.getUniformLocation(prog, "uSharpness"),
+        uShadowLift: gl.getUniformLocation(prog, "uShadowLift"),
+        uVibrance: gl.getUniformLocation(prog, "uVibrance"),
+        uSplitPos: gl.getUniformLocation(prog, "uSplitPos")
+    };
+    gl.uniform1i(VideoSR_uniforms.uTex, 0);
+}
+
+function VideoSR_syncLayout() {
+    const helper = VideoSR_helper();
+    if (!helper || !VideoSR_canvas || !VideoSR_video) return;
+    const cw = VideoSR_video.clientWidth || VideoSR_video.parentElement?.clientWidth || 0;
+    const ch = VideoSR_video.clientHeight || VideoSR_video.parentElement?.clientHeight || 0;
+    const vw = VideoSR_video.videoWidth || 0;
+    const vh = VideoSR_video.videoHeight || 0;
+    if (!cw || !ch) return;
+    const rect = helper.computeContainRect({
+        containerWidth: cw,
+        containerHeight: ch,
+        videoWidth: vw,
+        videoHeight: vh
+    });
+    const baseLeft = VideoSR_video.offsetLeft || 0;
+    const baseTop = VideoSR_video.offsetTop || 0;
+    VideoSR_canvas.style.left = baseLeft + rect.left + `px`;
+    VideoSR_canvas.style.top = baseTop + rect.top + `px`;
+    VideoSR_canvas.style.width = rect.width + `px`;
+    VideoSR_canvas.style.height = rect.height + `px`;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const pw = Math.max(2, Math.round(rect.width * dpr));
+    const ph = Math.max(2, Math.round(rect.height * dpr));
+    if (VideoSR_canvas.width !== pw || VideoSR_canvas.height !== ph) {
+        VideoSR_canvas.width = pw;
+        VideoSR_canvas.height = ph;
+        if (VideoSR_gl) VideoSR_gl.viewport(0, 0, pw, ph);
+    }
+}
+
+function VideoSR_mountCanvas(video) {
+    if (!video || !video.parentNode) return false;
+    if (!VideoSR_canvas) {
+        const c = document.createElement("canvas");
+        c.id = "ex-videosr-canvas";
+        c.className = "ex-videosr-canvas";
+        VideoSR_canvas = c;
+        try {
+            VideoSR_initGL(c);
+            VideoSR_failedReason = "";
+        } catch (err) {
+            VideoSR_failedReason = err?.message || "WebGL 初始化失败";
+            console.warn("[DouyuEx][VideoSR] WebGL 初始化失败:", err);
+            VideoSR_canvas = null;
+            return false;
+        }
+    }
+    if (VideoSR_canvas.parentNode !== video.parentNode || VideoSR_canvas.previousSibling !== video) {
+        const parent = video.parentNode;
+        try {
+            if ("static" === getComputedStyle(parent).position) parent.style.position = "relative";
+        } catch {}
+        parent.insertBefore(VideoSR_canvas, video.nextSibling);
+    }
+    VideoSR_video = video;
+    VideoSR_syncLayout();
+    if (!VideoSR_resizeObserver && "function" === typeof ResizeObserver) VideoSR_resizeObserver = new ResizeObserver(() => VideoSR_syncLayout());
+    if (VideoSR_resizeObserver) {
+        VideoSR_resizeObserver.disconnect();
+        VideoSR_resizeObserver.observe(video);
+        if (video.parentElement) VideoSR_resizeObserver.observe(video.parentElement);
+    }
+    return true;
+}
+
+function VideoSR_cancelLoop() {
+    if (VideoSR_vfcId && VideoSR_video && "function" === typeof VideoSR_video.cancelVideoFrameCallback) try {
+        VideoSR_video.cancelVideoFrameCallback(VideoSR_vfcId);
+    } catch {}
+    VideoSR_vfcId = 0;
+    if (VideoSR_rafId) {
+        cancelAnimationFrame(VideoSR_rafId);
+        VideoSR_rafId = 0;
+    }
+}
+
+function VideoSR_renderOneFrame() {
+    const helper = VideoSR_helper();
+    if (!helper || !VideoSR_config || "off" === VideoSR_config.mode) return;
+    if (!VideoSR_gl || !VideoSR_canvas || !VideoSR_video) return;
+    if (document.hidden || document.querySelector("[data-ex-arena-stage]")) {
+        VideoSR_canvas.style.display = "none";
+        return;
+    }
+    if (VideoSR_video.readyState < 2 || !VideoSR_video.videoWidth || !VideoSR_video.videoHeight) return;
+    VideoSR_canvas.style.display = "block";
+    VideoSR_syncLayout();
+    const u = helper.computeShaderUniforms(VideoSR_config);
+    const gl = VideoSR_gl;
+    const t0 = performance.now();
+    try {
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, VideoSR_tex);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, VideoSR_video);
+        gl.useProgram(VideoSR_prog);
+        gl.uniform2f(VideoSR_uniforms.uSrcSize, VideoSR_video.videoWidth, VideoSR_video.videoHeight);
+        gl.uniform2f(VideoSR_uniforms.uTexel, 1 / VideoSR_video.videoWidth, 1 / VideoSR_video.videoHeight);
+        gl.uniform1i(VideoSR_uniforms.uMode, u.shaderMode);
+        gl.uniform1f(VideoSR_uniforms.uSharpness, u.sharpness);
+        gl.uniform1f(VideoSR_uniforms.uShadowLift, u.shadowLift);
+        gl.uniform1f(VideoSR_uniforms.uVibrance, u.vibrance);
+        gl.uniform1f(VideoSR_uniforms.uSplitPos, u.splitPos);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        const dt = performance.now() - t0;
+        VideoSR_lastDrawMs = dt;
+        VideoSR_avgDrawMs = 0 === VideoSR_frameCount ? dt : .9 * VideoSR_avgDrawMs + .1 * dt;
+        VideoSR_frameCount++;
+        const now = performance.now();
+        if (now - VideoSR_lastStatusAt > 900) {
+            VideoSR_lastStatusAt = now;
+            VideoSR_updateStatusLine();
+        }
+    } catch (err) {
+        VideoSR_failedReason = err?.message || "纹理采样受限";
+        console.warn("[DouyuEx][VideoSR] 渲染失败已自动退回原画:", err);
+        VideoSR_stop();
+        VideoSR_updateUI();
+    }
+}
+
+function VideoSR_scheduleNext() {
+    if (!VideoSR_config || "off" === VideoSR_config.mode || !VideoSR_video) return;
+    VideoSR_cancelLoop();
+    if ("function" === typeof VideoSR_video.requestVideoFrameCallback) VideoSR_vfcId = VideoSR_video.requestVideoFrameCallback(() => {
+        VideoSR_vfcId = 0;
+        VideoSR_renderOneFrame();
+        VideoSR_scheduleNext();
+    }); else VideoSR_rafId = requestAnimationFrame(() => {
+        VideoSR_rafId = 0;
+        VideoSR_renderOneFrame();
+        VideoSR_scheduleNext();
+    });
+}
+
+function VideoSR_stop() {
+    VideoSR_cancelLoop();
+    if (VideoSR_canvas) VideoSR_canvas.style.display = "none";
+}
+
+function VideoSR_watchVideoLifecycle() {
+    if (VideoSR_observer || "function" !== typeof MutationObserver) return;
+    const videoEl = VideoSR_findVideo();
+    const target = videoEl?.closest?.("#js-player-video-first, #js-player-video, .layout-Player-videoEntity") || document.getElementById("js-player-video-first") || document.getElementById("js-player-video") || document.body;
+    if (!target) return;
+    let timer = null;
+    VideoSR_observer = new MutationObserver(() => {
+        if (!VideoSR_config || "off" === VideoSR_config.mode) return;
+        if (timer) return;
+        timer = setTimeout(() => {
+            timer = null;
+            const cur = VideoSR_findVideo();
+            if (cur && cur !== VideoSR_video) VideoSR_apply();
+        }, 250);
+    });
+    VideoSR_observer.observe(target, {
+        childList: true,
+        subtree: true
+    });
+}
+
+function VideoSR_apply() {
+    const helper = VideoSR_helper();
+    if (!helper || !VideoSR_config) return false;
+    if ("off" === VideoSR_config.mode) {
+        VideoSR_stop();
+        VideoSR_updateUI();
+        return true;
+    }
+    const video = VideoSR_findVideo();
+    if (!video) {
+        VideoSR_updateUI();
+        return false;
+    }
+    if (!VideoSR_mountCanvas(video)) {
+        VideoSR_updateUI();
+        return false;
+    }
+    VideoSR_watchVideoLifecycle();
+    VideoSR_renderOneFrame();
+    VideoSR_scheduleNext();
+    VideoSR_updateUI();
+    return true;
+}
+
+function VideoSR_saveAndApply(nextConfig, toastText = "") {
+    const helper = VideoSR_helper();
+    if (!helper) return;
+    VideoSR_config = helper.writeConfig(localStorage, nextConfig);
+    VideoSR_apply();
+    if (toastText && "function" === typeof showMessage) showMessage(toastText, "info");
+}
+
+function VideoSR_getPanelHtml() {
+    const helper = VideoSR_helper();
+    const activeModes = helper.MODE_ORDER.filter(id => "off" !== id);
+    const cards = activeModes.map(id => {
+        const m = helper.MODES[id];
+        return `
+            <button type="button" class="videosr__preset" data-mode="${m.id}" title="${m.desc}">
+                <span class="videosr__preset-head">
+                    <span class="videosr__preset-name">${m.name}</span>
+                    ${"cas" === m.id ? '<span class="videosr__preset-tag">1080p推荐</span>' : ""}
+                </span>
+                <span class="videosr__preset-desc">${m.desc}</span>
+            </button>
+        `;
+    }).join("");
+    const offSpec = helper.MODES.off;
+    return `
+        <div class="videosr__panel" id="ex-videosr-panel" role="region" aria-label="超分清晰度增强设置">
+            <div class="videosr__header">
+                <span class="videosr__title">WebGL 实时超分 <em class="videosr__beta">BETA</em></span>
+                <span class="videosr__subtitle">AMD CAS / FSR · 不挡弹幕</span>
+            </div>
+            <div class="videosr__presets">
+                ${cards}
+            </div>
+            <button type="button" class="videosr__preset videosr__preset--off" data-mode="off">
+                <span class="videosr__preset-name">${offSpec.name}</span>
+                <span class="videosr__preset-desc">${offSpec.desc}</span>
+            </button>
+            <div class="videosr__controls">
+                <div class="videosr__slider-row">
+                    <div class="videosr__slider-head">
+                        <span>锐化 / 超分强度</span>
+                        <span id="ex-videosr-sharp-val">65%</span>
+                    </div>
+                    <input type="range" id="ex-videosr-sharp" class="videosr__range" min="${helper.MIN_SHARPNESS}" max="${helper.MAX_SHARPNESS}" step="5" value="65" />
+                </div>
+                <label class="videosr__toggle-row">
+                    <span class="videosr__toggle-text">
+                        <strong>左右分屏实时对比</strong>
+                        <small>左半边超分增强 · 右半边原始画面</small>
+                    </span>
+                    <input type="checkbox" id="ex-videosr-split" class="videosr__checkbox" />
+                </label>
+                <div class="videosr__footer">
+                    <span class="videosr__status" id="ex-videosr-status">原画直出（零 GPU 占用）</span>
+                    <button type="button" class="videosr__reset" id="ex-videosr-reset">恢复默认</button>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+function VideoSR_insertPanel() {
+    const host = "function" === typeof VideoToolbarMenu_getSRHost ? VideoToolbarMenu_getSRHost() : null;
+    if (!host || document.getElementById("ex-videosr-panel")) return;
+    host.innerHTML = VideoSR_getPanelHtml();
+}
+
+function VideoSR_updateStatusLine() {
+    const statusEl = document.getElementById("ex-videosr-status");
+    const helper = VideoSR_helper();
+    if (!statusEl || !helper || !VideoSR_config) return;
+    if (VideoSR_failedReason) {
+        statusEl.textContent = `不可用：` + VideoSR_failedReason;
+        return;
+    }
+    if ("off" === VideoSR_config.mode) {
+        statusEl.textContent = "原画直出（零 GPU 占用）";
+        return;
+    }
+    const spec = helper.MODES[VideoSR_config.mode] || helper.MODES.cas;
+    const vw = VideoSR_video?.videoWidth || 0;
+    const vh = VideoSR_video?.videoHeight || 0;
+    const cw = VideoSR_canvas?.width || 0;
+    const ch = VideoSR_canvas?.height || 0;
+    const ms = VideoSR_avgDrawMs > 0 ? ` · ${VideoSR_avgDrawMs.toFixed(2)}ms` : "";
+    statusEl.textContent = vw && cw ? `${spec.shortName} · ${vw}×${vh}→${cw}×` + ch + ms : `已启用：` + spec.shortName;
+}
+
+function VideoSR_updateUI() {
+    const helper = VideoSR_helper();
+    if (!helper || !VideoSR_config) return;
+    const spec = helper.MODES[VideoSR_config.mode] || helper.MODES.off;
+    const isEnabled = "off" !== VideoSR_config.mode;
+    const switchEl = document.getElementById("vtoolbar-videosr-switch");
+    const iconEl = document.getElementById("vtoolbar-videosr-icon");
+    const badgeEl = document.getElementById("vtoolbar-videosr-badge");
+    if (switchEl) {
+        switchEl.classList.toggle("is-on", isEnabled);
+        switchEl.setAttribute("aria-checked", isEnabled ? "true" : "false");
+    }
+    if (iconEl) iconEl.classList.toggle("is-on", isEnabled);
+    if (badgeEl) {
+        badgeEl.textContent = isEnabled ? spec.shortName : "";
+        badgeEl.classList.toggle("is-visible", isEnabled);
+    }
+    const panel = document.getElementById("ex-videosr-panel");
+    if (!panel) return;
+    panel.querySelectorAll(".videosr__preset").forEach(btn => {
+        btn.classList.toggle("is-selected", btn.dataset.mode === VideoSR_config.mode);
+    });
+    const sharpInput = document.getElementById("ex-videosr-sharp");
+    const sharpVal = document.getElementById("ex-videosr-sharp-val");
+    if (sharpInput) sharpInput.value = String(VideoSR_config.sharpness);
+    if (sharpVal) sharpVal.textContent = VideoSR_config.sharpness + `%`;
+    const splitInput = document.getElementById("ex-videosr-split");
+    if (splitInput) splitInput.checked = Boolean(VideoSR_config.splitCompare);
+    VideoSR_updateStatusLine();
+}
+
+function VideoSR_bindEvents() {
+    const helper = VideoSR_helper();
+    const switchEl = document.getElementById("vtoolbar-videosr-switch");
+    if (switchEl && helper) switchEl.addEventListener("click", e => {
+        e.stopPropagation();
+        const next = helper.toggleConfig(VideoSR_config);
+        const label = helper.MODES[next.mode]?.name || next.mode;
+        VideoSR_saveAndApply(next, "off" === next.mode ? "【超分锐化】已切回原画直出" : `【超分锐化】已开启：` + label);
+    });
+    const panel = document.getElementById("ex-videosr-panel");
+    if (!panel || !helper) return;
+    panel.addEventListener("click", e => {
+        e.stopPropagation();
+        const btn = e.target.closest(".videosr__preset");
+        if (btn && btn.dataset.mode) {
+            const next = helper.selectMode(VideoSR_config, btn.dataset.mode);
+            const label = helper.MODES[next.mode]?.name || next.mode;
+            VideoSR_saveAndApply(next, "off" === next.mode ? "【超分锐化】已切回原画直出" : `【超分锐化】已切换：` + label);
+        }
+    });
+    const sharpInput = document.getElementById("ex-videosr-sharp");
+    if (sharpInput) sharpInput.addEventListener("input", e => {
+        e.stopPropagation();
+        VideoSR_saveAndApply({
+            ...VideoSR_config,
+            sharpness: Number(sharpInput.value)
+        });
+    });
+    const splitInput = document.getElementById("ex-videosr-split");
+    if (splitInput) splitInput.addEventListener("change", e => {
+        e.stopPropagation();
+        VideoSR_saveAndApply({
+            ...VideoSR_config,
+            splitCompare: Boolean(splitInput.checked)
+        });
+    });
+    const resetBtn = document.getElementById("ex-videosr-reset");
+    if (resetBtn) resetBtn.addEventListener("click", e => {
+        e.stopPropagation();
+        VideoSR_saveAndApply({
+            ...helper.DEFAULT_CONFIG
+        }, "【超分锐化】已恢复默认原画");
+    });
+}
+
+function VideoSR_getRuntimeState() {
+    return {
+        config: VideoSR_config ? {
+            ...VideoSR_config
+        } : null,
+        hasCanvas: Boolean(VideoSR_canvas && VideoSR_canvas.isConnected),
+        canvasDisplay: VideoSR_canvas ? VideoSR_canvas.style.display : "none",
+        canvasSize: VideoSR_canvas ? [ VideoSR_canvas.width, VideoSR_canvas.height ] : [ 0, 0 ],
+        videoSize: VideoSR_video ? [ VideoSR_video.videoWidth, VideoSR_video.videoHeight ] : [ 0, 0 ],
+        framesRendered: VideoSR_frameCount,
+        avgDrawMs: Number(VideoSR_avgDrawMs.toFixed(3)),
+        failedReason: VideoSR_failedReason
+    };
+}
+
+function initPkg_VideoTools_VideoSR() {
+    const helper = VideoSR_helper();
+    if (!helper) return;
+    VideoSR_config = helper.readConfig(localStorage);
+    VideoSR_insertPanel();
+    VideoSR_bindEvents();
+    VideoSR_updateUI();
+    globalThis.douyuExVideoSRRuntime = {
+        getState: VideoSR_getRuntimeState
+    };
+    if ("off" !== VideoSR_config.mode) VideoSR_apply();
+}
+
 function initPkg_VideoTools_VideoSync() {
     initPkg_VideoTools_VideoSync_Dom();
     initPkg_VideoTools_VideoSync_Func();
@@ -23672,6 +24583,8 @@ let VideoToolbarMenu_filterExpanded = false;
 
 let VideoToolbarMenu_audioExpanded = false;
 
+let VideoToolbarMenu_srExpanded = false;
+
 let VideoToolbarMenu_closeTimer = null;
 
 function initPkg_VideoTools_VideoToolbarMenu() {
@@ -23693,6 +24606,15 @@ function VideoToolbarMenu_insertDom() {
                 <span class="vtoolbar-menu__item-label">CS 赛事音效</span>
                 <span class="vtoolbar-menu__badge" id="vtoolbar-csaudio-badge"></span>
                 <span class="vtoolbar-menu__switch vtoolbar-menu__switch--interactive" id="vtoolbar-csaudio-switch" role="switch" aria-checked="false" title="一键开关 CS 赛事音效">
+                    <span class="vtoolbar-menu__switch-thumb"></span>
+                </span>
+                ${VideoToolbarMenu_iconChevron}
+            </button>
+            <button type="button" class="vtoolbar-menu__item vtoolbar-menu__item--videosr" id="vtoolbar-menu-videosr" role="menuitem" aria-expanded="false">
+                <span class="vtoolbar-menu__item-icon" id="vtoolbar-videosr-icon">${VideoToolbarMenu_iconVideoSR}</span>
+                <span class="vtoolbar-menu__item-label">超分锐化 Beta</span>
+                <span class="vtoolbar-menu__badge" id="vtoolbar-videosr-badge"></span>
+                <span class="vtoolbar-menu__switch vtoolbar-menu__switch--interactive" id="vtoolbar-videosr-switch" role="switch" aria-checked="false" title="一键开关 WebGL 实时超分锐化">
                     <span class="vtoolbar-menu__switch-thumb"></span>
                 </span>
                 ${VideoToolbarMenu_iconChevron}
@@ -23720,6 +24642,7 @@ function VideoToolbarMenu_insertDom() {
                 <span class="vtoolbar-menu__item-label">DouyuEx 工具条</span>
             </button>
             <div class="vtoolbar-menu__audio-host" id="ex-vtoolbar-audio-host"></div>
+            <div class="vtoolbar-menu__sr-host" id="ex-vtoolbar-sr-host"></div>
         </div>
         <div class="vtoolbar-menu__filter-host" id="ex-vtoolbar-filter-host"></div>
     `;
@@ -23778,7 +24701,9 @@ function VideoToolbarMenu_bindEvents() {
     const dropdown = root.querySelector(".vtoolbar-menu__dropdown");
     const filterHost = document.getElementById("ex-vtoolbar-filter-host");
     const audioHost = document.getElementById("ex-vtoolbar-audio-host");
+    const srHost = document.getElementById("ex-vtoolbar-sr-host");
     const csAudioBtn = document.getElementById("vtoolbar-menu-csaudio");
+    const videoSRBtn = document.getElementById("vtoolbar-menu-videosr");
     const filterBtn = document.getElementById("vtoolbar-menu-filter");
     const copyLiveBtn = document.getElementById("vtoolbar-menu-copy-live");
     const audioLineBtn = document.getElementById("vtoolbar-menu-audio-line");
@@ -23789,6 +24714,7 @@ function VideoToolbarMenu_bindEvents() {
     VideoToolbarMenu_bindHoverTarget(dropdown, false);
     VideoToolbarMenu_bindHoverTarget(filterHost, false);
     VideoToolbarMenu_bindHoverTarget(audioHost, false);
+    VideoToolbarMenu_bindHoverTarget(srHost, false);
     for (var type of [ "keydown", "keyup" ]) root.addEventListener(type, event => {
         if (("Enter" === event.key || " " === event.key) && event.target.closest("button")) event.stopPropagation();
     });
@@ -23801,6 +24727,10 @@ function VideoToolbarMenu_bindEvents() {
     if (csAudioBtn) csAudioBtn.addEventListener("click", e => {
         e.stopPropagation();
         VideoToolbarMenu_toggleAudioPanel();
+    });
+    if (videoSRBtn) videoSRBtn.addEventListener("click", e => {
+        e.stopPropagation();
+        VideoToolbarMenu_toggleSRPanel();
     });
     filterBtn.addEventListener("click", e => {
         e.stopPropagation();
@@ -23835,6 +24765,7 @@ function VideoToolbarMenu_onKeydown(e) {
         VideoToolbarMenu_close();
         VideoToolbarMenu_hideFilterPanel();
         VideoToolbarMenu_hideAudioPanel();
+        VideoToolbarMenu_hideSRPanel();
     }
 }
 
@@ -23857,6 +24788,7 @@ function VideoToolbarMenu_close() {
     trigger.setAttribute("aria-expanded", "false");
     VideoToolbarMenu_hideFilterPanel();
     VideoToolbarMenu_hideAudioPanel();
+    VideoToolbarMenu_hideSRPanel();
 }
 
 function VideoToolbarMenu_toggleAudioPanel() {
@@ -23865,6 +24797,7 @@ function VideoToolbarMenu_toggleAudioPanel() {
 
 function VideoToolbarMenu_showAudioPanel() {
     VideoToolbarMenu_hideFilterPanel();
+    VideoToolbarMenu_hideSRPanel();
     const host = document.getElementById("ex-vtoolbar-audio-host");
     const audioBtn = document.getElementById("vtoolbar-menu-csaudio");
     if (!host) return;
@@ -23891,12 +24824,46 @@ function VideoToolbarMenu_getAudioHost() {
     return document.getElementById("ex-vtoolbar-audio-host");
 }
 
+function VideoToolbarMenu_toggleSRPanel() {
+    if (VideoToolbarMenu_srExpanded) VideoToolbarMenu_hideSRPanel(); else VideoToolbarMenu_showSRPanel();
+}
+
+function VideoToolbarMenu_showSRPanel() {
+    VideoToolbarMenu_hideFilterPanel();
+    VideoToolbarMenu_hideAudioPanel();
+    const host = document.getElementById("ex-vtoolbar-sr-host");
+    const srBtn = document.getElementById("vtoolbar-menu-videosr");
+    if (!host) return;
+    VideoToolbarMenu_srExpanded = true;
+    host.classList.add("is-visible");
+    if (srBtn) {
+        srBtn.classList.add("is-active");
+        srBtn.setAttribute("aria-expanded", "true");
+    }
+}
+
+function VideoToolbarMenu_hideSRPanel() {
+    const host = document.getElementById("ex-vtoolbar-sr-host");
+    const srBtn = document.getElementById("vtoolbar-menu-videosr");
+    VideoToolbarMenu_srExpanded = false;
+    if (host) host.classList.remove("is-visible");
+    if (srBtn) {
+        srBtn.classList.remove("is-active");
+        srBtn.setAttribute("aria-expanded", "false");
+    }
+}
+
+function VideoToolbarMenu_getSRHost() {
+    return document.getElementById("ex-vtoolbar-sr-host");
+}
+
 function VideoToolbarMenu_toggleFilterPanel() {
     if (VideoToolbarMenu_filterExpanded) VideoToolbarMenu_hideFilterPanel(); else VideoToolbarMenu_showFilterPanel();
 }
 
 function VideoToolbarMenu_showFilterPanel() {
     VideoToolbarMenu_hideAudioPanel();
+    VideoToolbarMenu_hideSRPanel();
     const host = document.getElementById("ex-vtoolbar-filter-host");
     const filterBtn = document.getElementById("vtoolbar-menu-filter");
     if (!host) return;
@@ -23939,6 +24906,8 @@ const VideoToolbarMenu_iconEnhancedPip = `<svg class="icon vtoolbar-menu__icon-p
 
 const VideoToolbarMenu_iconCsAudio = `<svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 13.5V12a8 8 0 0 1 16 0v1.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="3" y="13" width="4" height="6.5" rx="1.8" stroke="currentColor" stroke-width="1.7"/><rect x="17" y="13" width="4" height="6.5" rx="1.8" stroke="currentColor" stroke-width="1.7"/><path d="M9.5 14v-3M12 15.5V9.5M14.5 14v-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>`;
 
+const VideoToolbarMenu_iconVideoSR = `<svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M7.5 15l2.8-6 2.7 6M8.4 13.2h3.7M15.2 9.5v5.5M15.2 9.5l1.8 1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
 var liveVideoNode;
 
 var isInput = false;
@@ -23964,6 +24933,7 @@ function initPkg_VideoTools() {
 function initPkg_VideoTools_Module() {
     initPkg_VideoTools_VideoToolbarMenu();
     initPkg_VideoTools_CsAudio();
+    initPkg_VideoTools_VideoSR();
     initPkg_VideoTools_VideoSpeed();
     initPkg_VideoTools_Cinema();
     initPkg_VideoTools_VideoSync();
@@ -23979,6 +24949,7 @@ function initPkg_VideoTools_Func() {
     const hideFilterOnLeave = () => {
         if ("function" === typeof VideoToolbarMenu_hideFilterPanel) VideoToolbarMenu_hideFilterPanel(); else if ("function" === typeof Filter_hidePanel) Filter_hidePanel();
         if ("function" === typeof VideoToolbarMenu_hideAudioPanel) VideoToolbarMenu_hideAudioPanel();
+        if ("function" === typeof VideoToolbarMenu_hideSRPanel) VideoToolbarMenu_hideSRPanel();
     };
     document.getElementById("js-player-toolbar").addEventListener("mouseover", hideFilterOnLeave);
     document.getElementById("js-player-asideMain").addEventListener("mouseover", hideFilterOnLeave);

@@ -1,6 +1,7 @@
 let VideoToolbarMenu_isOpen = false;
 let VideoToolbarMenu_filterExpanded = false;
 let VideoToolbarMenu_audioExpanded = false;
+let VideoToolbarMenu_srExpanded = false;
 let VideoToolbarMenu_closeTimer = null;
 
 function initPkg_VideoTools_VideoToolbarMenu() {
@@ -22,6 +23,15 @@ function VideoToolbarMenu_insertDom() {
                 <span class="vtoolbar-menu__item-label">CS 赛事音效</span>
                 <span class="vtoolbar-menu__badge" id="vtoolbar-csaudio-badge"></span>
                 <span class="vtoolbar-menu__switch vtoolbar-menu__switch--interactive" id="vtoolbar-csaudio-switch" role="switch" aria-checked="false" title="一键开关 CS 赛事音效">
+                    <span class="vtoolbar-menu__switch-thumb"></span>
+                </span>
+                ${VideoToolbarMenu_iconChevron}
+            </button>
+            <button type="button" class="vtoolbar-menu__item vtoolbar-menu__item--videosr" id="vtoolbar-menu-videosr" role="menuitem" aria-expanded="false">
+                <span class="vtoolbar-menu__item-icon" id="vtoolbar-videosr-icon">${VideoToolbarMenu_iconVideoSR}</span>
+                <span class="vtoolbar-menu__item-label">超分锐化 Beta</span>
+                <span class="vtoolbar-menu__badge" id="vtoolbar-videosr-badge"></span>
+                <span class="vtoolbar-menu__switch vtoolbar-menu__switch--interactive" id="vtoolbar-videosr-switch" role="switch" aria-checked="false" title="一键开关 WebGL 实时超分锐化">
                     <span class="vtoolbar-menu__switch-thumb"></span>
                 </span>
                 ${VideoToolbarMenu_iconChevron}
@@ -49,6 +59,7 @@ function VideoToolbarMenu_insertDom() {
                 <span class="vtoolbar-menu__item-label">DouyuEx 工具条</span>
             </button>
             <div class="vtoolbar-menu__audio-host" id="ex-vtoolbar-audio-host"></div>
+            <div class="vtoolbar-menu__sr-host" id="ex-vtoolbar-sr-host"></div>
         </div>
         <div class="vtoolbar-menu__filter-host" id="ex-vtoolbar-filter-host"></div>
     `;
@@ -115,7 +126,9 @@ function VideoToolbarMenu_bindEvents() {
     const dropdown = root.querySelector(".vtoolbar-menu__dropdown");
     const filterHost = document.getElementById("ex-vtoolbar-filter-host");
     const audioHost = document.getElementById("ex-vtoolbar-audio-host");
+    const srHost = document.getElementById("ex-vtoolbar-sr-host");
     const csAudioBtn = document.getElementById("vtoolbar-menu-csaudio");
+    const videoSRBtn = document.getElementById("vtoolbar-menu-videosr");
     const filterBtn = document.getElementById("vtoolbar-menu-filter");
     const copyLiveBtn = document.getElementById("vtoolbar-menu-copy-live");
     const audioLineBtn = document.getElementById("vtoolbar-menu-audio-line");
@@ -127,6 +140,7 @@ function VideoToolbarMenu_bindEvents() {
     VideoToolbarMenu_bindHoverTarget(dropdown, false);
     VideoToolbarMenu_bindHoverTarget(filterHost, false);
     VideoToolbarMenu_bindHoverTarget(audioHost, false);
+    VideoToolbarMenu_bindHoverTarget(srHost, false);
     // Let focused menu buttons activate before the player's page-wide shortcuts.
     for (const type of ["keydown", "keyup"]) {
         root.addEventListener(type, event => {
@@ -144,6 +158,13 @@ function VideoToolbarMenu_bindEvents() {
         csAudioBtn.addEventListener("click", (e) => {
             e.stopPropagation();
             VideoToolbarMenu_toggleAudioPanel();
+        });
+    }
+
+    if (videoSRBtn) {
+        videoSRBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            VideoToolbarMenu_toggleSRPanel();
         });
     }
 
@@ -193,6 +214,7 @@ function VideoToolbarMenu_onKeydown(e) {
         VideoToolbarMenu_close();
         VideoToolbarMenu_hideFilterPanel();
         VideoToolbarMenu_hideAudioPanel();
+        VideoToolbarMenu_hideSRPanel();
     }
 }
 
@@ -219,6 +241,7 @@ function VideoToolbarMenu_close() {
     trigger.setAttribute("aria-expanded", "false");
     VideoToolbarMenu_hideFilterPanel();
     VideoToolbarMenu_hideAudioPanel();
+    VideoToolbarMenu_hideSRPanel();
 }
 
 function VideoToolbarMenu_toggleAudioPanel() {
@@ -231,6 +254,7 @@ function VideoToolbarMenu_toggleAudioPanel() {
 
 function VideoToolbarMenu_showAudioPanel() {
     VideoToolbarMenu_hideFilterPanel();
+    VideoToolbarMenu_hideSRPanel();
     const host = document.getElementById("ex-vtoolbar-audio-host");
     const audioBtn = document.getElementById("vtoolbar-menu-csaudio");
     if (!host) {
@@ -261,6 +285,47 @@ function VideoToolbarMenu_getAudioHost() {
     return document.getElementById("ex-vtoolbar-audio-host");
 }
 
+function VideoToolbarMenu_toggleSRPanel() {
+    if (VideoToolbarMenu_srExpanded) {
+        VideoToolbarMenu_hideSRPanel();
+    } else {
+        VideoToolbarMenu_showSRPanel();
+    }
+}
+
+function VideoToolbarMenu_showSRPanel() {
+    VideoToolbarMenu_hideFilterPanel();
+    VideoToolbarMenu_hideAudioPanel();
+    const host = document.getElementById("ex-vtoolbar-sr-host");
+    const srBtn = document.getElementById("vtoolbar-menu-videosr");
+    if (!host) {
+        return;
+    }
+    VideoToolbarMenu_srExpanded = true;
+    host.classList.add("is-visible");
+    if (srBtn) {
+        srBtn.classList.add("is-active");
+        srBtn.setAttribute("aria-expanded", "true");
+    }
+}
+
+function VideoToolbarMenu_hideSRPanel() {
+    const host = document.getElementById("ex-vtoolbar-sr-host");
+    const srBtn = document.getElementById("vtoolbar-menu-videosr");
+    VideoToolbarMenu_srExpanded = false;
+    if (host) {
+        host.classList.remove("is-visible");
+    }
+    if (srBtn) {
+        srBtn.classList.remove("is-active");
+        srBtn.setAttribute("aria-expanded", "false");
+    }
+}
+
+function VideoToolbarMenu_getSRHost() {
+    return document.getElementById("ex-vtoolbar-sr-host");
+}
+
 function VideoToolbarMenu_toggleFilterPanel() {
     if (VideoToolbarMenu_filterExpanded) {
         VideoToolbarMenu_hideFilterPanel();
@@ -271,6 +336,7 @@ function VideoToolbarMenu_toggleFilterPanel() {
 
 function VideoToolbarMenu_showFilterPanel() {
     VideoToolbarMenu_hideAudioPanel();
+    VideoToolbarMenu_hideSRPanel();
     const host = document.getElementById("ex-vtoolbar-filter-host");
     const filterBtn = document.getElementById("vtoolbar-menu-filter");
     if (!host) {

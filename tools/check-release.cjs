@@ -33,6 +33,7 @@ if (ownerMatch) {
 assert.ok(script.includes("douyuExSeamlessQuality"), "seamless quality module included");
 assert.ok(script.includes("douyuExArenaPerf"), "arena perf module included");
 assert.ok(script.includes("douyuExCsAudio"), "cs audio module included");
+assert.ok(script.includes("douyuExVideoSR"), "video SR module included");
 assert.ok(script.includes("GracefulP2PBlocker"), "graceful P2P blocker included");
 assert.ok(script.includes("ex-viewing-dialog"));
 assert.match(script, /function Arena_enter\(/);
