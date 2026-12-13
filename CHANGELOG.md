@@ -2,6 +2,21 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 风格记录适配版（`adapted` 分支）的主要变更。版本号延续上游 `yyyy.MM.dd.xx` 格式。
 
+## [v2026.12.13.01](https://github.com/MegumiKato04240/douyuEx/releases/tag/v2026.12.13.01) - 2026-12-13
+
+### 新增
+- **WebGL 实时超分与双尺度锐化正式上线**（[tools/video-sr.js](tools/video-sr.js) + [src/packages/VideoTools/VideoSR/VideoSR.js](src/packages/VideoTools/VideoSR/VideoSR.js)）：
+  - 在播放器控制栏精灵球菜单第二项新增 **「超分锐化」**（支持一键开关、展开左侧设置面板并与音效/滤镜互斥）；
+  - 提供 **CAS 清晰锐化**（显示像素自适应双尺度去糊锐化，防白边软包络）、**FSR 边缘超分**（12-tap 抗振铃边缘重建 + RCAS 锐化）、**CS2 通透增强**（CAS + 暗部轻提亮 + 自然鲜艳度）及原画直通；
+  - 支持 `10%–100%` 强度滑块、**左右分屏实时对比**（左增强 / 右原画）、按 `object-fit: contain` 精确对齐视频画面且严格位于弹幕层下方（`z-index: 0`、`pointer-events: none`）；
+  - 仅通过 `requestVideoFrameCallback` 在视频出新帧时渲染（关闭时零画布、零开销，进入场馆模式自动休眠），6657 实测单帧耗时仅 **`0.12–0.14 ms`**；
+  - 新增 3 项单元测试（[tools/video-sr.test.cjs](tools/video-sr.test.cjs)，全量单测增至 **62 项通过**）。
+
+### 提示
+- 直播画面发糊的常见根因是服务端码率较低（例如 `2560×1440 @ 60fps` 仅 `4.44 Mbps` 时会损失细节）；本功能可显著优化边缘利落度与局部对比度，但无法凭空恢复压缩丢掉的纹理，建议配合 `50%–75%` 强度按需开启。
+
+---
+
 ## [v2026.12.12.08](https://github.com/MegumiKato04240/douyuEx/releases/tag/v2026.12.12.08) - 2026-12-12
 
 ### 修复与优化

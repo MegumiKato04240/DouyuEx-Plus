@@ -523,7 +523,7 @@ function VideoSR_getPanelHtml() {
     return `
         <div class="videosr__panel" id="ex-videosr-panel" role="region" aria-label="超分清晰度增强设置">
             <div class="videosr__header">
-                <span class="videosr__title">WebGL 实时超分 <em class="videosr__beta">BETA</em></span>
+                <span class="videosr__title">WebGL 实时超分</span>
                 <span class="videosr__subtitle">AMD CAS / FSR · 不挡弹幕</span>
             </div>
             <div class="videosr__presets">

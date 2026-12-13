@@ -29,7 +29,7 @@ function VideoToolbarMenu_insertDom() {
             </button>
             <button type="button" class="vtoolbar-menu__item vtoolbar-menu__item--videosr" id="vtoolbar-menu-videosr" role="menuitem" aria-expanded="false">
                 <span class="vtoolbar-menu__item-icon" id="vtoolbar-videosr-icon">${VideoToolbarMenu_iconVideoSR}</span>
-                <span class="vtoolbar-menu__item-label">超分锐化 Beta</span>
+                <span class="vtoolbar-menu__item-label">超分锐化</span>
                 <span class="vtoolbar-menu__badge" id="vtoolbar-videosr-badge"></span>
                 <span class="vtoolbar-menu__switch vtoolbar-menu__switch--interactive" id="vtoolbar-videosr-switch" role="switch" aria-checked="false" title="一键开关 WebGL 实时超分锐化">
                     <span class="vtoolbar-menu__switch-thumb"></span>
