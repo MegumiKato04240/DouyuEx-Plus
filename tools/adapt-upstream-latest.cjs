@@ -36,10 +36,11 @@ if (code.includes('function initPkg_Fkbuff() {')) {
 edit('"use strict";\n// ==UserScript==', '// ==UserScript==');
 const githubOwner = process.env.DOUYUEX_GITHUB_OWNER || '';
 if (githubOwner && !/^[a-z\d](?:[a-z\d-]{0,37}[a-z\d])?$/i.test(githubOwner)) throw Error('Invalid GitHub owner');
-const releaseURL = githubOwner ? `https://github.com/${githubOwner}/douyuEx/releases/latest/download/douyuex.user.js` : 'none';
-const releasePageURL = githubOwner ? `https://github.com/${githubOwner}/douyuEx/releases/latest` : '';
-const releaseApiURL = githubOwner ? `https://api.github.com/repos/${githubOwner}/douyuEx/releases/latest` : '';
-const fallbackVersionURL = githubOwner ? `https://raw.githubusercontent.com/${githubOwner}/douyuEx/adapted/dist/douyuex_version.txt` : '';
+const githubRepo = process.env.DOUYUEX_GITHUB_REPO || 'DouyuEx-Plus';
+const releaseURL = githubOwner ? `https://github.com/${githubOwner}/${githubRepo}/releases/latest/download/douyuex.user.js` : 'none';
+const releasePageURL = githubOwner ? `https://github.com/${githubOwner}/${githubRepo}/releases/latest` : '';
+const releaseApiURL = githubOwner ? `https://api.github.com/repos/${githubOwner}/${githubRepo}/releases/latest` : '';
+const fallbackVersionURL = githubOwner ? `https://raw.githubusercontent.com/${githubOwner}/${githubRepo}/adapted/dist/douyuex_version.txt` : '';
 const extraConnect = githubOwner ? '// @connect      api.github.com\n// @connect      raw.githubusercontent.com\n' : '';
 const seamlessQualityCode = fs.readFileSync(path.join(__dirname, 'seamless-quality.js'), 'utf8').replace(/\r\n/g, '\n');
 const arenaPerfCode = fs.readFileSync(path.join(__dirname, 'arena-perf.js'), 'utf8').replace(/\r\n/g, '\n');

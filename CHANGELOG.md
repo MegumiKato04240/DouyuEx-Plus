@@ -2,7 +2,18 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 风格记录适配版（`adapted` 分支）的主要变更。版本号延续上游 `yyyy.MM.dd.xx` 格式。
 
-## [v2026.12.14.02](https://github.com/MegumiKato04240/douyuEx/releases/tag/v2026.12.14.02) - 2026-12-14
+## [v2026.12.14.03](https://github.com/MegumiKato04240/DouyuEx-Plus/releases/tag/v2026.12.14.03) - 2026-12-14
+
+### 正式更名为 DouyuEx-Plus（完全独立品牌与脚本标识）
+- **项目与仓库更名**：仓库正式更名为 [MegumiKato04240/DouyuEx-Plus](https://github.com/MegumiKato04240/DouyuEx-Plus)，全仓构建脚本、自动发版流水线、更新检查源、raw 兜底源、`package.json`、深/浅双主题头图、文档与 Issue 模板全部同步切换至 `DouyuEx-Plus`（完整保留原 `LICENSE` 双版权声明、上游提交历史与底部 MIT 致谢）。
+- **独立油猴脚本标识**：
+  - `@name` 更新为 `DouyuEx-Plus - 斗鱼观赛增强版`；
+  - `@namespace` 更新为 `https://github.com/MegumiKato04240/DouyuEx-Plus`。
+- **升级提示**：因本次启用独立 `@name` / `@namespace`，此前安装过旧版 `DouyuEx` 的用户请先在 Tampermonkey 面板删除旧版脚本再安装新版；超分、CS 音效与页面过滤等 `localStorage` 偏好会自动保留，「观赛设置」可先导出 JSON 再一键导入迁移。
+
+---
+
+## [v2026.12.14.02](https://github.com/MegumiKato04240/DouyuEx-Plus/releases/tag/v2026.12.14.02) - 2026-12-14
 
 ### 项目独立维护化与体验净化（严格遵守 MIT License）
 - **脚本与仓库元数据规范化**（[src/main.js](src/main.js)、[package.json](package.json)、[tools/check-release.cjs](tools/check-release.cjs)）：
@@ -13,7 +24,7 @@
 
 ---
 
-## [v2026.12.14.01](https://github.com/MegumiKato04240/douyuEx/releases/tag/v2026.12.14.01) - 2026-12-14
+## [v2026.12.14.01](https://github.com/MegumiKato04240/DouyuEx-Plus/releases/tag/v2026.12.14.01) - 2026-12-14
 
 ### 新增与体验升级
 - **WebGL 实时超分可拖拽分屏对比**（[tools/video-sr.js](tools/video-sr.js) + [VideoSR.js](src/packages/VideoTools/VideoSR/VideoSR.js)）：
@@ -37,7 +48,7 @@
 
 ---
 
-## [v2026.12.13.01](https://github.com/MegumiKato04240/douyuEx/releases/tag/v2026.12.13.01) - 2026-12-13
+## [v2026.12.13.01](https://github.com/MegumiKato04240/DouyuEx-Plus/releases/tag/v2026.12.13.01) - 2026-12-13
 
 ### 新增
 - **WebGL 实时超分与双尺度锐化正式上线**（[tools/video-sr.js](tools/video-sr.js) + [src/packages/VideoTools/VideoSR/VideoSR.js](src/packages/VideoTools/VideoSR/VideoSR.js)）：
@@ -52,7 +63,7 @@
 
 ---
 
-## [v2026.12.12.08](https://github.com/MegumiKato04240/douyuEx/releases/tag/v2026.12.12.08) - 2026-12-12
+## [v2026.12.12.08](https://github.com/MegumiKato04240/DouyuEx-Plus/releases/tag/v2026.12.12.08) - 2026-12-12
 
 ### 修复与优化
 - **彻底解决 Arena 场馆离线模式（9,800 人）自由 WASD 飞行每隔几秒卡顿 & 换装卡顿问题**（零画质损失、不减人数）：
@@ -66,7 +77,7 @@
 
 ---
 
-## [v2026.12.12.07](https://github.com/MegumiKato04240/douyuEx/releases/tag/v2026.12.12.07) - 2026-12-12
+## [v2026.12.12.07](https://github.com/MegumiKato04240/DouyuEx-Plus/releases/tag/v2026.12.12.07) - 2026-12-12
 
 ### 新增
 - **内置 CS 赛事解说音效引擎（玩机器丶Machine 6657 回放实测校准）**（[tools/cs-audio.js](tools/cs-audio.js) + [src/packages/VideoTools/CsAudio/CsAudio.js](src/packages/VideoTools/CsAudio/CsAudio.js)）：
@@ -81,7 +92,7 @@
 
 ---
 
-## [v2026.12.12.06](https://github.com/MegumiKato04240/douyuEx/releases/tag/v2026.12.12.06) - 2026-12-12
+## [v2026.12.12.06](https://github.com/MegumiKato04240/DouyuEx-Plus/releases/tag/v2026.12.12.06) - 2026-12-12
 
 ### 新增
 - **Arena 场馆性能与手感引擎**（[tools/arena-perf.js](tools/arena-perf.js) + [tools/arena-perf.test.cjs](tools/arena-perf.test.cjs)）：补充 4 项单元测试（总计 53 项通过）。
@@ -103,7 +114,7 @@
 
 ---
 
-## [v2026.12.12.05](https://github.com/MegumiKato04240/douyuEx/releases/tag/v2026.12.12.05) - 2026-12-12
+## [v2026.12.12.05](https://github.com/MegumiKato04240/DouyuEx-Plus/releases/tag/v2026.12.12.05) - 2026-12-12
 
 ### 新增
 - **GitHub Actions 自动发版工作流**（[.github/workflows/release.yml](.github/workflows/release.yml) + [tools/extract-release-notes.cjs](tools/extract-release-notes.cjs)）：推送 `vYYYY.MM.DD.NN` 标签后自动校验版本号一致、执行构建与全部单元测试、从 `CHANGELOG.md` 提取本版说明并自动附带 SHA-256 发布 GitHub Release 与 `douyuex.user.js`。
@@ -119,7 +130,7 @@
 
 ---
 
-## [v2026.12.12.04](https://github.com/MegumiKato04240/douyuEx/releases/tag/v2026.12.12.04) - 2026-12-12
+## [v2026.12.12.04](https://github.com/MegumiKato04240/DouyuEx-Plus/releases/tag/v2026.12.12.04) - 2026-12-12
 
 > 本次版本多项底层优化与缺陷排查思路参考并致谢 [xayahcore/DouyuEx-RL](https://github.com/xayahcore/DouyuEx-RL) 及其全体 [Contributors](https://github.com/xayahcore/DouyuEx-RL/graphs/contributors)。
 
@@ -148,7 +159,7 @@
 
 ---
 
-## [v2026.12.12.03](https://github.com/MegumiKato04240/douyuEx/releases/tag/v2026.12.12.03) - 2026-12-12
+## [v2026.12.12.03](https://github.com/MegumiKato04240/DouyuEx-Plus/releases/tag/v2026.12.12.03) - 2026-12-12
 
 ### 新增
 - 新增 [tools/fork-update.js](tools/fork-update.js) 与单元测试 [tools/fork-update.test.cjs](tools/fork-update.test.cjs)，实现版本号规范比对、Release 资产校验及 30 分钟冷却缓存。
@@ -161,7 +172,7 @@
 
 ---
 
-## [v2026.12.12.02](https://github.com/MegumiKato04240/douyuEx/releases/tag/v2026.12.12.02) - 2026-12-12
+## [v2026.12.12.02](https://github.com/MegumiKato04240/DouyuEx-Plus/releases/tag/v2026.12.12.02) - 2026-12-12
 
 ### 新增
 - **斗鱼新版（Next）布局适配**：兼容真实房号解析（如 6657 → 6979222）、新版主视频节点（`#js-player-video-first`）、新版聊天区/礼物栏/侧栏/标题控件挂载、隐藏礼物栏时播放器尺寸与全屏控制栏自动隐藏，以及未登录用户的接口容错。

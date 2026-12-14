@@ -1,6 +1,6 @@
 # 维护、构建与上游同步指南
 
-本文档面向本项目（`MegumiKato04240/douyuEx`，默认分支 `adapted`）的日常开发、构建验证、上游同步与版本发布。
+本文档面向本项目（`MegumiKato04240/DouyuEx-Plus`，默认分支 `adapted`）的日常开发、构建验证、上游同步与版本发布。
 
 ## 环境要求
 
@@ -20,8 +20,8 @@
 - `DOUYUEX_GITHUB_OWNER`：指定发布仓库的 GitHub 用户名（例如 `MegumiKato04240`）。
   - 设置后，构建产物会自动写入：
     - `@connect api.github.com`
-    - `@downloadURL https://github.com/<owner>/douyuEx/releases/latest/download/douyuex.user.js`
-    - `@updateURL https://github.com/<owner>/douyuEx/releases/latest/download/douyuex.user.js`
+    - `@downloadURL https://github.com/<owner>/DouyuEx-Plus/releases/latest/download/douyuex.user.js`
+    - `@updateURL https://github.com/<owner>/DouyuEx-Plus/releases/latest/download/douyuex.user.js`
     - 工具栏云朵更新按钮与自动检查均指向该仓库的最新 Release。
   - 未设置时，生成纯本地版（`@updateURL none`），不请求 GitHub API。
 

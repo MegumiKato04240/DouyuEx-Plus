@@ -43,7 +43,7 @@ test("buildReleaseNotes embeds changelog, download URL, and exact SHA-256", () =
     scriptBuffer: Buffer.from("hello-douyuex", "utf8"),
   });
   assert.ok(notes.includes("新增自动发版"));
-  assert.ok(notes.includes("https://github.com/MegumiKato04240/douyuEx/releases/latest/download/douyuex.user.js"));
+  assert.ok(notes.includes("https://github.com/MegumiKato04240/DouyuEx-Plus/releases/latest/download/douyuex.user.js"));
   assert.ok(notes.includes("大小：13 字节"));
   assert.match(notes, /SHA-256：`[A-F0-9]{64}`/);
   assert.throws(() => buildReleaseNotes({ tag: "v2026.12.12.99", owner: "MegumiKato04240", changelogText: sample, scriptBuffer: Buffer.from("x") }), /Missing CHANGELOG/);

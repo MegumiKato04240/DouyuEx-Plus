@@ -55,7 +55,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="${{ github.ref_name }}"
-          TITLE="DouyuEx adapted ${TAG#v}"
+          TITLE="DouyuEx-Plus ${TAG#v}"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" dist/douyuex.user.js --clobber
             gh release edit "$TAG" --title "$TITLE" --notes-file /tmp/release-notes.md

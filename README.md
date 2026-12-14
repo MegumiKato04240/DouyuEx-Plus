@@ -3,38 +3,38 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
-  <img src="./assets/hero-dark.svg" alt="DouyuEx · 斗鱼观赛增强版" width="100%" />
+  <img src="./assets/hero-dark.svg" alt="DouyuEx-Plus · 斗鱼观赛增强版" width="100%" />
 </picture>
 
 <p>
-  <a href="https://github.com/MegumiKato04240/douyuEx/actions/workflows/ci.yml">
-    <img src="https://github.com/MegumiKato04240/douyuEx/actions/workflows/ci.yml/badge.svg?branch=adapted" alt="CI Status" />
+  <a href="https://github.com/MegumiKato04240/DouyuEx-Plus/actions/workflows/ci.yml">
+    <img src="https://github.com/MegumiKato04240/DouyuEx-Plus/actions/workflows/ci.yml/badge.svg?branch=adapted" alt="CI Status" />
   </a>
-  <a href="https://github.com/MegumiKato04240/douyuEx/releases/latest">
-    <img src="https://img.shields.io/github/v/release/MegumiKato04240/douyuEx?label=Release&color=2563eb&style=flat" alt="Latest Release" />
+  <a href="https://github.com/MegumiKato04240/DouyuEx-Plus/releases/latest">
+    <img src="https://img.shields.io/github/v/release/MegumiKato04240/DouyuEx-Plus?label=Release&color=2563eb&style=flat" alt="Latest Release" />
   </a>
-  <a href="https://github.com/MegumiKato04240/douyuEx/releases">
-    <img src="https://img.shields.io/github/downloads/MegumiKato04240/douyuEx/total?label=Downloads&color=10b981&style=flat" alt="Downloads" />
+  <a href="https://github.com/MegumiKato04240/DouyuEx-Plus/releases">
+    <img src="https://img.shields.io/github/downloads/MegumiKato04240/DouyuEx-Plus/total?label=Downloads&color=10b981&style=flat" alt="Downloads" />
   </a>
   <a href="./LICENSE">
-    <img src="https://img.shields.io/github/license/MegumiKato04240/douyuEx?label=License&color=64748b&style=flat" alt="MIT License" />
+    <img src="https://img.shields.io/github/license/MegumiKato04240/DouyuEx-Plus?label=License&color=64748b&style=flat" alt="MIT License" />
   </a>
 </p>
 
 <p>
-  <a href="https://github.com/MegumiKato04240/douyuEx/releases/latest/download/douyuex.user.js">
+  <a href="https://github.com/MegumiKato04240/DouyuEx-Plus/releases/latest/download/douyuex.user.js">
     <img src="./assets/cta-install.svg" alt="一键安装 / 升级最新脚本" height="48" />
   </a>
 </p>
 
 <p>
-  <a href="https://github.com/MegumiKato04240/douyuEx/releases">📦 Releases 发布页</a>
+  <a href="https://github.com/MegumiKato04240/DouyuEx-Plus/releases">📦 Releases 发布页</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="./CHANGELOG.md">📝 更新日志</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="./README-ADAPTED.md">🛠️ 维护与构建指南</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://github.com/MegumiKato04240/douyuEx/issues">💬 反馈问题</a>
+  <a href="https://github.com/MegumiKato04240/DouyuEx-Plus/issues">💬 反馈问题</a>
 </p>
 
 </div>
@@ -60,11 +60,11 @@
 ## ⚡ 30 秒安装与升级
 
 1. 浏览器安装 [Tampermonkey](https://www.tampermonkey.net/)（Edge / Chrome / Firefox 均可）。
-2. 点击上方蓝色 **「一键安装 / 升级最新脚本」** 按钮（或直链 [douyuex.user.js](https://github.com/MegumiKato04240/douyuEx/releases/latest/download/douyuex.user.js)），在油猴页面确认安装。
+2. 点击上方蓝色 **「一键安装 / 升级最新脚本」** 按钮（或直链 [douyuex.user.js](https://github.com/MegumiKato04240/DouyuEx-Plus/releases/latest/download/douyuex.user.js)），在油猴页面确认安装。
 3. 打开任意斗鱼直播间即可生效；后续更新只需点直播间工具栏最右侧的 **蓝色云朵按钮** 或油猴 **检查更新**。
 
 > [!TIP]
-> 适配版沿用原版 `@name` 与 `@namespace`，从旧版直接覆盖安装即可**原地保留全部个人设置**，不会产生重复脚本。
+> 自 `v2026.12.14.03` 起项目正式启用独立标识 **DouyuEx-Plus**（独立 `@name` / `@namespace`）。若你此前安装过旧版 `DouyuEx`，建议先在油猴面板移除旧脚本再安装新版；超分、CS 音效等本地偏好会自动保留，「观赛设置」可先导出备份再导入迁移。
 
 ---
 

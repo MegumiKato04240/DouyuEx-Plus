@@ -30,13 +30,13 @@ function buildReleaseNotes({ tag, owner, changelogText, scriptBuffer }) {
     throw new Error(`Missing CHANGELOG section for ${tag}`);
   }
   const sha256 = crypto.createHash("sha256").update(scriptBuffer).digest("hex").toUpperCase();
-  const downloadURL = `https://github.com/${owner}/douyuEx/releases/latest/download/douyuex.user.js`;
+  const downloadURL = `https://github.com/${owner}/DouyuEx-Plus/releases/latest/download/douyuex.user.js`;
   return [
     section,
     "",
     "## 📦 安装与升级",
-    `- **一键安装 / 覆盖更新**：[douyuex.user.js](${downloadURL})（与原版共享 \`@name\` / \`@namespace\`，原地覆盖保留全部现有设置）`,
-    "- **已安装本 Fork 版本的用户**：在 Tampermonkey 中点「检查更新」，或点击直播间工具栏最右侧蓝色云朵图标即可升级。",
+    `- **一键安装 / 升级**：[douyuex.user.js](${downloadURL})（独立标识 \`DouyuEx-Plus\`，若此前装过旧版请先在 Tampermonkey 移除旧脚本再安装）`,
+    "- **已安装 DouyuEx-Plus 的用户**：在 Tampermonkey 中点「检查更新」，或点击直播间工具栏最右侧蓝色云朵图标即可升级。",
     "",
     "## 🔐 校验信息",
     "- 文件名：`douyuex.user.js`",

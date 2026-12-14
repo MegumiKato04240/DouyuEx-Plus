@@ -12,14 +12,14 @@ const metadata = key => script.match(new RegExp(`^// @${key}\\s+(.+)$`, "m"))?.[
 assert.ok(sourceVersion, "source version exists");
 assert.equal(metadata("version"), sourceVersion, "userscript version matches source");
 assert.equal(script.match(/var curVersion = "([^"]+)"/)?.[1], sourceVersion);
-assert.equal(metadata("name"), "DouyuEx-斗鱼直播间增强插件");
-assert.ok(metadata("namespace"));
+assert.equal(metadata("name"), "DouyuEx-Plus - 斗鱼观赛增强版");
+assert.equal(metadata("namespace"), "https://github.com/MegumiKato04240/DouyuEx-Plus");
 assert.match(metadata("author") || "", /MegumiKato04240.*qianjiachun/);
-assert.equal(metadata("homepageURL"), "https://github.com/MegumiKato04240/douyuEx");
-assert.equal(metadata("supportURL"), "https://github.com/MegumiKato04240/douyuEx/issues");
+assert.equal(metadata("homepageURL"), "https://github.com/MegumiKato04240/DouyuEx-Plus");
+assert.equal(metadata("supportURL"), "https://github.com/MegumiKato04240/DouyuEx-Plus/issues");
 assert.equal(metadata("license"), "MIT");
 assert.equal(metadata("downloadURL"), metadata("updateURL"));
-assert.match(metadata("updateURL"), /^(none|https:\/\/github\.com\/[\w.-]+\/douyuEx\/releases\/latest\/download\/douyuex\.user\.js)$/);
+assert.match(metadata("updateURL"), /^(none|https:\/\/github\.com\/[\w.-]+\/DouyuEx-Plus\/releases\/latest\/download\/douyuex\.user\.js)$/);
 assert.equal(metadata("run-at"), "document-start", "runs at document-start for early hooks");
 assert.doesNotMatch(script, /fkbuff|CS饰品议价交流工具/i);
 assert.doesNotMatch(script, /hm\.baidu\.com|initPkg_Statistics/i);
@@ -31,12 +31,12 @@ assert.match(script, /^var gifworkerStr\s*=/m, "gifworkerStr preserves its own v
 assert.doesNotMatch(script, /https:\/\/html\.douyuex\.com\/install\/web\.html/);
 assert.doesNotMatch(script, /https:\/\/src\.douyuex\.com\/src\/douyuex_version\.txt/);
 assert.doesNotMatch(script, /src\.douyuex\.com\/src\/joysound\.user\.js|hasInstalledJoysound/);
-const ownerMatch = metadata("updateURL").match(/^https:\/\/github\.com\/([\w.-]+)\/douyuEx\//);
+const ownerMatch = metadata("updateURL").match(/^https:\/\/github\.com\/([\w.-]+)\/DouyuEx-Plus\//);
 if (ownerMatch) {
   assert.match(script, /^\/\/ @connect\s+api\.github\.com$/m, "GitHub API @connect exists");
   assert.match(script, /^\/\/ @connect\s+raw\.githubusercontent\.com$/m, "GitHub raw fallback @connect exists");
-  assert.ok(script.includes(`https://api.github.com/repos/${ownerMatch[1]}/douyuEx/releases/latest`), "Fork release API URL exists");
-  assert.ok(script.includes(`https://raw.githubusercontent.com/${ownerMatch[1]}/douyuEx/adapted/dist/douyuex_version.txt`), "Fork fallback version URL exists");
+  assert.ok(script.includes(`https://api.github.com/repos/${ownerMatch[1]}/DouyuEx-Plus/releases/latest`), "Release API URL exists");
+  assert.ok(script.includes(`https://raw.githubusercontent.com/${ownerMatch[1]}/DouyuEx-Plus/adapted/dist/douyuex_version.txt`), "Fallback version URL exists");
 }
 assert.ok(script.includes("douyuExSeamlessQuality"), "seamless quality module included");
 assert.ok(script.includes("douyuExArenaPerf"), "arena perf module included");

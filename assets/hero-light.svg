@@ -71,8 +71,8 @@
     <circle cx="274" cy="79" r="4" fill="#ea580c"/>
     <text x="287" y="84" fill="#c2410c" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" letter-spacing="0.4">TAMPERMONKEY · 斗鱼 NEXT 观赛增强版 · BY MEGUMIKATO04240</text>
 
-    <text x="256" y="152" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="52" font-weight="700" letter-spacing="-0.8">DouyuEx</text>
-    <text x="488" y="150" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="28" font-weight="500">斗鱼观赛增强版</text>
+    <text x="256" y="152" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="50" font-weight="700" letter-spacing="-0.8">DouyuEx-Plus</text>
+    <text x="614" y="150" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="28" font-weight="500">斗鱼观赛增强版</text>
 
     <text x="256" y="192" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400">专为高帧沉浸观赛打磨 · WebGL 实时超分 · 6657 玩机器专调音效 · 场馆零损 0 卡顿</text>
 
