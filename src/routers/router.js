@@ -179,13 +179,21 @@ function initRouter_CleanCz() {
 }
 
 function initRouter_Video() {
-    if (unsafeWindow.$DATA && "ROOM" in unsafeWindow.$DATA) {
-        // 在视频观看页面
+    const bootVideoPage = () => {
         initStyles();
-        initPkg_VideoTime();
-        initPkg_VideoTools_Camera_Video();
-        initPkg_DyVideoDownload();
-        initPkg_DyVideoBarrageLine();
+        initPkg_Safe("CsAudio_VideoPage", initPkg_CsAudio_VideoPage);
+        if (unsafeWindow.$DATA && "ROOM" in unsafeWindow.$DATA) {
+            // 在视频观看页面
+            initPkg_Safe("VideoTime", initPkg_VideoTime);
+            initPkg_Safe("Camera_Video", initPkg_VideoTools_Camera_Video);
+            initPkg_Safe("DyVideoDownload", initPkg_DyVideoDownload);
+            initPkg_Safe("DyVideoBarrageLine", initPkg_DyVideoBarrageLine);
+        }
+    };
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", bootVideoPage, { once: true });
+    } else {
+        bootVideoPage();
     }
 }
 

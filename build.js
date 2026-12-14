@@ -38,6 +38,7 @@ function treeShakeOnce(code) {
       passes: 1,
       collapse_vars: false,
       reduce_vars: false,
+      merge_vars: false,
       conditionals: false,
       comparisons: false,
       evaluate: false,

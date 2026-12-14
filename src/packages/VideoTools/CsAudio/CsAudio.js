@@ -260,10 +260,34 @@ async function CsAudio_apply(fromUserGesture = false) {
     return true;
 }
 
+function CsAudio_storage() {
+    return {
+        getItem: (key) => {
+            try {
+                const localVal = localStorage.getItem(key);
+                if (localVal) return localVal;
+            } catch {}
+            try {
+                if (typeof GM_getValue === "function") {
+                    const gmVal = GM_getValue(key, "");
+                    if (gmVal) return typeof gmVal === "string" ? gmVal : JSON.stringify(gmVal);
+                }
+            } catch {}
+            return null;
+        },
+        setItem: (key, value) => {
+            try { localStorage.setItem(key, value); } catch {}
+            try {
+                if (typeof GM_setValue === "function") GM_setValue(key, value);
+            } catch {}
+        },
+    };
+}
+
 function CsAudio_saveAndApply(nextConfig, fromUserGesture = true, toastText = "") {
     const helper = CsAudio_helper();
     if (!helper) return;
-    CsAudio_config = helper.writeConfig(localStorage, nextConfig);
+    CsAudio_config = helper.writeConfig(CsAudio_storage(), nextConfig);
     void CsAudio_apply(fromUserGesture);
     CsAudio_updateUI();
     if (toastText && typeof showMessage === "function") {
@@ -352,6 +376,15 @@ function CsAudio_updateUI() {
     if (badgeEl) {
         badgeEl.textContent = isEnabled ? preset.shortName : "";
         badgeEl.classList.toggle("is-visible", isEnabled);
+    }
+
+    const vodBtn = document.getElementById("ex-csaudio-vod-btn");
+    const vodBadge = document.getElementById("ex-csaudio-vod-badge");
+    if (vodBtn) {
+        vodBtn.classList.toggle("is-on", isEnabled);
+    }
+    if (vodBadge) {
+        vodBadge.textContent = isEnabled ? preset.shortName : "原声";
     }
 
     const panel = document.getElementById("ex-csaudio-panel");
@@ -446,7 +479,7 @@ function CsAudio_getRuntimeState() {
 function initPkg_VideoTools_CsAudio() {
     const helper = CsAudio_helper();
     if (!helper) return;
-    CsAudio_config = helper.readConfig(localStorage);
+    CsAudio_config = helper.readConfig(CsAudio_storage());
     CsAudio_insertPanel();
     CsAudio_bindEvents();
     CsAudio_updateUI();
@@ -456,4 +489,65 @@ function initPkg_VideoTools_CsAudio() {
     if (CsAudio_config.preset !== "off") {
         void CsAudio_apply(false);
     }
+}
+
+// 录播/回放页（v.douyu.com/show/*）轻量悬浮入口，复用同一套 6657 实测 DSP 引擎与跨子域偏好
+function initPkg_CsAudio_VideoPage() {
+    const helper = CsAudio_helper();
+    if (!helper || document.getElementById("ex-csaudio-vod-fab")) return;
+    if (!document.body) {
+        document.addEventListener("DOMContentLoaded", initPkg_CsAudio_VideoPage, { once: true });
+        return;
+    }
+
+    CsAudio_config = helper.readConfig(CsAudio_storage());
+    const fab = document.createElement("div");
+    fab.id = "ex-csaudio-vod-fab";
+    fab.className = "csaudio-vod-fab";
+    fab.innerHTML = `
+        <div class="csaudio-vod-popover" id="ex-csaudio-vod-popover">
+            ${CsAudio_getPanelHtml()}
+        </div>
+        <button type="button" class="csaudio-vod-btn" id="ex-csaudio-vod-btn" title="CS 赛事解说音效（6657 玩机器实测校准）">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+                <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"></path>
+                <path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
+            </svg>
+            <span class="csaudio-vod-label">CS 音效</span>
+            <span class="csaudio-vod-badge" id="ex-csaudio-vod-badge">原声</span>
+        </button>
+    `;
+    document.body.appendChild(fab);
+
+    const btn = fab.querySelector("#ex-csaudio-vod-btn");
+    const popover = fab.querySelector("#ex-csaudio-vod-popover");
+    btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        popover.classList.toggle("is-open");
+    });
+    document.addEventListener("click", (e) => {
+        if (!fab.contains(e.target)) {
+            popover.classList.remove("is-open");
+        }
+    });
+
+    CsAudio_bindEvents();
+    CsAudio_updateUI();
+    globalThis.douyuExCsAudioRuntime = {
+        getState: CsAudio_getRuntimeState,
+    };
+
+    // 有界等待回放 ShadowRoot <video> 挂载（最多 30 秒，0 僵尸轮询）
+    let attempts = 0;
+    const waitTimer = setInterval(() => {
+        attempts++;
+        const v = CsAudio_findVideo();
+        if (v || attempts >= 60) {
+            clearInterval(waitTimer);
+            if (v && CsAudio_config && CsAudio_config.preset !== "off") {
+                void CsAudio_apply(false);
+            }
+        }
+    }, 500);
 }

@@ -37,26 +37,41 @@ function Cinema_insertIcon() {
     `;
 
     let b = document.getElementsByClassName("menu-da2a9e")[0];
+    if (!b) return;
     b.insertBefore(a, b.childNodes[1]);
 }
 
 function initPkg_VideoTools_Cinema_Func() {
-    document.getElementById("cinema__default").addEventListener("click", () => {
+    document.getElementById("cinema__default")?.addEventListener("click", () => {
         StyleHook_remove("Ex_Style_Cinema");
     });
-    document.getElementById("cinema__cover").addEventListener("click", () => {
+    document.getElementById("cinema__cover")?.addEventListener("click", () => {
         setVideoCinemaMode("cover");
     });
-    document.getElementById("cinema__fill").addEventListener("click", () => {
+    document.getElementById("cinema__fill")?.addEventListener("click", () => {
         setVideoCinemaMode("fill");
     });
 }
 
 function setVideoCinemaMode(fit) {
-    let newHeigth = String(parseInt(liveVideoNode.style.width) / 2.39) + "px";
+    const video = (typeof douyuExMainVideo === "function" ? douyuExMainVideo() : null)
+        || (typeof liveVideoNode !== "undefined" ? liveVideoNode : null);
+    const measuredWidth = video
+        ? (video.getBoundingClientRect().width || parseFloat(video.style.width) || video.clientWidth || 0)
+        : 0;
+    if (!measuredWidth) return;
+    const newHeight = `${Math.round(measuredWidth / 2.39)}px`;
     StyleHook_remove("Ex_Style_Cinema");
-    let style = `
-    .layout-Player-videoEntity video{object-fit:${ fit } !important;height:${ newHeigth } !important;}
+    const style = `
+    .layout-Player-videoEntity video,
+    #js-player-video-first video,
+    #js-player-video video,
+    #js-player-video-case video {
+        object-fit: ${fit} !important;
+        height: ${newHeight} !important;
+        margin: auto !important;
+        align-self: center !important;
+    }
     `;
     StyleHook_set("Ex_Style_Cinema", style);
 }

@@ -124,21 +124,21 @@
     <text x="488" y="150" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="28" font-weight="500">斗鱼观赛增强版</text>
 
     <!-- 一句话定位 -->
-    <text x="256" y="192" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400">专为高帧沉浸观赛打磨 · 6657 玩机器实测校准音效 · 场馆零损提速 · 协议级原画秒开</text>
+    <text x="256" y="192" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="400">专为高帧沉浸观赛打磨 · WebGL 实时超分 · 6657 玩机器专调音效 · 场馆零损 0 卡顿</text>
 
     <!-- 底部 4 个液态玻璃能力胶囊 -->
     <g font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="600">
-      <rect x="256" y="220" width="212" height="38" rx="19" fill="url(#pill-bg)" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1"/>
-      <text x="362" y="244" fill="#fef3c7" text-anchor="middle">CS 赛事解说音效专调</text>
+      <rect x="256" y="220" width="210" height="38" rx="19" fill="url(#pill-bg)" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1"/>
+      <text x="361" y="244" fill="#bae6fd" text-anchor="middle">WebGL 实时超分 · 拖拽对比</text>
 
-      <rect x="482" y="220" width="212" height="38" rx="19" fill="url(#pill-bg)" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1"/>
-      <text x="588" y="244" fill="#bae6fd" text-anchor="middle">Arena 场馆零损提速</text>
+      <rect x="480" y="220" width="210" height="38" rx="19" fill="url(#pill-bg)" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1"/>
+      <text x="585" y="244" fill="#fef3c7" text-anchor="middle">6657 音效 · 直播/回放通用</text>
 
-      <rect x="708" y="220" width="204" height="38" rx="19" fill="url(#pill-bg)" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1"/>
-      <text x="810" y="244" fill="#a7f3d0" text-anchor="middle">原画秒开 · 卡顿自愈</text>
+      <rect x="704" y="220" width="206" height="38" rx="19" fill="url(#pill-bg)" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1"/>
+      <text x="807" y="244" fill="#a7f3d0" text-anchor="middle">Arena 场馆零损 0 卡顿</text>
 
-      <rect x="926" y="220" width="206" height="38" rx="19" fill="url(#pill-bg)" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1"/>
-      <text x="1029" y="244" fill="#ddd6fe" text-anchor="middle">去推广 · 双通道更新</text>
+      <rect x="924" y="220" width="208" height="38" rx="19" fill="url(#pill-bg)" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1"/>
+      <text x="1028" y="244" fill="#ddd6fe" text-anchor="middle">原画秒开 · 双通道自动更新</text>
     </g>
   </g>
 </svg>

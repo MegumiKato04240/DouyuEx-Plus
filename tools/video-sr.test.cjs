@@ -5,13 +5,16 @@ const videoSR = require("./video-sr.js");
 
 test("video-sr 预设模式、参数钳位与一键开关记忆逻辑", () => {
   assert.deepEqual(videoSR.MODE_ORDER, ["cas", "fsr", "cs-clarity", "off"]);
-  const clamped = videoSR.normalizeConfig({ mode: "invalid", sharpness: 999, splitCompare: 1 });
+  const clamped = videoSR.normalizeConfig({ mode: "invalid", sharpness: 999, splitCompare: 1, splitPos: 1.8 });
   assert.deepEqual(clamped, {
     mode: "off",
     lastMode: "cas",
     sharpness: 100,
     splitCompare: true,
+    splitPos: 0.92,
   });
+  assert.equal(videoSR.clampSplitPos(0.01), 0.08);
+  assert.equal(videoSR.clampSplitPos("bad"), 0.5);
 
   const on1 = videoSR.toggleConfig(videoSR.DEFAULT_CONFIG);
   assert.equal(on1.mode, "cas");
@@ -49,20 +52,35 @@ test("computeShaderUniforms 与 readConfig/writeConfig 正常工作", () => {
   assert.equal(uOff.active, false);
   assert.equal(uOff.shaderMode, 0);
 
-  const uCs = videoSR.computeShaderUniforms({ mode: "cs-clarity", sharpness: 75, splitCompare: true });
+  const uCs = videoSR.computeShaderUniforms({ mode: "cs-clarity", sharpness: 75, splitCompare: true, splitPos: 0.36 });
   assert.equal(uCs.active, true);
   assert.equal(uCs.shaderMode, 1);
   assert.equal(uCs.sharpness, 0.75);
   assert.ok(uCs.shadowLift > 0 && uCs.vibrance > 0);
-  assert.equal(uCs.splitPos, 0.5);
+  assert.equal(uCs.splitPos, 0.36);
 
   const map = new Map();
   const storage = { getItem: (k) => map.get(k) ?? null, setItem: (k, v) => map.set(k, String(v)) };
-  videoSR.writeConfig(storage, { mode: "fsr", sharpness: 85, splitCompare: true });
+  videoSR.writeConfig(storage, { mode: "fsr", sharpness: 85, splitCompare: true, splitPos: 0.64 });
   assert.deepEqual(videoSR.readConfig(storage), {
     mode: "fsr",
     lastMode: "fsr",
     sharpness: 85,
     splitCompare: true,
+    splitPos: 0.64,
   });
+});
+
+test("splitPos 可拖拽分屏位置钳位、关闭态隐藏与切换模式保持", () => {
+  assert.equal(videoSR.clampSplitPos(-5), videoSR.MIN_SPLIT_POS);
+  assert.equal(videoSR.clampSplitPos(5), videoSR.MAX_SPLIT_POS);
+  assert.equal(videoSR.clampSplitPos(NaN), videoSR.DEFAULT_SPLIT_POS);
+  assert.equal(videoSR.clampSplitPos(0.333333), 0.333);
+
+  const uNoSplit = videoSR.computeShaderUniforms({ mode: "cas", sharpness: 65, splitCompare: false, splitPos: 0.3 });
+  assert.equal(uNoSplit.splitPos, -1);
+
+  const switched = videoSR.selectMode({ mode: "cas", sharpness: 65, splitCompare: true, splitPos: 0.28 }, "fsr");
+  assert.equal(switched.splitPos, 0.28);
+  assert.equal(switched.splitCompare, true);
 });

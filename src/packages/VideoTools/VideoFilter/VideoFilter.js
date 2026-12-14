@@ -165,9 +165,6 @@ function Filter_insertEnhanceModal() {
 }
 
 function initPkg_VideoTools_Filter_Func() {
-    document.onmouseup = function () {
-        document.onmousemove = null; //弹起鼠标不做任何操作
-    }
     // 只在 Edge 浏览器中添加画质增强功能的事件监听
     if (isEdgeBrowser()) {
         const switchEnhance = document.getElementById("switch__enhance");
@@ -348,22 +345,33 @@ function Filter_hidePanel() {
 
 function resetVideoFilter() {
     StyleHook_remove("Ex_Style_Filter");
-    document.getElementById("filter__select").selectedIndex = 0;
-    liveVideoNode.style.filter = "";
+    const filterSelect = document.getElementById("filter__select");
+    if (filterSelect) filterSelect.selectedIndex = 0;
+    const activeVideo = (typeof douyuExMainVideo === "function" ? douyuExMainVideo() : null)
+        || (typeof liveVideoNode !== "undefined" ? liveVideoNode : null);
+    if (activeVideo) {
+        activeVideo.style.filter = "";
+        if (activeVideo.parentNode) activeVideo.parentNode.style.transform = "";
+    }
     rotateAngle = 0;
     transformCss = {
         rotateY: "",
         rotate: "",
         scale: "",
     }
-    liveVideoNode.parentNode.style.transform = "";
-    document.getElementById("bar__bright").style.left = "100px";
-    document.getElementById("bar__contrast").style.left = "100px";
-    document.getElementById("bar__saturate").style.left = "100px";
+    const barBright = document.getElementById("bar__bright");
+    const barContrast = document.getElementById("bar__contrast");
+    const barSaturate = document.getElementById("bar__saturate");
+    if (barBright) barBright.style.left = "100px";
+    if (barContrast) barContrast.style.left = "100px";
+    if (barSaturate) barSaturate.style.left = "100px";
 
-    document.getElementById("mask__bright").style.width = "100px";
-    document.getElementById("mask__contrast").style.width = "100px";
-    document.getElementById("mask__saturate").style.width = "100px";
+    const maskBright = document.getElementById("mask__bright");
+    const maskContrast = document.getElementById("mask__contrast");
+    const maskSaturate = document.getElementById("mask__saturate");
+    if (maskBright) maskBright.style.width = "100px";
+    if (maskContrast) maskContrast.style.width = "100px";
+    if (maskSaturate) maskSaturate.style.width = "100px";
 
     // 重置增强画质（只在 Edge 浏览器中执行）
     if (isEdgeBrowser()) {
@@ -376,7 +384,7 @@ function resetVideoFilter() {
         if (switchEnhance) {
             switchEnhance.style.background = "#ccc";
         }
-        liveVideoNode.style.imageRendering = "";
+        if (activeVideo) activeVideo.style.imageRendering = "";
         // 隐藏增强画质提示弹窗
         const enhanceModal = document.getElementsByClassName("enhance-modal__panel-wrap")[0];
         if (enhanceModal) {
@@ -392,16 +400,22 @@ function resetVideoFilter() {
     }
 
     // 重置缩放
-    let domVideoWrap = document.getElementsByClassName("layout-Player-videoEntity")[0];
-    domVideoWrap.style.transform = "";
-    domVideoWrap.style.transformOrigin = "";
-    videoScale = 1;
+    if (typeof VideoZoom_reset === "function") {
+        VideoZoom_reset();
+    } else {
+        let domVideoWrap = getValidDom([".layout-Player-videoEntity", "#js-player-video-first", "#js-player-video"]);
+        if (domVideoWrap) {
+            domVideoWrap.style.transform = "";
+            domVideoWrap.style.transformOrigin = "";
+        }
+        videoScale = 1;
+    }
 
     // 重置影院模式
     StyleHook_remove("Ex_Style_Cinema");
 
     // 重置视频倍速
-    liveVideoNode.playbackRate = 1;
+    if (activeVideo) activeVideo.playbackRate = 1;
 }
 
 function panoramaAnimation(panorama) {
@@ -420,28 +434,33 @@ function setVideoFilter(style) {
 }
 
 function setScrollFunc(scrollDom, barDom, maskDom, callback) {
+    if (!scrollDom || !barDom || !maskDom) return;
     let scroll = scrollDom;
     let bar = barDom;
     let mask = maskDom;
     let barleft = 0;
-    bar.onmousedown = function (e) {
+    bar.addEventListener("mousedown", function (e) {
         let event = e || window.event;
         let leftVal = event.clientX - this.offsetLeft;
         let that = this;
-        // 拖动一定写到 down 里面才可以
-        document.onmousemove = function (e) {
-            let event = e || window.event;
-            barleft = event.clientX - leftVal;
+        const onMove = function (moveEvent) {
+            const ev = moveEvent || window.event;
+            barleft = ev.clientX - leftVal;
+            const maxLeft = Math.max(1, scroll.offsetWidth - bar.offsetWidth);
             if (barleft < 0)
                 barleft = 0;
-            else if (barleft > scroll.offsetWidth - bar.offsetWidth)
-                barleft = scroll.offsetWidth - bar.offsetWidth;
+            else if (barleft > maxLeft)
+                barleft = maxLeft;
             mask.style.width = barleft + 'px';
             that.style.left = barleft + "px";
-            callback(parseInt(barleft / (scroll.offsetWidth - bar.offsetWidth) * 255));
-
-            //防止选择内容--当拖动鼠标过快时候，弹起鼠标，bar也会移动，修复bug
-            window.getSelection ? window.getSelection().removeAllRanges() : document.selection.empty();
-        }
-    }
+            callback(parseInt(barleft / maxLeft * 255));
+            window.getSelection ? window.getSelection().removeAllRanges() : document.selection?.empty?.();
+        };
+        const onUp = function () {
+            document.removeEventListener("mousemove", onMove);
+            document.removeEventListener("mouseup", onUp);
+        };
+        document.addEventListener("mousemove", onMove);
+        document.addEventListener("mouseup", onUp);
+    });
 }

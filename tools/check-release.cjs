@@ -20,6 +20,9 @@ assert.equal(metadata("run-at"), "document-start", "runs at document-start for e
 assert.doesNotMatch(script, /fkbuff|CS饰品议价交流工具/i);
 assert.doesNotMatch(script, /hm\.baidu\.com|initPkg_Statistics/i);
 assert.doesNotMatch(script, /^\/\/ @antifeature\b/m);
+assert.doesNotMatch(script, /^\/\/ @connect\s+(122\.51\.5\.63|bojianger\.com|greasyfork\.org|shadiao\.pro|toubang\.tv)\b/m);
+assert.doesNotMatch(script, /^url\s*=/m, "no undeclared top-level url assignment from UglifyJS merge_vars");
+assert.match(script, /^var gifworkerStr\s*=/m, "gifworkerStr preserves its own var declaration");
 assert.doesNotMatch(script, /https:\/\/html\.douyuex\.com\/install\/web\.html/);
 assert.doesNotMatch(script, /https:\/\/src\.douyuex\.com\/src\/douyuex_version\.txt/);
 assert.doesNotMatch(script, /src\.douyuex\.com\/src\/joysound\.user\.js|hasInstalledJoysound/);

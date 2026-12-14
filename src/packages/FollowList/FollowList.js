@@ -14,23 +14,29 @@ function initPkg_FollowList() {
 }
 
 function handleFollowList(m) {
-    let active = document.getElementsByClassName("Header-follow-tab is-active")[0].innerText;
+    let activeEl = document.getElementsByClassName("Header-follow-tab is-active")[0];
+    let active = activeEl ? activeEl.innerText : "";
     if (active === "特别关注" || active === "视频动态") {
         return;
     }
     let panel = document.getElementsByClassName("Header-follow-listWrap");
-    if (panel.length == 0) {
+    if (panel.length == 0 || panel[0].querySelector("#refreshFollowList")) {
         return;
     }
-    // panel[0].style.marginTop = "12px";
-    document.getElementsByClassName("Header-follow-listBox")[0].style.display = "none";
     setNewFollowList(panel[0]);
 }
 async function setNewFollowList(panel) {
     let loadInCurrentPage = await GM_getValue("Ex_LoadInCurrentPage", false);
     let followList = await getFollowList();
-    if (followList.error != "0") {
+    if (!followList || followList.error != "0" || !Array.isArray(followList.data?.list)) {
         return;
+    }
+    if (panel.querySelector("#refreshFollowList")) {
+        return;
+    }
+    let nativeBox = document.getElementsByClassName("Header-follow-listBox")[0];
+    if (nativeBox) {
+        nativeBox.style.display = "none";
     }
     const FOLLOWLIST_LIMIT = 10; // 关注列表最多显示个数
     let limit = 0;
@@ -55,6 +61,9 @@ async function setNewFollowList(panel) {
         if (limit >= FOLLOWLIST_LIMIT) {
             break;
         }
+    }
+    if (limit === 0) {
+        html += `<div style="padding: 18px 8px; text-align: center; color: #999; font-size: 12px;">当前暂无关注的直播间开播</div>`;
     }
     panel.innerHTML += html;
 
@@ -101,9 +110,12 @@ function getFollowList() {
             credentials: 'include',
             headers: {'Content-Type': 'application/x-www-form-urlencoded'},
         }).then(res => {
+            if (!res.ok) return { error: String(res.status || -1) };
             return res.json();
         }).then(ret => {
-            resolve(ret);
-        })
+            resolve(ret || { error: "-1" });
+        }).catch(() => {
+            resolve({ error: "-1" });
+        });
     })
 }

@@ -872,7 +872,11 @@ function PictureInPictureControl_toggleSourcePagePower(enable) {
         ".wm-tabv2",
         ".comment-37342a",
         ".DanmuEffectDom",
-        ".layout-Player-asideMainTop"
+        ".layout-Player-asideMainTop",
+        "#js-player-barrage",
+        ".BarrageBanner",
+        "#js-room-activity",
+        ".ToolbarGiftArea-container"
     ];
 
     const freezeWhitelists = [

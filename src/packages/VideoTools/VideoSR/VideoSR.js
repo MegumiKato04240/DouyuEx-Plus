@@ -1,6 +1,8 @@
-// 用途：WebGL 实时视频超分与锐化引擎（AMD FidelityFX CAS / FSR 边缘重建 / CS2 通透）及精灵球侧边控制面板（测试版）。
+// 用途：WebGL 实时视频超分与锐化引擎（AMD FidelityFX CAS / FSR 边缘重建 / CS2 通透）、可拖拽分屏对比及精灵球侧边控制面板。
 let VideoSR_config = null;
 let VideoSR_canvas = null;
+let VideoSR_splitOverlay = null;
+let VideoSR_splitDragging = false;
 let VideoSR_gl = null;
 let VideoSR_prog = null;
 let VideoSR_tex = null;
@@ -316,6 +318,132 @@ function VideoSR_syncLayout() {
         VideoSR_canvas.height = ph;
         if (VideoSR_gl) VideoSR_gl.viewport(0, 0, pw, ph);
     }
+    VideoSR_syncSplitOverlay();
+}
+
+function VideoSR_ensureSplitOverlay(video) {
+    if (!video) return null;
+    const host = video.closest?.("#js-player-video-case, .layout-Player-videoEntity, .layout-Player-video")
+        || video.parentElement;
+    if (!host) return null;
+    if (!VideoSR_splitOverlay) {
+        const wrap = document.createElement("div");
+        wrap.id = "ex-videosr-split-overlay";
+        wrap.className = "ex-videosr-split-overlay";
+        wrap.innerHTML = `
+            <span class="ex-videosr-split-tag ex-videosr-split-tag--left" id="ex-videosr-tag-left">超分</span>
+            <span class="ex-videosr-split-tag ex-videosr-split-tag--right" id="ex-videosr-tag-right">原画</span>
+            <div class="ex-videosr-split-handle" id="ex-videosr-split-handle" role="slider" aria-label="拖动调节超分对比分割线" aria-valuemin="8" aria-valuemax="92" aria-valuenow="50" title="拖动对比（双击居中）">
+                <div class="ex-videosr-split-knob">⇆</div>
+            </div>
+        `;
+        const handle = wrap.querySelector("#ex-videosr-split-handle");
+        const updateFromClientX = (clientX) => {
+            const helper = VideoSR_helper();
+            if (!helper || !VideoSR_config || !VideoSR_splitOverlay) return;
+            const rect = VideoSR_splitOverlay.getBoundingClientRect();
+            if (!rect.width) return;
+            const ratio = (clientX - rect.left) / rect.width;
+            VideoSR_config = { ...VideoSR_config, splitPos: helper.clampSplitPos(ratio) };
+            VideoSR_syncSplitOverlay();
+            VideoSR_renderOneFrame();
+        };
+        handle.addEventListener("pointerdown", (e) => {
+            if (e.button !== 0) return;
+            e.preventDefault();
+            e.stopPropagation();
+            VideoSR_splitDragging = true;
+            wrap.classList.add("is-dragging");
+            try { handle.setPointerCapture(e.pointerId); } catch {}
+            updateFromClientX(e.clientX);
+        });
+        handle.addEventListener("pointermove", (e) => {
+            if (!VideoSR_splitDragging) return;
+            e.preventDefault();
+            e.stopPropagation();
+            updateFromClientX(e.clientX);
+        });
+        const endDrag = (e) => {
+            if (!VideoSR_splitDragging) return;
+            VideoSR_splitDragging = false;
+            wrap.classList.remove("is-dragging");
+            try { handle.releasePointerCapture(e.pointerId); } catch {}
+            const helper = VideoSR_helper();
+            if (helper && VideoSR_config) {
+                VideoSR_config = helper.writeConfig(localStorage, VideoSR_config);
+            }
+        };
+        handle.addEventListener("pointerup", endDrag);
+        handle.addEventListener("pointercancel", endDrag);
+        handle.addEventListener("click", (e) => e.stopPropagation());
+        handle.addEventListener("dblclick", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const helper = VideoSR_helper();
+            if (!helper || !VideoSR_config) return;
+            VideoSR_saveAndApply({ ...VideoSR_config, splitPos: helper.DEFAULT_SPLIT_POS });
+        });
+        VideoSR_splitOverlay = wrap;
+    }
+    if (VideoSR_splitOverlay.parentNode !== host) {
+        try {
+            if (getComputedStyle(host).position === "static") {
+                host.style.position = "relative";
+            }
+        } catch {}
+        host.appendChild(VideoSR_splitOverlay);
+    }
+    return VideoSR_splitOverlay;
+}
+
+function VideoSR_syncSplitOverlay() {
+    if (!VideoSR_splitOverlay) return;
+    const helper = VideoSR_helper();
+    const shouldShow = Boolean(
+        helper
+        && VideoSR_config
+        && VideoSR_config.mode !== "off"
+        && VideoSR_config.splitCompare
+        && VideoSR_canvas
+        && VideoSR_canvas.style.display !== "none"
+        && !document.hidden
+        && !document.querySelector("[data-ex-arena-stage]")
+    );
+    if (!shouldShow) {
+        VideoSR_splitOverlay.style.display = "none";
+        return;
+    }
+    const host = VideoSR_splitOverlay.parentElement;
+    if (!host) return;
+    const hostRect = host.getBoundingClientRect();
+    const canvasRect = VideoSR_canvas.getBoundingClientRect();
+    if (!canvasRect.width || !canvasRect.height) {
+        VideoSR_splitOverlay.style.display = "none";
+        return;
+    }
+    VideoSR_splitOverlay.style.display = "block";
+    VideoSR_splitOverlay.style.left = `${canvasRect.left - hostRect.left}px`;
+    VideoSR_splitOverlay.style.top = `${canvasRect.top - hostRect.top}px`;
+    VideoSR_splitOverlay.style.width = `${canvasRect.width}px`;
+    VideoSR_splitOverlay.style.height = `${canvasRect.height}px`;
+
+    const splitPos = helper.clampSplitPos(VideoSR_config.splitPos);
+    const pct = (splitPos * 100).toFixed(2);
+    const handle = VideoSR_splitOverlay.querySelector("#ex-videosr-split-handle");
+    if (handle) {
+        handle.style.left = `${pct}%`;
+        handle.setAttribute("aria-valuenow", String(Math.round(splitPos * 100)));
+    }
+    const leftTag = VideoSR_splitOverlay.querySelector("#ex-videosr-tag-left");
+    if (leftTag) {
+        const spec = helper.MODES[VideoSR_config.mode] || helper.MODES.cas;
+        leftTag.textContent = spec.shortName;
+        leftTag.style.opacity = splitPos < 0.16 ? "0" : "1";
+    }
+    const rightTag = VideoSR_splitOverlay.querySelector("#ex-videosr-tag-right");
+    if (rightTag) {
+        rightTag.style.opacity = splitPos > 0.84 ? "0" : "1";
+    }
 }
 
 function VideoSR_mountCanvas(video) {
@@ -345,6 +473,7 @@ function VideoSR_mountCanvas(video) {
         parent.insertBefore(VideoSR_canvas, video.nextSibling);
     }
     VideoSR_video = video;
+    VideoSR_ensureSplitOverlay(video);
     VideoSR_syncLayout();
     if (!VideoSR_resizeObserver && typeof ResizeObserver === "function") {
         VideoSR_resizeObserver = new ResizeObserver(() => VideoSR_syncLayout());
@@ -376,6 +505,7 @@ function VideoSR_renderOneFrame() {
     // 场馆模式开启或页面后台时自动休眠零开销
     if (document.hidden || document.querySelector("[data-ex-arena-stage]")) {
         VideoSR_canvas.style.display = "none";
+        if (VideoSR_splitOverlay) VideoSR_splitOverlay.style.display = "none";
         return;
     }
     if (VideoSR_video.readyState < 2 || !VideoSR_video.videoWidth || !VideoSR_video.videoHeight) {
@@ -443,6 +573,9 @@ function VideoSR_stop() {
     VideoSR_cancelLoop();
     if (VideoSR_canvas) {
         VideoSR_canvas.style.display = "none";
+    }
+    if (VideoSR_splitOverlay) {
+        VideoSR_splitOverlay.style.display = "none";
     }
 }
 
@@ -544,7 +677,7 @@ function VideoSR_getPanelHtml() {
                 <label class="videosr__toggle-row">
                     <span class="videosr__toggle-text">
                         <strong>左右分屏实时对比</strong>
-                        <small>左半边超分增强 · 右半边原始画面</small>
+                        <small>左超分 · 右原画，可拖动画面分割线</small>
                     </span>
                     <input type="checkbox" id="ex-videosr-split" class="videosr__checkbox" />
                 </label>
@@ -679,6 +812,8 @@ function VideoSR_getRuntimeState() {
     return {
         config: VideoSR_config ? { ...VideoSR_config } : null,
         hasCanvas: Boolean(VideoSR_canvas && VideoSR_canvas.isConnected),
+        hasSplitOverlay: Boolean(VideoSR_splitOverlay && VideoSR_splitOverlay.isConnected && VideoSR_splitOverlay.style.display !== "none"),
+        splitPos: VideoSR_config ? VideoSR_config.splitPos : 0.5,
         canvasDisplay: VideoSR_canvas ? VideoSR_canvas.style.display : "none",
         canvasSize: VideoSR_canvas ? [VideoSR_canvas.width, VideoSR_canvas.height] : [0, 0],
         videoSize: VideoSR_video ? [VideoSR_video.videoWidth, VideoSR_video.videoHeight] : [0, 0],
@@ -697,6 +832,10 @@ function initPkg_VideoTools_VideoSR() {
     VideoSR_updateUI();
     globalThis.douyuExVideoSRRuntime = {
         getState: VideoSR_getRuntimeState,
+        setSplitPos: (pos) => {
+            if (!VideoSR_config) return;
+            VideoSR_saveAndApply({ ...VideoSR_config, splitCompare: true, splitPos: helper.clampSplitPos(pos) });
+        },
     };
     if (VideoSR_config.mode !== "off") {
         VideoSR_apply();

@@ -2,6 +2,30 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 风格记录适配版（`adapted` 分支）的主要变更。版本号延续上游 `yyyy.MM.dd.xx` 格式。
 
+## [v2026.12.14.01](https://github.com/MegumiKato04240/douyuEx/releases/tag/v2026.12.14.01) - 2026-12-14
+
+### 新增与体验升级
+- **WebGL 实时超分可拖拽分屏对比**（[tools/video-sr.js](tools/video-sr.js) + [VideoSR.js](src/packages/VideoTools/VideoSR/VideoSR.js)）：
+  - 开启「左右分屏实时对比」后，画面新增可自由拖拽的分屏手柄（`8%–92%` 区间平滑滑动并自动记忆，双击手柄居中）及左侧档位名 / 右侧「原画」轻角标，其余画面区域保持点击穿透不阻挡弹幕与原生交互；
+  - 新增 `splitPos` 钳位与模式切换保持单元测试（全量单测增至 **63 项通过**）。
+- **CS 赛事解说音效延伸支持回放页**（[src/routers/router.js](src/routers/router.js) + [CsAudio.js](src/packages/VideoTools/CsAudio/CsAudio.js)）：
+  - 在 `v.douyu.com/show/*` 录播回放页右下角挂载轻量悬浮胶囊入口，兼容新版 ShadowRoot `<video>` 自动绑定；
+  - 新增 `localStorage + GM_getValue` 跨子域配置同步，在 `www.douyu.com` 直播间调好的 6657 专调预设可在回放页无缝复用。
+
+### 修复（斗鱼 Next 新版布局补齐）
+- **局部缩放与拖拽**（[VideoZoom.js](src/packages/VideoTools/VideoZoom/VideoZoom.js)）：适配 `#js-player-video-case` / `#js-player-video-first` 等新版容器并新增 `VideoZoom_reset()`，恢复 `Ctrl + 滚轮` 缩放与拖拽。
+- **影院比例**（[Cinema.js](src/packages/VideoTools/Cinema/Cinema.js)）：改为实时读取视频渲染宽度并覆盖新版视频容器选择器，恢复 2.39:1 剪裁/拉伸模式。
+- **浮窗截图 / GIF 相机**（[Camera.js](src/packages/VideoTools/Camera/Main/Camera.js)）：适配新版播放器节点与动态 `douyuExMainVideo()`，补充初始分辨率回退与空节点保护。
+- **增强画中画低功耗模式**（[PictureInPictureControl.js](src/packages/VideoTools/PictureInPictureControl/PictureInPictureControl.js)）：低功耗隐藏名单补充新版非视频干扰区域（`#js-player-barrage`、`.BarrageBanner`、`#js-room-activity`、`.ToolbarGiftArea-container`），不影响主视频捕获流解码。
+- **关注列表与滤镜面板容错**（[FollowList.js](src/packages/FollowList/FollowList.js)、[VideoFilter.js](src/packages/VideoTools/VideoFilter/VideoFilter.js)）：关注列表改为接口成功后再隐藏原生列表并补 `.catch()` 与无开播空态提示；修复滤镜面板点「重置」在新版下抛 `TypeError`，并将 `document.onmousemove` / `onmouseup` 改为作用域 `addEventListener` 消除全局事件覆盖。
+- **构建产物严格模式缺陷修复**（[build.js](build.js)、[tools/check-release.cjs](tools/check-release.cjs)）：为 UglifyJS Tree Shake 显式关闭 `merge_vars: false`，彻底修复历史版本中 `var gifworkerStr` 被合并复用已删除顶层 `var url` 导致严格模式脚本管理器抛 `ReferenceError: url is not defined` 及泄漏全局 `window.url` 的隐患，并在发布守卫新增回归断言。
+
+### 瘦身与文档同步
+- **脚本内联资源瘦身与无效域名清理**：保留 39 帧透明通道与帧时长无感重压 [super-rocket.webp](src/packages/Arena/assets/super-rocket.webp)（`653 KB → 292 KB`，缩减 Base64 脚本体积约 `481 KB`）；清理 [src/main.js](src/main.js) 中 5 项失效/无引用 `@connect`（`122.51.5.63`、`bojianger.com`、`greasyfork.org`、`shadiao.pro`、`toubang.tv`）并写入发布守卫防回流。
+- **首页液态玻璃视觉同步**：同步更新 [README.md](README.md) 及深浅双主题液态玻璃矢量图（`assets/hero-*.svg`、`assets/bento-*.svg`），完整呈现 WebGL 实时超分、直播/回放通用 CS 音效、Arena 离线 0 卡顿与 63 项单测最新实测数据。
+
+---
+
 ## [v2026.12.13.01](https://github.com/MegumiKato04240/douyuEx/releases/tag/v2026.12.13.01) - 2026-12-13
 
 ### 新增

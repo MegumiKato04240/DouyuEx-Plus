@@ -5,6 +5,9 @@
     const STORAGE_KEY = "Ex_VideoSRConfig";
     const MIN_SHARPNESS = 10;
     const MAX_SHARPNESS = 100;
+    const MIN_SPLIT_POS = 0.08;
+    const MAX_SPLIT_POS = 0.92;
+    const DEFAULT_SPLIT_POS = 0.5;
 
     const MODES = Object.freeze({
         off: Object.freeze({
@@ -56,12 +59,19 @@
         lastMode: "cas",
         sharpness: 65,
         splitCompare: false,
+        splitPos: DEFAULT_SPLIT_POS,
     });
 
     function clampSharpness(value) {
         const n = Number(value);
         if (!Number.isFinite(n)) return DEFAULT_CONFIG.sharpness;
         return Math.min(MAX_SHARPNESS, Math.max(MIN_SHARPNESS, Math.round(n)));
+    }
+
+    function clampSplitPos(value) {
+        const n = Number(value);
+        if (!Number.isFinite(n)) return DEFAULT_SPLIT_POS;
+        return Math.round(Math.min(MAX_SPLIT_POS, Math.max(MIN_SPLIT_POS, n)) * 1000) / 1000;
     }
 
     function normalizeConfig(raw) {
@@ -74,7 +84,8 @@
             : (mode !== "off" ? mode : DEFAULT_CONFIG.lastMode);
         const sharpness = clampSharpness(src.sharpness);
         const splitCompare = Boolean(src.splitCompare);
-        return { mode, lastMode, sharpness, splitCompare };
+        const splitPos = clampSplitPos(src.splitPos);
+        return { mode, lastMode, sharpness, splitCompare, splitPos };
     }
 
     function selectMode(cfg, modeId) {
@@ -85,6 +96,7 @@
             lastMode: modeId !== "off" ? modeId : cur.lastMode,
             sharpness: modeId !== "off" && cur.mode === "off" ? MODES[modeId].defaultSharpness : cur.sharpness,
             splitCompare: cur.splitCompare,
+            splitPos: cur.splitPos,
         };
     }
 
@@ -97,6 +109,7 @@
                 lastMode: target,
                 sharpness: cur.sharpness,
                 splitCompare: cur.splitCompare,
+                splitPos: cur.splitPos,
             };
         }
         return {
@@ -104,6 +117,7 @@
             lastMode: cur.mode,
             sharpness: cur.sharpness,
             splitCompare: cur.splitCompare,
+            splitPos: cur.splitPos,
         };
     }
 
@@ -144,7 +158,7 @@
             sharpness: Number((normalized.sharpness / 100).toFixed(3)),
             shadowLift: spec.shadowLift,
             vibrance: spec.vibrance,
-            splitPos: normalized.splitCompare ? 0.5 : -1.0,
+            splitPos: normalized.splitCompare ? normalized.splitPos : -1.0,
         };
     }
 
@@ -171,10 +185,14 @@
         STORAGE_KEY,
         MIN_SHARPNESS,
         MAX_SHARPNESS,
+        MIN_SPLIT_POS,
+        MAX_SPLIT_POS,
+        DEFAULT_SPLIT_POS,
         MODES,
         MODE_ORDER,
         DEFAULT_CONFIG,
         clampSharpness,
+        clampSplitPos,
         normalizeConfig,
         selectMode,
         toggleConfig,

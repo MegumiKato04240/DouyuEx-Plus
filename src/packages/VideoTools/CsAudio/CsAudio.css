@@ -252,3 +252,65 @@
     border-color: #f0cb95;
     color: #f0cb95;
 }
+
+/* v.douyu.com 回放页轻量悬浮胶囊入口 */
+.csaudio-vod-fab {
+    position: fixed;
+    right: 22px;
+    bottom: 24px;
+    z-index: 99999;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.csaudio-vod-popover {
+    display: none;
+}
+
+.csaudio-vod-popover.is-open {
+    display: block;
+}
+
+.csaudio-vod-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.34);
+    background: rgba(15, 15, 35, 0.88);
+    backdrop-filter: blur(10px);
+    color: #e2e8f0;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+    transition: border-color 0.16s ease, transform 0.16s ease, background-color 0.16s ease;
+}
+
+.csaudio-vod-btn:hover {
+    border-color: rgba(240, 203, 149, 0.72);
+    transform: translateY(-1px);
+}
+
+.csaudio-vod-btn.is-on {
+    border-color: rgba(240, 203, 149, 0.82);
+    color: #fef3c7;
+}
+
+.csaudio-vod-badge {
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.22);
+    color: #cbd5e1;
+    font-size: 10px;
+    line-height: 15px;
+}
+
+.csaudio-vod-btn.is-on .csaudio-vod-badge {
+    background: linear-gradient(90deg, #f0cb95, #e9be80);
+    color: #1e1b4b;
+}
