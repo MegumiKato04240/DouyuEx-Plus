@@ -52,8 +52,8 @@
 </div>
 
 > [!NOTE]
-> 本仓库为 [qianjiachun/douyuEx](https://github.com/qianjiachun/douyuEx) 的个人深度适配维护分支（Fork）。
-> 默认分支 `adapted` 承载斗鱼 Next 新版适配、WebGL 实时超分、CS 赛事音效、场馆优化与自动发版；`master` 分支保持纯净仅同步上游。
+> 本项目由 [MegumiKato04240](https://github.com/MegumiKato04240) 基于 [qianjiachun/douyuEx](https://github.com/qianjiachun/douyuEx)（MIT License）独立衍生维护，保留完整上游提交历史与原始开源许可。
+> 默认分支 `adapted` 承载斗鱼 Next 新版适配、WebGL 实时超分、CS 赛事音效、场馆优化与自动发版；`master` 分支保留纯净上游基线用于按需同步。
 
 ---
 
@@ -170,7 +170,7 @@ npm test
 <details>
 <summary><strong>🔒 隐私与安全边界</strong></summary>
 
-- **零推广与零追踪**：彻底移除独立推广模块 FKBUFF 与后台百度统计（移除 `@antifeature tracking`），每次构建与 CI 由 `tools/check-release.cjs` 强制拦截回流。
+- **零推广、零追踪与无打扰**：彻底移除独立推广模块 FKBUFF、后台百度统计（移除 `@antifeature tracking`）及每周弹出的求 Star 提示窗，每次构建与 CI 由 `tools/check-release.cjs` 强制拦截回流。
 - **最小网络访问**：移除 5 项失效/无引用旧 `@connect` 域名，更新检查仅通过 `@connect api.github.com` / `raw.githubusercontent.com` 查询本仓库公开版本信息（30 分钟冷却，遇匿名 403 限流自动回退 raw 文件兜底）。
 - **备份范围受控**：设置导入/导出仅包含观赛与视觉偏好，绝不含账号、Cookie、凭据或自动发言/送礼/签到数据。
 
@@ -180,7 +180,8 @@ npm test
 
 ## 🙏 致谢与开源协议
 
-- **原项目与原作者**：核心架构与基础功能归属于原作者 [qianjiachun](https://github.com/qianjiachun) 及其开源仓库 [qianjiachun/douyuEx](https://github.com/qianjiachun/douyuEx)。
+- **原项目与原作者**：核心架构与基础功能源于原作者 [qianjiachun](https://github.com/qianjiachun) 及其开源项目 [qianjiachun/douyuEx](https://github.com/qianjiachun/douyuEx)（MIT License），本仓库完整保留全部上游提交历史、原始版权与许可声明。
+- **当前维护者**：本独立衍生版由 [MegumiKato04240](https://github.com/MegumiKato04240) 持续适配维护。
 - **社区优化参考致谢**：特别感谢 [xayahcore/DouyuEx-RL](https://github.com/xayahcore/DouyuEx-RL) 及其全体 [Contributors](https://github.com/xayahcore/DouyuEx-RL/graphs/contributors) 的优秀工程实践（协议级最高画质、优雅 P2P 拦截、SVG 网页全屏及严格模式缺陷排查参考）。
-- **AI 协作贡献**：本分支的新版适配、观赛功能、CS 音效实测校准、场馆优化与工程标准化由维护者与 **Google Gemini（Antigravity）** 协同完成。
+- **AI 协作贡献**：本项目的新版适配、观赛功能、WebGL 超分、CS 音效实测校准、场馆优化与工程标准化由维护者与 **Google Gemini（Antigravity）** 协同完成。
 - **开源协议**：代码遵循 [MIT License](./LICENSE) 开源；内嵌的 Arena 场馆互动音频素材沿用上游原始许可（含 CC BY-SA 等），完整声明保留在脚本头部与 `src/packages/Arena/assets/` 中。

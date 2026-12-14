@@ -1,6 +1,6 @@
 {
-  "name": "douyuEx",
-  "description": "DouyuEx 斗鱼新版直播间适配增强版（Tampermonkey）",
+  "name": "douyuex-megumi",
+  "description": "DouyuEx 斗鱼新版观赛增强版（Tampermonkey，基于 qianjiachun/douyuEx 独立维护衍生）",
   "scripts": {
     "build:upstream": "node build.js",
     "build": "node build.js && node tools/adapt-upstream-latest.cjs dist/douyuex.js dist/douyuex.user.js && node tools/check-release.cjs dist/douyuex.user.js",
@@ -10,8 +10,20 @@
     "type": "git",
     "url": "git+https://github.com/MegumiKato04240/douyuEx.git"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "tampermonkey",
+    "userscript",
+    "douyu",
+    "douyuex",
+    "webgl",
+    "amd-cas",
+    "web-audio",
+    "cs2"
+  ],
+  "author": "MegumiKato04240",
+  "contributors": [
+    "qianjiachun (Original DouyuEx author)"
+  ],
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/MegumiKato04240/douyuEx/issues"

@@ -14,11 +14,16 @@ assert.equal(metadata("version"), sourceVersion, "userscript version matches sou
 assert.equal(script.match(/var curVersion = "([^"]+)"/)?.[1], sourceVersion);
 assert.equal(metadata("name"), "DouyuEx-斗鱼直播间增强插件");
 assert.ok(metadata("namespace"));
+assert.match(metadata("author") || "", /MegumiKato04240.*qianjiachun/);
+assert.equal(metadata("homepageURL"), "https://github.com/MegumiKato04240/douyuEx");
+assert.equal(metadata("supportURL"), "https://github.com/MegumiKato04240/douyuEx/issues");
+assert.equal(metadata("license"), "MIT");
 assert.equal(metadata("downloadURL"), metadata("updateURL"));
 assert.match(metadata("updateURL"), /^(none|https:\/\/github\.com\/[\w.-]+\/douyuEx\/releases\/latest\/download\/douyuex\.user\.js)$/);
 assert.equal(metadata("run-at"), "document-start", "runs at document-start for early hooks");
 assert.doesNotMatch(script, /fkbuff|CS饰品议价交流工具/i);
 assert.doesNotMatch(script, /hm\.baidu\.com|initPkg_Statistics/i);
+assert.doesNotMatch(script, /function initPkg_WeeklyPanel\(/, "weekly star popup disabled");
 assert.doesNotMatch(script, /^\/\/ @antifeature\b/m);
 assert.doesNotMatch(script, /^\/\/ @connect\s+(122\.51\.5\.63|bojianger\.com|greasyfork\.org|shadiao\.pro|toubang\.tv)\b/m);
 assert.doesNotMatch(script, /^url\s*=/m, "no undeclared top-level url assignment from UglifyJS merge_vars");

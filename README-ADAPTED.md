@@ -1,6 +1,6 @@
 # 维护、构建与上游同步指南
 
-本文档面向本 Fork（`adapted` 分支）的日常开发、构建验证、上游同步与版本发布。
+本文档面向本项目（`MegumiKato04240/douyuEx`，默认分支 `adapted`）的日常开发、构建验证、上游同步与版本发布。
 
 ## 环境要求
 
@@ -59,4 +59,4 @@
 
 ## 归属与许可
 
-原项目及 MIT 许可归属于 [qianjiachun](https://github.com/qianjiachun/douyuEx)。`adapted` 分支包含本地斗鱼新版兼容修复、观赛增强工具与 Fork 更新链路，不包含 FKBUFF 推广入口。
+本项目基于 [qianjiachun/douyuEx](https://github.com/qianjiachun/douyuEx)（MIT License）独立衍生维护，完整保留原始版权声明、上游提交历史与音频素材许可。`adapted` 分支由 [MegumiKato04240](https://github.com/MegumiKato04240) 维护，包含斗鱼 Next 新版兼容修复、WebGL 实时超分、CS 赛事音效、观赛增强工具与自动发布链路，不含 FKBUFF 推广、百度统计与周期求 Star 弹窗。

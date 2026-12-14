@@ -66,8 +66,8 @@ class ASS {
 
     _getScriptInfo() {
         return `[Script Info]
-; DouyuEx -By qianjiachun
-; https://github.com/qianjiachun/douyuEx
+; DouyuEx - Maintained by MegumiKato04240 (based on DouyuEx by qianjiachun)
+; https://github.com/MegumiKato04240/douyuEx
 ScriptType: v4.00+
 Title: ${this.options.title}
 PlayResX: ${this.options.width}

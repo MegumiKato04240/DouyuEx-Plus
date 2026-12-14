@@ -115,9 +115,9 @@
 
     <!-- 右侧主标题与信息层级 -->
     <!-- 顶部状态胶囊 -->
-    <rect x="256" y="64" width="332" height="30" rx="15" fill="url(#pill-accent)" stroke="#fbbf24" stroke-opacity="0.48" stroke-width="1"/>
+    <rect x="256" y="64" width="472" height="30" rx="15" fill="url(#pill-accent)" stroke="#fbbf24" stroke-opacity="0.48" stroke-width="1"/>
     <circle cx="274" cy="79" r="4" fill="#fbbf24"/>
-    <text x="287" y="84" fill="#fde68a" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" letter-spacing="0.4">TAMPERMONKEY · 斗鱼 NEXT 布局深度适配版</text>
+    <text x="287" y="84" fill="#fde68a" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" letter-spacing="0.4">TAMPERMONKEY · 斗鱼 NEXT 观赛增强版 · BY MEGUMIKATO04240</text>
 
     <!-- 主标题 -->
     <text x="256" y="152" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="52" font-weight="700" letter-spacing="-0.8">DouyuEx</text>

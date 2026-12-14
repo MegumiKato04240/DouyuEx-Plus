@@ -2,6 +2,17 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 风格记录适配版（`adapted` 分支）的主要变更。版本号延续上游 `yyyy.MM.dd.xx` 格式。
 
+## [v2026.12.14.02](https://github.com/MegumiKato04240/douyuEx/releases/tag/v2026.12.14.02) - 2026-12-14
+
+### 项目独立维护化与体验净化（严格遵守 MIT License）
+- **脚本与仓库元数据规范化**（[src/main.js](src/main.js)、[package.json](package.json)、[tools/check-release.cjs](tools/check-release.cjs)）：
+  - 在完整保留原 `LICENSE` 双版权声明、上游提交历史与 `@name` / `@namespace` 原地覆盖兼容性的前提下，更新 `@author` 为 `MegumiKato04240 (based on DouyuEx by qianjiachun)`，新增 `@homepageURL`、`@supportURL` 指向本仓库及 Issues 页，并声明 `@license MIT`；
+  - 精简重写脚本 `@description`，补充 `package.json` 的 `author`、`contributors` 与 `keywords`，更新弹幕 ASS 导出头签名（[ASS.js](src/require/ASS/ASS.js)）。
+- **关闭周期求 Star 弹窗**：停用原版每 7 天弹出一次的 `WeeklyPanel` 提示窗（经 Tree Shake 自动剔除打包体），并在发布守卫加入校验，观赛体验更纯粹无打扰。
+- **首页与文档同步**：更新深/浅主题液态玻璃头图（`assets/hero-*.svg`）、[README.md](README.md) 与 [README-ADAPTED.md](README-ADAPTED.md) 的独立衍生项目定位与原作者致谢声明。
+
+---
+
 ## [v2026.12.14.01](https://github.com/MegumiKato04240/douyuEx/releases/tag/v2026.12.14.01) - 2026-12-14
 
 ### 新增与体验升级
