@@ -2,6 +2,8 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const videoSR = require("./video-sr.js");
+const fs = require("node:fs");
+const vm = require("node:vm");
 
 test("video-sr 预设模式、参数钳位与一键开关记忆逻辑", () => {
   assert.deepEqual(videoSR.MODE_ORDER, ["cas", "fsr", "cs-clarity", "off"]);
@@ -83,4 +85,54 @@ test("splitPos 可拖拽分屏位置钳位、关闭态隐藏与切换模式保�
   const switched = videoSR.selectMode({ mode: "cas", sharpness: 65, splitCompare: true, splitPos: 0.28 }, "fsr");
   assert.equal(switched.splitPos, 0.28);
   assert.equal(switched.splitCompare, true);
+});
+
+test("超分回退渲染跳过重复帧，尺寸和分屏变化强制刷新，上传失败后停止调度", () => {
+  const source = fs.readFileSync(require.resolve("../src/packages/VideoTools/VideoSR/VideoSR.js"), "utf8");
+  let frame = 1;
+  let draws = 0;
+  let uploads = 0;
+  let next;
+  const video = {
+    readyState: 4, clientWidth: 640, clientHeight: 360, videoWidth: 1280, videoHeight: 720,
+    closest: () => null, getVideoPlaybackQuality: () => ({ totalVideoFrames: frame }),
+  };
+  const canvas = { style: {} };
+  const gl = {
+    viewport() {}, activeTexture() {}, bindTexture() {}, useProgram() {},
+    uniform2f() {}, uniform1i() {}, uniform1f() {},
+    texImage2D() { uploads++; }, drawArrays() { draws++; },
+  };
+  const context = vm.createContext({
+    video, canvas, gl, douyuExVideoSR: videoSR, window: { devicePixelRatio: 1 },
+    document: { getElementById: () => null, querySelectorAll: () => [] },
+    performance: { now: () => 10 },
+    requestAnimationFrame(callback) { next = callback; return 1; },
+    cancelAnimationFrame() { next = null; },
+  });
+  vm.runInContext(source, context);
+  vm.runInContext("VideoSR_video = video; VideoSR_canvas = canvas; VideoSR_gl = gl; VideoSR_uniforms = {};", context);
+  vm.runInContext("VideoSR_config = { mode: 'fsr' }; VideoSR_scheduleNext();", context);
+  function tick() {
+    const callback = next;
+    next = null;
+    callback();
+  }
+  tick();
+  tick();
+  assert.equal(uploads, 1);
+  video.clientWidth = 320;
+  tick();
+  assert.equal(canvas.width, 320);
+  vm.runInContext("VideoSR_config = { ...VideoSR_config, splitCompare: true, splitPos: 0.35 };", context);
+  tick();
+  frame++;
+  tick();
+  assert.equal(draws, 4);
+  gl.texImage2D = () => { throw Error("upload failed"); };
+  frame++;
+  tick();
+  assert.equal(next, null);
+  assert.equal(canvas.style.display, "none");
+  assert.equal(vm.runInContext("VideoSR_failedReason", context), "upload failed");
 });

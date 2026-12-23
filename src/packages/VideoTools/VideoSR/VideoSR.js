@@ -12,6 +12,9 @@ let VideoSR_vfcId = 0;
 let VideoSR_rafId = 0;
 let VideoSR_observer = null;
 let VideoSR_resizeObserver = null;
+let VideoSR_layout = null;
+let VideoSR_appliedConfig = null;
+let VideoSR_lastFrame = null;
 let VideoSR_lastDrawMs = 0;
 let VideoSR_avgDrawMs = 0;
 let VideoSR_frameCount = 0;
@@ -60,33 +63,54 @@ float luma(vec3 c) {
     return dot(c, vec3(0.299, 0.587, 0.114));
 }
 
+// 窗口小于片源时，在一个输出像素内做四象限预滤波，避免细线随采样相位闪烁。
+vec3 sampleDisplay(vec2 uv) {
+    vec2 scale = uSrcSize / uOutSize;
+    if (max(scale.x, scale.y) <= 1.0) return texture2D(uTex, uv).rgb;
+    vec2 offset = min(max(scale - 1.0, 0.0) * 0.5, scale * 0.25) * uTexel;
+    vec2 other = vec2(offset.x, -offset.y);
+    return (texture2D(uTex, uv - offset).rgb + texture2D(uTex, uv + offset).rgb
+          + texture2D(uTex, uv - other).rgb + texture2D(uTex, uv + other).rgb) * 0.25;
+}
+
+// 只增强亮度细节，避免色度压缩噪声变成彩边。高反差处严格收紧过冲，暗部提高去噪门限。
+vec3 sharpenLuma(vec3 center, vec3 detail, vec3 low, vec3 high, float sharp, float gain) {
+    float y = luma(center);
+    float contrast = luma(high - low);
+    float edge = smoothstep(0.16, 0.65, contrast);
+    float noise = mix(0.016, 0.006, smoothstep(0.03, 0.25, y));
+    float delta = luma(detail);
+    float weight = smoothstep(noise, noise * 2.8, abs(delta));
+    float boost = delta * gain * sharp * weight * (1.0 - 0.68 * edge);
+    float pad = min(0.025, contrast * 0.12) * (1.0 - edge);
+    float limited = clamp(boost, luma(low) - y - pad, luma(high) - y + pad);
+    return clamp(center + vec3(limited), 0.0, 1.0);
+}
+
 // 针对压缩视频流优化的双尺度 AMD CAS（1x 显示像素细节锐化 + 1.8x 去压缩发糊微对比度，带软包络防白边）
 vec3 applyCAS(vec2 uv, float sharp) {
     vec2 effSize = min(uSrcSize, max(uOutSize, vec2(1.0)));
     vec2 st = 1.0 / effSize;
 
     vec3 a = texture2D(uTex, uv + vec2(-st.x, -st.y)).rgb;
-    vec3 b = texture2D(uTex, uv + vec2(0.0, -st.y)).rgb;
+    vec3 b = sampleDisplay(uv + vec2(0.0, -st.y));
     vec3 c = texture2D(uTex, uv + vec2(st.x, -st.y)).rgb;
-    vec3 d = texture2D(uTex, uv + vec2(-st.x, 0.0)).rgb;
-    vec3 e = texture2D(uTex, uv).rgb;
-    vec3 f = texture2D(uTex, uv + vec2(st.x, 0.0)).rgb;
+    vec3 d = sampleDisplay(uv + vec2(-st.x, 0.0));
+    vec3 e = sampleDisplay(uv);
+    vec3 f = sampleDisplay(uv + vec2(st.x, 0.0));
     vec3 g = texture2D(uTex, uv + vec2(-st.x, st.y)).rgb;
-    vec3 h = texture2D(uTex, uv + vec2(0.0, st.y)).rgb;
+    vec3 h = sampleDisplay(uv + vec2(0.0, st.y));
     vec3 i = texture2D(uTex, uv + vec2(st.x, st.y)).rgb;
 
-    // 1. 高频细节自适应锐化（强于原版游戏 CAS，专治 H.264 压缩软糊）
+    // 1. 用邻域亮度范围限制高频增强。
     vec3 mnRGB = min(min(min(d, e), min(f, b)), h);
     vec3 mxRGB = max(max(max(d, e), max(f, b)), h);
     vec3 mnAll = min(mnRGB, min(min(a, c), min(g, i)));
     vec3 mxAll = max(mxRGB, max(max(a, c), max(g, i)));
 
-    // 软包络：高反差文字/准星边缘自动收敛，防过冲白边
-    float rangeL = luma(mxAll - mnAll);
-    float edgeGuard = 1.0 - smoothstep(0.32, 0.78, rangeL) * 0.55;
-    float fineStrength = mix(0.28, 1.45, sharp) * edgeGuard;
-
-    vec3 blur1 = (b + d + f + h) * 0.175 + (a + c + g + i) * 0.075;
+    // 缩小时降低未预滤波的斜向采样权重。
+    float shrink = smoothstep(1.0, 1.8, uSrcSize.x / uOutSize.x);
+    vec3 blur1 = mix(b + d + f + h, a + c + g + i, 0.30 * (1.0 - shrink)) * 0.25;
     vec3 detail1 = e - blur1;
 
     // 2. 中尺度去雾/去压缩模糊（1.85px 半径，把发虚的人物轮廓和地面纹理拉通透）
@@ -98,23 +122,21 @@ vec3 applyCAS(vec2 uv, float sharp) {
     vec3 blur2 = (b2 + d2 + f2 + h2) * 0.25;
     vec3 detail2 = e - blur2;
 
-    // 噪点抑制：过滤极微弱码率颗粒，只放大人眼可见纹理与轮廓
-    float detailMag = abs(luma(detail1));
-    float denoise = smoothstep(0.006, 0.028, detailMag);
-    vec3 sharpened = e + detail1 * (fineStrength * denoise) + detail2 * (fineStrength * 0.34);
-
-    // 温和防振铃钳位（允许适度锐化超出邻域 12%，既显清晰又绝不炸白边）
-    vec3 pad = (mxAll - mnAll) * 0.14 + vec3(0.012);
-    return clamp(sharpened, max(vec3(0.0), mnAll - pad), min(vec3(1.0), mxAll + pad));
+    return sharpenLuma(e, detail1 + mix(0.30, 0.12, shrink) * detail2, mnAll, mxAll, sharp, 1.8);
 }
 
 // 边缘自适应抗振铃 12-tap Lanczos2 重建 + RCAS 鲁棒自适应锐化（FSR 1.0 风格）
-float lanczos2(float x) {
-    float ax = abs(x);
-    if (ax < 1e-4) return 1.0;
-    if (ax >= 2.0) return 0.0;
-    float pix = 3.14159265 * ax;
-    return (sin(pix) / pix) * (sin(pix * 0.5) / (pix * 0.5));
+// t = 距离平方。在 [0,4] 提取零点后用 7 个切比雪夫节点插值，避免逐采样开方和三角函数。
+float lanczos2Squared(float t) {
+    float windowWeight = max(0.0, 1.0 - 0.25 * t);
+    float p = 0.00000624929134;
+    p = p * t - 0.000168990292;
+    p = p * t + 0.00237390960;
+    p = p * t - 0.0222814220;
+    p = p * t + 0.142104523;
+    p = p * t - 0.556149646;
+    p = p * t + 0.999999269;
+    return (1.0 - t) * windowWeight * windowWeight * p;
 }
 
 vec3 sampleEASU(vec2 uv) {
@@ -147,23 +169,29 @@ vec3 sampleEASU(vec2 uv) {
     float sx = gx > gy ? (1.0 + aniso * 0.45) : (1.0 - aniso * 0.25);
     float sy = gy > gx ? (1.0 + aniso * 0.45) : (1.0 - aniso * 0.25);
 
+    // 12 个采样点共享四列和四行的距离平方。
+    vec4 offsets = vec4(-1.0, 0.0, 1.0, 2.0);
+    vec4 dx = (offsets - fp.x) * sx;
+    vec4 dy = (offsets - fp.y) * sy;
+    vec4 xx = dx * dx;
+    vec4 yy = dy * dy;
     vec3 acc = vec3(0.0);
     float wSum = 0.0;
 
     float w;
-    w = lanczos2(length(vec2((0.0 - fp.x) * sx, (0.0 - fp.y) * sy))); acc += p00 * w; wSum += w;
-    w = lanczos2(length(vec2((1.0 - fp.x) * sx, (0.0 - fp.y) * sy))); acc += p10 * w; wSum += w;
-    w = lanczos2(length(vec2((0.0 - fp.x) * sx, (1.0 - fp.y) * sy))); acc += p01 * w; wSum += w;
-    w = lanczos2(length(vec2((1.0 - fp.x) * sx, (1.0 - fp.y) * sy))); acc += p11 * w; wSum += w;
+    w = lanczos2Squared(xx.y + yy.y); acc += p00 * w; wSum += w;
+    w = lanczos2Squared(xx.z + yy.y); acc += p10 * w; wSum += w;
+    w = lanczos2Squared(xx.y + yy.z); acc += p01 * w; wSum += w;
+    w = lanczos2Squared(xx.z + yy.z); acc += p11 * w; wSum += w;
 
-    w = lanczos2(length(vec2((-1.0 - fp.x) * sx, (0.0 - fp.y) * sy))); acc += p_10 * w; wSum += w;
-    w = lanczos2(length(vec2((2.0 - fp.x) * sx,  (0.0 - fp.y) * sy))); acc += p20  * w; wSum += w;
-    w = lanczos2(length(vec2((-1.0 - fp.x) * sx, (1.0 - fp.y) * sy))); acc += p_11 * w; wSum += w;
-    w = lanczos2(length(vec2((2.0 - fp.x) * sx,  (1.0 - fp.y) * sy))); acc += p21  * w; wSum += w;
-    w = lanczos2(length(vec2((0.0 - fp.x) * sx, (-1.0 - fp.y) * sy))); acc += p0_1 * w; wSum += w;
-    w = lanczos2(length(vec2((1.0 - fp.x) * sx, (-1.0 - fp.y) * sy))); acc += p1_1 * w; wSum += w;
-    w = lanczos2(length(vec2((0.0 - fp.x) * sx, (2.0 - fp.y) * sy)));  acc += p02  * w; wSum += w;
-    w = lanczos2(length(vec2((1.0 - fp.x) * sx, (2.0 - fp.y) * sy)));  acc += p12  * w; wSum += w;
+    w = lanczos2Squared(xx.x + yy.y); acc += p_10 * w; wSum += w;
+    w = lanczos2Squared(xx.w + yy.y); acc += p20  * w; wSum += w;
+    w = lanczos2Squared(xx.x + yy.z); acc += p_11 * w; wSum += w;
+    w = lanczos2Squared(xx.w + yy.z); acc += p21  * w; wSum += w;
+    w = lanczos2Squared(xx.y + yy.x); acc += p0_1 * w; wSum += w;
+    w = lanczos2Squared(xx.z + yy.x); acc += p1_1 * w; wSum += w;
+    w = lanczos2Squared(xx.y + yy.w);  acc += p02  * w; wSum += w;
+    w = lanczos2Squared(xx.z + yy.w);  acc += p12  * w; wSum += w;
 
     return clamp(acc / max(wSum, 1e-5), mn4, mx4);
 }
@@ -171,28 +199,23 @@ vec3 sampleEASU(vec2 uv) {
 vec3 applyFSR(vec2 uv, float sharp) {
     vec2 effSize = min(uSrcSize, max(uOutSize, vec2(1.0)));
     vec2 st = 1.0 / effSize;
-    vec3 e = sampleEASU(uv);
-    vec3 b = texture2D(uTex, uv + vec2(0.0, -st.y)).rgb;
-    vec3 d = texture2D(uTex, uv + vec2(-st.x, 0.0)).rgb;
-    vec3 f = texture2D(uTex, uv + vec2(st.x, 0.0)).rgb;
-    vec3 h = texture2D(uTex, uv + vec2(0.0, st.y)).rgb;
+    // 仅放大时重建，原尺寸保留像素中心，缩小时先抗混叠再锐化。
+    vec3 e = all(greaterThan(uOutSize, uSrcSize)) ? sampleEASU(uv) : sampleDisplay(uv);
+    vec3 b = sampleDisplay(uv + vec2(0.0, -st.y));
+    vec3 d = sampleDisplay(uv + vec2(-st.x, 0.0));
+    vec3 f = sampleDisplay(uv + vec2(st.x, 0.0));
+    vec3 h = sampleDisplay(uv + vec2(0.0, st.y));
 
     vec3 mnRGB = min(min(min(d, f), min(b, h)), e);
     vec3 mxRGB = max(max(max(d, f), max(b, h)), e);
-    float rangeL = luma(mxRGB - mnRGB);
-    float edgeGuard = 1.0 - smoothstep(0.35, 0.80, rangeL) * 0.5;
     vec3 avg4 = (b + d + f + h) * 0.25;
-    vec3 diff = e - avg4;
-    float denoise = smoothstep(0.005, 0.025, abs(luma(diff)));
-    vec3 outCol = e + diff * (mix(0.35, 1.65, sharp) * edgeGuard * denoise);
-    vec3 pad = (mxRGB - mnRGB) * 0.16 + vec3(0.012);
-    return clamp(outCol, max(vec3(0.0), mnRGB - pad), min(vec3(1.0), mxRGB + pad));
+    return sharpenLuma(e, e - avg4, mnRGB, mxRGB, sharp, 1.95);
 }
 
 vec3 applyClarityTone(vec3 col, float shadowLift, float vibrance) {
     if (shadowLift > 0.001) {
         float y = luma(col);
-        float toe = (1.0 - smoothstep(0.0, 0.42, y)) * shadowLift;
+        float toe = smoothstep(0.0, 0.09, y) * (1.0 - smoothstep(0.0, 0.42, y)) * shadowLift;
         col = clamp(col + vec3(toe) * (0.45 + 0.55 * col), 0.0, 1.0);
     }
     if (vibrance > 0.001) {
@@ -296,6 +319,14 @@ function VideoSR_syncLayout() {
     const vw = VideoSR_video.videoWidth || 0;
     const vh = VideoSR_video.videoHeight || 0;
     if (!cw || !ch) return;
+    const baseLeft = VideoSR_video.offsetLeft || 0;
+    const baseTop = VideoSR_video.offsetTop || 0;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const prev = VideoSR_layout;
+    if (prev && prev.cw === cw && prev.ch === ch && prev.vw === vw && prev.vh === vh
+        && prev.baseLeft === baseLeft && prev.baseTop === baseTop && prev.dpr === dpr) return;
+    VideoSR_layout = { cw, ch, vw, vh, baseLeft, baseTop, dpr };
+    VideoSR_appliedConfig = null;
 
     const rect = helper.computeContainRect({
         containerWidth: cw,
@@ -303,14 +334,11 @@ function VideoSR_syncLayout() {
         videoWidth: vw,
         videoHeight: vh,
     });
-    const baseLeft = VideoSR_video.offsetLeft || 0;
-    const baseTop = VideoSR_video.offsetTop || 0;
     VideoSR_canvas.style.left = `${baseLeft + rect.left}px`;
     VideoSR_canvas.style.top = `${baseTop + rect.top}px`;
     VideoSR_canvas.style.width = `${rect.width}px`;
     VideoSR_canvas.style.height = `${rect.height}px`;
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const pw = Math.max(2, Math.round(rect.width * dpr));
     const ph = Math.max(2, Math.round(rect.height * dpr));
     if (VideoSR_canvas.width !== pw || VideoSR_canvas.height !== ph) {
@@ -472,11 +500,18 @@ function VideoSR_mountCanvas(video) {
         } catch {}
         parent.insertBefore(VideoSR_canvas, video.nextSibling);
     }
-    VideoSR_video = video;
+    if (VideoSR_video !== video) {
+        VideoSR_cancelLoop();
+        VideoSR_lastFrame = null;
+        VideoSR_canvas.style.display = "none";
+        VideoSR_video = video;
+    }
+    VideoSR_layout = null;
     VideoSR_ensureSplitOverlay(video);
-    VideoSR_syncLayout();
     if (!VideoSR_resizeObserver && typeof ResizeObserver === "function") {
-        VideoSR_resizeObserver = new ResizeObserver(() => VideoSR_syncLayout());
+        VideoSR_resizeObserver = new ResizeObserver(() => {
+            if (VideoSR_video?.paused && !VideoSR_failedReason) VideoSR_renderOneFrame();
+        });
     }
     if (VideoSR_resizeObserver) {
         VideoSR_resizeObserver.disconnect();
@@ -497,13 +532,14 @@ function VideoSR_cancelLoop() {
     }
 }
 
-function VideoSR_renderOneFrame() {
+function VideoSR_renderOneFrame(skipDuplicate = false) {
     const helper = VideoSR_helper();
     if (!helper || !VideoSR_config || VideoSR_config.mode === "off") return;
     if (!VideoSR_gl || !VideoSR_canvas || !VideoSR_video) return;
 
     // 场馆模式开启或页面后台时自动休眠零开销
-    if (document.hidden || document.querySelector("[data-ex-arena-stage]")) {
+    if (document.hidden || VideoSR_video.closest("[data-ex-arena-stage]")) {
+        if (VideoSR_canvas.style.display === "none") return;
         VideoSR_canvas.style.display = "none";
         if (VideoSR_splitOverlay) VideoSR_splitOverlay.style.display = "none";
         return;
@@ -512,26 +548,40 @@ function VideoSR_renderOneFrame() {
         return;
     }
 
-    VideoSR_canvas.style.display = "block";
+    if (VideoSR_canvas.style.display !== "block") {
+        VideoSR_canvas.style.display = "block";
+        VideoSR_layout = null;
+    }
     VideoSR_syncLayout();
-    const u = helper.computeShaderUniforms(VideoSR_config);
+    if (!VideoSR_layout) return;
+    if (skipDuplicate) {
+        const frames = VideoSR_video.getVideoPlaybackQuality?.().totalVideoFrames;
+        const frame = frames > 0 ? frames : VideoSR_video.currentTime;
+        if (frame === VideoSR_lastFrame && VideoSR_appliedConfig === VideoSR_config) return;
+        VideoSR_lastFrame = frame;
+    }
     const gl = VideoSR_gl;
     const t0 = performance.now();
 
     try {
-        gl.activeTexture(gl.TEXTURE0);
-        gl.bindTexture(gl.TEXTURE_2D, VideoSR_tex);
+        // 独立画布只使用一个程序和纹理，布局或配置变化时才重传参数。
+        if (VideoSR_appliedConfig !== VideoSR_config) {
+            const u = helper.computeShaderUniforms(VideoSR_config);
+            const { vw, vh } = VideoSR_layout;
+            gl.activeTexture(gl.TEXTURE0);
+            gl.bindTexture(gl.TEXTURE_2D, VideoSR_tex);
+            gl.useProgram(VideoSR_prog);
+            gl.uniform2f(VideoSR_uniforms.uSrcSize, vw, vh);
+            gl.uniform2f(VideoSR_uniforms.uOutSize, VideoSR_canvas.width, VideoSR_canvas.height);
+            gl.uniform2f(VideoSR_uniforms.uTexel, 1 / vw, 1 / vh);
+            gl.uniform1i(VideoSR_uniforms.uMode, u.shaderMode);
+            gl.uniform1f(VideoSR_uniforms.uSharpness, u.sharpness);
+            gl.uniform1f(VideoSR_uniforms.uShadowLift, u.shadowLift);
+            gl.uniform1f(VideoSR_uniforms.uVibrance, u.vibrance);
+            gl.uniform1f(VideoSR_uniforms.uSplitPos, u.splitPos);
+            VideoSR_appliedConfig = VideoSR_config;
+        }
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, VideoSR_video);
-
-        gl.useProgram(VideoSR_prog);
-        gl.uniform2f(VideoSR_uniforms.uSrcSize, VideoSR_video.videoWidth, VideoSR_video.videoHeight);
-        gl.uniform2f(VideoSR_uniforms.uOutSize, VideoSR_canvas.width, VideoSR_canvas.height);
-        gl.uniform2f(VideoSR_uniforms.uTexel, 1 / VideoSR_video.videoWidth, 1 / VideoSR_video.videoHeight);
-        gl.uniform1i(VideoSR_uniforms.uMode, u.shaderMode);
-        gl.uniform1f(VideoSR_uniforms.uSharpness, u.sharpness);
-        gl.uniform1f(VideoSR_uniforms.uShadowLift, u.shadowLift);
-        gl.uniform1f(VideoSR_uniforms.uVibrance, u.vibrance);
-        gl.uniform1f(VideoSR_uniforms.uSplitPos, u.splitPos);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
         const dt = performance.now() - t0;
@@ -552,10 +602,12 @@ function VideoSR_renderOneFrame() {
 }
 
 function VideoSR_scheduleNext() {
-    if (!VideoSR_config || VideoSR_config.mode === "off" || !VideoSR_video) return;
+    if (!VideoSR_config || VideoSR_config.mode === "off" || !VideoSR_video || VideoSR_failedReason) return;
     VideoSR_cancelLoop();
-    if (typeof VideoSR_video.requestVideoFrameCallback === "function") {
-        VideoSR_vfcId = VideoSR_video.requestVideoFrameCallback(() => {
+    const video = VideoSR_video;
+    if (typeof video.requestVideoFrameCallback === "function") {
+        VideoSR_vfcId = video.requestVideoFrameCallback(() => {
+            if (video !== VideoSR_video) return;
             VideoSR_vfcId = 0;
             VideoSR_renderOneFrame();
             VideoSR_scheduleNext();
@@ -563,7 +615,7 @@ function VideoSR_scheduleNext() {
     } else {
         VideoSR_rafId = requestAnimationFrame(() => {
             VideoSR_rafId = 0;
-            VideoSR_renderOneFrame();
+            VideoSR_renderOneFrame(true);
             VideoSR_scheduleNext();
         });
     }
@@ -571,6 +623,10 @@ function VideoSR_scheduleNext() {
 
 function VideoSR_stop() {
     VideoSR_cancelLoop();
+    VideoSR_resizeObserver?.disconnect();
+    if (!VideoSR_failedReason) VideoSR_video = null;
+    VideoSR_layout = null;
+    VideoSR_appliedConfig = null;
     if (VideoSR_canvas) {
         VideoSR_canvas.style.display = "none";
     }
@@ -593,6 +649,7 @@ function VideoSR_watchVideoLifecycle() {
         if (timer) return;
         timer = setTimeout(() => {
             timer = null;
+            if (VideoSR_config.mode === "off") return;
             const cur = VideoSR_findVideo();
             if (cur && cur !== VideoSR_video) {
                 VideoSR_apply();
@@ -605,13 +662,16 @@ function VideoSR_watchVideoLifecycle() {
 function VideoSR_apply() {
     const helper = VideoSR_helper();
     if (!helper || !VideoSR_config) return false;
+    VideoSR_failedReason = "";
     if (VideoSR_config.mode === "off") {
         VideoSR_stop();
         VideoSR_updateUI();
         return true;
     }
+    VideoSR_watchVideoLifecycle();
     const video = VideoSR_findVideo();
     if (!video) {
+        VideoSR_stop();
         VideoSR_updateUI();
         return false;
     }
@@ -619,7 +679,6 @@ function VideoSR_apply() {
         VideoSR_updateUI();
         return false;
     }
-    VideoSR_watchVideoLifecycle();
     VideoSR_renderOneFrame();
     VideoSR_scheduleNext();
     VideoSR_updateUI();
