@@ -47,7 +47,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/bento-light.svg" />
-  <img src="./assets/bento-dark.svg" alt="DouyuEx 四大核心亮点与实测数据" width="100%" />
+  <img src="./assets/bento-dark.svg" alt="DouyuEx-Plus 核心亮点，包括 6657 快速加一弹幕" width="100%" />
 </picture>
 </div>
 

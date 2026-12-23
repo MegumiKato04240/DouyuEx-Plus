@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="432" viewBox="0 0 1200 432" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="592" viewBox="0 0 1200 592" fill="none">
   <defs>
     <linearGradient id="b-bg-l" x1="0" y1="0" x2="1200" y2="432" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#eef4fc"/>
@@ -31,12 +31,12 @@
       <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0f172a" flood-opacity="0.06"/>
     </filter>
     <clipPath id="bento-clip-l">
-      <rect width="1200" height="432" rx="28"/>
+      <rect width="1200" height="592" rx="28"/>
     </clipPath>
   </defs>
 
   <g clip-path="url(#bento-clip-l)" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
-    <rect width="1200" height="432" fill="url(#b-bg-l)"/>
+    <rect width="1200" height="592" fill="url(#b-bg-l)"/>
 
     <!-- 卡片 1 -->
     <g transform="translate(24, 24)">
@@ -92,6 +92,12 @@
 
       <line x1="24" y1="134" x2="540" y2="134" stroke="#cbd5e1" stroke-opacity="0.65"/>
       <text x="24" y="160" fill="#334155" font-size="13">一键纯净观赛 · 优雅 P2P 拦截 · API 限流回退 raw 双通道更新</text>
+    </g>
+    <g transform="translate(24, 424)">
+      <rect width="1152" height="144" rx="22" fill="url(#card-fill-l)" stroke="url(#rim-cyan-l)" stroke-width="1.5"/>
+      <text x="28" y="93" fill="#0369a1" font-size="58" font-weight="700">+1</text>
+      <text x="164" y="63" fill="#0f172a" font-size="28" font-weight="700">快速加一弹幕 · 6657 无限接梗</text>
+      <text x="164" y="103" fill="#475569" font-size="22">烂梗刷到哪，你就接到哪。打开弹幕详情，点「+1」跟发。</text>
     </g>
   </g>
 </svg>
