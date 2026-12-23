@@ -1,9 +1,9 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
-  <img src="./assets/hero-dark.svg" alt="DouyuEx-Plus · 斗鱼观赛增强版" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-plus1-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/hero-plus1-light.svg" />
+  <img src="./assets/hero-plus1-dark.svg" alt="DouyuEx-Plus · 快速加一弹幕 · 6657 无限接梗" width="100%" />
 </picture>
 
 <p>
@@ -43,15 +43,11 @@
 
 ## ✨ 核心亮点 · 实测数据一览
 
-### 💬 快速加一弹幕 · 6657 无限接梗
-
-烂梗刷到哪，你就接到哪。打开弹幕详情，点一下 <kbd>+1</kbd> 就能跟发。
-
 <div align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/bento-light.svg" />
-  <img src="./assets/bento-dark.svg" alt="DouyuEx-Plus 四项观赛增强实测数据" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-plus1-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/bento-plus1-light.svg" />
+  <img src="./assets/bento-plus1-dark.svg" alt="快速加一弹幕 · 6657 无限接梗 · 四项观赛增强实测数据" width="100%" />
 </picture>
 </div>
 

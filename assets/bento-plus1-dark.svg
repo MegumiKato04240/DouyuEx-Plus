@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="432" viewBox="0 0 1200 432" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="592" viewBox="0 0 1200 592" fill="none">
   <defs>
-    <linearGradient id="b-bg" x1="0" y1="0" x2="1200" y2="432" gradientUnits="userSpaceOnUse">
+    <linearGradient id="b-bg" x1="0" y1="0" x2="1200" y2="592" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#070b14"/>
       <stop offset="100%" stop-color="#0a1020"/>
     </linearGradient>
@@ -49,19 +49,26 @@
     </radialGradient>
 
     <clipPath id="bento-clip">
-      <rect width="1200" height="432" rx="28"/>
+      <rect width="1200" height="592" rx="28"/>
     </clipPath>
   </defs>
 
   <g clip-path="url(#bento-clip)" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
-    <rect width="1200" height="432" fill="url(#b-bg)"/>
+    <rect width="1200" height="592" fill="url(#b-bg)"/>
     <ellipse cx="110" cy="70" rx="260" ry="150" fill="url(#glow-cyan)"/>
     <ellipse cx="1060" cy="70" rx="250" ry="150" fill="url(#glow-amber)"/>
     <ellipse cx="140" cy="365" rx="250" ry="150" fill="url(#glow-emerald)"/>
     <ellipse cx="1060" cy="365" rx="260" ry="150" fill="url(#glow-violet)"/>
 
-    <!-- 卡片 1：WebGL 实时超分与拖拽对比 -->
     <g transform="translate(24, 24)">
+      <rect width="1152" height="144" rx="22" fill="#102441" stroke="#326594" stroke-width="1.5"/>
+      <rect x="26" y="24" width="108" height="96" rx="26" fill="#1460ce"/>
+      <text x="80" y="90" text-anchor="middle" font-size="52" font-weight="700" fill="#ffffff">+1</text>
+      <text x="166" y="65" font-size="40" font-weight="700" fill="#93daff">快速加一弹幕 · 6657 无限接梗</text>
+      <text x="166" y="105" font-size="22" fill="#e2e8f0">烂梗刷到哪，你就接到哪。打开弹幕详情，点一下「+1」就能跟发。</text>
+    </g>
+    <!-- 卡片 1：WebGL 实时超分与拖拽对比 -->
+    <g transform="translate(24, 184)">
       <rect width="564" height="184" rx="22" fill="url(#card-fill)" stroke="url(#rim-cyan)" stroke-width="1.35"/>
       <line x1="36" y1="1" x2="260" y2="1" stroke="#e0f2fe" stroke-opacity="0.65" stroke-width="1.2"/>
       <rect x="24" y="20" width="214" height="26" rx="13" fill="#38bdf8" fill-opacity="0.2" stroke="#7dd3fc" stroke-opacity="0.45"/>
@@ -76,7 +83,7 @@
     </g>
 
     <!-- 卡片 2：CS 赛事解说音效 -->
-    <g transform="translate(612, 24)">
+    <g transform="translate(612, 184)">
       <rect width="564" height="184" rx="22" fill="url(#card-fill)" stroke="url(#rim-amber)" stroke-width="1.35"/>
       <line x1="36" y1="1" x2="260" y2="1" stroke="#fef3c7" stroke-opacity="0.65" stroke-width="1.2"/>
       <rect x="24" y="20" width="206" height="26" rx="13" fill="#f59e0b" fill-opacity="0.2" stroke="#fbbf24" stroke-opacity="0.45"/>
@@ -91,7 +98,7 @@
     </g>
 
     <!-- 卡片 3：Arena 场馆零损提速与 0 卡顿 -->
-    <g transform="translate(24, 224)">
+    <g transform="translate(24, 384)">
       <rect width="564" height="184" rx="22" fill="url(#card-fill)" stroke="url(#rim-emerald)" stroke-width="1.35"/>
       <line x1="36" y1="1" x2="260" y2="1" stroke="#d1fae5" stroke-opacity="0.6" stroke-width="1.2"/>
       <rect x="24" y="20" width="214" height="26" rx="13" fill="#10b981" fill-opacity="0.2" stroke="#6ee7b7" stroke-opacity="0.45"/>
@@ -106,7 +113,7 @@
     </g>
 
     <!-- 卡片 4：Next 新版全适配与工程化 -->
-    <g transform="translate(612, 224)">
+    <g transform="translate(612, 384)">
       <rect width="564" height="184" rx="22" fill="url(#card-fill)" stroke="url(#rim-violet)" stroke-width="1.35"/>
       <line x1="36" y1="1" x2="260" y2="1" stroke="#ede9fe" stroke-opacity="0.6" stroke-width="1.2"/>
       <rect x="24" y="20" width="212" height="26" rx="13" fill="#8b5cf6" fill-opacity="0.22" stroke="#c4b5fd" stroke-opacity="0.45"/>
