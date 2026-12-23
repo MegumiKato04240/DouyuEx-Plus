@@ -23,7 +23,8 @@
   ],
   "author": "MegumiKato04240",
   "contributors": [
-    "qianjiachun (Original DouyuEx author)"
+    "qianjiachun (Original DouyuEx author)",
+    "OpenAI Codex (GPT, VideoSR image quality and regression tests)"
   ],
   "license": "MIT",
   "bugs": {

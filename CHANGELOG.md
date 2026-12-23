@@ -2,6 +2,16 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 风格记录适配版（`adapted` 分支）的主要变更。版本号延续上游 `yyyy.MM.dd.xx` 格式。
 
+## [v2026.12.23.01](https://github.com/MegumiKato04240/DouyuEx-Plus/releases/tag/v2026.12.23.01) - 2026-12-23
+
+### WebGL 超分画质优化
+
+- 缩小窗口时先过滤高频细节，减少细线和栅栏闪烁。FSR 只在放大时启用 12 点重建，原尺寸直接采样。
+- CAS 与 FSR 按亮度锐化，对准星、字幕等高反差边缘限制过冲，减少白边、彩边和暗部噪点。CS2 通透模式保留纯黑。
+- 缓存画布布局与着色器参数，修复更换视频节点和纹理上传失败后残留的帧回调。
+
+---
+
 ## [v2026.12.14.03](https://github.com/MegumiKato04240/DouyuEx-Plus/releases/tag/v2026.12.14.03) - 2026-12-14
 
 ### 正式更名为 DouyuEx-Plus（完全独立品牌与脚本标识）

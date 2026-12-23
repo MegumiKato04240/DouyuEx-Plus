@@ -72,7 +72,7 @@
 
 ### 1. ✨ WebGL 实时超分与可拖拽分屏对比（AMD CAS / FSR）
 
-针对斗鱼低码率直播流压缩发糊痛点，内置纯前端 **WebGL 实时视频清晰化引擎**（零外部依赖、按视频帧率驱动、6657 实测单帧仅 **`0.12–0.14 ms`**，严格位于弹幕层下方且场馆模式自动休眠），**入口位于播放器控制栏精灵球菜单第二项**：
+在播放器控制栏的精灵球菜单中打开第二项 **WebGL 实时超分**。小窗播放时先过滤容易闪烁的细线，放大时可选择 FSR 重建边缘。三个档位都按亮度锐化，减少字幕和准星周围的白边。
 
 | 档位 | 算法原理 | 推荐场景 |
 | :--- | :--- | :--- |
@@ -144,7 +144,7 @@
 | `adapted` 分支（默认） | 适配版开发与自动 Release 发布分支 |
 | `master` 分支 | 纯净上游基线，用于同步 `qianjiachun/douyuEx` |
 | `src/` | DouyuEx 主体源码（已移除推广 `Fkbuff`、百度统计与旧外部 `Joysound`） |
-| `tools/` | 新版适配器、观赛模块、WebGL 超分引擎、CS 音效引擎、Arena 性能引擎、更新检查、发布守卫与 63 项单测 |
+| `tools/` | 新版适配器、观赛模块、WebGL 超分引擎、CS 音效引擎、Arena 性能引擎、更新检查、发布守卫与 64 项单测 |
 | `dist/` | 构建产物（`dist/douyuex.user.js` 与 Release 附件一致） |
 | `assets/` | 仓库文档深/浅双主题液态玻璃矢量素材 |
 
@@ -183,5 +183,5 @@ npm test
 - **原项目与原作者**：核心架构与基础功能源于原作者 [qianjiachun](https://github.com/qianjiachun) 及其开源项目 [qianjiachun/douyuEx](https://github.com/qianjiachun/douyuEx)（MIT License），本仓库完整保留全部上游提交历史、原始版权与许可声明。
 - **当前维护者**：本独立衍生版由 [MegumiKato04240](https://github.com/MegumiKato04240) 持续适配维护。
 - **社区优化参考致谢**：特别感谢 [xayahcore/DouyuEx-RL](https://github.com/xayahcore/DouyuEx-RL) 及其全体 [Contributors](https://github.com/xayahcore/DouyuEx-RL/graphs/contributors) 的优秀工程实践（协议级最高画质、优雅 P2P 拦截、SVG 网页全屏及严格模式缺陷排查参考）。
-- **AI 协作贡献**：本项目的新版适配、观赛功能、WebGL 超分、CS 音效实测校准、场馆优化与工程标准化由维护者与 **Google Gemini（Antigravity）** 协同完成。
+- **AI 协作贡献**：本项目的新版适配、观赛功能、WebGL 超分、CS 音效实测校准、场馆优化与工程标准化由维护者与 **Google Gemini（Antigravity）** 协同完成。**OpenAI Codex（GPT）** 参与了超分画质优化、渲染调度修复与回归测试。
 - **开源协议**：代码遵循 [MIT License](./LICENSE) 开源；内嵌的 Arena 场馆互动音频素材沿用上游原始许可（含 CC BY-SA 等），完整声明保留在脚本头部与 `src/packages/Arena/assets/` 中。
