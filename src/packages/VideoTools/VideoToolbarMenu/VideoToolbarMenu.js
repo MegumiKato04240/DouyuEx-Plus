@@ -1,5 +1,4 @@
 let VideoToolbarMenu_isOpen = false;
-let VideoToolbarMenu_filterExpanded = false;
 let VideoToolbarMenu_audioExpanded = false;
 let VideoToolbarMenu_srExpanded = false;
 let VideoToolbarMenu_closeTimer = null;
@@ -36,11 +35,6 @@ function VideoToolbarMenu_insertDom() {
                 </span>
                 ${VideoToolbarMenu_iconChevron}
             </button>
-            <button type="button" class="vtoolbar-menu__item vtoolbar-menu__item--filter" id="vtoolbar-menu-filter" role="menuitem" aria-expanded="false">
-                <span class="vtoolbar-menu__item-icon">${VideoToolbarMenu_iconFilter}</span>
-                <span class="vtoolbar-menu__item-label">画面滤镜</span>
-                ${VideoToolbarMenu_iconChevron}
-            </button>
             <button type="button" class="vtoolbar-menu__item" id="vtoolbar-menu-copy-live" role="menuitem">
                 <span class="vtoolbar-menu__item-icon">${VideoToolbarMenu_iconCopyLive}</span>
                 <span class="vtoolbar-menu__item-label">复制直播流地址</span>
@@ -61,7 +55,6 @@ function VideoToolbarMenu_insertDom() {
             <div class="vtoolbar-menu__audio-host" id="ex-vtoolbar-audio-host"></div>
             <div class="vtoolbar-menu__sr-host" id="ex-vtoolbar-sr-host"></div>
         </div>
-        <div class="vtoolbar-menu__filter-host" id="ex-vtoolbar-filter-host"></div>
     `;
     const toolbar = getValidDom([".right-e7ea5d", ".right-17e251"]);
     if (toolbar) {
@@ -124,12 +117,10 @@ function VideoToolbarMenu_bindEvents() {
     const root = VideoToolbarMenu_getRoot();
     const trigger = root.querySelector(".vtoolbar-menu__trigger");
     const dropdown = root.querySelector(".vtoolbar-menu__dropdown");
-    const filterHost = document.getElementById("ex-vtoolbar-filter-host");
     const audioHost = document.getElementById("ex-vtoolbar-audio-host");
     const srHost = document.getElementById("ex-vtoolbar-sr-host");
     const csAudioBtn = document.getElementById("vtoolbar-menu-csaudio");
     const videoSRBtn = document.getElementById("vtoolbar-menu-videosr");
-    const filterBtn = document.getElementById("vtoolbar-menu-filter");
     const copyLiveBtn = document.getElementById("vtoolbar-menu-copy-live");
     const audioLineBtn = document.getElementById("vtoolbar-menu-audio-line");
     const enhancedPipBtn = document.getElementById("vtoolbar-menu-enhanced-pip");
@@ -138,7 +129,6 @@ function VideoToolbarMenu_bindEvents() {
 
     VideoToolbarMenu_bindHoverTarget(trigger, true);
     VideoToolbarMenu_bindHoverTarget(dropdown, false);
-    VideoToolbarMenu_bindHoverTarget(filterHost, false);
     VideoToolbarMenu_bindHoverTarget(audioHost, false);
     VideoToolbarMenu_bindHoverTarget(srHost, false);
     // Let focused menu buttons activate before the player's page-wide shortcuts.
@@ -167,11 +157,6 @@ function VideoToolbarMenu_bindEvents() {
             VideoToolbarMenu_toggleSRPanel();
         });
     }
-
-    filterBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        VideoToolbarMenu_toggleFilterPanel();
-    });
 
     copyLiveBtn.addEventListener("click", (e) => {
         e.stopPropagation();
@@ -212,8 +197,7 @@ function VideoToolbarMenu_onKeydown(e) {
             root.querySelector(".vtoolbar-menu__trigger")?.focus({preventScroll:true});
         }
         VideoToolbarMenu_close();
-        VideoToolbarMenu_hideFilterPanel();
-        VideoToolbarMenu_hideAudioPanel();
+            VideoToolbarMenu_hideAudioPanel();
         VideoToolbarMenu_hideSRPanel();
     }
 }
@@ -239,7 +223,6 @@ function VideoToolbarMenu_close() {
     root.classList.remove("is-open");
     const trigger = root.querySelector(".vtoolbar-menu__trigger");
     trigger.setAttribute("aria-expanded", "false");
-    VideoToolbarMenu_hideFilterPanel();
     VideoToolbarMenu_hideAudioPanel();
     VideoToolbarMenu_hideSRPanel();
 }
@@ -253,7 +236,6 @@ function VideoToolbarMenu_toggleAudioPanel() {
 }
 
 function VideoToolbarMenu_showAudioPanel() {
-    VideoToolbarMenu_hideFilterPanel();
     VideoToolbarMenu_hideSRPanel();
     const host = document.getElementById("ex-vtoolbar-audio-host");
     const audioBtn = document.getElementById("vtoolbar-menu-csaudio");
@@ -294,7 +276,6 @@ function VideoToolbarMenu_toggleSRPanel() {
 }
 
 function VideoToolbarMenu_showSRPanel() {
-    VideoToolbarMenu_hideFilterPanel();
     VideoToolbarMenu_hideAudioPanel();
     const host = document.getElementById("ex-vtoolbar-sr-host");
     const srBtn = document.getElementById("vtoolbar-menu-videosr");
@@ -324,51 +305,4 @@ function VideoToolbarMenu_hideSRPanel() {
 
 function VideoToolbarMenu_getSRHost() {
     return document.getElementById("ex-vtoolbar-sr-host");
-}
-
-function VideoToolbarMenu_toggleFilterPanel() {
-    if (VideoToolbarMenu_filterExpanded) {
-        VideoToolbarMenu_hideFilterPanel();
-    } else {
-        VideoToolbarMenu_showFilterPanel();
-    }
-}
-
-function VideoToolbarMenu_showFilterPanel() {
-    VideoToolbarMenu_hideAudioPanel();
-    VideoToolbarMenu_hideSRPanel();
-    const host = document.getElementById("ex-vtoolbar-filter-host");
-    const filterBtn = document.getElementById("vtoolbar-menu-filter");
-    if (!host) {
-        return;
-    }
-    VideoToolbarMenu_filterExpanded = true;
-    host.classList.add("is-visible");
-    if (filterBtn) {
-        filterBtn.classList.add("is-active");
-        filterBtn.setAttribute("aria-expanded", "true");
-    }
-    if (typeof Filter_showPanel === "function") {
-        Filter_showPanel();
-    }
-}
-
-function VideoToolbarMenu_hideFilterPanel() {
-    const host = document.getElementById("ex-vtoolbar-filter-host");
-    const filterBtn = document.getElementById("vtoolbar-menu-filter");
-    VideoToolbarMenu_filterExpanded = false;
-    if (host) {
-        host.classList.remove("is-visible");
-    }
-    if (filterBtn) {
-        filterBtn.classList.remove("is-active");
-        filterBtn.setAttribute("aria-expanded", "false");
-    }
-    if (typeof Filter_hidePanel === "function") {
-        Filter_hidePanel();
-    }
-}
-
-function VideoToolbarMenu_getFilterHost() {
-    return document.getElementById("ex-vtoolbar-filter-host");
 }

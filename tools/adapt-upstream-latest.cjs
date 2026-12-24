@@ -225,7 +225,7 @@ edit(taskList, taskList.replace('resolve(ret.data.list);', 'resolve(Array.isArra
 edit('document.getElementById("__video2") || document.querySelector(".layout-Player-videoEntity video")', 'douyuExMainVideo()');
 edit('document.getElementById("__video2")', 'douyuExMainVideo()', 11);
 edit('document.querySelector(".layout-Player-videoEntity video")', 'douyuExMainVideo()', 2);
-edit('const videoDom = document.querySelector("video");', 'const videoDom = douyuExMainVideo();\n            if (!videoDom) return;\n            liveVideoNode = videoDom;');
+// 画面滤镜模块已移除：原针对其 videoDom 的空节点保护补丁不再需要
 edit('if (controlbar) {\n            clearInterval(timer);\n            initPkg_Refresh_Video_Dom();', 'if (controlbar && document.querySelector(".menu-da2a9e")) {\n            clearInterval(timer);\n            initPkg_Refresh_Video_Dom();');
 const legacyAutoHide = code.includes('function VideoTools_bindControlbarAutoHide()')
   ? '\n            VideoTools_bindControlbarAutoHide();' : '';

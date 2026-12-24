@@ -2,6 +2,15 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 风格记录适配版（`adapted` 分支）的主要变更。版本号延续上游 `yyyy.MM.dd.xx` 格式。
 
+## [v2026.12.24.02](https://github.com/MegumiKato04240/DouyuEx-Plus/releases/tag/v2026.12.24.02) - 2026-12-24
+
+### 超分面板减负与布局读取缓存
+
+- 超分面板与分屏标签去掉叠在直播画面上的 `backdrop-filter` 模糊，改用更不透明的纯色底并精简阴影层，避免每帧对 1080p 画面重新模糊合成、与超分争抢 GPU。
+- 超分不再每帧读取 `clientWidth/clientHeight/offsetLeft/offsetTop`：布局改为「脏标记（ResizeObserver、窗口缩放、全屏切换、视频尺寸变化）+ 每秒一次兜底轮询」读取，常规帧直接复用缓存。
+- 场馆状态改为缓存判定，去掉分屏覆盖层每帧的 `document.querySelector`；窗口缩放与全屏切换会主动标脏并按 `requestAnimationFrame` 合并重绘。
+- 移除「画面滤镜」模块与工具栏菜单入口（CSS 亮度/对比度/饱和度滤镜与镜像/旋转/全景）：与 WebGL 超分叠加时没有实际收益，反而会给视频层多加一层合成开销。
+
 ## [v2026.12.24.01](https://github.com/MegumiKato04240/DouyuEx-Plus/releases/tag/v2026.12.24.01) - 2026-12-24
 
 ### 6657 竞技增强与 GPU 渲染优化

@@ -2,7 +2,7 @@
 // @name         DouyuEx-Plus - 斗鱼观赛增强版
 // @namespace    https://github.com/MegumiKato04240/DouyuEx-Plus
 // @icon         data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iMTA4cHgiIGhlaWdodD0iMTA4cHgiIHZpZXdCb3g9IjAgMCAxMDggMTA4IiB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiPgogICAgPHRpdGxlPueyvueBteeQgzwvdGl0bGU+CiAgICA8ZyBpZD0i6aG16Z2iLTEiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPgogICAgICAgIDxnIGlkPSLnsr7ngbXnkIMiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuODMwNzY5LCAwLjgzMDc2OSkiIGZpbGwtcnVsZT0ibm9uemVybyI+CiAgICAgICAgICAgIDxwYXRoIGQ9Ik01My4xNjkyMzA3LDEwNi4zMzg0NjEgQzIzLjgyNzY5MjIsMTA2LjMzODQ2MSAwLDgyLjUxMDc2OTIgMCw1My4xNjkyMzA3IEMwLDUxLjAwMzA3NjkgMS43NzIzMDc3NSw0OS4yMzA3NjkyIDMuOTM4NDYxNSw0OS4yMzA3NjkyIEwzMy40NzY5MjMsNDkuMjMwNzY5MiBDMzUuNjQzMDc2OSw0OS4yMzA3NjkyIDM3LjQxNTM4NDUsNTEuMDAzMDc3IDM3LjQxNTM4NDYsNTMuMTY5MjMwNyBDMzcuNDE1Mzg0Niw2MS44MzM4NDYxIDQ0LjUwNDYxNTQsNjguOTIzMDc2OSA1My4xNjkyMzA3LDY4LjkyMzA3NjkgQzYxLjgzMzg0NjEsNjguOTIzMDc2OSA2OC45MjMwNzY5LDYxLjgzMzg0NjEgNjguOTIzMDc2OSw1My4xNjkyMzA3IEM2OC45MjMwNzY5LDUxLjAwMzA3NjkgNzAuNjk1Mzg0Niw0OS4yMzA3NjkyIDcyLjg2MTUzODUsNDkuMjMwNzY5MiBMMTAyLjQsNDkuMjMwNzY5MiBDMTA0LjU2NjE1NCw0OS4yMzA3NjkyIDEwNi4zMzg0NjEsNTEuMDAzMDc3IDEwNi4zMzg0NjEsNTMuMTY5MjMwNyBDMTA2LjMzODQ2MSw4Mi41MTA3NjkyIDgyLjUxMDc2OTIsMTA2LjMzODQ2MSA1My4xNjkyMzA3LDEwNi4zMzg0NjEgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iIzMzMzYzQSI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNOC4wNzM4NDYxMiw1Ny4xMDc2OTIyIEMxMC4wNDMwNzY5LDgwLjI0NjE1MzcgMjkuNTM4NDYxNSw5OC40NjE1Mzg1IDUzLjE2OTIzMDcsOTguNDYxNTM4NSBDNzYuOCw5OC40NjE1Mzg1IDk2LjI5NTM4NDYsODAuMjQ2MTUzOSA5OC4yNjQ2MTU0LDU3LjEwNzY5MjIgTDc2LjUwNDYxNTQsNTcuMTA3NjkyMiBDNzQuNjMzODQ2MSw2OC4yMzM4NDYxIDY0Ljg4NjE1MzksNzYuOCA1My4xNjkyMzA3LDc2LjggQzQxLjQ1MjMwNzYsNzYuOCAzMS43MDQ2MTU0LDY4LjIzMzg0NjEgMjkuODMzODQ2MSw1Ny4xMDc2OTIyIEw4LjA3Mzg0NjEyLDU3LjEwNzY5MjIgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iI0ZGRkZGRiI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNNTMuMTY5MjMwOCwzLjkzODQ2MTUgQzI1Ljk5Mzg0NjEsMy45Mzg0NjE1IDMuOTM4NDYxNSwyNS45OTM4NDYxIDMuOTM4NDYxNSw1My4xNjkyMzA3IEwzMy40NzY5MjMsNTMuMTY5MjMwNyBDMzMuNDc2OTIzLDQyLjMzODQ2MTUgNDIuMzM4NDYxNSwzMy40NzY5MjMgNTMuMTY5MjMwOCwzMy40NzY5MjMgQzY0LDMzLjQ3NjkyMyA3Mi44NjE1Mzg1LDQyLjMzODQ2MTUgNzIuODYxNTM4NSw1My4xNjkyMzA3IEwxMDIuNCw1My4xNjkyMzA3IEMxMDIuNCwyNS45OTM4NDYxIDgwLjM0NDYxNTQsMy45Mzg0NjE1IDUzLjE2OTIzMDgsMy45Mzg0NjE1IFoiIGlkPSLot6/lvoQiIGZpbGw9IiNENjA5MDkiPjwvcGF0aD4KICAgICAgICAgICAgPHBhdGggZD0iTTEwMi40LDU3LjEwNzY5MjIgTDcyLjg2MTUzODUsNTcuMTA3NjkyMiBDNzAuNjk1Mzg0Niw1Ny4xMDc2OTIyIDY4LjkyMzA3Nyw1NS4zMzUzODQ1IDY4LjkyMzA3NjksNTMuMTY5MjMwNyBDNjguOTIzMDc2OSw0NC41MDQ2MTU0IDYxLjgzMzg0NjEsMzcuNDE1Mzg0NiA1My4xNjkyMzA3LDM3LjQxNTM4NDYgQzQ0LjUwNDYxNTQsMzcuNDE1Mzg0NiAzNy40MTUzODQ2LDQ0LjUwNDYxNTQgMzcuNDE1Mzg0Niw1My4xNjkyMzA3IEMzNy40MTUzODQ2LDU1LjMzNTM4NDYgMzUuNjQzMDc2OSw1Ny4xMDc2OTIyIDMzLjQ3NjkyMyw1Ny4xMDc2OTIyIEwzLjkzODQ2MTUsNTcuMTA3NjkyMiBDMS43NzIzMDc2Miw1Ny4xMDc2OTIyIDAsNTUuMzM1Mzg0NSAwLDUzLjE2OTIzMDcgQzAsMjMuODI3NjkyMiAyMy44Mjc2OTIzLDAgNTMuMTY5MjMwNywwIEM4Mi41MTA3NjkyLDAgMTA2LjMzODQ2MSwyMy44Mjc2OTIyIDEwNi4zMzg0NjEsNTMuMTY5MjMwNyBDMTA2LjMzODQ2MSw1NS4zMzUzODQ2IDEwNC41NjYxNTQsNTcuMTA3NjkyMiAxMDIuNCw1Ny4xMDc2OTIyIFoiIGlkPSLot6/lvoQiIGZpbGw9IiMzMzM2M0EiPjwvcGF0aD4KICAgICAgICAgICAgPHBhdGggZD0iTTc2LjUwNDYxNTQsNDkuMjMwNzY5MyBMOTguMzYzMDc2OSw0OS4yMzA3NjkzIEM5Ni4yOTUzODQ2LDI2LjA5MjMwNzYgNzYuOCw3Ljg3NjkyMyA1My4xNjkyMzA3LDcuODc2OTIzIEMyOS41Mzg0NjE1LDcuODc2OTIzIDEwLjA0MzA3NjksMjYuMDkyMzA3NiA4LjA3Mzg0NjEyLDQ5LjIzMDc2OTMgTDI5LjkzMjMwNzYsNDkuMjMwNzY5MyBDMzEuNzA0NjE1NCwzOC4xMDQ2MTU0IDQxLjQ1MjMwNzYsMjkuNTM4NDYxNSA1My4xNjkyMzA3LDI5LjUzODQ2MTUgQzY0Ljg4NjE1MzksMjkuNTM4NDYxNSA3NC42MzM4NDYxLDM4LjEwNDYxNTQgNzYuNTA0NjE1NCw0OS4yMzA3NjkzIEw3Ni41MDQ2MTU0LDQ5LjIzMDc2OTMgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iI0Q2MDkwOSI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNNTMuMTY5MjMwNyw3Ni44IEM0MC4xNzIzMDc2LDc2LjggMjkuNTM4NDYxNSw2Ni4xNjYxNTM5IDI5LjUzODQ2MTUsNTMuMTY5MjMwNyBDMjkuNTM4NDYxNSw0MC4xNzIzMDc2IDQwLjE3MjMwNzYsMjkuNTM4NDYxNSA1My4xNjkyMzA3LDI5LjUzODQ2MTUgQzY2LjE2NjE1MzksMjkuNTM4NDYxNSA3Ni44LDQwLjE3MjMwNzYgNzYuOCw1My4xNjkyMzA3IEM3Ni44LDY2LjE2NjE1MzkgNjYuMTY2MTUzOSw3Ni44IDUzLjE2OTIzMDcsNzYuOCBaIiBpZD0i6Lev5b6EIiBmaWxsPSIjMzMzNjNBIj48L3BhdGg+CiAgICAgICAgICAgIDxwYXRoIGQ9Ik01My4xNjkyMzA3LDM3LjQxNTM4NDYgQzQ0LjUwNDYxNTQsMzcuNDE1Mzg0NiAzNy40MTUzODQ2LDQ0LjUwNDYxNTQgMzcuNDE1Mzg0Niw1My4xNjkyMzA3IEMzNy40MTUzODQ2LDYxLjgzMzg0NjEgNDQuNTA0NjE1NCw2OC45MjMwNzY5IDUzLjE2OTIzMDcsNjguOTIzMDc2OSBDNjEuODMzODQ2MSw2OC45MjMwNzY5IDY4LjkyMzA3NjksNjEuODMzODQ2MSA2OC45MjMwNzY5LDUzLjE2OTIzMDcgQzY4LjkyMzA3NjksNDQuNTA0NjE1NCA2MS44MzM4NDYxLDM3LjQxNTM4NDYgNTMuMTY5MjMwNywzNy40MTUzODQ2IEw1My4xNjkyMzA3LDM3LjQxNTM4NDYgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iI0ZGRkZGRiI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNNDMuMzIzMDc2OSw1My4xNjkyMzA3IEM0My4zMjMwNzY5LDU4LjYwNzExMTQgNDcuNzMxMzUwMSw2My4wMTUzODQ2IDUzLjE2OTIzMDcsNjMuMDE1Mzg0NiBDNTguNjA3MTExNCw2My4wMTUzODQ2IDYzLjAxNTM4NDYsNTguNjA3MTExNCA2My4wMTUzODQ2LDUzLjE2OTIzMDcgQzYzLjAxNTM4NDYsNDcuNzMxMzUwMSA1OC42MDcxMTE0LDQzLjMyMzA3NjkgNTMuMTY5MjMwNyw0My4zMjMwNzY5IEM0Ny43MzEzNTAxLDQzLjMyMzA3NjkgNDMuMzIzMDc2OSw0Ny43MzEzNTAxIDQzLjMyMzA3NjksNTMuMTY5MjMwNyBaIiBpZD0i6Lev5b6EIiBmaWxsPSIjMzMzNjNBIj48L3BhdGg+CiAgICAgICAgPC9nPgogICAgPC9nPgo8L3N2Zz4=
-// @version      2026.12.24.01
+// @version      2026.12.24.02
 // @description  DouyuEx-Plus 斗鱼观赛增强脚本（基于 DouyuEx 衍生）：WebGL 实时超分与拖拽对比、6657 CS 赛事解说音效（直播/回放通用）、Arena 场馆零损提速、一键纯净观赛、卡顿自恢复、原画秒开、屏蔽广告与 P2P、同屏多开、自动更新等
 // @author       MegumiKato04240 (based on DouyuEx by qianjiachun)
 // @homepageURL  https://github.com/MegumiKato04240/DouyuEx-Plus
@@ -3680,173 +3680,7 @@ function initStyles() {
         transition: none;
     }
 }
-.filter__wrap {
-    display: none;
-    position: relative;
-    border-radius: 4px;
-    -webkit-user-select: none;
-    -moz-user-select: none;
-    -ms-user-select: none;
-    user-select: none;
-}
 
-.filter__panel {
-    position: absolute;
-    border: 1px solid #000;
-    border-radius: 4px;
-    transform: translateY(calc(-4px - 100%)) translateX(-50%);
-    left: 33%;
-    background-color: #000;
-    opacity: .75;
-    width: 300px;
-    padding-top: 10px;
-    padding-left: 10px;
-    padding-right: 10px;
-}
-
-.filter__panel li {
-    padding: 0 2px;
-    white-space: nowrap;
-    color: #fff;
-    text-align: center;
-    cursor: pointer;
-}
-
-.filter__panel li:hover {
-    background-color: rgb(85, 85, 85);
-}
-
-
-.filter__scroll {
-    width: 100%;
-    height: 5px;
-    background: #ccc;
-    position: relative;
-    display: inline-block;
-}
-
-.filter__scroll-bar {
-    width: 15px;
-    height: 15px;
-    background: #369;
-    position: absolute;
-    top: -5px;
-    left: 100px;
-    cursor: pointer;
-    border-radius: 100%;
-}
-
-.filter__scroll-mask {
-    position: absolute;
-    left: 0;
-    top: 0;
-    background: #369;
-    width: 100px;
-    height: 5px;
-}
-
-.filter__title {
-    color: white;
-    display: inline-block;
-    cursor: initial;
-    margin-right: 2px;
-}
-
-.filter__enhance {
-    margin-bottom: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.filter__switch {
-    width: 40px;
-    height: 20px;
-    background: #ccc;
-    position: relative;
-    display: inline-block;
-    border-radius: 10px;
-    cursor: pointer;
-    transition: background 0.3s;
-}
-
-.filter__switch-slider {
-    width: 18px;
-    height: 18px;
-    background: #fff;
-    position: absolute;
-    top: 1px;
-    left: 0px;
-    border-radius: 50%;
-    transition: left 0.3s;
-}
-
-#filter__select {
-    width: 100%;
-    float: right;
-}
-
-.filter__filter {
-    margin-top: 5px;
-}
-
-/* 增强画质提示弹窗样式 */
-.enhance-modal__panel-wrap {
-    width: 100%;
-    height: 100%;
-    z-index: 1000;
-    background-color: rgba(0, 0, 0, 0.9);
-    position: absolute;
-    top: 0;
-    left: 0;
-    display: none;
-    justify-content: center;
-    align-items: center;
-}
-.enhance-modal__panel {
-    height: 550px;
-    width: 600px;
-    background-color: white;
-    border-radius: 20px;
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    margin: auto;
-    color: #333;
-}
-
-.enhance-modal__content {
-    position: relative;
-    top: 50%;
-    transform: translateY(-50%);
-    text-align: center;
-}
-
-.enhance-modal__text {
-    font-size: 18px;
-    margin-top: 20px;
-}
-
-.enhance-modal__img {
-    width: 720px;
-    margin-top: 20px;
-}
-
-.enhance-modal__close {
-    font-size: 30px;
-    font-weight: bold;
-    position: absolute;
-    right: 15px;
-    top: 10px;
-    cursor: pointer;
-    transition: all 0.2s;
-}
-
-.enhance-modal__close:hover {
-    color: #ff7700;
-}
 #ex-videospeed:hover > .videospeed__wrap {
     display: block;
 }
@@ -3907,16 +3741,16 @@ function initStyles() {
     top: 12px;
     padding: 3px 9px;
     border-radius: 999px;
-    background: rgba(15, 23, 42, 0.72);
+    /* 叠在直播画面上：不用 backdrop-filter，避免每帧对视频重新模糊合成与超分抢 GPU */
+    background: rgba(15, 23, 42, 0.9);
     border: 1px solid rgba(148, 163, 184, 0.35);
-    backdrop-filter: blur(6px);
     color: #f8fafc;
     font-size: 11px;
     font-weight: 600;
     line-height: 15px;
     pointer-events: none;
     transition: opacity 0.15s ease;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
 }
 
 .ex-videosr-split-tag--left {
@@ -3956,7 +3790,7 @@ function initStyles() {
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
     transition: transform 0.14s ease, background-color 0.14s ease;
 }
 
@@ -4001,8 +3835,8 @@ function initStyles() {
     border-radius: 10px;
     background: rgba(15, 15, 35, 0.96);
     border: 1px solid rgba(56, 189, 248, 0.36);
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
-    backdrop-filter: blur(8px);
+    /* 面板本身已接近不透明：去掉 backdrop-filter 与内嵌阴影层，降低叠在视频上的合成开销 */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
     color: #f8fafc;
     font-size: 12px;
     box-sizing: border-box;
@@ -4430,14 +4264,9 @@ function initStyles() {
     line-height: 20px;
 }
 
-.vtoolbar-menu__item--filter.is-active {
-    background-color: rgba(255, 119, 0, 0.15);
-}
 
-.vtoolbar-menu__item--filter.is-active .vtoolbar-menu__chevron {
-    transform: rotate(90deg);
-    color: #ff7700;
-}
+
+
 
 .vtoolbar-menu__chevron {
     flex-shrink: 0;
@@ -4478,41 +4307,15 @@ function initStyles() {
     left: 16px;
 }
 
-.vtoolbar-menu__filter-host {
-    display: none;
-    position: absolute;
-    left: 100%;
-    bottom: 0;
-    margin-left: -6px;
-    padding-left: 12px;
-    z-index: 2;
-    pointer-events: none;
-}
 
-.vtoolbar-menu__filter-host.is-visible {
-    pointer-events: auto;
-}
 
-.vtoolbar-menu__filter-host.is-visible {
-    display: block;
-}
 
-.vtoolbar-menu__filter-host .filter__wrap {
-    display: block;
-    position: static;
-    float: none;
-    right: auto;
-    bottom: auto;
-    margin: 0;
-    height: auto;
-}
 
-.vtoolbar-menu__filter-host .filter__panel {
-    position: relative;
-    transform: none;
-    left: auto;
-    opacity: 0.92;
-}
+
+
+
+
+
 
 .vtoolbar-menu__divider {
     height: 1px;
@@ -21818,7 +21621,7 @@ function signSupplementary(group_id) {
     });
 }
 
-var curVersion = "2026.12.24.01";
+var curVersion = "2026.12.24.02";
 
 var isNeedUpdate = false;
 
@@ -24994,437 +24797,6 @@ function PictureInPictureControl_getTemplate() {
     `;
 }
 
-let currentBrightness = "";
-
-let currentContrast = "";
-
-let currentSaturate = "";
-
-let liveVideoParentClassName = "";
-
-let isMirror = false;
-
-let rotateAngle = 0;
-
-let isEnhanceQuality = false;
-
-let transformCss = {
-    rotateY: "",
-    rotate: "",
-    scale: ""
-};
-
-let panorama = null;
-
-function isEdgeBrowser() {
-    return /Edg/i.test(navigator.userAgent);
-}
-
-function initPkg_VideoTools_Filter() {
-    liveVideoParentClassName = liveVideoNode.parentNode.className;
-    initPkg_VideoTools_Filter_Dom();
-    initPkg_VideoTools_Filter_Func();
-}
-
-function initPkg_VideoTools_Filter_Dom() {
-    Filter_insertPanel();
-    if (isEdgeBrowser()) Filter_insertEnhanceModal();
-}
-
-function Filter_getPanelHtml() {
-    return `
-    <div class="filter__wrap">
-        <div class="filter__panel">
-            ${isEdgeBrowser() ? `<div class="filter__enhance">
-                <span class="filter__title">画质增强（不掉帧）</span>
-                <div class="filter__switch" id="switch__enhance">
-                    <div class="filter__switch-slider" id="slider__enhance"></div>
-                </div>
-            </div>` : ""}
-            <div class="filter__bright">
-                <span class="filter__title">明亮度</span>
-                <div class="filter__scroll" id="scroll__bright">
-                    <div class="filter__scroll-bar" id="bar__bright"></div>
-                    <div class="filter__scroll-mask" id="mask__bright"></div>
-                </div>
-            </div>
-            <div class="filter__contrast">
-                <span class="filter__title">对比度</span>
-                <div class="filter__scroll" id="scroll__contrast">
-                    <div class="filter__scroll-bar" id="bar__contrast"></div>
-                    <div class="filter__scroll-mask" id="mask__contrast"></div>
-                </div>
-            </div>
-            <div class="filter__saturate">
-                <span class="filter__title">饱和度</span>
-                <div class="filter__scroll" id="scroll__saturate">
-                    <div class="filter__scroll-bar" id="bar__saturate"></div>
-                    <div class="filter__scroll-mask" id="mask__saturate"></div>
-                </div>
-            </div>
-            <div class="filter__filter">
-                <p style="color:white;float:left;line-height:20px">滤镜</p>
-                <select class="c3-4f78e3" id="filter__select">
-                    <option class="option-b5745c" value="default">无</option>
-                    <option class="option-b5745c" value="1977">1977</option>
-                    <option class="option-b5745c" value="Aden">Aden</option>
-                    <option class="option-b5745c" value="Amaro">Amaro</option>
-                    <option class="option-b5745c" value="Brannan">Brannan</option>
-                    <option class="option-b5745c" value="Brooklyn">Brooklyn</option>
-                    <option class="option-b5745c" value="Claredon">Claredon</option>
-                    <option class="option-b5745c" value="Earlybird">Earlybird</option>
-                    <option class="option-b5745c" value="Gingham">Gingham</option>
-                    <option class="option-b5745c" value="Hudson">Hudson</option>
-                    <option class="option-b5745c" value="Inkwell">Inkwell</option>
-                    <option class="option-b5745c" value="Lofi">Lofi</option>
-                    <option class="option-b5745c" value="Maven">Maven</option>
-                    <option class="option-b5745c" value="Perpetua">Perpetua</option>
-                    <option class="option-b5745c" value="Reyes">Reyes</option>
-                    <option class="option-b5745c" value="Stinson">Stinson</option>
-                    <option class="option-b5745c" value="Toaster">Toaster</option>
-                    <option class="option-b5745c" value="Walden">Walden</option>
-                    <option class="option-b5745c" value="Valencia">Valencia</option>
-                    <option class="option-b5745c" value="Xpro2">Xpro2</option>
-                </select>
-            </div>
-            <ul style="clear:both">
-                <li id="filter__reset2">重置</li>
-            </ul>
-        </div>
-    </div>
-    `;
-}
-
-function Filter_insertPanel() {
-    const host = "function" === typeof VideoToolbarMenu_getFilterHost ? VideoToolbarMenu_getFilterHost() : null;
-    if (!host) return;
-    const wrap = document.createElement("div");
-    wrap.innerHTML = Filter_getPanelHtml();
-    host.appendChild(wrap.firstElementChild);
-    let b = document.getElementsByClassName("menu-da2a9e")[0];
-    if (!b) return;
-    let domPanorama = document.createElement("li");
-    domPanorama.id = "filter__panorama";
-    domPanorama.innerText = "全景";
-    b.insertBefore(domPanorama, b.childNodes[1]);
-    let domMirror = document.createElement("li");
-    domMirror.id = "filter__mirror";
-    domMirror.innerText = "镜像画面";
-    b.insertBefore(domMirror, b.childNodes[1]);
-    let domRotate = document.createElement("li");
-    domRotate.id = "filter__rotate";
-    domRotate.innerText = "旋转画面";
-    b.insertBefore(domRotate, b.childNodes[1]);
-    let domReset = document.createElement("li");
-    domReset.id = "filter__reset";
-    domReset.innerText = "重置";
-    b.insertBefore(domReset, b.childNodes[1]);
-    let domDivider = document.createElement("div");
-    domDivider.className = "divider-f9d33d";
-    b.insertBefore(domDivider, b.childNodes[1]);
-}
-
-function Filter_insertEnhanceModal() {
-    let modal = document.createElement("div");
-    modal.className = "enhance-modal__panel-wrap";
-    modal.innerHTML = `
-        <div class="enhance-modal__panel">
-            <div class="enhance-modal__close">×</div>
-            <div class="enhance-modal__content">
-                <img class="enhance-modal__img" src="https://c-yuba.douyucdn.cn/yubavod/b/zEqAvQaXrd5L/c16fdac3db1903db3a39a6557c2b5ab5.gif" alt=""/>
-                <div class="enhance-modal__text">
-                    开启后，弹幕飘屏会被遮挡，请将鼠标移入到直播画面中并点击<img style="width:32px;" src="https://c-yuba.douyucdn.cn/yubavod/b/zEqAvQaXrd5L/2dd9e0d70e39a532a2675717eb054129.png" alt="">
-                    <br />
-                    完成后，再<b>刷新</b>以恢复弹幕飘屏，该功能会<b>自动保存</b>
-                    <br />
-                    <a style="color: #ff7700;" href="https://www.microsoft.com/zh-cn/edge/features/enhance-video?form=MT0160" target="_blank">没有增强图标？</a>
-                </div>
-            </div>
-        </div>
-    `;
-    let root = document.querySelector("body");
-    root.insertBefore(modal, root.childNodes[0]);
-    modal.getElementsByClassName("enhance-modal__close")[0].addEventListener("click", () => {
-        modal.style.display = "none";
-    });
-}
-
-function initPkg_VideoTools_Filter_Func() {
-    if (isEdgeBrowser()) {
-        const switchEnhance = document.getElementById("switch__enhance");
-        if (switchEnhance) switchEnhance.addEventListener("click", () => {
-            isEnhanceQuality = !isEnhanceQuality;
-            const switchElement = document.getElementById("switch__enhance");
-            const slider = document.getElementById("slider__enhance");
-            const enhanceModal = document.getElementsByClassName("enhance-modal__panel-wrap")[0];
-            const videoDom = douyuExMainVideo();
-            if (!videoDom) return;
-            liveVideoNode = videoDom;
-            if (isEnhanceQuality) {
-                slider.style.left = "20px";
-                switchElement.style.background = "#369";
-                liveVideoNode.style.imageRendering = "crisp-edges";
-                liveVideoNode.style.imageRendering = "-webkit-optimize-contrast";
-                liveVideoNode.style.imageRendering = "optimize-contrast";
-                enhanceModal.style.display = "flex";
-                videoDom.style.zIndex = "10";
-                videoDom.style.cursor = "auto";
-            } else {
-                slider.style.left = "0px";
-                switchElement.style.background = "#ccc";
-                liveVideoNode.style.imageRendering = "";
-                enhanceModal.style.display = "none";
-                videoDom.style.zIndex = "0";
-            }
-        });
-    }
-    setScrollFunc(document.getElementById("scroll__bright"), document.getElementById("bar__bright"), document.getElementById("mask__bright"), data => {
-        currentBrightness = `brightness(${data}%)`;
-        liveVideoNode.style.filter = `${currentBrightness} ${currentContrast} ` + currentSaturate;
-    });
-    setScrollFunc(document.getElementById("scroll__contrast"), document.getElementById("bar__contrast"), document.getElementById("mask__contrast"), data => {
-        currentContrast = `contrast(${data}%)`;
-        liveVideoNode.style.filter = `${currentBrightness} ${currentContrast} ` + currentSaturate;
-    });
-    setScrollFunc(document.getElementById("scroll__saturate"), document.getElementById("bar__saturate"), document.getElementById("mask__saturate"), data => {
-        currentSaturate = `saturate(${data}%)`;
-        liveVideoNode.style.filter = `${currentBrightness} ${currentContrast} ` + currentSaturate;
-    });
-    document.getElementById("filter__reset").addEventListener("click", () => {
-        resetVideoFilter();
-    });
-    document.getElementById("filter__reset2").addEventListener("click", () => {
-        resetVideoFilter();
-    });
-    document.getElementById("filter__mirror").addEventListener("click", () => {
-        if (!isMirror) {
-            isMirror = true;
-            transformCss.rotateY = "rotateY(180deg)";
-        } else {
-            isMirror = false;
-            transformCss.rotateY = "rotateY(0deg)";
-        }
-        liveVideoNode.parentNode.style.transition = "all .5s";
-        liveVideoNode.parentNode.style.transform = transformCss.rotateY + " " + transformCss.rotate + " " + transformCss.scale;
-    });
-    document.getElementById("filter__rotate").addEventListener("click", () => {
-        rotateAngle += 90;
-        transformCss.rotate = `rotate(${String(rotateAngle)}deg)`;
-        liveVideoNode.parentNode.style.transition = "all .5s";
-        if (rotateAngle / 90 % 2 !== 0) if (window.innerWidth > window.innerHeight) transformCss.scale = "scale(" + String(liveVideoNode.videoHeight / liveVideoNode.videoWidth) + ")"; else transformCss.scale = "scale(" + String(liveVideoNode.videoWidth / liveVideoNode.videoHeight) + ")"; else transformCss.scale = "";
-        liveVideoNode.parentNode.style.transform = transformCss.rotateY + " " + transformCss.rotate + " " + transformCss.scale;
-    });
-    document.getElementById("filter__select").onchange = function() {
-        let option = this.options[this.selectedIndex].text;
-        switch (option) {
-          case "default":
-            StyleHook_remove("Ex_Style_Filter");
-            break;
-
-          case "1977":
-            setVideoFilter(`.${liveVideoParentClassName}{position:relative;-webkit-filter:contrast(110%)brightness(110%)saturate(130%);filter:contrast(110%)brightness(110%)saturate(130%)}.${liveVideoParentClassName}::before{content:"";display:block;height:100%;width:100%;top:0;left:0;position:absolute;pointer-events:none;mix-blend-mode:screen;background:rgba(243,106,188,0.3);z-index:10}`);
-            break;
-
-          case "Aden":
-            setVideoFilter(`.${liveVideoParentClassName}{position:relative;-webkit-filter:contrast(90%)brightness(120%)saturate(85%)hue-rotate(20deg);filter:contrast(90%)brightness(120%)saturate(85%)hue-rotate(20deg)}.${liveVideoParentClassName}::before{content:"";display:block;height:100%;width:100%;top:0;left:0;position:absolute;pointer-events:none;mix-blend-mode:darken;background:-webkit-linear-gradient(to right,rgba(66,10,14,0.2)1,rgba(66,10,14,0));background:linear-gradient(to right,rgba(66,10,14,0.2)1,rgba(66,10,14,0));z-index:10}`);
-            break;
-
-          case "Amaro":
-            setVideoFilter(`.${liveVideoParentClassName}{position:relative;-webkit-filter:contrast(90%)brightness(110%)saturate(150%)hue-rotate(-10deg);filter:contrast(90%)brightness(110%)saturate(150%)hue-rotate(-10deg)}`);
-            break;
-
-          case "Brannan":
-            setVideoFilter(`.${liveVideoParentClassName}{position:relative;-webkit-filter:contrast(140%)sepia(50%);filter:contrast(140%)sepia(50%)}.${liveVideoParentClassName}::before{content:"";display:block;height:100%;width:100%;top:0;left:0;position:absolute;pointer-events:none;mix-blend-mode:lighten;background:rgba(161,44,199,0.31);z-index:10}`);
-            break;
-
-          case "Brooklyn":
-            setVideoFilter(`.${liveVideoParentClassName}{position:relative;-webkit-filter:contrast(90%)brightness(110%);filter:contrast(90%)brightness(110%)}.${liveVideoParentClassName}::before{content:"";display:block;height:100%;width:100%;top:0;left:0;position:absolute;pointer-events:none;mix-blend-mode:overlay;background:-webkit-radial-gradient(50%50%,circle closest-corner,rgba(168,223,193,0.4)1,rgba(183,196,200,0.2));background:radial-gradient(50%50%,circle closest-corner,rgba(168,223,193,0.4)1,rgba(183,196,200,0.2));z-index:10}`);
-            break;
-
-          case "Claredon":
-            setVideoFilter(`.${liveVideoParentClassName}{position:relative;-webkit-filter:contrast(120%)saturate(125%);filter:contrast(120%)saturate(125%)}.${liveVideoParentClassName}::before{content:"";display:block;height:100%;width:100%;top:0;left:0;position:absolute;pointer-events:none;mix-blend-mode:overlay;background:rgba(127,187,227,0.2);z-index:10}`);
-            break;
-
-          case "Earlybird":
-            setVideoFilter(`.${liveVideoParentClassName}{position:relative;-webkit-filter:contrast(90%)sepia(20%);filter:contrast(90%)sepia(20%)}.${liveVideoParentClassName}::before{content:"";display:block;height:100%;width:100%;top:0;left:0;position:absolute;pointer-events:none;mix-blend-mode:overlay;background:-webkit-radial-gradient(50%50%,circle closest-corner,rgba(208,186,142,1)20,rgba(29,2,16,0.2));background:radial-gradient(50%50%,circle closest-corner,rgba(208,186,142,1)20,rgba(29,2,16,0.2));z-index:10}`);
-            break;
-
-          case "Gingham":
-            setVideoFilter(`.${liveVideoParentClassName}{position:relative;-webkit-filter:brightness(105%)hue-rotate(350deg);filter:brightness(105%)hue-rotate(350deg)}.${liveVideoParentClassName}::before{content:"";display:block;height:100%;width:100%;top:0;left:0;position:absolute;pointer-events:none;mix-blend-mode:darken;background:-webkit-linear-gradient(to right,rgba(66,10,14,0.2)1,rgba(0,0,0,0));background:linear-gradient(to right,rgba(66,10,14,0.2)1,rgba(0,0,0,0));z-index:10}`);
-            break;
-
-          case "Hudson":
-            setVideoFilter(`.${liveVideoParentClassName}{position:relative;-webkit-filter:contrast(90%)brightness(120%)saturate(110%);filter:contrast(90%)brightness(120%)saturate(110%)}.${liveVideoParentClassName}::before{content:"";display:block;height:100%;width:100%;top:0;left:0;position:absolute;pointer-events:none;mix-blend-mode:multiply;opacity:0.5;background:-webkit-radial-gradient(50%50%,circle closest-corner,rgba(255,177,166,1)50,rgba(52,33,52,1));background:radial-gradient(50%50%,circle closest-corner,rgba(255,177,166,1)50,rgba(52,33,52,1));z-index:10}`);
-            break;
-
-          case "Inkwell":
-            setVideoFilter(`.${liveVideoParentClassName}{position:relative;-webkit-filter:contrast(110%)brightness(110%)sepia(30%)grayscale(100%);filter:contrast(110%)brightness(110%)sepia(30%)grayscale(100%)}.${liveVideoParentClassName}::before{content:"";display:block;height:100%;width:100%;top:0;left:0;position:absolute;pointer-events:none;background:rgba(0,0,0,0);z-index:10}`);
-            break;
-
-          case "Lofi":
-            setVideoFilter(`.${liveVideoParentClassName}{position:relative;-webkit-filter:contrast(150%)saturate(110%);filter:contrast(150%)saturate(110%)}.${liveVideoParentClassName}::before{content:"";display:block;height:100%;width:100%;top:0;left:0;position:absolute;pointer-events:none;mix-blend-mode:multiply;background:-webkit-radial-gradient(50%50%,circle closest-corner,rgba(0,0,0,0)70,rgba(34,34,34,1));background:radial-gradient(50%50%,circle closest-corner,rgba(0,0,0,0)70,rgba(34,34,34,1));z-index:10}`);
-            break;
-
-          case "Maven":
-            setVideoFilter(`.${liveVideoParentClassName}{position:relative;-webkit-filter:contrast(95%)brightness(95%)saturate(150%)sepia(25%);filter:contrast(95%)brightness(95%)saturate(150%)sepia(25%)}.${liveVideoParentClassName}::before{content:"";display:block;height:100%;width:100%;top:0;left:0;position:absolute;pointer-events:none;mix-blend-mode:hue;background:rgba(3,230,26,0.2);z-index:10}`);
-            break;
-
-          case "Perpetua":
-            setVideoFilter(`.${liveVideoParentClassName}{position:relative}.${liveVideoParentClassName}::before{content:"";display:block;height:100%;width:100%;top:0;left:0;position:absolute;pointer-events:none;mix-blend-mode:soft-light;opacity:0.5;background:-webkit-linear-gradient(to bottom,rgba(0,91,154,1)1,rgba(61,193,230,0));background:linear-gradient(to bottom,rgba(0,91,154,1)1,rgba(61,193,230,0));z-index:10}`);
-            break;
-
-          case "Reyes":
-            setVideoFilter(`.${liveVideoParentClassName}{position:relative;-webkit-filter:contrast(85%)brightness(110%)saturate(75%)sepia(22%);filter:contrast(85%)brightness(110%)saturate(75%)sepia(22%)}.${liveVideoParentClassName}::before{content:"";display:block;height:100%;width:100%;top:0;left:0;position:absolute;pointer-events:none;mix-blend-mode:soft-light;opacity:0.5;background:rgba(173,205,239,1);z-index:10}`);
-            break;
-
-          case "Stinson":
-            setVideoFilter(`.${liveVideoParentClassName}{position:relative;-webkit-filter:contrast(75%)brightness(115%)saturate(85%);filter:contrast(75%)brightness(115%)saturate(85%)}.${liveVideoParentClassName}::before{content:"";display:block;height:100%;width:100%;top:0;left:0;position:absolute;pointer-events:none;mix-blend-mode:soft-light;background:rgba(240,149,128,0.2);z-index:10}`);
-            break;
-
-          case "Toaster":
-            setVideoFilter(`.${liveVideoParentClassName}{position:relative;-webkit-filter:contrast(150%)brightness(90%);filter:contrast(150%)brightness(90%)}.${liveVideoParentClassName}::before{content:"";display:block;height:100%;width:100%;top:0;left:0;position:absolute;pointer-events:none;mix-blend-mode:screen;opacity:0.5;background:-webkit-radial-gradient(50%50%,circle closest-corner,rgba(15,78,128,1)1,rgba(59,0,59,1));background:radial-gradient(50%50%,circle closest-corner,rgba(15,78,128,1)1,rgba(59,0,59,1));z-index:10}`);
-            break;
-
-          case "Walden":
-            setVideoFilter(`.${liveVideoParentClassName}{position:relative;-webkit-filter:brightness(110%)saturate(160%)sepia(30%)hue-rotate(350deg);filter:brightness(110%)saturate(160%)sepia(30%)hue-rotate(350deg)}.${liveVideoParentClassName}::before{content:"";display:block;height:100%;width:100%;top:0;left:0;position:absolute;pointer-events:none;mix-blend-mode:screen;opacity:0.3;background:rgba(204,68,0,1);z-index:10}`);
-            break;
-
-          case "Valencia":
-            setVideoFilter(`.${liveVideoParentClassName}{position:relative;-webkit-filter:contrast(108%)brightness(108%)sepia(8%);filter:contrast(108%)brightness(108%)sepia(8%)}.${liveVideoParentClassName}::before{content:"";display:block;height:100%;width:100%;top:0;left:0;position:absolute;pointer-events:none;mix-blend-mode:exclusion;opacity:0.5;background:rgba(58,3,57,1);z-index:10}`);
-            break;
-
-          case "Xpro2":
-            setVideoFilter(`.${liveVideoParentClassName}{position:relative;-webkit-filter:sepia(30%);filter:sepia(30%)}.${liveVideoParentClassName}::before{content:"";display:block;height:100%;width:100%;top:0;left:0;position:absolute;pointer-events:none;mix-blend-mode:color-burn;background:-webkit-radial-gradient(50%50%,circle closest-corner,rgba(224,231,230,1)40,rgba(43,42,161,0.6));background:radial-gradient(50%50%,circle closest-corner,rgba(224,231,230,1)40,rgba(43,42,161,0.6));z-index:10}`);
-            break;
-
-          default:
-            StyleHook_remove("Ex_Style_Filter");
-            break;
-        }
-    };
-    document.getElementById("filter__panorama").addEventListener("click", () => {
-        let tmp = document.getElementById("ex-panorama");
-        if (tmp) {
-            tmp.remove();
-            panorama = null;
-        } else {
-            let node = document.getElementById("__h5player");
-            let dom = document.createElement("div");
-            dom.id = "ex-panorama";
-            dom.style = "width:100%;height:100%;z-index:1;background:black;";
-            node.insertBefore(dom, node.childNodes[0]);
-            panorama = new PanoramaVideo(dom, liveVideoNode);
-            panoramaAnimation(panorama);
-        }
-    });
-}
-
-function Filter_showPanel() {
-    const panel = document.querySelector("#ex-vtoolbar-filter-host .filter__wrap");
-    if (panel) panel.style.display = "block";
-}
-
-function Filter_hidePanel() {
-    const panel = document.querySelector("#ex-vtoolbar-filter-host .filter__wrap");
-    if (panel) panel.style.display = "none";
-}
-
-function resetVideoFilter() {
-    StyleHook_remove("Ex_Style_Filter");
-    const filterSelect = document.getElementById("filter__select");
-    if (filterSelect) filterSelect.selectedIndex = 0;
-    const activeVideo = ("function" === typeof douyuExMainVideo ? douyuExMainVideo() : null) || ("undefined" !== typeof liveVideoNode ? liveVideoNode : null);
-    if (activeVideo) {
-        activeVideo.style.filter = "";
-        if (activeVideo.parentNode) activeVideo.parentNode.style.transform = "";
-    }
-    rotateAngle = 0;
-    transformCss = {
-        rotateY: "",
-        rotate: "",
-        scale: ""
-    };
-    const barBright = document.getElementById("bar__bright");
-    const barContrast = document.getElementById("bar__contrast");
-    const barSaturate = document.getElementById("bar__saturate");
-    if (barBright) barBright.style.left = "100px";
-    if (barContrast) barContrast.style.left = "100px";
-    if (barSaturate) barSaturate.style.left = "100px";
-    const maskBright = document.getElementById("mask__bright");
-    const maskContrast = document.getElementById("mask__contrast");
-    const maskSaturate = document.getElementById("mask__saturate");
-    if (maskBright) maskBright.style.width = "100px";
-    if (maskContrast) maskContrast.style.width = "100px";
-    if (maskSaturate) maskSaturate.style.width = "100px";
-    if (isEdgeBrowser()) {
-        isEnhanceQuality = false;
-        const sliderEnhance = document.getElementById("slider__enhance");
-        const switchEnhance = document.getElementById("switch__enhance");
-        if (sliderEnhance) sliderEnhance.style.left = "0px";
-        if (switchEnhance) switchEnhance.style.background = "#ccc";
-        if (activeVideo) activeVideo.style.imageRendering = "";
-        const enhanceModal = document.getElementsByClassName("enhance-modal__panel-wrap")[0];
-        if (enhanceModal) enhanceModal.style.display = "none";
-    }
-    let domPanorama = document.getElementById("ex-panorama");
-    if (domPanorama) {
-        domPanorama.remove();
-        panorama = null;
-    }
-    if ("function" === typeof VideoZoom_reset) VideoZoom_reset(); else {
-        let domVideoWrap = getValidDom([ ".layout-Player-videoEntity", "#js-player-video-first", "#js-player-video" ]);
-        if (domVideoWrap) {
-            domVideoWrap.style.transform = "";
-            domVideoWrap.style.transformOrigin = "";
-        }
-        videoScale = 1;
-    }
-    StyleHook_remove("Ex_Style_Cinema");
-    if (activeVideo) activeVideo.playbackRate = 1;
-}
-
-function panoramaAnimation(panorama) {
-    requestAnimationFrame(() => {
-        panoramaAnimation(panorama);
-    });
-    panorama.update();
-}
-
-function setVideoFilter(style) {
-    StyleHook_remove("Ex_Style_Filter");
-    StyleHook_set("Ex_Style_Filter", style);
-    Filter_hidePanel();
-}
-
-function setScrollFunc(scrollDom, barDom, maskDom, callback) {
-    if (!scrollDom || !barDom || !maskDom) return;
-    let scroll = scrollDom;
-    let bar = barDom;
-    let mask = maskDom;
-    let barleft = 0;
-    bar.addEventListener("mousedown", function(e) {
-        let event = e || window.event;
-        let leftVal = event.clientX - this.offsetLeft;
-        let that = this;
-        const onMove = function(moveEvent) {
-            const ev = moveEvent || window.event;
-            barleft = ev.clientX - leftVal;
-            const maxLeft = Math.max(1, scroll.offsetWidth - bar.offsetWidth);
-            if (barleft < 0) barleft = 0; else if (barleft > maxLeft) barleft = maxLeft;
-            mask.style.width = barleft + "px";
-            that.style.left = barleft + "px";
-            callback(parseInt(barleft / maxLeft * 255));
-            window.getSelection ? window.getSelection().removeAllRanges() : document.selection?.empty?.();
-        };
-        const onUp = function() {
-            document.removeEventListener("mousemove", onMove);
-            document.removeEventListener("mouseup", onUp);
-        };
-        document.addEventListener("mousemove", onMove);
-        document.addEventListener("mouseup", onUp);
-    });
-}
-
 function initPkg_VideoTools_VideoRecall() {
     initPkg_VideoTools_VideoRecall_Func();
 }
@@ -25583,6 +24955,10 @@ let VideoSR_observedVideo = null;
 let VideoSR_watchingTarget = null;
 
 let VideoSR_inArenaLast = false;
+
+let VideoSR_lastLayoutCheckAt = 0;
+
+let VideoSR_arenaActive = false;
 
 function VideoSR_helper() {
     return globalThis.douyuExVideoSR || null;
@@ -26127,7 +25503,7 @@ function VideoSR_ensureSplitOverlay(video) {
 function VideoSR_syncSplitOverlay(geometryDirty = false) {
     if (!VideoSR_splitOverlay) return;
     const helper = VideoSR_helper();
-    const arenaActive = "function" === typeof VideoSR_video?.closest && VideoSR_video.closest("[data-ex-arena-stage]") || "function" === typeof document.querySelector && document.querySelector("[data-ex-arena-stage]") && !VideoSR_video;
+    const arenaActive = VideoSR_arenaActive;
     const shouldShow = Boolean(helper && VideoSR_config && "off" !== VideoSR_config.mode && VideoSR_config.splitCompare && VideoSR_canvas && "none" !== VideoSR_canvas.style.display && !document.hidden && !arenaActive);
     if (!shouldShow) {
         if ("none" !== VideoSR_splitOverlay.style.display) VideoSR_splitOverlay.style.display = "none";
@@ -26290,6 +25666,17 @@ function VideoSR_bindDocumentEvents() {
             VideoSR_scheduleNext();
         }
     });
+    const markLayoutDirty = () => {
+        if (!VideoSR_config || "off" === VideoSR_config.mode) return;
+        VideoSR_layoutDirty = true;
+        VideoSR_needsDraw = true;
+        if (!VideoSR_failedReason && !VideoSR_contextLost) VideoSR_requestDraw();
+    };
+    if ("undefined" !== typeof window && "function" === typeof window.addEventListener) window.addEventListener("resize", markLayoutDirty, {
+        passive: true
+    });
+    document.addEventListener("fullscreenchange", markLayoutDirty);
+    document.addEventListener("webkitfullscreenchange", markLayoutDirty);
 }
 
 function VideoSR_mountCanvas(video) {
@@ -26336,6 +25723,7 @@ function VideoSR_mountCanvas(video) {
         VideoSR_video = video;
     }
     VideoSR_bindVideoEvents(video);
+    VideoSR_arenaActive = VideoSR_readArenaActive();
     VideoSR_layout = null;
     VideoSR_layoutDirty = true;
     VideoSR_ensureSplitOverlay(video);
@@ -26373,8 +25761,13 @@ function VideoSR_cancelLoop() {
     }
 }
 
+function VideoSR_readArenaActive() {
+    if ("function" === typeof VideoSR_video?.closest) return Boolean(VideoSR_video.closest("[data-ex-arena-stage]"));
+    return "function" === typeof document.querySelector && Boolean(document.querySelector("[data-ex-arena-stage]"));
+}
+
 function VideoSR_isSuspended() {
-    return Boolean(document.hidden || "function" === typeof VideoSR_video?.closest && VideoSR_video.closest("[data-ex-arena-stage]"));
+    return Boolean(document.hidden || VideoSR_arenaActive);
 }
 
 function VideoSR_scheduleWake() {
@@ -26382,6 +25775,7 @@ function VideoSR_scheduleWake() {
     VideoSR_wakeTimer = setTimeout(() => {
         VideoSR_wakeTimer = null;
         if (!VideoSR_config || "off" === VideoSR_config.mode || VideoSR_failedReason || VideoSR_contextLost) return;
+        VideoSR_arenaActive = VideoSR_readArenaActive();
         if (VideoSR_isSuspended()) {
             VideoSR_scheduleWake();
             return;
@@ -26410,7 +25804,12 @@ function VideoSR_renderOneFrame(forceRedraw = false) {
         VideoSR_layout = null;
         VideoSR_layoutDirty = true;
     }
-    VideoSR_syncLayout();
+    const layoutNow = "undefined" !== typeof performance && "function" === typeof performance.now ? performance.now() : Date.now();
+    if (!VideoSR_layout || VideoSR_layoutDirty || layoutNow - VideoSR_lastLayoutCheckAt >= 1e3) {
+        VideoSR_lastLayoutCheckAt = layoutNow;
+        VideoSR_arenaActive = VideoSR_readArenaActive();
+        VideoSR_syncLayout();
+    }
     if (!VideoSR_layout) return false;
     const quality = "function" === typeof VideoSR_video.getVideoPlaybackQuality ? VideoSR_video.getVideoPlaybackQuality() : null;
     const frames = quality?.totalVideoFrames || 0;
@@ -26580,6 +25979,7 @@ function VideoSR_watchVideoLifecycle() {
                 VideoSR_watchingTarget = null;
                 VideoSR_watchVideoLifecycle();
             }
+            VideoSR_arenaActive = VideoSR_readArenaActive();
             const arenaNow = VideoSR_isSuspended();
             if (arenaNow !== VideoSR_inArenaLast) {
                 VideoSR_inArenaLast = arenaNow;
@@ -26906,8 +26306,6 @@ function setVideoSync() {
 
 let VideoToolbarMenu_isOpen = false;
 
-let VideoToolbarMenu_filterExpanded = false;
-
 let VideoToolbarMenu_audioExpanded = false;
 
 let VideoToolbarMenu_srExpanded = false;
@@ -26946,11 +26344,6 @@ function VideoToolbarMenu_insertDom() {
                 </span>
                 ${VideoToolbarMenu_iconChevron}
             </button>
-            <button type="button" class="vtoolbar-menu__item vtoolbar-menu__item--filter" id="vtoolbar-menu-filter" role="menuitem" aria-expanded="false">
-                <span class="vtoolbar-menu__item-icon">${VideoToolbarMenu_iconFilter}</span>
-                <span class="vtoolbar-menu__item-label">画面滤镜</span>
-                ${VideoToolbarMenu_iconChevron}
-            </button>
             <button type="button" class="vtoolbar-menu__item" id="vtoolbar-menu-copy-live" role="menuitem">
                 <span class="vtoolbar-menu__item-icon">${VideoToolbarMenu_iconCopyLive}</span>
                 <span class="vtoolbar-menu__item-label">复制直播流地址</span>
@@ -26971,7 +26364,6 @@ function VideoToolbarMenu_insertDom() {
             <div class="vtoolbar-menu__audio-host" id="ex-vtoolbar-audio-host"></div>
             <div class="vtoolbar-menu__sr-host" id="ex-vtoolbar-sr-host"></div>
         </div>
-        <div class="vtoolbar-menu__filter-host" id="ex-vtoolbar-filter-host"></div>
     `;
     const toolbar = getValidDom([ ".right-e7ea5d", ".right-17e251" ]);
     if (toolbar) toolbar.insertBefore(root, toolbar.childNodes[0]);
@@ -27026,12 +26418,10 @@ function VideoToolbarMenu_bindEvents() {
     const root = VideoToolbarMenu_getRoot();
     const trigger = root.querySelector(".vtoolbar-menu__trigger");
     const dropdown = root.querySelector(".vtoolbar-menu__dropdown");
-    const filterHost = document.getElementById("ex-vtoolbar-filter-host");
     const audioHost = document.getElementById("ex-vtoolbar-audio-host");
     const srHost = document.getElementById("ex-vtoolbar-sr-host");
     const csAudioBtn = document.getElementById("vtoolbar-menu-csaudio");
     const videoSRBtn = document.getElementById("vtoolbar-menu-videosr");
-    const filterBtn = document.getElementById("vtoolbar-menu-filter");
     const copyLiveBtn = document.getElementById("vtoolbar-menu-copy-live");
     const audioLineBtn = document.getElementById("vtoolbar-menu-audio-line");
     const enhancedPipBtn = document.getElementById("vtoolbar-menu-enhanced-pip");
@@ -27039,7 +26429,6 @@ function VideoToolbarMenu_bindEvents() {
     Arena_addMenuItem(root);
     VideoToolbarMenu_bindHoverTarget(trigger, true);
     VideoToolbarMenu_bindHoverTarget(dropdown, false);
-    VideoToolbarMenu_bindHoverTarget(filterHost, false);
     VideoToolbarMenu_bindHoverTarget(audioHost, false);
     VideoToolbarMenu_bindHoverTarget(srHost, false);
     for (var type of [ "keydown", "keyup" ]) root.addEventListener(type, event => {
@@ -27058,10 +26447,6 @@ function VideoToolbarMenu_bindEvents() {
     if (videoSRBtn) videoSRBtn.addEventListener("click", e => {
         e.stopPropagation();
         VideoToolbarMenu_toggleSRPanel();
-    });
-    filterBtn.addEventListener("click", e => {
-        e.stopPropagation();
-        VideoToolbarMenu_toggleFilterPanel();
     });
     copyLiveBtn.addEventListener("click", e => {
         e.stopPropagation();
@@ -27090,7 +26475,6 @@ function VideoToolbarMenu_onKeydown(e) {
             preventScroll: true
         });
         VideoToolbarMenu_close();
-        VideoToolbarMenu_hideFilterPanel();
         VideoToolbarMenu_hideAudioPanel();
         VideoToolbarMenu_hideSRPanel();
     }
@@ -27113,7 +26497,6 @@ function VideoToolbarMenu_close() {
     root.classList.remove("is-open");
     const trigger = root.querySelector(".vtoolbar-menu__trigger");
     trigger.setAttribute("aria-expanded", "false");
-    VideoToolbarMenu_hideFilterPanel();
     VideoToolbarMenu_hideAudioPanel();
     VideoToolbarMenu_hideSRPanel();
 }
@@ -27123,7 +26506,6 @@ function VideoToolbarMenu_toggleAudioPanel() {
 }
 
 function VideoToolbarMenu_showAudioPanel() {
-    VideoToolbarMenu_hideFilterPanel();
     VideoToolbarMenu_hideSRPanel();
     const host = document.getElementById("ex-vtoolbar-audio-host");
     const audioBtn = document.getElementById("vtoolbar-menu-csaudio");
@@ -27156,7 +26538,6 @@ function VideoToolbarMenu_toggleSRPanel() {
 }
 
 function VideoToolbarMenu_showSRPanel() {
-    VideoToolbarMenu_hideFilterPanel();
     VideoToolbarMenu_hideAudioPanel();
     const host = document.getElementById("ex-vtoolbar-sr-host");
     const srBtn = document.getElementById("vtoolbar-menu-videosr");
@@ -27184,44 +26565,7 @@ function VideoToolbarMenu_getSRHost() {
     return document.getElementById("ex-vtoolbar-sr-host");
 }
 
-function VideoToolbarMenu_toggleFilterPanel() {
-    if (VideoToolbarMenu_filterExpanded) VideoToolbarMenu_hideFilterPanel(); else VideoToolbarMenu_showFilterPanel();
-}
-
-function VideoToolbarMenu_showFilterPanel() {
-    VideoToolbarMenu_hideAudioPanel();
-    VideoToolbarMenu_hideSRPanel();
-    const host = document.getElementById("ex-vtoolbar-filter-host");
-    const filterBtn = document.getElementById("vtoolbar-menu-filter");
-    if (!host) return;
-    VideoToolbarMenu_filterExpanded = true;
-    host.classList.add("is-visible");
-    if (filterBtn) {
-        filterBtn.classList.add("is-active");
-        filterBtn.setAttribute("aria-expanded", "true");
-    }
-    if ("function" === typeof Filter_showPanel) Filter_showPanel();
-}
-
-function VideoToolbarMenu_hideFilterPanel() {
-    const host = document.getElementById("ex-vtoolbar-filter-host");
-    const filterBtn = document.getElementById("vtoolbar-menu-filter");
-    VideoToolbarMenu_filterExpanded = false;
-    if (host) host.classList.remove("is-visible");
-    if (filterBtn) {
-        filterBtn.classList.remove("is-active");
-        filterBtn.setAttribute("aria-expanded", "false");
-    }
-    if ("function" === typeof Filter_hidePanel) Filter_hidePanel();
-}
-
-function VideoToolbarMenu_getFilterHost() {
-    return document.getElementById("ex-vtoolbar-filter-host");
-}
-
 const VideoToolbarMenu_pokeballSvg = PokeballIcon_svg;
-
-const VideoToolbarMenu_iconFilter = `<svg t="1598941324196" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="3146"><path d="M921.6 766.634667L257.365333 102.4a68.266667 68.266667 0 0 0-96.597333 0L102.4 160.768a68.266667 68.266667 0 0 0 0 96.597333L766.634667 921.6a68.266667 68.266667 0 0 0 96.597333 0L921.6 863.232a68.266667 68.266667 0 0 0 0-96.597333zM139.605333 199.338667l59.733334-59.733334A13.312 13.312 0 0 1 208.896 136.533333a13.653333 13.653333 0 0 1 9.898667 4.096l83.968 82.944-79.189334 79.189334-83.968-83.968a13.653333 13.653333 0 0 1 0-19.456z m744.789334 625.322666l-59.733334 59.733334a13.312 13.312 0 0 1-9.557333 4.096 13.653333 13.653333 0 0 1-9.898667-4.096L262.144 341.333333 341.333333 262.144l543.061334 543.061333a13.653333 13.653333 0 0 1 0 19.456zM230.058667 589.824l-50.517334 92.501333-92.842666 50.858667 92.842666 50.517333 50.517334 92.842667 50.517333-92.842667 92.842667-50.517333-92.842667-50.858667-50.517333-92.501333zM541.013333 270.336l31.061334-57.344 57.344-31.402667-57.344-31.402666-31.061334-57.002667-31.402666 57.002667-57.344 31.402666 57.344 31.402667 31.402666 57.344zM827.392 377.173333l21.162667-38.912L887.466667 317.098667l-38.912-21.504-21.162667-38.912-21.504 38.912-38.570667 21.504 38.570667 21.162666 21.504 38.912z" p-id="3147" fill="#ffffff"></path></svg>`;
 
 const VideoToolbarMenu_iconChevron = `<svg class="vtoolbar-menu__chevron" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
@@ -27265,7 +26609,6 @@ function initPkg_VideoTools_Module() {
     initPkg_VideoTools_Cinema();
     initPkg_VideoTools_VideoSync();
     initPkg_VideoTools_VideoRecall();
-    initPkg_VideoTools_Filter();
     initPkg_VideoTools_Camera();
     initPkg_VideoTools_VideoZoom();
     initPkg_VideoTools_MetaData();
@@ -27274,7 +26617,6 @@ function initPkg_VideoTools_Module() {
 
 function initPkg_VideoTools_Func() {
     const hideFilterOnLeave = () => {
-        if ("function" === typeof VideoToolbarMenu_hideFilterPanel) VideoToolbarMenu_hideFilterPanel(); else if ("function" === typeof Filter_hidePanel) Filter_hidePanel();
         if ("function" === typeof VideoToolbarMenu_hideAudioPanel) VideoToolbarMenu_hideAudioPanel();
         if ("function" === typeof VideoToolbarMenu_hideSRPanel) VideoToolbarMenu_hideSRPanel();
     };
@@ -27315,19 +26657,6 @@ function VideoZoom_getTargets() {
         domWrap: domWrap,
         domVideoWrap: domVideoWrap
     };
-}
-
-function VideoZoom_reset() {
-    const domVideoWrap = VideoZoom_getTargets().domVideoWrap;
-    if (domVideoWrap) {
-        domVideoWrap.style.transform = "";
-        domVideoWrap.style.transformOrigin = "";
-        domVideoWrap.style.transition = "";
-    }
-    videoScale = 1;
-    VideoZoom_tx = 0;
-    VideoZoom_ty = 0;
-    VideoZoom_drag = null;
 }
 
 function initPkg_VideoTools_VideoZoom() {
@@ -28555,92 +27884,6 @@ function binl2hex(binarray) {
         })();
     } ]);
 });
-
-class PanoramaVideo {
-    constructor(domContainer, domVideo) {
-        this.domContainer = domContainer;
-        this.domVideo = domVideo;
-        this.camera = null;
-        this.scene = null;
-        this.renderer = null;
-        this.isUserInteracting = false;
-        this.lon = 0;
-        this.lat = 0;
-        this.phi = 0;
-        this.theta = 0;
-        this.distance = 50;
-        this.onPointerDownPointerX = 0;
-        this.onPointerDownPointerY = 0;
-        this.onPointerDownLon = 0;
-        this.onPointerDownLat = 0;
-        this.onDocumentMouseDown = this.onDocumentMouseDown.bind(this);
-        this.onDocumentMouseMove = this.onDocumentMouseMove.bind(this);
-        this.onDocumentMouseUp = this.onDocumentMouseUp.bind(this);
-        this.onDocumentMouseWheel = this.onDocumentMouseWheel.bind(this);
-        this.onWindowResize = this.onWindowResize.bind(this);
-        this.init();
-    }
-    init() {
-        var container, mesh;
-        container = this.domContainer;
-        this.camera = new THREE.PerspectiveCamera(75, this.domVideo.videoWidth / this.domVideo.videoHeight, 1, 1100);
-        this.camera.target = new THREE.Vector3(0, 0, 0);
-        this.scene = new THREE.Scene();
-        var geometry = new THREE.SphereBufferGeometry(500, 60, 40);
-        geometry.scale(-1, 1, 1);
-        var texture = new THREE.VideoTexture(this.domVideo);
-        texture.minFilter = THREE.LinearFilter;
-        var material = new THREE.MeshBasicMaterial({
-            map: texture
-        });
-        mesh = new THREE.Mesh(geometry, material);
-        this.scene.add(mesh);
-        this.renderer = new THREE.WebGLRenderer();
-        this.renderer.setPixelRatio(window.devicePixelRatio);
-        this.renderer.setSize(this.domVideo.clientWidth, this.domVideo.clientHeight);
-        container.appendChild(this.renderer.domElement);
-        container.addEventListener("mousedown", this.onDocumentMouseDown, false);
-        container.addEventListener("mousemove", this.onDocumentMouseMove, false);
-        container.addEventListener("mouseup", this.onDocumentMouseUp, false);
-        container.addEventListener("wheel", this.onDocumentMouseWheel, false);
-        window.addEventListener("resize", this.onWindowResize, false);
-    }
-    onWindowResize() {
-        this.camera.aspect = this.domVideo.videoWidth / this.domVideo.videoHeight;
-        this.camera.updateProjectionMatrix();
-        this.renderer.setSize(this.domVideo.clientWidth, this.domVideo.clientHeight);
-    }
-    onDocumentMouseDown(event) {
-        this.isUserInteracting = true;
-        this.onPointerDownPointerX = event.clientX;
-        this.onPointerDownPointerY = event.clientY;
-        this.onPointerDownLon = this.lon;
-        this.onPointerDownLat = this.lat;
-    }
-    onDocumentMouseMove(event) {
-        if (true === this.isUserInteracting) {
-            this.lon = .1 * (this.onPointerDownPointerX - event.clientX) + this.onPointerDownLon;
-            this.lat = .1 * (event.clientY - this.onPointerDownPointerY) + this.onPointerDownLat;
-        }
-    }
-    onDocumentMouseUp() {
-        this.isUserInteracting = false;
-    }
-    onDocumentMouseWheel(event) {
-        this.distance += .05 * event.deltaY;
-        this.distance = THREE.Math.clamp(this.distance, 1, 50);
-    }
-    update() {
-        this.lat = Math.max(-85, Math.min(85, this.lat));
-        this.phi = THREE.Math.degToRad(90 - this.lat);
-        this.theta = THREE.Math.degToRad(this.lon);
-        this.camera.position.x = this.distance * Math.sin(this.phi) * Math.cos(this.theta);
-        this.camera.position.y = this.distance * Math.cos(this.phi);
-        this.camera.position.z = this.distance * Math.sin(this.phi) * Math.sin(this.theta);
-        this.camera.lookAt(this.camera.target);
-        this.renderer.render(this.scene, this.camera);
-    }
-}
 
 var PostbirdAlertBox = {
     containerClass: "postbird-box-container active",

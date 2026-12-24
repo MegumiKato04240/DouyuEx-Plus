@@ -95,16 +95,26 @@ test("splitPos 可拖拽分屏位置钳位、关闭态隐藏与切换模式保�
   assert.equal(switched.splitCompare, true);
 });
 
-test("超分回退渲染跳过重复帧，尺寸和分屏变化强制刷新，上传失败后停止调度", () => {
+test("超分跳过重复帧，布局读取改为脏标记 + 每秒兜底轮询，上传失败后停止调度", () => {
   const source = fs.readFileSync(require.resolve("../src/packages/VideoTools/VideoSR/VideoSR.js"), "utf8");
   let frame = 1;
   let draws = 0;
   let uploads = 0;
-  let next;
+  let next = null;
+  let clock = 1000;
+  const reads = { clientWidth: 0, clientHeight: 0, offsetLeft: 0, offsetTop: 0 };
+  const box = { clientWidth: 640, clientHeight: 360, offsetLeft: 0, offsetTop: 0 };
   const video = {
-    readyState: 4, clientWidth: 640, clientHeight: 360, videoWidth: 1280, videoHeight: 720,
-    closest: () => null, getVideoPlaybackQuality: () => ({ totalVideoFrames: frame }),
+    readyState: 4, videoWidth: 1280, videoHeight: 720,
+    closest: () => null,
+    getVideoPlaybackQuality: () => ({ totalVideoFrames: frame }),
   };
+  for (const prop of Object.keys(reads)) {
+    Object.defineProperty(video, prop, {
+      configurable: true,
+      get() { reads[prop]++; return box[prop]; },
+    });
+  }
   const canvas = { style: {} };
   const gl = {
     viewport() {}, activeTexture() {}, bindTexture() {}, useProgram() {},
@@ -114,29 +124,66 @@ test("超分回退渲染跳过重复帧，尺寸和分屏变化强制刷新，�
   const context = vm.createContext({
     video, canvas, gl, douyuExVideoSR: videoSR, window: { devicePixelRatio: 1 },
     document: { getElementById: () => null, querySelectorAll: () => [] },
-    performance: { now: () => 10 },
+    performance: { now: () => clock },
     requestAnimationFrame(callback) { next = callback; return 1; },
     cancelAnimationFrame() { next = null; },
   });
   vm.runInContext(source, context);
   vm.runInContext("VideoSR_video = video; VideoSR_canvas = canvas; VideoSR_gl = gl; VideoSR_uniforms = {};", context);
   vm.runInContext("VideoSR_config = { mode: 'fsr' }; VideoSR_scheduleNext();", context);
-  function tick() {
-    const callback = next;
-    next = null;
-    callback();
-  }
-  tick();
+  const tick = () => { const callback = next; next = null; if (callback) callback(); };
+
+  // 首帧必须读一次布局
   tick();
   assert.equal(uploads, 1);
-  video.clientWidth = 320;
+  assert.equal(canvas.width, 640);
+  assert.equal(reads.clientWidth, 1);
+
+  // 同一视频帧重复回调：不重传、不重绘、不读布局
   tick();
-  assert.equal(canvas.width, 320);
-  vm.runInContext("VideoSR_config = { ...VideoSR_config, splitCompare: true, splitPos: 0.35 };", context);
-  tick();
+  assert.equal(uploads, 1);
+  assert.equal(draws, 1);
+  assert.equal(reads.clientWidth, 1);
+
+  // 30 帧常规播放：不再每帧读 DOM 布局属性
+  for (let i = 0; i < 30; i++) { frame++; tick(); }
+  assert.equal(reads.clientWidth, 1, "常规帧不应再读 clientWidth");
+  assert.equal(reads.clientHeight, 1);
+  assert.equal(reads.offsetLeft, 1);
+  assert.equal(reads.offsetTop, 1);
+  assert.equal(uploads, 31);
+  assert.equal(draws, 31);
+
+  // 脏标记（ResizeObserver / 窗口缩放 / 全屏 / 视频尺寸事件）立即生效
+  box.clientWidth = 320;
+  box.clientHeight = 180;
+  vm.runInContext("VideoSR_layoutDirty = true; VideoSR_needsDraw = true;", context);
   frame++;
   tick();
-  assert.equal(draws, 4);
+  assert.equal(canvas.width, 320);
+  assert.equal(reads.clientWidth, 2);
+
+  // 未标脏的尺寸变化：1 秒内不重复读取，兜底轮询到期后生效
+  box.clientWidth = 480;
+  box.clientHeight = 270;
+  for (let i = 0; i < 5; i++) { frame++; tick(); }
+  assert.equal(canvas.width, 320);
+  assert.equal(reads.clientWidth, 2);
+  clock += 1100;
+  frame++;
+  tick();
+  assert.equal(canvas.width, 480);
+  assert.equal(reads.clientWidth, 3);
+
+  // 分屏配置变化只重绘、不重传纹理
+  const uploadsBefore = uploads;
+  const drawsBefore = draws;
+  vm.runInContext("VideoSR_config = { ...VideoSR_config, splitCompare: true, splitPos: 0.35 };", context);
+  tick();
+  assert.equal(uploads, uploadsBefore, "配置变化不应重传纹理");
+  assert.equal(draws, drawsBefore + 1);
+
+  // 上传失败后停止调度并回退原画
   gl.texImage2D = () => { throw Error("upload failed"); };
   frame++;
   tick();

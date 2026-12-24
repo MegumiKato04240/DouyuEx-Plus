@@ -157,7 +157,7 @@
 - **新版自动网页全屏**：基于新版控制栏 SVG 图标签名（`M20 25h6v-6`）+ 进入状态校验，替代失效旧类名。
 - **优雅 P2P 上传拦截**：`GracefulP2PBlocker` 以 `Object.defineProperties` 防御原型 getter 覆写，静默阻断 P2P 上传且零报错。
 - **消灭 14 处僵尸轮询 & 滚轮调音升级**：全部旧版 DOM 等待型 `setInterval` 加上有界超时自动回收；滚轮调音动态获取主视频节点并 300ms 防抖落盘。
-- **Next 新版全模块补齐**：同步修复新版布局下 `VideoZoom`（`Ctrl+滚轮` 缩放拖拽）、`Cinema`（2.39:1 影院比例）、`Camera`（悬浮截图/GIF）、`PictureInPictureControl` 低功耗隐藏项、`FollowList` 异常空态保护与 `VideoFilter` 重置崩溃及全局事件覆写缺陷。
+- **Next 新版全模块补齐**：同步修复新版布局下 `VideoZoom`（`Ctrl+滚轮` 缩放拖拽）、`Cinema`（2.39:1 影院比例）、`Camera`（悬浮截图/GIF）、`PictureInPictureControl` 低功耗隐藏项、`FollowList` 异常空态保护与 `VideoFilter` 重置崩溃及全局事件覆写缺陷（`VideoFilter` 画面滤镜模块已于 v2026.12.24.02 整体移除）。
 - **历史缺陷修复**：修复 6 处严格模式/DOM 历史缺陷，点击工具条外部自动收起，未登录态接口静默容错。
 
 </details>

@@ -44,6 +44,8 @@ let VideoSR_docEventsBound = false;
 let VideoSR_observedVideo = null;
 let VideoSR_watchingTarget = null;
 let VideoSR_inArenaLast = false;
+let VideoSR_lastLayoutCheckAt = 0;
+let VideoSR_arenaActive = false;
 
 function VideoSR_helper() {
     return globalThis.douyuExVideoSR || null;
@@ -577,8 +579,7 @@ function VideoSR_ensureSplitOverlay(video) {
 function VideoSR_syncSplitOverlay(geometryDirty = false) {
     if (!VideoSR_splitOverlay) return;
     const helper = VideoSR_helper();
-    const arenaActive = (typeof VideoSR_video?.closest === "function" && VideoSR_video.closest("[data-ex-arena-stage]"))
-        || (typeof document.querySelector === "function" && document.querySelector("[data-ex-arena-stage]") && !VideoSR_video);
+    const arenaActive = VideoSR_arenaActive;
     const shouldShow = Boolean(
         helper
         && VideoSR_config
@@ -751,6 +752,18 @@ function VideoSR_bindDocumentEvents() {
             VideoSR_scheduleNext();
         }
     });
+    // 窗口缩放与全屏切换会改变视频盒尺寸：主动标脏，交给 rAF 合并重绘
+    const markLayoutDirty = () => {
+        if (!VideoSR_config || VideoSR_config.mode === "off") return;
+        VideoSR_layoutDirty = true;
+        VideoSR_needsDraw = true;
+        if (!VideoSR_failedReason && !VideoSR_contextLost) VideoSR_requestDraw();
+    };
+    if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+        window.addEventListener("resize", markLayoutDirty, { passive: true });
+    }
+    document.addEventListener("fullscreenchange", markLayoutDirty);
+    document.addEventListener("webkitfullscreenchange", markLayoutDirty);
 }
 
 function VideoSR_mountCanvas(video) {
@@ -801,6 +814,7 @@ function VideoSR_mountCanvas(video) {
         VideoSR_video = video;
     }
     VideoSR_bindVideoEvents(video);
+    VideoSR_arenaActive = VideoSR_readArenaActive();
     VideoSR_layout = null;
     VideoSR_layoutDirty = true;
     VideoSR_ensureSplitOverlay(video);
@@ -838,8 +852,15 @@ function VideoSR_cancelLoop() {
     }
 }
 
+// 场馆状态改为缓存判定：closest()/querySelector 虽不触发强制布局，但每帧重复查 DOM 仍是白开销，
+// 由生命周期观察器（200ms）、唤醒定时器与每秒兜底轮询负责刷新。
+function VideoSR_readArenaActive() {
+    if (typeof VideoSR_video?.closest === "function") return Boolean(VideoSR_video.closest("[data-ex-arena-stage]"));
+    return typeof document.querySelector === "function" && Boolean(document.querySelector("[data-ex-arena-stage]"));
+}
+
 function VideoSR_isSuspended() {
-    return Boolean(document.hidden || (typeof VideoSR_video?.closest === "function" && VideoSR_video.closest("[data-ex-arena-stage]")));
+    return Boolean(document.hidden || VideoSR_arenaActive);
 }
 
 function VideoSR_scheduleWake() {
@@ -847,6 +868,7 @@ function VideoSR_scheduleWake() {
     VideoSR_wakeTimer = setTimeout(() => {
         VideoSR_wakeTimer = null;
         if (!VideoSR_config || VideoSR_config.mode === "off" || VideoSR_failedReason || VideoSR_contextLost) return;
+        VideoSR_arenaActive = VideoSR_readArenaActive();
         if (VideoSR_isSuspended()) {
             VideoSR_scheduleWake();
             return;
@@ -880,7 +902,15 @@ function VideoSR_renderOneFrame(forceRedraw = false) {
         VideoSR_layout = null;
         VideoSR_layoutDirty = true;
     }
-    VideoSR_syncLayout();
+    // clientWidth/offsetLeft 等布局属性会触发强制同步布局：
+    // 只在脏标记（ResizeObserver、窗口缩放、全屏切换、视频尺寸变化）或每秒一次兜底轮询时读取，
+    // 常规帧直接复用缓存，不再每帧读 DOM。
+    const layoutNow = typeof performance !== "undefined" && typeof performance.now === "function" ? performance.now() : Date.now();
+    if (!VideoSR_layout || VideoSR_layoutDirty || layoutNow - VideoSR_lastLayoutCheckAt >= 1000) {
+        VideoSR_lastLayoutCheckAt = layoutNow;
+        VideoSR_arenaActive = VideoSR_readArenaActive();
+        VideoSR_syncLayout();
+    }
     if (!VideoSR_layout) return false;
 
     const quality = typeof VideoSR_video.getVideoPlaybackQuality === "function" ? VideoSR_video.getVideoPlaybackQuality() : null;
@@ -1069,6 +1099,7 @@ function VideoSR_watchVideoLifecycle() {
                     VideoSR_watchVideoLifecycle();
                 }
                 // 场馆进出检测：切换休眠/恢复
+                VideoSR_arenaActive = VideoSR_readArenaActive();
                 const arenaNow = VideoSR_isSuspended();
                 if (arenaNow !== VideoSR_inArenaLast) {
                     VideoSR_inArenaLast = arenaNow;

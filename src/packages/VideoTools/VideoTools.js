@@ -28,7 +28,6 @@ function initPkg_VideoTools_Module() {
     initPkg_VideoTools_Cinema();
     initPkg_VideoTools_VideoSync();
     initPkg_VideoTools_VideoRecall();
-    initPkg_VideoTools_Filter();
     initPkg_VideoTools_Camera();
     initPkg_VideoTools_VideoZoom();
     initPkg_VideoTools_MetaData();
@@ -37,11 +36,6 @@ function initPkg_VideoTools_Module() {
 
 function initPkg_VideoTools_Func() {
     const hideFilterOnLeave = () => {
-        if (typeof VideoToolbarMenu_hideFilterPanel === "function") {
-            VideoToolbarMenu_hideFilterPanel();
-        } else if (typeof Filter_hidePanel === "function") {
-            Filter_hidePanel();
-        }
         if (typeof VideoToolbarMenu_hideAudioPanel === "function") {
             VideoToolbarMenu_hideAudioPanel();
         }

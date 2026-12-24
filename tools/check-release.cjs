@@ -42,6 +42,8 @@ assert.ok(script.includes("douyuExSeamlessQuality"), "seamless quality module in
 assert.ok(script.includes("douyuExArenaPerf"), "arena perf module included");
 assert.ok(script.includes("douyuExCsAudio"), "cs audio module included");
 assert.ok(script.includes("douyuExVideoSR"), "video SR module included");
+assert.doesNotMatch(script, /画面滤镜/, "video filter menu entry removed");
+assert.doesNotMatch(script, /initPkg_VideoTools_Filter\(/, "video filter module removed");
 assert.ok(script.includes("GracefulP2PBlocker"), "graceful P2P blocker included");
 assert.ok(script.includes("ex-viewing-dialog"));
 assert.match(script, /function Arena_enter\(/);

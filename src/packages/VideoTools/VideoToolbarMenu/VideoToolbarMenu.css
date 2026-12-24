@@ -194,14 +194,9 @@
     line-height: 20px;
 }
 
-.vtoolbar-menu__item--filter.is-active {
-    background-color: rgba(255, 119, 0, 0.15);
-}
 
-.vtoolbar-menu__item--filter.is-active .vtoolbar-menu__chevron {
-    transform: rotate(90deg);
-    color: #ff7700;
-}
+
+
 
 .vtoolbar-menu__chevron {
     flex-shrink: 0;
@@ -242,41 +237,15 @@
     left: 16px;
 }
 
-.vtoolbar-menu__filter-host {
-    display: none;
-    position: absolute;
-    left: 100%;
-    bottom: 0;
-    margin-left: -6px;
-    padding-left: 12px;
-    z-index: 2;
-    pointer-events: none;
-}
 
-.vtoolbar-menu__filter-host.is-visible {
-    pointer-events: auto;
-}
 
-.vtoolbar-menu__filter-host.is-visible {
-    display: block;
-}
 
-.vtoolbar-menu__filter-host .filter__wrap {
-    display: block;
-    position: static;
-    float: none;
-    right: auto;
-    bottom: auto;
-    margin: 0;
-    height: auto;
-}
 
-.vtoolbar-menu__filter-host .filter__panel {
-    position: relative;
-    transform: none;
-    left: auto;
-    opacity: 0.92;
-}
+
+
+
+
+
 
 .vtoolbar-menu__divider {
     height: 1px;
