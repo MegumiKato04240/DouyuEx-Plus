@@ -57,6 +57,31 @@
 
 ---
 
+## 🤝 Contributors
+
+<div align="center">
+  <a href="https://github.com/qianjiachun">
+    <img src="https://github.com/qianjiachun.png?size=96" width="72" height="72" alt="qianjiachun" /><br />
+    <sub><b>qianjiachun</b></sub>
+  </a>
+  &nbsp;&nbsp;&nbsp;
+  <a href="https://github.com/MegumiKato04240">
+    <img src="https://github.com/MegumiKato04240.png?size=96" width="72" height="72" alt="MegumiKato04240" /><br />
+    <sub><b>MegumiKato04240</b></sub>
+  </a>
+  &nbsp;&nbsp;&nbsp;
+  <a href="https://openai.com/codex">
+    <img src="https://img.shields.io/badge/GPT-OpenAI%20Codex-10a37f?style=for-the-badge" alt="GPT / OpenAI Codex" /><br />
+    <sub><b>GPT（OpenAI Codex）</b></sub>
+  </a>
+</div>
+
+<p align="center">
+  <sub><a href="https://github.com/qianjiachun">qianjiachun</a>：原作者 · DouyuEx 核心架构与基础功能 &nbsp;|&nbsp; <a href="https://github.com/MegumiKato04240">MegumiKato04240</a>：DouyuEx-Plus 维护者 &nbsp;|&nbsp; GPT（OpenAI Codex）：超分画质优化、渲染调度与回归测试</sub>
+</p>
+
+---
+
 ## ⚡ 30 秒安装与升级
 
 1. 浏览器安装 [Tampermonkey](https://www.tampermonkey.net/)（Edge / Chrome / Firefox 均可）。
@@ -70,13 +95,14 @@
 
 ## 🎯 重点功能速览
 
-### 1. ✨ WebGL 实时超分与可拖拽分屏对比（AMD CAS / FSR）
+### 1. ✨ WebGL 实时超分与可拖拽分屏对比（6657 竞技增强 / CAS / FSR）
 
-在播放器控制栏的精灵球菜单中打开第二项 **WebGL 实时超分**。小窗播放时先过滤容易闪烁的细线，放大时可选择 FSR 重建边缘。三个档位都按亮度锐化，减少字幕和准星周围的白边。
+在播放器控制栏的精灵球菜单中打开第二项 **WebGL 实时超分**。默认推荐 **6657 竞技增强**：斜线抗锯齿、暗部降噪与远点微对比一体完成；小窗播放先过滤容易闪烁的细线，放大时可选择 FSR 重建边缘。各档均按亮度锐化并限制高反差过冲，减少字幕和准星周围的白边。
 
 | 档位 | 算法原理 | 推荐场景 |
 | :--- | :--- | :--- |
-| **CAS 清晰锐化（推荐）** | 显示像素自适应双尺度 AMD CAS 去糊锐化 + 软包络防白边 | 日常 1080p / 2K 直播去压缩发虚 |
+| **6657 竞技增强（核心推荐）** | 方向引导斜线抗锯齿 + 暗部保边降噪 + 远点局部微对比 + 17-tap 亮度防过冲锐化 | 6657 CS2 比赛枪线、烟雾与暗角远点识别 |
+| **CAS 清晰锐化** | 显示像素自适应双尺度 AMD CAS 去糊锐化 + 软包络防白边 | 日常 1080p / 2K 直播去压缩发虚 |
 | **FSR 边缘超分** | 12-tap 各向异性 Lanczos2 边缘重建 + RCAS 鲁棒锐化 | 低码率/蓝光流拉大屏观看 |
 | **CS2 通透增强** | 双尺度 CAS 锐化 + 暗部轻提亮 + 自然鲜艳度 | CS2 暗角架枪与远点轮廓辨识 |
 | **关闭（原画）** | 销毁渲染循环并隐藏画布，零 GPU 占用 | 原始画质直出 |

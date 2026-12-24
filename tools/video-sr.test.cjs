@@ -6,7 +6,7 @@ const fs = require("node:fs");
 const vm = require("node:vm");
 
 test("video-sr 预设模式、参数钳位与一键开关记忆逻辑", () => {
-  assert.deepEqual(videoSR.MODE_ORDER, ["cas", "fsr", "cs-clarity", "off"]);
+  assert.deepEqual(videoSR.MODE_ORDER, ["cs-6657", "cas", "fsr", "cs-clarity", "off"]);
   const clamped = videoSR.normalizeConfig({ mode: "invalid", sharpness: 999, splitCompare: 1, splitPos: 1.8 });
   assert.deepEqual(clamped, {
     mode: "off",
@@ -60,6 +60,14 @@ test("computeShaderUniforms 与 readConfig/writeConfig 正常工作", () => {
   assert.equal(uCs.sharpness, 0.75);
   assert.ok(uCs.shadowLift > 0 && uCs.vibrance > 0);
   assert.equal(uCs.splitPos, 0.36);
+
+  const u6657 = videoSR.computeShaderUniforms({ mode: "cs-6657", sharpness: 70, splitCompare: false });
+  assert.equal(u6657.active, true);
+  assert.equal(u6657.shaderMode, 3);
+  assert.ok(u6657.denoise > 0 && u6657.localContrast > 0);
+  assert.equal(u6657.splitPos, -1);
+  assert.equal(uCs.denoise, 0);
+  assert.equal(uCs.localContrast, 0);
 
   const map = new Map();
   const storage = { getItem: (k) => map.get(k) ?? null, setItem: (k, v) => map.set(k, String(v)) };

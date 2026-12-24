@@ -221,6 +221,28 @@
     line-height: 15px;
 }
 
+.videosr__preset--hero {
+    background: linear-gradient(135deg, rgba(14, 116, 144, 0.34), rgba(56, 189, 248, 0.10));
+    border-color: rgba(56, 189, 248, 0.58);
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.14) inset;
+}
+
+.videosr__preset--hero .videosr__preset-name {
+    font-size: 12.5px;
+    color: #e0f2fe;
+}
+
+.videosr__preset--hero.is-selected {
+    background: linear-gradient(135deg, rgba(8, 145, 178, 0.48), rgba(56, 189, 248, 0.22));
+    border-color: #7dd3fc;
+}
+
+.videosr__preset-tag--hero {
+    background: linear-gradient(90deg, #0284c7, #2563eb);
+    color: #ffffff;
+    font-weight: 700;
+}
+
 .videosr__preset-desc {
     font-size: 10px;
     color: #94a3b8;

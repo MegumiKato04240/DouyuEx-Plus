@@ -40,6 +40,18 @@
             shadowLift: 0,
             vibrance: 0,
         }),
+        "cs-6657": Object.freeze({
+            id: "cs-6657",
+            name: "6657 竞技增强",
+            shortName: "6657竞技",
+            desc: "斜线抗锯齿 + 暗部降噪 + 远点微对比，CS2 枪线与人物更立体（核心推荐）",
+            shaderMode: 3,
+            defaultSharpness: 70,
+            shadowLift: 0.05,
+            vibrance: 0.14,
+            denoise: 0.68,
+            localContrast: 0.32,
+        }),
         "cs-clarity": Object.freeze({
             id: "cs-clarity",
             name: "CS2 通透增强",
@@ -52,7 +64,7 @@
         }),
     });
 
-    const MODE_ORDER = Object.freeze(["cas", "fsr", "cs-clarity", "off"]);
+    const MODE_ORDER = Object.freeze(["cs-6657", "cas", "fsr", "cs-clarity", "off"]);
 
     const DEFAULT_CONFIG = Object.freeze({
         mode: "off",
@@ -158,6 +170,8 @@
             sharpness: Number((normalized.sharpness / 100).toFixed(3)),
             shadowLift: spec.shadowLift,
             vibrance: spec.vibrance,
+            denoise: spec.denoise || 0,
+            localContrast: spec.localContrast || 0,
             splitPos: normalized.splitCompare ? normalized.splitPos : -1.0,
         };
     }
