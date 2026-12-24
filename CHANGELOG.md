@@ -2,6 +2,16 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 风格记录适配版（`adapted` 分支）的主要变更。版本号延续上游 `yyyy.MM.dd.xx` 格式。
 
+## [v2026.12.24.03](https://github.com/MegumiKato04240/DouyuEx-Plus/releases/tag/v2026.12.24.03) - 2026-12-24
+
+### 项目 Star 提示弹窗
+
+- 新增「给项目点 Star」提示弹窗：首次使用弹出一次，之后每 7 天提示一次；文案为「喜欢本项目，有条件的可以给我点点 Star，谢谢 desuwa！」，主按钮直接打开 [DouyuEx-Plus 仓库](https://github.com/MegumiKato04240/DouyuEx-Plus)，「知道了」或 Esc 关闭。
+- 状态优先存油猴存储（`GM_setValue`），不可用时回退 `localStorage`；展示成功才记录时间戳，脏数据按首次使用处理，时钟回拨不会刷屏。
+- 弹窗顶部加入主视觉表情（WebP 内联，约 7 KB），卡片改为居中排版；原图是不透明白底，统一放进圆角白底小卡片。
+- 精灵球菜单与 DouyuEx 工具条新增「支持项目」入口（图标为内联 WebP，约 3 KB，已抠除原图白底改为透明）：点击可随时手动打开弹窗，不受 7 天间隔限制，也不会改写自动提示时间。
+- 弹窗新增「不再提醒」勾选项（勾选立即生效，自动提示永久关闭，两个「支持项目」按钮仍可手动打开），提示文字补充「（可以按支持项目按钮弹出）」。
+
 ## [v2026.12.24.02](https://github.com/MegumiKato04240/DouyuEx-Plus/releases/tag/v2026.12.24.02) - 2026-12-24
 
 ### 超分面板减负与布局读取缓存

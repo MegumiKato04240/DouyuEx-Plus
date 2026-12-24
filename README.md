@@ -57,31 +57,6 @@
 
 ---
 
-## 🤝 Contributors
-
-<div align="center">
-  <a href="https://github.com/qianjiachun">
-    <img src="https://github.com/qianjiachun.png?size=96" width="72" height="72" alt="qianjiachun" /><br />
-    <sub><b>qianjiachun</b></sub>
-  </a>
-  &nbsp;&nbsp;&nbsp;
-  <a href="https://github.com/MegumiKato04240">
-    <img src="https://github.com/MegumiKato04240.png?size=96" width="72" height="72" alt="MegumiKato04240" /><br />
-    <sub><b>MegumiKato04240</b></sub>
-  </a>
-  &nbsp;&nbsp;&nbsp;
-  <a href="https://openai.com/codex">
-    <img src="https://img.shields.io/badge/GPT-OpenAI%20Codex-10a37f?style=for-the-badge" alt="GPT / OpenAI Codex" /><br />
-    <sub><b>GPT（OpenAI Codex）</b></sub>
-  </a>
-</div>
-
-<p align="center">
-  <sub><a href="https://github.com/qianjiachun">qianjiachun</a>：原作者 · DouyuEx 核心架构与基础功能 &nbsp;|&nbsp; <a href="https://github.com/MegumiKato04240">MegumiKato04240</a>：DouyuEx-Plus 维护者 &nbsp;|&nbsp; GPT（OpenAI Codex）：超分画质优化、渲染调度与回归测试</sub>
-</p>
-
----
-
 ## ⚡ 30 秒安装与升级
 
 1. 浏览器安装 [Tampermonkey](https://www.tampermonkey.net/)（Edge / Chrome / Firefox 均可）。

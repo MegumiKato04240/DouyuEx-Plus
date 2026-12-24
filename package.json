@@ -4,7 +4,7 @@
   "scripts": {
     "build:upstream": "node build.js",
     "build": "node build.js && node tools/adapt-upstream-latest.cjs dist/douyuex.js dist/douyuex.user.js && node tools/check-release.cjs dist/douyuex.user.js",
-    "test": "node --test src/packages/Arena/ArenaTeams.test.mjs tools/viewing-settings.test.cjs tools/viewing-recovery.test.cjs tools/viewing-performance.test.cjs tools/fork-update.test.cjs tools/seamless-quality.test.cjs tools/extract-release-notes.test.cjs tools/arena-perf.test.cjs tools/cs-audio.test.cjs tools/video-sr.test.cjs"
+    "test": "node --test src/packages/Arena/ArenaTeams.test.mjs tools/viewing-settings.test.cjs tools/viewing-recovery.test.cjs tools/viewing-performance.test.cjs tools/fork-update.test.cjs tools/seamless-quality.test.cjs tools/extract-release-notes.test.cjs tools/arena-perf.test.cjs tools/cs-audio.test.cjs tools/video-sr.test.cjs tools/star-prompt.test.cjs"
   },
   "repository": {
     "type": "git",
