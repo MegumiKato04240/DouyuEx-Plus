@@ -51,18 +51,21 @@ function douyuExCreateViewingTools() {
     let roomStateAt = 0;
     let statusRequest = null;
     let statusMessage = '等待播放状态';
-    const subscriptions = [];
-    const listen = (el, type, handler, options) => {
+    let dialog = null;
+    // A fullscreen host can disappear while the player and its subscriptions live on.
+    const subscriptions = [], dialogSubscriptions = [];
+    const subscribe = group => (el, type, handler, options) => {
         el.addEventListener(type, handler, options);
-        subscriptions.push(() => el.removeEventListener(type, handler, options));
+        group.push(() => el.removeEventListener(type, handler, options));
     };
+    const listen = subscribe(subscriptions);
     const safe = fn => { try { return fn(); } catch (error) { announce(error.message || '设置暂时不可用'); } };
     const hide = (id, selector, yes) => yes ? StyleHook_set(id, selector + '{display:none!important}') : StyleHook_remove(id);
     const host = () => document.querySelector('#js-player-dialog') || document.querySelector('#js-player-main');
     function announce(text) {
-        const el = document.querySelector('#ex-viewing-feedback');
+        const el = dialog?.isConnected ? dialog.querySelector('#ex-viewing-feedback') : null;
         if (el) el.textContent = text;
-        if (!dialog.open) showMessage(text);
+        if (!el || !dialog.open) showMessage(text);
     }
     function save(patch) {
         store.setSettings(patch);
@@ -155,16 +158,13 @@ function douyuExCreateViewingTools() {
         isEnabled: () => active.autoRecover, reloadPlayer,
         onStatus: message => { statusMessage = message; renderStatus(); }
     });
-    StyleHook_set('Ex_Style_ViewingTools', "\n#ex-viewing-dialog{position:fixed;inset:0;margin:auto;width:min(360px,calc(100vw - 32px));max-height:calc(100vh - 40px);box-sizing:border-box;padding:22px;border:1px solid #50545d;border-radius:14px;color:#f4f5f7;background:#20232a;font:14px/1.55 system-ui,sans-serif;overflow:auto;box-shadow:0 16px 60px #0007;z-index:2147483647}\n#ex-viewing-dialog::backdrop{background:#0007}\n#ex-viewing-dialog h2{margin:0;font-size:19px;font-weight:650;color:inherit}\n#ex-viewing-dialog .ex-viewing-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}\n#ex-viewing-dialog p{margin:6px 0 14px;color:#b5bbc7;font-size:12px}\n#ex-viewing-dialog label{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:9px 0;cursor:pointer;color:inherit}\n#ex-viewing-dialog input[type=checkbox]{appearance:auto;width:17px;height:17px;accent-color:#ff851b;cursor:pointer;flex:none}\n#ex-viewing-dialog .ex-viewing-main{font-size:15px;font-weight:600;border-bottom:1px solid #ffffff20;margin-bottom:5px;padding-bottom:14px}\n#ex-viewing-dialog .ex-viewing-group{border-top:1px solid #ffffff20;margin-top:8px;padding-top:8px}\n#ex-viewing-dialog button{border:1px solid #626875;background:#303640;color:#f4f5f7;cursor:pointer;border-radius:6px;padding:7px 11px;font:inherit}\n#ex-viewing-dialog button:hover{background:#424b59}\n#ex-viewing-dialog button:focus-visible,#ex-viewing-dialog input:focus-visible{outline:2px solid #ff9b45;outline-offset:3px}\n#ex-viewing-dialog #ex-viewing-close{border:0;background:transparent;font-size:22px;padding:0 4px;line-height:1.4}\n#ex-viewing-dialog .ex-viewing-actions{display:flex;gap:8px;margin-top:12px}\n#ex-viewing-dialog #ex-viewing-feedback{margin:10px 0 0;min-height:19px;color:#f3bd81;overflow-wrap:anywhere}\n#ex-viewing-dialog [hidden]{display:none!important}\n#ex-viewing-dialog input:disabled{opacity:.45;cursor:default}\n.ex-viewing-open{border:0;border-radius:6px;background:#ffffff12;color:inherit;font:inherit;padding:5px 10px;cursor:pointer;white-space:nowrap}\n");
-    const dialog = document.createElement('dialog');
-    dialog.id = 'ex-viewing-dialog';
-    dialog.setAttribute('aria-labelledby', 'ex-viewing-title');
-    dialog.innerHTML = "\n<div class=\"ex-viewing-header\"><h2 id=\"ex-viewing-title\">观赛设置</h2><button id=\"ex-viewing-close\" type=\"button\" aria-label=\"关闭观赛设置\">×</button></div>\n<p id=\"ex-viewing-scope\"></p>\n<label class=\"ex-viewing-main\" for=\"ex-viewing-watchMode\">一键观赛模式<input type=\"checkbox\" id=\"ex-viewing-watchMode\" data-viewing=\"watchMode\"></label>\n<p>隐藏礼物、活动挂件和装饰特效，保留视频、弹幕和输入框。关闭后恢复下面的个人选择。</p>\n<label for=\"ex-viewing-hideSidebarAds\">隐藏右侧广告<input type=\"checkbox\" id=\"ex-viewing-hideSidebarAds\" data-viewing=\"hideSidebarAds\"></label>\n<label for=\"ex-viewing-hideGifts\">隐藏礼物栏<input type=\"checkbox\" id=\"ex-viewing-hideGifts\" data-viewing=\"hideGifts\"></label>\n<label for=\"ex-viewing-danmakuVisible\">显示画面弹幕<input type=\"checkbox\" id=\"ex-viewing-danmakuVisible\" data-viewing=\"danmakuVisible\"></label>\n<label for=\"ex-viewing-highestQuality\">自动选择最高画质<input type=\"checkbox\" id=\"ex-viewing-highestQuality\" data-viewing=\"highestQuality\"></label>\n<div class=\"ex-viewing-group\">\n<label for=\"ex-viewing-autoRecover\">卡顿自动恢复<input type=\"checkbox\" id=\"ex-viewing-autoRecover\" data-viewing=\"autoRecover\"></label>\n<p>持续卡住后尝试恢复；暂停、后台、断网和下播时不触发。</p>\n<label for=\"ex-viewing-performance\">显示播放性能面板<input type=\"checkbox\" id=\"ex-viewing-performance\" data-viewing=\"performance\"></label>\n<p id=\"ex-viewing-status\"></p>\n</div>\n<div class=\"ex-viewing-group\">\n<label for=\"ex-viewing-room\">只为当前直播间记住设置<input type=\"checkbox\" id=\"ex-viewing-room\"></label>\n<p>关闭后使用全局设置；当前房间的个人配置会保留。</p>\n<div class=\"ex-viewing-actions\"><button id=\"ex-viewing-export\" type=\"button\">备份设置</button><button id=\"ex-viewing-import\" type=\"button\">恢复备份</button></div>\n<p>备份观赛及显示设置，可迁移到其他电脑。</p>\n<input id=\"ex-viewing-file\" type=\"file\" accept=\".json,application/json\" hidden>\n<p id=\"ex-viewing-feedback\" role=\"status\" aria-live=\"polite\"></p>\n</div>\n";
-    document.body.appendChild(dialog);
+    StyleHook_set('Ex_Style_ViewingTools', ".ex-viewing-open{border:0;border-radius:6px;background:#ffffff12;color:inherit;font:inherit;padding:5px 10px;cursor:pointer;white-space:nowrap}\n");
     function renderStatus() {
+        if (!dialog?.isConnected) return;
         dialog.querySelector('#ex-viewing-status').textContent = active.autoRecover ? '自动恢复：' + statusMessage : '自动恢复已关闭';
     }
     function render() {
+        if (!dialog?.isConnected) return;
         active = store.getSettings();
         dialog.querySelector('#ex-viewing-scope').textContent = store.isRoomEnabled() ? '当前房间 ' + store.getRoomId() + ' · 独立设置' : '正在使用全局观赛设置';
         dialog.querySelector('#ex-viewing-room').checked = store.isRoomEnabled();
@@ -174,53 +174,82 @@ function douyuExCreateViewingTools() {
         }
         renderStatus();
     }
+    function removeDialog() {
+        dialogSubscriptions.splice(0).forEach(fn => fn());
+        dialog?.remove();
+        dialog = null;
+    }
     function open() {
         if (destroyed) return;
-        render();
-        if (!dialog.open) {
-            (document.fullscreenElement || document.body).appendChild(dialog);
-            dialog.showModal();
+        const parent = document.fullscreenElement || document.body;
+        if (!parent) return;
+        if (!dialog?.isConnected) {
+            removeDialog();
+            dialog = createDialog();
         }
+        if (dialog.parentElement !== parent) {
+            if (dialog.open) dialog.close();
+            parent.appendChild(dialog);
+        }
+        render();
+        if (!dialog.open) dialog.showModal();
     }
-    listen(dialog.querySelector('#ex-viewing-close'), 'click', () => dialog.close());
-    listen(dialog, 'click', event => {
-        event.stopPropagation();
-        if (event.target !== dialog) return;
-        const b = dialog.getBoundingClientRect();
-        if (event.clientX < b.left || event.clientX > b.right || event.clientY < b.top || event.clientY > b.bottom) dialog.close();
-    });
-    listen(dialog, 'keydown', event => event.stopPropagation());
-    listen(dialog, 'cancel', event => event.stopPropagation());
-    listen(dialog, 'change', event => {
-        const key = event.target.dataset.viewing;
-        if (key) safe(() => { save({[key]:event.target.checked}); if (key === 'autoRecover') updateRoomState(); });
-    });
-    listen(dialog.querySelector('#ex-viewing-room'), 'change', event => safe(() => {
-        store.setRoomEnabled(event.target.checked);
-        apply(); render();
-    }));
-    listen(dialog.querySelector('#ex-viewing-export'), 'click', () => safe(() => {
-        const json = JSON.stringify(store.exportBackup(), null, 2);
-        const url = URL.createObjectURL(new Blob([json], {type:'application/json'}));
-        const a = document.createElement('a');
-        a.href = url; a.download = 'DouyuEx-settings-' + new Date().toISOString().slice(0,10) + '.json';
-        document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 10000);
-        announce('备份已导出');
-    }));
-    const fileInput = dialog.querySelector('#ex-viewing-file');
-    listen(dialog.querySelector('#ex-viewing-import'), 'click', () => fileInput.click());
-    listen(fileInput, 'change', async () => {
-        const file = fileInput.files?.[0];
-        fileInput.value = '';
-        if (!file) return;
-        if (file.size > 1024 * 1024) { announce('备份文件不能超过 1 MB'); return; }
-        try {
-            store.importBackup(store.validateBackup(await file.text()));
+    function createDialog() {
+        const on = subscribe(dialogSubscriptions);
+        StyleHook_set('Ex_Style_ViewingDialog', "\n#ex-viewing-dialog{position:fixed;inset:0;margin:auto;width:min(360px,calc(100vw - 32px));max-height:calc(100vh - 40px);box-sizing:border-box;padding:22px;border:1px solid #50545d;border-radius:14px;color:#f4f5f7;background:#20232a;font:14px/1.55 system-ui,sans-serif;overflow:auto;box-shadow:0 16px 60px #0007;z-index:2147483647}\n#ex-viewing-dialog::backdrop{background:#0007}\n#ex-viewing-dialog h2{margin:0;font-size:19px;font-weight:650;color:inherit}\n#ex-viewing-dialog .ex-viewing-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}\n#ex-viewing-dialog p{margin:6px 0 14px;color:#b5bbc7;font-size:12px}\n#ex-viewing-dialog label{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:9px 0;cursor:pointer;color:inherit}\n#ex-viewing-dialog input[type=checkbox]{appearance:auto;width:17px;height:17px;accent-color:#ff851b;cursor:pointer;flex:none}\n#ex-viewing-dialog .ex-viewing-main{font-size:15px;font-weight:600;border-bottom:1px solid #ffffff20;margin-bottom:5px;padding-bottom:14px}\n#ex-viewing-dialog .ex-viewing-group{border-top:1px solid #ffffff20;margin-top:8px;padding-top:8px}\n#ex-viewing-dialog button{border:1px solid #626875;background:#303640;color:#f4f5f7;cursor:pointer;border-radius:6px;padding:7px 11px;font:inherit}\n#ex-viewing-dialog button:hover{background:#424b59}\n#ex-viewing-dialog button:focus-visible,#ex-viewing-dialog input:focus-visible{outline:2px solid #ff9b45;outline-offset:3px}\n#ex-viewing-dialog #ex-viewing-close{border:0;background:transparent;font-size:22px;padding:0 4px;line-height:1.4}\n#ex-viewing-dialog .ex-viewing-actions{display:flex;gap:8px;margin-top:12px}\n#ex-viewing-dialog #ex-viewing-feedback{margin:10px 0 0;min-height:19px;color:#f3bd81;overflow-wrap:anywhere}\n#ex-viewing-dialog [hidden]{display:none!important}\n#ex-viewing-dialog input:disabled{opacity:.45;cursor:default}\n");
+        const node = document.createElement('dialog');
+        node.id = 'ex-viewing-dialog';
+        node.setAttribute('aria-labelledby', 'ex-viewing-title');
+        node.innerHTML = "\n<div class=\"ex-viewing-header\"><h2 id=\"ex-viewing-title\">观赛设置</h2><button id=\"ex-viewing-close\" type=\"button\" aria-label=\"关闭观赛设置\">×</button></div>\n<p id=\"ex-viewing-scope\"></p>\n<label class=\"ex-viewing-main\" for=\"ex-viewing-watchMode\">一键观赛模式<input type=\"checkbox\" id=\"ex-viewing-watchMode\" data-viewing=\"watchMode\"></label>\n<p>隐藏礼物、活动挂件和装饰特效，保留视频、弹幕和输入框。关闭后恢复下面的个人选择。</p>\n<label for=\"ex-viewing-hideSidebarAds\">隐藏右侧广告<input type=\"checkbox\" id=\"ex-viewing-hideSidebarAds\" data-viewing=\"hideSidebarAds\"></label>\n<label for=\"ex-viewing-hideGifts\">隐藏礼物栏<input type=\"checkbox\" id=\"ex-viewing-hideGifts\" data-viewing=\"hideGifts\"></label>\n<label for=\"ex-viewing-danmakuVisible\">显示画面弹幕<input type=\"checkbox\" id=\"ex-viewing-danmakuVisible\" data-viewing=\"danmakuVisible\"></label>\n<label for=\"ex-viewing-highestQuality\">自动选择最高画质<input type=\"checkbox\" id=\"ex-viewing-highestQuality\" data-viewing=\"highestQuality\"></label>\n<div class=\"ex-viewing-group\">\n<label for=\"ex-viewing-autoRecover\">卡顿自动恢复<input type=\"checkbox\" id=\"ex-viewing-autoRecover\" data-viewing=\"autoRecover\"></label>\n<p>持续卡住后尝试恢复；暂停、后台、断网和下播时不触发。</p>\n<label for=\"ex-viewing-performance\">显示播放性能面板<input type=\"checkbox\" id=\"ex-viewing-performance\" data-viewing=\"performance\"></label>\n<p id=\"ex-viewing-status\"></p>\n</div>\n<div class=\"ex-viewing-group\">\n<label for=\"ex-viewing-room\">只为当前直播间记住设置<input type=\"checkbox\" id=\"ex-viewing-room\"></label>\n<p>关闭后使用全局设置；当前房间的个人配置会保留。</p>\n<div class=\"ex-viewing-actions\"><button id=\"ex-viewing-export\" type=\"button\">备份设置</button><button id=\"ex-viewing-import\" type=\"button\">恢复备份</button></div>\n<p>备份观赛及显示设置，可迁移到其他电脑。</p>\n<input id=\"ex-viewing-file\" type=\"file\" accept=\".json,application/json\" hidden>\n<p id=\"ex-viewing-feedback\" role=\"status\" aria-live=\"polite\"></p>\n</div>\n";
+        on(node.querySelector('#ex-viewing-close'), 'click', () => node.close());
+        on(node, 'click', event => {
+            event.stopPropagation();
+            if (event.target !== node) return;
+            const b = node.getBoundingClientRect();
+            if (event.clientX < b.left || event.clientX > b.right || event.clientY < b.top || event.clientY > b.bottom) node.close();
+        });
+        on(node, 'keydown', event => event.stopPropagation());
+        on(node, 'cancel', event => event.stopPropagation());
+        on(node, 'change', event => {
+            const key = event.target.dataset.viewing;
+            if (key) safe(() => { save({[key]:event.target.checked}); if (key === 'autoRecover') updateRoomState(); });
+        });
+        on(node.querySelector('#ex-viewing-room'), 'change', event => safe(() => {
+            store.setRoomEnabled(event.target.checked);
             apply(); render();
-            announce('设置已恢复；其他显示选项刷新页面后生效');
-        } catch (error) { announce('恢复失败：' + error.message); }
-    });
+        }));
+        on(node.querySelector('#ex-viewing-export'), 'click', () => safe(() => {
+            const json = JSON.stringify(store.exportBackup(), null, 2);
+            const url = URL.createObjectURL(new Blob([json], {type:'application/json'}));
+            const a = document.createElement('a');
+            a.href = url; a.download = 'DouyuEx-settings-' + new Date().toISOString().slice(0,10) + '.json';
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 10000);
+            announce('备份已导出');
+        }));
+        const fileInput = node.querySelector('#ex-viewing-file');
+        on(node.querySelector('#ex-viewing-import'), 'click', () => fileInput.click());
+        on(fileInput, 'change', async () => {
+            const file = fileInput.files?.[0];
+            fileInput.value = '';
+            if (!file) return;
+            if (file.size > 1024 * 1024) { announce('备份文件不能超过 1 MB'); return; }
+            try {
+                const text = await file.text();
+                if (dialog !== node || !node.isConnected) return;
+                store.importBackup(store.validateBackup(text));
+                apply(); render();
+                announce('设置已恢复；其他显示选项刷新页面后生效');
+            } catch (error) {
+                if (dialog === node && node.isConnected) announce('恢复失败：' + error.message);
+            }
+        });
+        on(document, 'fullscreenchange', () => {
+            if (!node.open) return;
+            node.close(); open();
+        });
+        return node;
+    }
     listen(document, 'click', event => {
         if (applying || destroyed) return;
         const icon = event.target.closest?.('i');
@@ -251,10 +280,6 @@ function douyuExCreateViewingTools() {
     }
     GM_registerMenuCommand('DouyuEx 观赛设置', open);
     GM_registerMenuCommand('切换一键观赛模式', () => safe(() => { save({watchMode:!active.watchMode}); showMessage(active.watchMode ? '观赛模式已开启' : '观赛模式已关闭'); }));
-    listen(document, 'fullscreenchange', () => {
-        if (!dialog.open) return;
-        dialog.close(); open();
-    });
     listen(document, 'visibilitychange', () => { if (!document.hidden) updateRoomState(); });
     function maintenance() {
         if (destroyed) return;
@@ -264,7 +289,7 @@ function douyuExCreateViewingTools() {
             apply(); render(); updateRoomState();
         }
         mountButtons();
-        if (dialog.open) {
+        if (dialog?.open && dialog.isConnected) {
             const state = recovery.getState();
             const descriptions = {playing:'正在监测播放',observing:'正在监测播放',paused:'播放器已暂停',hidden:'后台暂停监测',offline:'网络已断开', 'not-live':'等待确认开播状态', 'warming-up':'等待播放进度',disabled:'已关闭'};
             statusMessage = descriptions[state.status] || state.message || statusMessage;
@@ -278,10 +303,11 @@ function douyuExCreateViewingTools() {
         destroyed=true; clearInterval(mountTimer); clearInterval(stateTimer);
         statusRequest?.abort(); recovery.destroy(); performancePanel.destroy();
         subscriptions.splice(0).forEach(fn => fn());
-        dialog.remove();
+        if (dialog) StyleHook_remove('Ex_Style_ViewingDialog');
+        removeDialog();
     }
     listen(window, 'pagehide', event => { if (!event.persisted) destroy(); });
-    mountButtons(); apply(true); render(); updateRoomState();
+    mountButtons(); apply(true); updateRoomState();
     function captureRefresh(data) {
         if (applying || destroyed) return;
         const hidden = data.video?.status === true;

@@ -1,46 +1,33 @@
-#exVideoDivFake {
-  display: none;
+#ex-metadata {
+  cursor: pointer;
 }
 
+#ex-metadata[aria-busy="true"] {
+  cursor: progress;
+}
 
-#ex-metadata:hover > .metadata__wrap {
+#ex-metadata:hover > .metadata__wrap,
+#ex-metadata:focus-within > .metadata__wrap {
   display: block;
 }
 
-.metadata__wrap {
+#ex-metadata > .metadata__wrap {
   display: none;
   margin: 0;
   padding: 0;
   border: 1px solid #e5e5e5;
   background: #fff;
   position: absolute;
-  left: 199px;
+  left: 100%;
   min-width: 100px;
-  top: 0px;
-  white-space: nowrap;
+  max-width: 320px;
+  top: 0;
   color: black;
 }
 
-
-.metadata__panel {
-  position: absolute;
-  border: 1px solid #000;
-  border-radius: 4px;
-  transform: translateY(calc(-4px - 100%)) translateX(-50%);
-  left: 33%;
-  background-color: #000;
-  opacity: .75;
-  width: 70px;
+#ex-metadata > .metadata__wrap > li {
+  height: auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: text;
 }
-
-.metadata__panel li {
-  padding: 0 2px;
-  white-space: nowrap;
-  color: #fff;
-  text-align: center;
-  cursor: pointer;
-}
-
-.metadata__panel li:hover {
-  background-color: rgb(85, 85, 85);
-}  

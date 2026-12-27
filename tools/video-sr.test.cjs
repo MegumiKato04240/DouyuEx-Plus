@@ -252,6 +252,56 @@ test("场馆切换与页面可见性共同控制超分，暂停时也能隐藏�
   assert.equal(canvas.style.display, "none");
 });
 
+test("保存的超分先恢复，播放器变化和快捷开关不创建面板，首次展开绑定一次并能重建", () => {
+  const source = ["VideoSR/VideoSR.js", "VideoToolbarMenu/VideoToolbarMenu.js"]
+    .map(name => fs.readFileSync(require.resolve("../src/packages/VideoTools/" + name), "utf8")).join("\n");
+  let mode = "fsr", mounts = 0, bindings = 0, notify, check, toggle, applied = 0;
+  const player = {}, video = { closest: () => player };
+  const elements = {
+    "vtoolbar-videosr-switch": {
+      dataset: {}, classList: { toggle() {} }, setAttribute(key, value) { this[key] = value; },
+      addEventListener(type, fn) { assert.equal(toggle, undefined); toggle = fn; },
+    },
+    "ex-vtoolbar-sr-host": {
+      classList: { add() {}, remove() {} },
+      set innerHTML(html) {
+        assert.match(html, /id="ex-videosr-panel"/);
+        mounts++;
+        elements["ex-videosr-panel"] = { dataset: {}, querySelectorAll: () => [], addEventListener() { bindings++; } };
+        elements["ex-videosr-sharp-val"] = {};
+      },
+    },
+  };
+  const ctx = vm.createContext({
+    document: { getElementById: id => elements[id], querySelector: () => video },
+    douyuExVideoSR: videoSR,
+    localStorage: { getItem: () => JSON.stringify({ mode, sharpness: 85 }), setItem: (_, json) => { mode = JSON.parse(json).mode; } },
+    MutationObserver: class { constructor(fn) { notify = fn; } observe() {} },
+    setTimeout(fn) { check = fn; return 1; }, showMessage() {},
+  });
+  vm.runInContext(source, ctx);
+  ctx.VideoSR_apply = () => { applied++; ctx.VideoSR_updateUI(); return true; };
+  ctx.initPkg_VideoTools_VideoSR();
+  assert.equal(applied, 1);
+  assert.equal(elements["vtoolbar-videosr-switch"]["aria-checked"], "true");
+  ctx.VideoSR_watchVideoLifecycle();
+  notify([{ type: "childList" }]);
+  check();
+  toggle({ stopPropagation() {} });
+  assert.equal(mode, "off");
+  assert.equal(mounts, 0);
+  ctx.VideoToolbarMenu_toggleSRPanel();
+  assert.equal(elements["ex-videosr-sharp-val"].textContent, "85%");
+  ctx.VideoToolbarMenu_hideSRPanel();
+  ctx.VideoToolbarMenu_showSRPanel();
+  assert.equal(mounts, 1);
+  assert.equal(bindings, 1);
+  delete elements["ex-videosr-panel"];
+  ctx.VideoToolbarMenu_showSRPanel();
+  assert.equal(mounts, 2);
+  assert.equal(bindings, 2);
+});
+
 test("锐化滑块同一帧输入多次只重绘一次，保留最终值", () => {
   const source = fs.readFileSync(require.resolve("../src/packages/VideoTools/VideoSR/VideoSR.js"), "utf8");
   const input = { addEventListener(type, fn) { this[type] = fn; } };

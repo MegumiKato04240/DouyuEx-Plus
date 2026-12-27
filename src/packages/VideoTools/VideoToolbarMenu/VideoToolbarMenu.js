@@ -241,7 +241,7 @@ function VideoToolbarMenu_showAudioPanel() {
     VideoToolbarMenu_hideSRPanel();
     const host = document.getElementById("ex-vtoolbar-audio-host");
     const audioBtn = document.getElementById("vtoolbar-menu-csaudio");
-    if (!host) {
+    if (!host || !CsAudio_ensurePanel()) {
         return;
     }
     VideoToolbarMenu_audioExpanded = true;
@@ -281,7 +281,7 @@ function VideoToolbarMenu_showSRPanel() {
     VideoToolbarMenu_hideAudioPanel();
     const host = document.getElementById("ex-vtoolbar-sr-host");
     const srBtn = document.getElementById("vtoolbar-menu-videosr");
-    if (!host) {
+    if (!host || !VideoSR_ensurePanel()) {
         return;
     }
     VideoToolbarMenu_srExpanded = true;

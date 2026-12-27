@@ -6,19 +6,9 @@ function initPkg_VideoTools_Camera_Video() {
       return;
     }
     liveVideoNode = document.getElementsByTagName("demand-video")[0]?.shadowRoot?.getElementById("__video");
-    if (liveVideoNode !== undefined && liveVideoNode !== null && liveVideoNode.videoWidth) {
+    if (liveVideoNode?.videoWidth && liveVideoNode.videoHeight && document.getElementsByClassName("Video")[0]) {
       clearInterval(timer);
-      camera_anchorName = document.getElementsByTagName("demand-video-anchor")[0].shadowRoot.querySelector(".anchor-name").innerText;
-      camera_width = liveVideoNode.videoWidth * 0.25;
-      camera_height = liveVideoNode.videoHeight * 0.25;
-      camera_canvas = document.createElement("canvas");
-      camera_canvas.width = camera_width;
-      camera_canvas.height = camera_height;
-
-      camera_canvas_img = document.createElement("canvas");
-      camera_canvas_img.width = liveVideoNode.videoWidth;
-      camera_canvas_img.height = liveVideoNode.videoHeight;
-
+      if (document.getElementById("ex-camera")) return;
       initPkg_VideoTools_Camera_Video_Dom();
       initPkg_VideoTools_Camera_Video_Func();
     }
@@ -53,15 +43,15 @@ function initPkg_VideoTools_Camera_Video_Func() {
   let dom_video = document.getElementsByClassName("Video")[0];
   let camera = document.getElementById("ex-camera");
   let closeBtn = document.getElementById("ex-camera-close");
-  let gif = null;
-  let timer = 0;
-  let downTime = 0;
-  let imgBase64;
+  if (!camera || !closeBtn || !dom || Camera_Video_isHidden()) return;
+  const anchor = document.getElementsByTagName("demand-video-anchor")[0]?.shadowRoot?.querySelector(".anchor-name");
+  const releaseCamera = Camera_bindCapture(camera, () => dom.shadowRoot?.getElementById("__video"), anchor?.innerText || "斗鱼回放", true);
   let timer_timeout = 0;
   let isClosed = false;
 
   closeBtn.addEventListener("click", (e) => {
     e.stopPropagation();
+    releaseCamera();
     if (confirm("是否7天内不再显示？")) {
       localStorage.setItem("ExSave_Camera_Hidden", Date.now() + 7 * 24 * 60 * 60 * 1000);
     } else {
@@ -69,8 +59,6 @@ function initPkg_VideoTools_Camera_Video_Func() {
     }
     camera.style.display = "none";
   });
-
-  if (Camera_Video_isHidden()) return;
 
   dom.addEventListener("mouseenter", () => {
     if (isClosed || Camera_Video_isHidden()) return;
@@ -102,72 +90,4 @@ function initPkg_VideoTools_Camera_Video_Func() {
       clearTimeout(timer_timeout);
     });
   }
-  camera.addEventListener("mousedown", (e) => {
-    if (e.target.id === "ex-camera-close") return;
-    clearInterval(timer);
-    if (gif && typeof gif.abort === "function") {
-      try {
-        gif.abort();
-      } catch (err) {}
-    }
-    gif = null;
-    downTime = new Date().getTime();
-    // 动态获取当前视频的真实分辨率
-    camera_canvas_img.width = liveVideoNode.videoWidth;
-    camera_canvas_img.height = liveVideoNode.videoHeight;
-    camera_canvas_img.getContext("2d").drawImage(liveVideoNode, 0, 0, camera_canvas_img.width, camera_canvas_img.height);
-    imgBase64 = camera_canvas_img.toDataURL("image/png");
-
-    gif = new GIF({
-      workers: 5,
-      quality: 3,
-      width: camera_width,
-      height: camera_height,
-      workerScript: gifworkerBlob
-    });
-    cameraAddFrame(liveVideoNode, camera_canvas, gif, camera_fps);
-    timer = setInterval(() => {
-      cameraAddFrame(liveVideoNode, camera_canvas, gif, camera_fps);
-    }, camera_fps);
-  });
-  camera.addEventListener("mouseup", (e) => {
-    if (e.target.id === "ex-camera-close") return;
-    let upTime = new Date().getTime();
-    clearInterval(timer);
-    if (upTime - downTime >= 800) {
-      showMessage("【录制】正在生成gif...", "info");
-      gif.on("finished", (blob) => {
-        let el = document.createElement("a");
-        const objectUrl = URL.createObjectURL(blob);
-        el.href = objectUrl;
-        el.download = `【${camera_anchorName}】${dateFormat("yyyy-MM-dd hh-mm-ss", new Date())}`;
-        document.body.appendChild(el);
-        let evt = document.createEvent("MouseEvents");
-        evt.initEvent("click", false, false);
-        el.dispatchEvent(evt);
-        document.body.removeChild(el);
-        setTimeout(function () {
-          try {
-            URL.revokeObjectURL(objectUrl);
-          } catch (e) {}
-        }, 1500);
-      });
-      gif.render();
-    } else {
-      if (gif && typeof gif.abort === "function") {
-        try {
-          gif.abort();
-        } catch (err) {}
-      }
-      gif = null;
-      let el = document.createElement("a");
-      el.download = `【${camera_anchorName}】${dateFormat("yyyy-MM-dd hh-mm-ss", new Date())}`;
-      el.href = imgBase64;
-      document.body.appendChild(el);
-      let evt = document.createEvent("MouseEvents");
-      evt.initEvent("click", false, false);
-      el.dispatchEvent(evt);
-      document.body.removeChild(el);
-    }
-  });
 }

@@ -1056,12 +1056,7 @@ function VideoSR_watchVideoLifecycle() {
             VideoSR_observeTimer = setTimeout(() => {
                 VideoSR_observeTimer = null;
                 if (!VideoSR_config || VideoSR_config.mode === "off") return;
-                // 面板或画布被页面重绘移除时自动补回
-                if (!document.getElementById("ex-videosr-panel")) {
-                    VideoSR_insertPanel();
-                    VideoSR_bindEvents();
-                    VideoSR_updateUI();
-                }
+                // 播放器重绘只恢复输出，设置面板由工具栏在展开时挂载。
                 const cur = VideoSR_findVideo();
                 if (cur && cur !== VideoSR_video) {
                     VideoSR_apply();
@@ -1195,12 +1190,15 @@ function VideoSR_getPanelHtml() {
     `;
 }
 
-function VideoSR_insertPanel() {
-    const host = typeof VideoToolbarMenu_getSRHost === "function"
-        ? VideoToolbarMenu_getSRHost()
-        : null;
-    if (!host || document.getElementById("ex-videosr-panel")) return;
-    host.innerHTML = VideoSR_getPanelHtml();
+function VideoSR_ensurePanel() {
+    const host = VideoToolbarMenu_getSRHost();
+    if (!host || !VideoSR_config) return false;
+    if (!document.getElementById("ex-videosr-panel")) {
+        host.innerHTML = VideoSR_getPanelHtml();
+        VideoSR_bindEvents();
+    }
+    VideoSR_updateUI();
+    return true;
 }
 
 function VideoSR_updateStatusLine() {
@@ -1356,9 +1354,7 @@ function initPkg_VideoTools_VideoSR() {
     const helper = VideoSR_helper();
     if (!helper) return;
     VideoSR_config = helper.readConfig(localStorage);
-    VideoSR_insertPanel();
     VideoSR_bindEvents();
-    VideoSR_updateUI();
     globalThis.douyuExVideoSRRuntime = {
         getState: VideoSR_getRuntimeState,
         setSplitPos: (pos) => {
@@ -1368,5 +1364,7 @@ function initPkg_VideoTools_VideoSR() {
     };
     if (VideoSR_config.mode !== "off") {
         VideoSR_apply();
+    } else {
+        VideoSR_updateUI();
     }
 }

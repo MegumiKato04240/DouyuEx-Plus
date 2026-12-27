@@ -2,6 +2,15 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 风格记录适配版（`adapted` 分支）的主要变更。版本号延续上游 `yyyy.MM.dd.xx` 格式。
 
+## [v2026.12.27.02](https://github.com/MegumiKato04240/DouyuEx-Plus/releases/tag/v2026.12.27.02) - 2026-12-27
+
+### 按需加载，降低启动开销
+
+- 超分、CS 赛事音效和观赛设置首次展开才创建面板，保留快捷开关和已保存的自动启用设置。回放页关闭音效时不再定时扫描播放器。
+- 右键菜单点击「主播配置信息」后才查询，直接读取直播流开头的配置，不再创建隐藏播放器。成功后复用结果，失败可重试。
+- 直播与回放的截图画布按需分配，只有长按录制 GIF 才准备编码 Worker。
+- 回放 Excel 导出库由油猴作为固定版本资源缓存，导出时通过 `GM_getResourceText` 读取，在独立 Worker 中执行，不再随直播间加载执行。
+
 ## [v2026.12.27.01](https://github.com/MegumiKato04240/DouyuEx-Plus/releases/tag/v2026.12.27.01) - 2026-12-27
 
 ### 超分播放与提示优化

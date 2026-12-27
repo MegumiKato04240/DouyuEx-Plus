@@ -420,11 +420,36 @@ function debounce(func, wait) {
     }
 }
 
-function exportJsonToExcel(header, body, fileName = 'download.xlsx') {
-    let aoa = [];
-    aoa.push(header, ...body);
-    let sheet = XLSX.utils.aoa_to_sheet(aoa);
-    openDownloadDialog(sheet2blob(sheet), fileName);
+// 仅在导出回放数据时读取油猴已校验的资源。每次导出独立运行，结束后释放工作簿及库。
+async function exportJsonToExcel(header, body, fileName = 'download.xlsx') {
+    let worker, workerUrl, timer;
+    try {
+        const source = GM_getResourceText('douyuExXlsx');
+        if (!source) throw new Error('缺少 Excel 导出资源');
+        const encode = `
+            self.onmessage = ({data}) => {
+                const sheet = XLSX.utils.aoa_to_sheet(data);
+                const workbook = { SheetNames: ['sheet1'], Sheets: {sheet1: sheet} };
+                const bytes = XLSX.write(workbook, {bookType:'xlsx', bookSST:false, type:'array'});
+                self.postMessage(bytes, [bytes]);
+            };
+        `;
+        workerUrl = URL.createObjectURL(new Blob([source, encode], {type: 'application/javascript'}));
+        worker = new Worker(workerUrl);
+        const result = await new Promise((resolve, reject) => {
+            timer = setTimeout(() => reject(new Error('Excel 导出超时')), 120000);
+            worker.onmessage = event => resolve(event.data);
+            worker.onerror = worker.onmessageerror = reject;
+            worker.postMessage([header, ...body]);
+        });
+        openDownloadDialog(new Blob([result], {type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}), fileName);
+    } catch {
+        showMessage('Excel 导出失败，请检查油猴脚本资源及浏览器 Worker 权限后重试', 'error');
+    } finally {
+        clearTimeout(timer);
+        worker?.terminate();
+        if (workerUrl) URL.revokeObjectURL(workerUrl);
+    }
 }
  
 function openDownloadDialog(url, saveName)
@@ -451,30 +476,6 @@ function openDownloadDialog(url, saveName)
 			} catch (e) {}
 		}, 1500);
 	}
-}
-function sheet2blob(sheet, sheetName) {
-	sheetName = sheetName || 'sheet1';
-	var workbook = {
-		SheetNames: [sheetName],
-		Sheets: {}
-	};
-	workbook.Sheets[sheetName] = sheet;
-	// 生成excel的配置项
-	var wopts = {
-		bookType: 'xlsx', // 要生成的文件类型
-		bookSST: false, // 是否生成Shared String Table，官方解释是，如果开启生成速度会下降，但在低版本IOS设备上有更好的兼容性
-		type: 'binary'
-	};
-	var wbout = XLSX.write(workbook, wopts);
-	var blob = new Blob([s2ab(wbout)], {type:"application/octet-stream"});
-	// 字符串转ArrayBuffer
-	function s2ab(s) {
-		var buf = new ArrayBuffer(s.length);
-		var view = new Uint8Array(buf);
-		for (var i=0; i!=s.length; ++i) view[i] = s.charCodeAt(i) & 0xFF;
-		return buf;
-	}
-	return blob;
 }
 
 function downloadFile(name, data) {

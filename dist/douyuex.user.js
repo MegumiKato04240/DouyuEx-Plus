@@ -2,7 +2,7 @@
 // @name         DouyuEx-Plus - 斗鱼观赛增强版
 // @namespace    https://github.com/MegumiKato04240/DouyuEx-Plus
 // @icon         data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iMTA4cHgiIGhlaWdodD0iMTA4cHgiIHZpZXdCb3g9IjAgMCAxMDggMTA4IiB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiPgogICAgPHRpdGxlPueyvueBteeQgzwvdGl0bGU+CiAgICA8ZyBpZD0i6aG16Z2iLTEiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPgogICAgICAgIDxnIGlkPSLnsr7ngbXnkIMiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuODMwNzY5LCAwLjgzMDc2OSkiIGZpbGwtcnVsZT0ibm9uemVybyI+CiAgICAgICAgICAgIDxwYXRoIGQ9Ik01My4xNjkyMzA3LDEwNi4zMzg0NjEgQzIzLjgyNzY5MjIsMTA2LjMzODQ2MSAwLDgyLjUxMDc2OTIgMCw1My4xNjkyMzA3IEMwLDUxLjAwMzA3NjkgMS43NzIzMDc3NSw0OS4yMzA3NjkyIDMuOTM4NDYxNSw0OS4yMzA3NjkyIEwzMy40NzY5MjMsNDkuMjMwNzY5MiBDMzUuNjQzMDc2OSw0OS4yMzA3NjkyIDM3LjQxNTM4NDUsNTEuMDAzMDc3IDM3LjQxNTM4NDYsNTMuMTY5MjMwNyBDMzcuNDE1Mzg0Niw2MS44MzM4NDYxIDQ0LjUwNDYxNTQsNjguOTIzMDc2OSA1My4xNjkyMzA3LDY4LjkyMzA3NjkgQzYxLjgzMzg0NjEsNjguOTIzMDc2OSA2OC45MjMwNzY5LDYxLjgzMzg0NjEgNjguOTIzMDc2OSw1My4xNjkyMzA3IEM2OC45MjMwNzY5LDUxLjAwMzA3NjkgNzAuNjk1Mzg0Niw0OS4yMzA3NjkyIDcyLjg2MTUzODUsNDkuMjMwNzY5MiBMMTAyLjQsNDkuMjMwNzY5MiBDMTA0LjU2NjE1NCw0OS4yMzA3NjkyIDEwNi4zMzg0NjEsNTEuMDAzMDc3IDEwNi4zMzg0NjEsNTMuMTY5MjMwNyBDMTA2LjMzODQ2MSw4Mi41MTA3NjkyIDgyLjUxMDc2OTIsMTA2LjMzODQ2MSA1My4xNjkyMzA3LDEwNi4zMzg0NjEgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iIzMzMzYzQSI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNOC4wNzM4NDYxMiw1Ny4xMDc2OTIyIEMxMC4wNDMwNzY5LDgwLjI0NjE1MzcgMjkuNTM4NDYxNSw5OC40NjE1Mzg1IDUzLjE2OTIzMDcsOTguNDYxNTM4NSBDNzYuOCw5OC40NjE1Mzg1IDk2LjI5NTM4NDYsODAuMjQ2MTUzOSA5OC4yNjQ2MTU0LDU3LjEwNzY5MjIgTDc2LjUwNDYxNTQsNTcuMTA3NjkyMiBDNzQuNjMzODQ2MSw2OC4yMzM4NDYxIDY0Ljg4NjE1MzksNzYuOCA1My4xNjkyMzA3LDc2LjggQzQxLjQ1MjMwNzYsNzYuOCAzMS43MDQ2MTU0LDY4LjIzMzg0NjEgMjkuODMzODQ2MSw1Ny4xMDc2OTIyIEw4LjA3Mzg0NjEyLDU3LjEwNzY5MjIgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iI0ZGRkZGRiI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNNTMuMTY5MjMwOCwzLjkzODQ2MTUgQzI1Ljk5Mzg0NjEsMy45Mzg0NjE1IDMuOTM4NDYxNSwyNS45OTM4NDYxIDMuOTM4NDYxNSw1My4xNjkyMzA3IEwzMy40NzY5MjMsNTMuMTY5MjMwNyBDMzMuNDc2OTIzLDQyLjMzODQ2MTUgNDIuMzM4NDYxNSwzMy40NzY5MjMgNTMuMTY5MjMwOCwzMy40NzY5MjMgQzY0LDMzLjQ3NjkyMyA3Mi44NjE1Mzg1LDQyLjMzODQ2MTUgNzIuODYxNTM4NSw1My4xNjkyMzA3IEwxMDIuNCw1My4xNjkyMzA3IEMxMDIuNCwyNS45OTM4NDYxIDgwLjM0NDYxNTQsMy45Mzg0NjE1IDUzLjE2OTIzMDgsMy45Mzg0NjE1IFoiIGlkPSLot6/lvoQiIGZpbGw9IiNENjA5MDkiPjwvcGF0aD4KICAgICAgICAgICAgPHBhdGggZD0iTTEwMi40LDU3LjEwNzY5MjIgTDcyLjg2MTUzODUsNTcuMTA3NjkyMiBDNzAuNjk1Mzg0Niw1Ny4xMDc2OTIyIDY4LjkyMzA3Nyw1NS4zMzUzODQ1IDY4LjkyMzA3NjksNTMuMTY5MjMwNyBDNjguOTIzMDc2OSw0NC41MDQ2MTU0IDYxLjgzMzg0NjEsMzcuNDE1Mzg0NiA1My4xNjkyMzA3LDM3LjQxNTM4NDYgQzQ0LjUwNDYxNTQsMzcuNDE1Mzg0NiAzNy40MTUzODQ2LDQ0LjUwNDYxNTQgMzcuNDE1Mzg0Niw1My4xNjkyMzA3IEMzNy40MTUzODQ2LDU1LjMzNTM4NDYgMzUuNjQzMDc2OSw1Ny4xMDc2OTIyIDMzLjQ3NjkyMyw1Ny4xMDc2OTIyIEwzLjkzODQ2MTUsNTcuMTA3NjkyMiBDMS43NzIzMDc2Miw1Ny4xMDc2OTIyIDAsNTUuMzM1Mzg0NSAwLDUzLjE2OTIzMDcgQzAsMjMuODI3NjkyMiAyMy44Mjc2OTIzLDAgNTMuMTY5MjMwNywwIEM4Mi41MTA3NjkyLDAgMTA2LjMzODQ2MSwyMy44Mjc2OTIyIDEwNi4zMzg0NjEsNTMuMTY5MjMwNyBDMTA2LjMzODQ2MSw1NS4zMzUzODQ2IDEwNC41NjYxNTQsNTcuMTA3NjkyMiAxMDIuNCw1Ny4xMDc2OTIyIFoiIGlkPSLot6/lvoQiIGZpbGw9IiMzMzM2M0EiPjwvcGF0aD4KICAgICAgICAgICAgPHBhdGggZD0iTTc2LjUwNDYxNTQsNDkuMjMwNzY5MyBMOTguMzYzMDc2OSw0OS4yMzA3NjkzIEM5Ni4yOTUzODQ2LDI2LjA5MjMwNzYgNzYuOCw3Ljg3NjkyMyA1My4xNjkyMzA3LDcuODc2OTIzIEMyOS41Mzg0NjE1LDcuODc2OTIzIDEwLjA0MzA3NjksMjYuMDkyMzA3NiA4LjA3Mzg0NjEyLDQ5LjIzMDc2OTMgTDI5LjkzMjMwNzYsNDkuMjMwNzY5MyBDMzEuNzA0NjE1NCwzOC4xMDQ2MTU0IDQxLjQ1MjMwNzYsMjkuNTM4NDYxNSA1My4xNjkyMzA3LDI5LjUzODQ2MTUgQzY0Ljg4NjE1MzksMjkuNTM4NDYxNSA3NC42MzM4NDYxLDM4LjEwNDYxNTQgNzYuNTA0NjE1NCw0OS4yMzA3NjkzIEw3Ni41MDQ2MTU0LDQ5LjIzMDc2OTMgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iI0Q2MDkwOSI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNNTMuMTY5MjMwNyw3Ni44IEM0MC4xNzIzMDc2LDc2LjggMjkuNTM4NDYxNSw2Ni4xNjYxNTM5IDI5LjUzODQ2MTUsNTMuMTY5MjMwNyBDMjkuNTM4NDYxNSw0MC4xNzIzMDc2IDQwLjE3MjMwNzYsMjkuNTM4NDYxNSA1My4xNjkyMzA3LDI5LjUzODQ2MTUgQzY2LjE2NjE1MzksMjkuNTM4NDYxNSA3Ni44LDQwLjE3MjMwNzYgNzYuOCw1My4xNjkyMzA3IEM3Ni44LDY2LjE2NjE1MzkgNjYuMTY2MTUzOSw3Ni44IDUzLjE2OTIzMDcsNzYuOCBaIiBpZD0i6Lev5b6EIiBmaWxsPSIjMzMzNjNBIj48L3BhdGg+CiAgICAgICAgICAgIDxwYXRoIGQ9Ik01My4xNjkyMzA3LDM3LjQxNTM4NDYgQzQ0LjUwNDYxNTQsMzcuNDE1Mzg0NiAzNy40MTUzODQ2LDQ0LjUwNDYxNTQgMzcuNDE1Mzg0Niw1My4xNjkyMzA3IEMzNy40MTUzODQ2LDYxLjgzMzg0NjEgNDQuNTA0NjE1NCw2OC45MjMwNzY5IDUzLjE2OTIzMDcsNjguOTIzMDc2OSBDNjEuODMzODQ2MSw2OC45MjMwNzY5IDY4LjkyMzA3NjksNjEuODMzODQ2MSA2OC45MjMwNzY5LDUzLjE2OTIzMDcgQzY4LjkyMzA3NjksNDQuNTA0NjE1NCA2MS44MzM4NDYxLDM3LjQxNTM4NDYgNTMuMTY5MjMwNywzNy40MTUzODQ2IEw1My4xNjkyMzA3LDM3LjQxNTM4NDYgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iI0ZGRkZGRiI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNNDMuMzIzMDc2OSw1My4xNjkyMzA3IEM0My4zMjMwNzY5LDU4LjYwNzExMTQgNDcuNzMxMzUwMSw2My4wMTUzODQ2IDUzLjE2OTIzMDcsNjMuMDE1Mzg0NiBDNTguNjA3MTExNCw2My4wMTUzODQ2IDYzLjAxNTM4NDYsNTguNjA3MTExNCA2My4wMTUzODQ2LDUzLjE2OTIzMDcgQzYzLjAxNTM4NDYsNDcuNzMxMzUwMSA1OC42MDcxMTE0LDQzLjMyMzA3NjkgNTMuMTY5MjMwNyw0My4zMjMwNzY5IEM0Ny43MzEzNTAxLDQzLjMyMzA3NjkgNDMuMzIzMDc2OSw0Ny43MzEzNTAxIDQzLjMyMzA3NjksNTMuMTY5MjMwNyBaIiBpZD0i6Lev5b6EIiBmaWxsPSIjMzMzNjNBIj48L3BhdGg+CiAgICAgICAgPC9nPgogICAgPC9nPgo8L3N2Zz4=
-// @version      2026.12.27.01
+// @version      2026.12.27.02
 // @description  DouyuEx-Plus 斗鱼观赛增强脚本（基于 DouyuEx 衍生）：WebGL 实时超分与拖拽对比、6657 CS 赛事解说音效（直播/回放通用）、Arena 场馆零损提速、一键纯净观赛、卡顿自恢复、原画秒开、屏蔽广告与 P2P、同屏多开、自动更新等
 // @author       MegumiKato04240 (based on DouyuEx by qianjiachun)
 // @homepageURL  https://github.com/MegumiKato04240/DouyuEx-Plus
@@ -30,9 +30,10 @@
 // @require      https://registry.npmmirror.com/flv.js/1.6.2/files/dist/flv.min.js
 // @require      https://registry.npmmirror.com/gif.js/0.2.0/files/dist/gif.js
 // @require      https://registry.npmmirror.com/three/0.80.0/files/build/three.min.js
-// @require      https://registry.npmmirror.com/xlsx/0.16.4/files/dist/xlsx.full.min.js
+// @resource     douyuExXlsx https://registry.npmmirror.com/xlsx/0.16.4/files/dist/xlsx.full.min.js#sha256=a4d5a51d41cb54f6dc1b5424882a80e3a562386a3ed54c8d4718ecb5b3726968
 // @require      https://registry.npmmirror.com/dompurify/2.3.6/files/dist/purify.min.js
 // @grant        GM_openInTab
+// @grant        GM_getResourceText
 // @grant        GM_xmlhttpRequest
 // @grant        GM_setClipboard
 // @grant        GM_setValue
@@ -3641,52 +3642,40 @@ function initStyles() {
     background: linear-gradient(90deg, #f0cb95, #e9be80);
     color: #1e1b4b;
 }
-#exVideoDivFake {
-  display: none;
+#ex-metadata {
+  cursor: pointer;
 }
 
+#ex-metadata[aria-busy="true"] {
+  cursor: progress;
+}
 
-#ex-metadata:hover > .metadata__wrap {
+#ex-metadata:hover > .metadata__wrap,
+#ex-metadata:focus-within > .metadata__wrap {
   display: block;
 }
 
-.metadata__wrap {
+#ex-metadata > .metadata__wrap {
   display: none;
   margin: 0;
   padding: 0;
   border: 1px solid #e5e5e5;
   background: #fff;
   position: absolute;
-  left: 199px;
+  left: 100%;
   min-width: 100px;
-  top: 0px;
-  white-space: nowrap;
+  max-width: 320px;
+  top: 0;
   color: black;
 }
 
-
-.metadata__panel {
-  position: absolute;
-  border: 1px solid #000;
-  border-radius: 4px;
-  transform: translateY(calc(-4px - 100%)) translateX(-50%);
-  left: 33%;
-  background-color: #000;
-  opacity: .75;
-  width: 70px;
+#ex-metadata > .metadata__wrap > li {
+  height: auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: text;
 }
-
-.metadata__panel li {
-  padding: 0 2px;
-  white-space: nowrap;
-  color: #fff;
-  text-align: center;
-  cursor: pointer;
-}
-
-.metadata__panel li:hover {
-  background-color: rgb(85, 85, 85);
-}  #ex-pip-menu-panel.ex-pip-menu-root {
+#ex-pip-menu-panel.ex-pip-menu-root {
     position: fixed;
     z-index: 10001;
     opacity: 0;
@@ -5108,11 +5097,39 @@ function debounce(func, wait) {
     };
 }
 
-function exportJsonToExcel(header, body, fileName = "download.xlsx") {
-    let aoa = [];
-    aoa.push(header, ...body);
-    let sheet = XLSX.utils.aoa_to_sheet(aoa);
-    openDownloadDialog(sheet2blob(sheet), fileName);
+async function exportJsonToExcel(header, body, fileName = "download.xlsx") {
+    let worker, workerUrl, timer;
+    try {
+        const source = GM_getResourceText("douyuExXlsx");
+        if (!source) throw new Error("缺少 Excel 导出资源");
+        const encode = `
+            self.onmessage = ({data}) => {
+                const sheet = XLSX.utils.aoa_to_sheet(data);
+                const workbook = { SheetNames: ['sheet1'], Sheets: {sheet1: sheet} };
+                const bytes = XLSX.write(workbook, {bookType:'xlsx', bookSST:false, type:'array'});
+                self.postMessage(bytes, [bytes]);
+            };
+        `;
+        workerUrl = URL.createObjectURL(new Blob([ source, encode ], {
+            type: "application/javascript"
+        }));
+        worker = new Worker(workerUrl);
+        const result = await new Promise((resolve, reject) => {
+            timer = setTimeout(() => reject(new Error("Excel 导出超时")), 12e4);
+            worker.onmessage = event => resolve(event.data);
+            worker.onerror = worker.onmessageerror = reject;
+            worker.postMessage([ header, ...body ]);
+        });
+        openDownloadDialog(new Blob([ result ], {
+            type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        }), fileName);
+    } catch {
+        showMessage("Excel 导出失败，请检查油猴脚本资源及浏览器 Worker 权限后重试", "error");
+    } finally {
+        clearTimeout(timer);
+        worker?.terminate();
+        if (workerUrl) URL.revokeObjectURL(workerUrl);
+    }
 }
 
 function openDownloadDialog(url, saveName) {
@@ -5131,31 +5148,6 @@ function openDownloadDialog(url, saveName) {
             URL.revokeObjectURL(url);
         } catch (e) {}
     }, 1500);
-}
-
-function sheet2blob(sheet, sheetName) {
-    sheetName = sheetName || "sheet1";
-    var workbook = {
-        SheetNames: [ sheetName ],
-        Sheets: {}
-    };
-    workbook.Sheets[sheetName] = sheet;
-    var wopts = {
-        bookType: "xlsx",
-        bookSST: false,
-        type: "binary"
-    };
-    var wbout = XLSX.write(workbook, wopts);
-    var blob = new Blob([ s2ab(wbout) ], {
-        type: "application/octet-stream"
-    });
-    function s2ab(s) {
-        var buf = new ArrayBuffer(s.length);
-        var view = new Uint8Array(buf);
-        for (var i = 0; i != s.length; ++i) view[i] = 255 & s.charCodeAt(i);
-        return buf;
-    }
-    return blob;
 }
 
 function downloadFile(name, data) {
@@ -22017,7 +22009,7 @@ function initPkg_StarPrompt() {
     starPrompt_mountButtons();
 }
 
-var curVersion = "2026.12.27.01";
+var curVersion = "2026.12.27.02";
 
 var isNeedUpdate = false;
 
@@ -22388,19 +22380,7 @@ function Camera_getVideo() {
 }
 
 function initPkg_VideoTools_Camera() {
-    const anchorDom = getValidDom([ ".Title-anchorName", ".anchorName__6NXv9", "[class*='anchorName']" ]);
-    camera_anchorName = anchorDom && anchorDom.innerText ? anchorDom.innerText.trim() : "斗鱼直播";
-    const video = Camera_getVideo();
-    const baseW = video && video.videoWidth || 1280;
-    const baseH = video && video.videoHeight || 720;
-    camera_width = Math.max(160, Math.round(.25 * baseW));
-    camera_height = Math.max(90, Math.round(.25 * baseH));
-    camera_canvas = document.createElement("canvas");
-    camera_canvas.width = camera_width;
-    camera_canvas.height = camera_height;
-    camera_canvas_img = document.createElement("canvas");
-    camera_canvas_img.width = baseW;
-    camera_canvas_img.height = baseH;
+    if (document.getElementById("ex-camera")) return;
     initPkg_VideoTools_Camera_Dom();
     initPkg_VideoTools_Camera_Func();
 }
@@ -22418,7 +22398,7 @@ function Camera_insertIcon() {
     <div id="ex-camera-close">×</div>
     `;
     let b = document.getElementById("js-player-dialog") || document.getElementById("js-player-video-case");
-    if (!b || document.getElementById("ex-camera")) return;
+    if (!b) return;
     b.insertBefore(a, b.childNodes[0]);
 }
 
@@ -22434,19 +22414,17 @@ function initPkg_VideoTools_Camera_Func() {
     let dom_video = getValidDom([ "#js-player-video-first", "#js-player-video", ".room-Player-Box" ]) || dom;
     let camera = document.getElementById("ex-camera");
     let closeBtn = document.getElementById("ex-camera-close");
-    if (!camera || !closeBtn || !dom) return;
-    let gif = null;
-    let timer = 0;
-    let downTime = 0;
-    let imgBase64;
+    if (!camera || !closeBtn || !dom || Camera_isHidden()) return;
+    const anchor = getValidDom([ ".Title-anchorName", ".anchorName__6NXv9", "[class*='anchorName']" ]);
+    const releaseCamera = Camera_bindCapture(camera, Camera_getVideo, anchor?.innerText?.trim() || "斗鱼直播");
     let timer_timeout = 0;
     let isClosed = false;
     closeBtn.addEventListener("click", e => {
         e.stopPropagation();
+        releaseCamera();
         if (confirm("是否7天内不再显示？")) localStorage.setItem("ExSave_Camera_Hidden", Date.now() + 7 * 24 * 60 * 60 * 1e3); else isClosed = true;
         camera.style.display = "none";
     });
-    if (Camera_isHidden()) return;
     dom.addEventListener("mouseenter", () => {
         if (isClosed || Camera_isHidden()) return;
         camera.style.display = "flex";
@@ -22475,74 +22453,6 @@ function initPkg_VideoTools_Camera_Func() {
         camera.style.display = "none";
         clearTimeout(timer_timeout);
     });
-    camera.addEventListener("mousedown", e => {
-        if ("ex-camera-close" === e.target.id) return;
-        const activeVideo = Camera_getVideo();
-        if (!activeVideo || !activeVideo.videoWidth || !activeVideo.videoHeight) return;
-        clearInterval(timer);
-        if (gif && "function" === typeof gif.abort) try {
-            gif.abort();
-        } catch (err) {}
-        gif = null;
-        downTime = new Date().getTime();
-        camera_width = Math.max(160, Math.round(.25 * activeVideo.videoWidth));
-        camera_height = Math.max(90, Math.round(.25 * activeVideo.videoHeight));
-        camera_canvas.width = camera_width;
-        camera_canvas.height = camera_height;
-        camera_canvas_img.width = activeVideo.videoWidth;
-        camera_canvas_img.height = activeVideo.videoHeight;
-        camera_canvas_img.getContext("2d").drawImage(activeVideo, 0, 0, camera_canvas_img.width, camera_canvas_img.height);
-        imgBase64 = camera_canvas_img.toDataURL("image/png");
-        gif = new GIF({
-            workers: 5,
-            quality: 3,
-            width: camera_width,
-            height: camera_height,
-            workerScript: gifworkerBlob
-        });
-        cameraAddFrame(activeVideo, camera_canvas, gif, camera_fps);
-        timer = setInterval(() => {
-            cameraAddFrame(activeVideo, camera_canvas, gif, camera_fps);
-        }, camera_fps);
-    });
-    camera.addEventListener("mouseup", e => {
-        if ("ex-camera-close" === e.target.id) return;
-        let upTime = new Date().getTime();
-        clearInterval(timer);
-        if (upTime - downTime >= 800) {
-            showMessage("【录制】正在生成gif...", "info");
-            gif.on("finished", blob => {
-                let el = document.createElement("a");
-                const objectUrl = URL.createObjectURL(blob);
-                el.href = objectUrl;
-                el.download = `【${camera_anchorName}】` + dateFormat("yyyy-MM-dd hh-mm-ss", new Date());
-                document.body.appendChild(el);
-                let evt = document.createEvent("MouseEvents");
-                evt.initEvent("click", false, false);
-                el.dispatchEvent(evt);
-                document.body.removeChild(el);
-                setTimeout(function() {
-                    try {
-                        URL.revokeObjectURL(objectUrl);
-                    } catch (e) {}
-                }, 1500);
-            });
-            gif.render();
-        } else {
-            if (gif && "function" === typeof gif.abort) try {
-                gif.abort();
-            } catch (err) {}
-            gif = null;
-            let el = document.createElement("a");
-            el.download = `【${camera_anchorName}】` + dateFormat("yyyy-MM-dd hh-mm-ss", new Date());
-            el.href = imgBase64;
-            document.body.appendChild(el);
-            let evt = document.createEvent("MouseEvents");
-            evt.initEvent("click", false, false);
-            el.dispatchEvent(evt);
-            document.body.removeChild(el);
-        }
-    });
 }
 
 function initPkg_VideoTools_Camera_Video() {
@@ -22553,17 +22463,9 @@ function initPkg_VideoTools_Camera_Video() {
             return;
         }
         liveVideoNode = document.getElementsByTagName("demand-video")[0]?.shadowRoot?.getElementById("__video");
-        if (void 0 !== liveVideoNode && null !== liveVideoNode && liveVideoNode.videoWidth) {
+        if (liveVideoNode?.videoWidth && liveVideoNode.videoHeight && document.getElementsByClassName("Video")[0]) {
             clearInterval(timer);
-            camera_anchorName = document.getElementsByTagName("demand-video-anchor")[0].shadowRoot.querySelector(".anchor-name").innerText;
-            camera_width = .25 * liveVideoNode.videoWidth;
-            camera_height = .25 * liveVideoNode.videoHeight;
-            camera_canvas = document.createElement("canvas");
-            camera_canvas.width = camera_width;
-            camera_canvas.height = camera_height;
-            camera_canvas_img = document.createElement("canvas");
-            camera_canvas_img.width = liveVideoNode.videoWidth;
-            camera_canvas_img.height = liveVideoNode.videoHeight;
+            if (document.getElementById("ex-camera")) return;
             initPkg_VideoTools_Camera_Video_Dom();
             initPkg_VideoTools_Camera_Video_Func();
         }
@@ -22598,18 +22500,17 @@ function initPkg_VideoTools_Camera_Video_Func() {
     let dom_video = document.getElementsByClassName("Video")[0];
     let camera = document.getElementById("ex-camera");
     let closeBtn = document.getElementById("ex-camera-close");
-    let gif = null;
-    let timer = 0;
-    let downTime = 0;
-    let imgBase64;
+    if (!camera || !closeBtn || !dom || Camera_Video_isHidden()) return;
+    const anchor = document.getElementsByTagName("demand-video-anchor")[0]?.shadowRoot?.querySelector(".anchor-name");
+    const releaseCamera = Camera_bindCapture(camera, () => dom.shadowRoot?.getElementById("__video"), anchor?.innerText || "斗鱼回放", true);
     let timer_timeout = 0;
     let isClosed = false;
     closeBtn.addEventListener("click", e => {
         e.stopPropagation();
+        releaseCamera();
         if (confirm("是否7天内不再显示？")) localStorage.setItem("ExSave_Camera_Hidden", Date.now() + 7 * 24 * 60 * 60 * 1e3); else isClosed = true;
         camera.style.display = "none";
     });
-    if (Camera_Video_isHidden()) return;
     dom.addEventListener("mouseenter", () => {
         if (isClosed || Camera_Video_isHidden()) return;
         camera.style.display = "flex";
@@ -22638,94 +22539,142 @@ function initPkg_VideoTools_Camera_Video_Func() {
         camera.style.display = "none";
         clearTimeout(timer_timeout);
     });
-    camera.addEventListener("mousedown", e => {
-        if ("ex-camera-close" === e.target.id) return;
-        clearInterval(timer);
-        if (gif && "function" === typeof gif.abort) try {
-            gif.abort();
-        } catch (err) {}
-        gif = null;
-        downTime = new Date().getTime();
-        camera_canvas_img.width = liveVideoNode.videoWidth;
-        camera_canvas_img.height = liveVideoNode.videoHeight;
-        camera_canvas_img.getContext("2d").drawImage(liveVideoNode, 0, 0, camera_canvas_img.width, camera_canvas_img.height);
-        imgBase64 = camera_canvas_img.toDataURL("image/png");
-        gif = new GIF({
-            workers: 5,
-            quality: 3,
-            width: camera_width,
-            height: camera_height,
-            workerScript: gifworkerBlob
-        });
-        cameraAddFrame(liveVideoNode, camera_canvas, gif, camera_fps);
-        timer = setInterval(() => {
-            cameraAddFrame(liveVideoNode, camera_canvas, gif, camera_fps);
-        }, camera_fps);
-    });
-    camera.addEventListener("mouseup", e => {
-        if ("ex-camera-close" === e.target.id) return;
-        let upTime = new Date().getTime();
-        clearInterval(timer);
-        if (upTime - downTime >= 800) {
-            showMessage("【录制】正在生成gif...", "info");
-            gif.on("finished", blob => {
-                let el = document.createElement("a");
-                const objectUrl = URL.createObjectURL(blob);
-                el.href = objectUrl;
-                el.download = `【${camera_anchorName}】` + dateFormat("yyyy-MM-dd hh-mm-ss", new Date());
-                document.body.appendChild(el);
-                let evt = document.createEvent("MouseEvents");
-                evt.initEvent("click", false, false);
-                el.dispatchEvent(evt);
-                document.body.removeChild(el);
-                setTimeout(function() {
-                    try {
-                        URL.revokeObjectURL(objectUrl);
-                    } catch (e) {}
-                }, 1500);
-            });
-            gif.render();
-        } else {
-            if (gif && "function" === typeof gif.abort) try {
-                gif.abort();
-            } catch (err) {}
-            gif = null;
-            let el = document.createElement("a");
-            el.download = `【${camera_anchorName}】` + dateFormat("yyyy-MM-dd hh-mm-ss", new Date());
-            el.href = imgBase64;
-            document.body.appendChild(el);
-            let evt = document.createEvent("MouseEvents");
-            evt.initEvent("click", false, false);
-            el.dispatchEvent(evt);
-            document.body.removeChild(el);
-        }
-    });
 }
 
 var gifworkerStr = `(function e(t,n,r){function s(o,u){if(!n[o]){if(!t[o]){var a=typeof require=="function"&&require;if(!u&&a)return a(o,!0);if(i)return i(o,!0);var f=new Error("Cannot find module '"+o+"'");throw f.code="MODULE_NOT_FOUND",f}var l=n[o]={exports:{}};t[o][0].call(l.exports,function(e){var n=t[o][1][e];return s(n?n:e)},l,l.exports,e,t,n,r)}return n[o].exports}var i=typeof require=="function"&&require;for(var o=0;o<r.length;o++)s(r[o]);return s})({1:[function(require,module,exports){var NeuQuant=require("./TypedNeuQuant.js");var LZWEncoder=require("./LZWEncoder.js");function ByteArray(){this.page=-1;this.pages=[];this.newPage()}ByteArray.pageSize=4096;ByteArray.charMap={};for(var i=0;i<256;i++)ByteArray.charMap[i]=String.fromCharCode(i);ByteArray.prototype.newPage=function(){this.pages[++this.page]=new Uint8Array(ByteArray.pageSize);this.cursor=0};ByteArray.prototype.getData=function(){var rv="";for(var p=0;p<this.pages.length;p++){for(var i=0;i<ByteArray.pageSize;i++){rv+=ByteArray.charMap[this.pages[p][i]]}}return rv};ByteArray.prototype.writeByte=function(val){if(this.cursor>=ByteArray.pageSize)this.newPage();this.pages[this.page][this.cursor++]=val};ByteArray.prototype.writeUTFBytes=function(string){for(var l=string.length,i=0;i<l;i++)this.writeByte(string.charCodeAt(i))};ByteArray.prototype.writeBytes=function(array,offset,length){for(var l=length||array.length,i=offset||0;i<l;i++)this.writeByte(array[i])};function GIFEncoder(width,height){this.width=~~width;this.height=~~height;this.transparent=null;this.transIndex=0;this.repeat=-1;this.delay=0;this.image=null;this.pixels=null;this.indexedPixels=null;this.colorDepth=null;this.colorTab=null;this.neuQuant=null;this.usedEntry=new Array;this.palSize=7;this.dispose=-1;this.firstFrame=true;this.sample=10;this.dither=false;this.globalPavarte=false;this.out=new ByteArray}GIFEncoder.prototype.setDelay=function(milliseconds){this.delay=Math.round(milliseconds/10)};GIFEncoder.prototype.setFrameRate=function(fps){this.delay=Math.round(100/fps)};GIFEncoder.prototype.setDispose=function(disposalCode){if(disposalCode>=0)this.dispose=disposalCode};GIFEncoder.prototype.setRepeat=function(repeat){this.repeat=repeat};GIFEncoder.prototype.setTransparent=function(color){this.transparent=color};GIFEncoder.prototype.addFrame=function(imageData){this.image=imageData;this.colorTab=this.globalPavarte&&this.globalPavarte.slice?this.globalPavarte:null;this.getImagePixels();this.analyzePixels();if(this.globalPavarte===true)this.globalPavarte=this.colorTab;if(this.firstFrame){this.writeLSD();this.writePavarte();if(this.repeat>=0){this.writeNetscapeExt()}}this.writeGraphicCtrlExt();this.writeImageDesc();if(!this.firstFrame&&!this.globalPavarte)this.writePavarte();this.writePixels();this.firstFrame=false};GIFEncoder.prototype.finish=function(){this.out.writeByte(59)};GIFEncoder.prototype.setQuality=function(quality){if(quality<1)quality=1;this.sample=quality};GIFEncoder.prototype.setDither=function(dither){if(dither===true)dither="FloydSteinberg";this.dither=dither};GIFEncoder.prototype.setGlobalPavarte=function(pavarte){this.globalPavarte=pavarte};GIFEncoder.prototype.getGlobalPavarte=function(){return this.globalPavarte&&this.globalPavarte.slice&&this.globalPavarte.slice(0)||this.globalPavarte};GIFEncoder.prototype.writeHeader=function(){this.out.writeUTFBytes("GIF89a")};GIFEncoder.prototype.analyzePixels=function(){if(!this.colorTab){this.neuQuant=new NeuQuant(this.pixels,this.sample);this.neuQuant.buildColormap();this.colorTab=this.neuQuant.getColormap()}if(this.dither){this.ditherPixels(this.dither.replace("-serpentine",""),this.dither.match(/-serpentine/)!==null)}else{this.indexPixels()}this.pixels=null;this.colorDepth=8;this.palSize=7;if(this.transparent!==null){this.transIndex=this.findClosest(this.transparent,true)}};GIFEncoder.prototype.indexPixels=function(imgq){var nPix=this.pixels.length/3;this.indexedPixels=new Uint8Array(nPix);var k=0;for(var j=0;j<nPix;j++){var index=this.findClosestRGB(this.pixels[k++]&255,this.pixels[k++]&255,this.pixels[k++]&255);this.usedEntry[index]=true;this.indexedPixels[j]=index}};GIFEncoder.prototype.ditherPixels=function(kernel,serpentine){var kernels={FalseFloydSteinberg:[[3/8,1,0],[3/8,0,1],[2/8,1,1]],FloydSteinberg:[[7/16,1,0],[3/16,-1,1],[5/16,0,1],[1/16,1,1]],Stucki:[[8/42,1,0],[4/42,2,0],[2/42,-2,1],[4/42,-1,1],[8/42,0,1],[4/42,1,1],[2/42,2,1],[1/42,-2,2],[2/42,-1,2],[4/42,0,2],[2/42,1,2],[1/42,2,2]],Atkinson:[[1/8,1,0],[1/8,2,0],[1/8,-1,1],[1/8,0,1],[1/8,1,1],[1/8,0,2]]};if(!kernel||!kernels[kernel]){throw"Unknown dithering kernel: "+kernel}var ds=kernels[kernel];var index=0,height=this.height,width=this.width,data=this.pixels;var direction=serpentine?-1:1;this.indexedPixels=new Uint8Array(this.pixels.length/3);for(var y=0;y<height;y++){if(serpentine)direction=direction*-1;for(var x=direction==1?0:width-1,xend=direction==1?width:0;x!==xend;x+=direction){index=y*width+x;var idx=index*3;var r1=data[idx];var g1=data[idx+1];var b1=data[idx+2];idx=this.findClosestRGB(r1,g1,b1);this.usedEntry[idx]=true;this.indexedPixels[index]=idx;idx*=3;var r2=this.colorTab[idx];var g2=this.colorTab[idx+1];var b2=this.colorTab[idx+2];var er=r1-r2;var eg=g1-g2;var eb=b1-b2;for(var i=direction==1?0:ds.length-1,end=direction==1?ds.length:0;i!==end;i+=direction){var x1=ds[i][1];var y1=ds[i][2];if(x1+x>=0&&x1+x<width&&y1+y>=0&&y1+y<height){var d=ds[i][0];idx=index+x1+y1*width;idx*=3;data[idx]=Math.max(0,Math.min(255,data[idx]+er*d));data[idx+1]=Math.max(0,Math.min(255,data[idx+1]+eg*d));data[idx+2]=Math.max(0,Math.min(255,data[idx+2]+eb*d))}}}}};GIFEncoder.prototype.findClosest=function(c,used){return this.findClosestRGB((c&16711680)>>16,(c&65280)>>8,c&255,used)};GIFEncoder.prototype.findClosestRGB=function(r,g,b,used){if(this.colorTab===null)return-1;if(this.neuQuant&&!used){return this.neuQuant.lookupRGB(r,g,b)}var c=b|g<<8|r<<16;var minpos=0;var dmin=256*256*256;var len=this.colorTab.length;for(var i=0,index=0;i<len;index++){var dr=r-(this.colorTab[i++]&255);var dg=g-(this.colorTab[i++]&255);var db=b-(this.colorTab[i++]&255);var d=dr*dr+dg*dg+db*db;if((!used||this.usedEntry[index])&&d<dmin){dmin=d;minpos=index}}return minpos};GIFEncoder.prototype.getImagePixels=function(){var w=this.width;var h=this.height;this.pixels=new Uint8Array(w*h*3);var data=this.image;var srcPos=0;var count=0;for(var i=0;i<h;i++){for(var j=0;j<w;j++){this.pixels[count++]=data[srcPos++];this.pixels[count++]=data[srcPos++];this.pixels[count++]=data[srcPos++];srcPos++}}};GIFEncoder.prototype.writeGraphicCtrlExt=function(){this.out.writeByte(33);this.out.writeByte(249);this.out.writeByte(4);var transp,disp;if(this.transparent===null){transp=0;disp=0}else{transp=1;disp=2}if(this.dispose>=0){disp=dispose&7}disp<<=2;this.out.writeByte(0|disp|0|transp);this.writeShort(this.delay);this.out.writeByte(this.transIndex);this.out.writeByte(0)};GIFEncoder.prototype.writeImageDesc=function(){this.out.writeByte(44);this.writeShort(0);this.writeShort(0);this.writeShort(this.width);this.writeShort(this.height);if(this.firstFrame||this.globalPavarte){this.out.writeByte(0)}else{this.out.writeByte(128|0|0|0|this.palSize)}};GIFEncoder.prototype.writeLSD=function(){this.writeShort(this.width);this.writeShort(this.height);this.out.writeByte(128|112|0|this.palSize);this.out.writeByte(0);this.out.writeByte(0)};GIFEncoder.prototype.writeNetscapeExt=function(){this.out.writeByte(33);this.out.writeByte(255);this.out.writeByte(11);this.out.writeUTFBytes("NETSCAPE2.0");this.out.writeByte(3);this.out.writeByte(1);this.writeShort(this.repeat);this.out.writeByte(0)};GIFEncoder.prototype.writePavarte=function(){this.out.writeBytes(this.colorTab);var n=3*256-this.colorTab.length;for(var i=0;i<n;i++)this.out.writeByte(0)};GIFEncoder.prototype.writeShort=function(pValue){this.out.writeByte(pValue&255);this.out.writeByte(pValue>>8&255)};GIFEncoder.prototype.writePixels=function(){var enc=new LZWEncoder(this.width,this.height,this.indexedPixels,this.colorDepth);enc.encode(this.out)};GIFEncoder.prototype.stream=function(){return this.out};module.exports=GIFEncoder},{"./LZWEncoder.js":2,"./TypedNeuQuant.js":3}],2:[function(require,module,exports){var EOF=-1;var BITS=12;var HSIZE=5003;var masks=[0,1,3,7,15,31,63,127,255,511,1023,2047,4095,8191,16383,32767,65535];function LZWEncoder(width,height,pixels,colorDepth){var initCodeSize=Math.max(2,colorDepth);var accum=new Uint8Array(256);var htab=new Int32Array(HSIZE);var codetab=new Int32Array(HSIZE);var cur_accum,cur_bits=0;var a_count;var free_ent=0;var maxcode;var clear_flg=false;var g_init_bits,ClearCode,EOFCode;function char_out(c,outs){accum[a_count++]=c;if(a_count>=254)flush_char(outs)}function cl_block(outs){cl_hash(HSIZE);free_ent=ClearCode+2;clear_flg=true;output(ClearCode,outs)}function cl_hash(hsize){for(var i=0;i<hsize;++i)htab[i]=-1}function compress(init_bits,outs){var fcode,c,i,ent,disp,hsize_reg,hshift;g_init_bits=init_bits;clear_flg=false;n_bits=g_init_bits;maxcode=MAXCODE(n_bits);ClearCode=1<<init_bits-1;EOFCode=ClearCode+1;free_ent=ClearCode+2;a_count=0;ent=nextPixel();hshift=0;for(fcode=HSIZE;fcode<65536;fcode*=2)++hshift;hshift=8-hshift;hsize_reg=HSIZE;cl_hash(hsize_reg);output(ClearCode,outs);outer_loop:while((c=nextPixel())!=EOF){fcode=(c<<BITS)+ent;i=c<<hshift^ent;if(htab[i]===fcode){ent=codetab[i];continue}else if(htab[i]>=0){disp=hsize_reg-i;if(i===0)disp=1;do{if((i-=disp)<0)i+=hsize_reg;if(htab[i]===fcode){ent=codetab[i];continue outer_loop}}while(htab[i]>=0)}output(ent,outs);ent=c;if(free_ent<1<<BITS){codetab[i]=free_ent++;htab[i]=fcode}else{cl_block(outs)}}output(ent,outs);output(EOFCode,outs)}function encode(outs){outs.writeByte(initCodeSize);remaining=width*height;curPixel=0;compress(initCodeSize+1,outs);outs.writeByte(0)}function flush_char(outs){if(a_count>0){outs.writeByte(a_count);outs.writeBytes(accum,0,a_count);a_count=0}}function MAXCODE(n_bits){return(1<<n_bits)-1}function nextPixel(){if(remaining===0)return EOF;--remaining;var pix=pixels[curPixel++];return pix&255}function output(code,outs){cur_accum&=masks[cur_bits];if(cur_bits>0)cur_accum|=code<<cur_bits;else cur_accum=code;cur_bits+=n_bits;while(cur_bits>=8){char_out(cur_accum&255,outs);cur_accum>>=8;cur_bits-=8}if(free_ent>maxcode||clear_flg){if(clear_flg){maxcode=MAXCODE(n_bits=g_init_bits);clear_flg=false}else{++n_bits;if(n_bits==BITS)maxcode=1<<BITS;else maxcode=MAXCODE(n_bits)}}if(code==EOFCode){while(cur_bits>0){char_out(cur_accum&255,outs);cur_accum>>=8;cur_bits-=8}flush_char(outs)}}this.encode=encode}module.exports=LZWEncoder},{}],3:[function(require,module,exports){var ncycles=100;var netsize=256;var maxnetpos=netsize-1;var netbiasshift=4;var intbiasshift=16;var intbias=1<<intbiasshift;var gammashift=10;var gamma=1<<gammashift;var betashift=10;var beta=intbias>>betashift;var betagamma=intbias<<gammashift-betashift;var initrad=netsize>>3;var radiusbiasshift=6;var radiusbias=1<<radiusbiasshift;var initradius=initrad*radiusbias;var radiusdec=30;var alphabiasshift=10;var initalpha=1<<alphabiasshift;var alphadec;var radbiasshift=8;var radbias=1<<radbiasshift;var alpharadbshift=alphabiasshift+radbiasshift;var alpharadbias=1<<alpharadbshift;var prime1=499;var prime2=491;var prime3=487;var prime4=503;var minpicturebytes=3*prime4;function NeuQuant(pixels,samplefac){var network;var netindex;var bias;var freq;var radpower;function init(){network=[];netindex=new Int32Array(256);bias=new Int32Array(netsize);freq=new Int32Array(netsize);radpower=new Int32Array(netsize>>3);var i,v;for(i=0;i<netsize;i++){v=(i<<netbiasshift+8)/netsize;network[i]=new Float64Array([v,v,v,0]);freq[i]=intbias/netsize;bias[i]=0}}function unbiasnet(){for(var i=0;i<netsize;i++){network[i][0]>>=netbiasshift;network[i][1]>>=netbiasshift;network[i][2]>>=netbiasshift;network[i][3]=i}}function altersingle(alpha,i,b,g,r){network[i][0]-=alpha*(network[i][0]-b)/initalpha;network[i][1]-=alpha*(network[i][1]-g)/initalpha;network[i][2]-=alpha*(network[i][2]-r)/initalpha}function alterneigh(radius,i,b,g,r){var lo=Math.abs(i-radius);var hi=Math.min(i+radius,netsize);var j=i+1;var k=i-1;var m=1;var p,a;while(j<hi||k>lo){a=radpower[m++];if(j<hi){p=network[j++];p[0]-=a*(p[0]-b)/alpharadbias;p[1]-=a*(p[1]-g)/alpharadbias;p[2]-=a*(p[2]-r)/alpharadbias}if(k>lo){p=network[k--];p[0]-=a*(p[0]-b)/alpharadbias;p[1]-=a*(p[1]-g)/alpharadbias;p[2]-=a*(p[2]-r)/alpharadbias}}}function contest(b,g,r){var bestd=~(1<<31);var bestbiasd=bestd;var bestpos=-1;var bestbiaspos=bestpos;var i,n,dist,biasdist,betafreq;for(i=0;i<netsize;i++){n=network[i];dist=Math.abs(n[0]-b)+Math.abs(n[1]-g)+Math.abs(n[2]-r);if(dist<bestd){bestd=dist;bestpos=i}biasdist=dist-(bias[i]>>intbiasshift-netbiasshift);if(biasdist<bestbiasd){bestbiasd=biasdist;bestbiaspos=i}betafreq=freq[i]>>betashift;freq[i]-=betafreq;bias[i]+=betafreq<<gammashift}freq[bestpos]+=beta;bias[bestpos]-=betagamma;return bestbiaspos}function inxbuild(){var i,j,p,q,smallpos,smallval,previouscol=0,startpos=0;for(i=0;i<netsize;i++){p=network[i];smallpos=i;smallval=p[1];for(j=i+1;j<netsize;j++){q=network[j];if(q[1]<smallval){smallpos=j;smallval=q[1]}}q=network[smallpos];if(i!=smallpos){j=q[0];q[0]=p[0];p[0]=j;j=q[1];q[1]=p[1];p[1]=j;j=q[2];q[2]=p[2];p[2]=j;j=q[3];q[3]=p[3];p[3]=j}if(smallval!=previouscol){netindex[previouscol]=startpos+i>>1;for(j=previouscol+1;j<smallval;j++)netindex[j]=i;previouscol=smallval;startpos=i}}netindex[previouscol]=startpos+maxnetpos>>1;for(j=previouscol+1;j<256;j++)netindex[j]=maxnetpos}function inxsearch(b,g,r){var a,p,dist;var bestd=1e3;var best=-1;var i=netindex[g];var j=i-1;while(i<netsize||j>=0){if(i<netsize){p=network[i];dist=p[1]-g;if(dist>=bestd)i=netsize;else{i++;if(dist<0)dist=-dist;a=p[0]-b;if(a<0)a=-a;dist+=a;if(dist<bestd){a=p[2]-r;if(a<0)a=-a;dist+=a;if(dist<bestd){bestd=dist;best=p[3]}}}}if(j>=0){p=network[j];dist=g-p[1];if(dist>=bestd)j=-1;else{j--;if(dist<0)dist=-dist;a=p[0]-b;if(a<0)a=-a;dist+=a;if(dist<bestd){a=p[2]-r;if(a<0)a=-a;dist+=a;if(dist<bestd){bestd=dist;best=p[3]}}}}}return best}function learn(){var i;var lengthcount=pixels.length;var alphadec=30+(samplefac-1)/3;var samplepixels=lengthcount/(3*samplefac);var delta=~~(samplepixels/ncycles);var alpha=initalpha;var radius=initradius;var rad=radius>>radiusbiasshift;if(rad<=1)rad=0;for(i=0;i<rad;i++)radpower[i]=alpha*((rad*rad-i*i)*radbias/(rad*rad));var step;if(lengthcount<minpicturebytes){samplefac=1;step=3}else if(lengthcount%prime1!==0){step=3*prime1}else if(lengthcount%prime2!==0){step=3*prime2}else if(lengthcount%prime3!==0){step=3*prime3}else{step=3*prime4}var b,g,r,j;var pix=0;i=0;while(i<samplepixels){b=(pixels[pix]&255)<<netbiasshift;g=(pixels[pix+1]&255)<<netbiasshift;r=(pixels[pix+2]&255)<<netbiasshift;j=contest(b,g,r);altersingle(alpha,j,b,g,r);if(rad!==0)alterneigh(rad,j,b,g,r);pix+=step;if(pix>=lengthcount)pix-=lengthcount;i++;if(delta===0)delta=1;if(i%delta===0){alpha-=alpha/alphadec;radius-=radius/radiusdec;rad=radius>>radiusbiasshift;if(rad<=1)rad=0;for(j=0;j<rad;j++)radpower[j]=alpha*((rad*rad-j*j)*radbias/(rad*rad))}}}function buildColormap(){init();learn();unbiasnet();inxbuild()}this.buildColormap=buildColormap;function getColormap(){var map=[];var index=[];for(var i=0;i<netsize;i++)index[network[i][3]]=i;var k=0;for(var l=0;l<netsize;l++){var j=index[l];map[k++]=network[j][0];map[k++]=network[j][1];map[k++]=network[j][2]}return map}this.getColormap=getColormap;this.lookupRGB=inxsearch}module.exports=NeuQuant},{}],4:[function(require,module,exports){var GIFEncoder,renderFrame;GIFEncoder=require("./GIFEncoder.js");renderFrame=function(frame){var encoder,page,stream,transfer;encoder=new GIFEncoder(frame.width,frame.height);if(frame.index===0){encoder.writeHeader()}else{encoder.firstFrame=false}encoder.setTransparent(frame.transparent);encoder.setRepeat(frame.repeat);encoder.setDelay(frame.delay);encoder.setQuality(frame.quality);encoder.setDither(frame.dither);encoder.setGlobalPavarte(frame.globalPavarte);encoder.addFrame(frame.data);if(frame.last){encoder.finish()}if(frame.globalPavarte===true){frame.globalPavarte=encoder.getGlobalPavarte()}stream=encoder.stream();frame.data=stream.pages;frame.cursor=stream.cursor;frame.pageSize=stream.constructor.pageSize;if(frame.canTransfer){transfer=function(){var i,len,ref,results;ref=frame.data;results=[];for(i=0,len=ref.length;i<len;i++){page=ref[i];results.push(page.buffer)}return results}();return self.postMessage(frame,transfer)}else{return self.postMessage(frame)}};self.onmessage=function(event){return renderFrame(event.data)}},{"./GIFEncoder.js":1}]},{},[4]);`;
 
-var gifworkerBlob = URL.createObjectURL(new Blob([ gifworkerStr ], {
-    type: "application/javascript"
-}));
-
-var camera_canvas;
-
-var camera_canvas_img;
-
-var camera_width;
-
-var camera_height;
-
-var camera_anchorName;
-
-const camera_fps = 83;
-
-function cameraAddFrame(node, camera_canvas, gif, fps) {
-    camera_canvas.getContext("2d").drawImage(node, 0, 0, camera_canvas.width, camera_canvas.height);
-    gif.addFrame(camera_canvas, {
-        copy: true,
-        delay: fps
+function Camera_bindCapture(camera, getVideo, anchorName, replay = false) {
+    const frameDelay = 83;
+    let snapshot, thumbnail, press, rendering, workerUrl;
+    function prepare(canvas, width, height) {
+        canvas ||= document.createElement("canvas");
+        if (canvas.width !== width) canvas.width = width;
+        if (canvas.height !== height) canvas.height = height;
+        return canvas;
+    }
+    function download(href) {
+        const link = document.createElement("a");
+        link.href = href;
+        link.download = `【${anchorName}】` + dateFormat("yyyy-MM-dd hh-mm-ss", new Date());
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+    }
+    function stopPress() {
+        if (!press) return;
+        clearInterval(press.timer);
+        press = null;
+        window.removeEventListener("mouseup", stopPress);
+        window.removeEventListener("blur", stopPress);
+    }
+    function stopRender(finished = false) {
+        const gif = rendering;
+        if (!gif) return;
+        rendering = null;
+        if (!finished) gif.abort();
+        for (var worker of gif.freeWorkers || []) worker.terminate();
+    }
+    function reset() {
+        stopPress();
+        stopRender();
+        window.removeEventListener("pagehide", reset);
+        if (workerUrl) URL.revokeObjectURL(workerUrl);
+        snapshot = thumbnail = workerUrl = null;
+    }
+    function fail() {
+        reset();
+        showMessage("截图或录制失败", "error");
+    }
+    function render(frames) {
+        workerUrl ||= URL.createObjectURL(new Blob([ gifworkerStr ], {
+            type: "application/javascript"
+        }));
+        const gif = new GIF({
+            workers: 5,
+            quality: 3,
+            width: thumbnail.width,
+            height: thumbnail.height,
+            workerScript: workerUrl
+        });
+        rendering = gif;
+        for (var frame of frames) gif.addFrame(frame, {
+            delay: frameDelay
+        });
+        gif.on("finished", blob => {
+            if (rendering !== gif) return;
+            stopRender(true);
+            const url = URL.createObjectURL(blob);
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+            download(url);
+        });
+        showMessage("【录制】正在生成gif...", "info");
+        gif.render();
+        for (var worker of gif.activeWorkers || []) worker.onerror = () => {
+            if (rendering === gif) fail();
+        };
+    }
+    function saveFrame(source) {
+        const {
+            width,
+            height
+        } = thumbnail;
+        const ctx = thumbnail.getContext("2d", {
+            willReadFrequently: true
+        });
+        ctx.drawImage(source, 0, 0, width, height);
+        press.frames.push(ctx.getImageData(0, 0, width, height));
+    }
+    function sample() {
+        if (!press || false === press.video.isConnected) return stopPress();
+        try {
+            if (!press.frames.length) {
+                const width = replay ? Math.floor(snapshot.width / 4) : Math.max(160, Math.round(snapshot.width / 4));
+                const height = replay ? Math.floor(snapshot.height / 4) : Math.max(90, Math.round(snapshot.height / 4));
+                thumbnail = prepare(thumbnail, width, height);
+                saveFrame(snapshot);
+            }
+            saveFrame(press.video);
+        } catch {
+            fail();
+        }
+    }
+    camera.addEventListener("mousedown", e => {
+        if ("ex-camera-close" === e.target.id || e.button > 0) return;
+        stopPress();
+        const video = getVideo();
+        if (!video?.videoWidth || !video.videoHeight || video.readyState < 2 || false === video.isConnected) return;
+        stopRender();
+        const start = Date.now();
+        try {
+            if (!snapshot) window.addEventListener("pagehide", reset);
+            snapshot = prepare(snapshot, video.videoWidth, video.videoHeight);
+            snapshot.getContext("2d").drawImage(video, 0, 0, snapshot.width, snapshot.height);
+            press = {
+                video: video,
+                start: start,
+                frames: [],
+                timer: setInterval(sample, frameDelay)
+            };
+            window.addEventListener("mouseup", stopPress);
+            window.addEventListener("blur", stopPress);
+        } catch {
+            fail();
+        }
     });
+    camera.addEventListener("mouseup", e => {
+        if (!press || "ex-camera-close" === e.target.id) return stopPress();
+        const longPress = Date.now() - press.start >= 800;
+        if (longPress && !press.frames.length) sample();
+        if (!press) return;
+        const frames = press.frames;
+        stopPress();
+        try {
+            if (longPress) render(frames); else download(snapshot.toDataURL("image/png"));
+        } catch {
+            fail();
+        }
+    });
+    return reset;
 }
 
 function initPkg_VideoTools_Cinema() {
@@ -22797,7 +22746,9 @@ let CsAudio_boundVideo = null;
 
 let CsAudio_boundSource = null;
 
-let CsAudio_videoObserver = null;
+let CsAudio_videoWatch = null;
+
+const CsAudio_boundControls = new WeakSet();
 
 let CsAudio_pendingGesture = false;
 
@@ -22808,19 +22759,20 @@ function CsAudio_helper() {
 }
 
 function CsAudio_findVideo() {
+    if (!CsAudio_config || "off" === CsAudio_config.preset) return null;
     if ("function" === typeof douyuExMainVideo) {
         const mainVideo = douyuExMainVideo();
         if (mainVideo) return mainVideo;
     }
     if ("undefined" !== typeof liveVideoNode && liveVideoNode && liveVideoNode.isConnected) return liveVideoNode;
-    const direct = document.querySelector("video");
-    if (direct) return direct;
+    const replay = document.querySelector("demand-video")?.shadowRoot?.querySelector("video");
+    if (replay) return replay;
     const stack = [ document ];
     while (stack.length) {
         const root = stack.pop();
-        if (!root || !root.querySelectorAll) continue;
         const found = root.querySelector("video");
         if (found) return found;
+        if (!root.querySelectorAll) continue;
         const hosts = root.querySelectorAll("*");
         for (let i = 0; i < hosts.length; i++) if (hosts[i].shadowRoot) stack.push(hosts[i].shadowRoot);
     }
@@ -22957,33 +22909,54 @@ function CsAudio_bindGestureUnlock() {
     });
 }
 
-function CsAudio_watchVideoLifecycle() {
-    if (CsAudio_videoObserver) return;
-    const videoEl = CsAudio_findVideo();
-    const target = videoEl?.closest?.("#js-player-video-first, #js-player-video, .layout-Player-videoEntity") || document.getElementById("js-player-video-first") || document.getElementById("js-player-video") || document.body;
-    if (!target || "function" !== typeof MutationObserver) return;
-    let timer = null;
-    CsAudio_videoObserver = new MutationObserver(() => {
-        if (!CsAudio_config || "off" === CsAudio_config.preset) return;
-        if (timer) return;
-        timer = setTimeout(() => {
-            timer = null;
-            const current = CsAudio_findVideo();
-            if (current && current !== CsAudio_boundVideo) void CsAudio_apply(false);
-        }, 250);
-    });
-    CsAudio_videoObserver.observe(target, {
-        childList: true,
-        subtree: true
-    });
+function CsAudio_stopVideoWatch() {
+    const watch = CsAudio_videoWatch;
+    if (!watch) return;
+    CsAudio_videoWatch = null;
+    watch.observer?.disconnect();
+    if (null !== watch.timer) clearTimeout(watch.timer);
 }
 
-async function CsAudio_apply(fromUserGesture = false) {
+function CsAudio_watchVideoLifecycle(video) {
+    if (CsAudio_videoWatch?.video === video) return;
+    CsAudio_stopVideoWatch();
+    const watch = {
+        video: video,
+        observer: null,
+        timer: null
+    };
+    CsAudio_videoWatch = watch;
+    let attempts = 0;
+    const check = () => {
+        watch.timer = null;
+        if (watch !== CsAudio_videoWatch || "off" === CsAudio_config.preset) return;
+        const current = CsAudio_findVideo();
+        if (current !== video) void CsAudio_apply(false, current); else if (!current && ++attempts < 60) watch.timer = setTimeout(check, 500);
+    };
+    if (!video) watch.timer = setTimeout(check, 500);
+    const target = video?.closest?.("#js-player-video-first, #js-player-video, .layout-Player-videoEntity") || document.getElementById("js-player-video-first") || document.getElementById("js-player-video") || document.body;
+    if (!target || "function" !== typeof MutationObserver) return;
+    watch.observer = new MutationObserver(() => {
+        if (watch !== CsAudio_videoWatch || null !== watch.timer) return;
+        watch.timer = setTimeout(check, 250);
+    });
+    const options = {
+        childList: true,
+        subtree: true
+    };
+    watch.observer.observe(target, options);
+    const replayRoot = document.querySelector("demand-video")?.shadowRoot;
+    if (replayRoot) watch.observer.observe(replayRoot, options);
+}
+
+async function CsAudio_apply(fromUserGesture = false, video) {
     const helper = CsAudio_helper();
-    if (!helper || !CsAudio_config) return false;
-    const params = helper.computeGraphParams(CsAudio_config);
+    const config = CsAudio_config;
+    if (!helper || !config) return false;
+    const params = helper.computeGraphParams(config);
     if (params.bypass) {
         CsAudio_pendingGesture = false;
+        CsAudio_stopVideoWatch();
         if (CsAudio_graph) CsAudio_applyNodeParams(params);
         CsAudio_updateUI();
         return true;
@@ -22993,9 +22966,18 @@ async function CsAudio_apply(fromUserGesture = false) {
         CsAudio_updateUI();
         return false;
     }
-    if ("suspended" === CsAudio_ctx.state) try {
-        await Promise.race([ CsAudio_ctx.resume(), new Promise(resolve => setTimeout(resolve, fromUserGesture ? 800 : 250)) ]);
-    } catch {}
+    if ("suspended" === CsAudio_ctx.state) {
+        let timeout;
+        try {
+            await Promise.race([ CsAudio_ctx.resume(), new Promise(resolve => {
+                timeout = setTimeout(resolve, fromUserGesture ? 800 : 250);
+            }) ]);
+        } catch {} finally {
+            clearTimeout(timeout);
+        }
+        if (config !== CsAudio_config) return false;
+        video = void 0;
+    }
     if ("running" !== CsAudio_ctx.state) {
         CsAudio_pendingGesture = true;
         CsAudio_bindGestureUnlock();
@@ -23003,17 +22985,13 @@ async function CsAudio_apply(fromUserGesture = false) {
         return false;
     }
     CsAudio_pendingGesture = false;
-    const video = CsAudio_findVideo();
-    if (!video) {
-        CsAudio_updateUI();
-        return false;
-    }
-    if (!CsAudio_attachVideo(video)) {
+    if (void 0 === video) video = CsAudio_findVideo();
+    CsAudio_watchVideoLifecycle(video);
+    if (!video || !CsAudio_attachVideo(video)) {
         CsAudio_updateUI();
         return false;
     }
     CsAudio_applyNodeParams(params);
-    CsAudio_watchVideoLifecycle();
     CsAudio_updateUI();
     return true;
 }
@@ -23106,13 +23084,27 @@ function CsAudio_getPanelHtml() {
     `;
 }
 
-function CsAudio_insertPanel() {
-    const host = "function" === typeof VideoToolbarMenu_getAudioHost ? VideoToolbarMenu_getAudioHost() : null;
-    if (!host || document.getElementById("ex-csaudio-panel")) return;
-    host.innerHTML = CsAudio_getPanelHtml();
+function CsAudio_ensurePanel() {
+    if (!CsAudio_config || !CsAudio_helper()) return false;
+    const host = "function" === typeof VideoToolbarMenu_getAudioHost && VideoToolbarMenu_getAudioHost() || document.getElementById("ex-csaudio-vod-popover");
+    if (!host || false === host.isConnected) return false;
+    let panel = host.querySelector("#ex-csaudio-panel");
+    if (!panel) {
+        try {
+            host.innerHTML = CsAudio_getPanelHtml();
+        } catch (err) {
+            console.warn("[DouyuEx][CsAudio] 创建音效面板失败:", err);
+            return false;
+        }
+        panel = host.querySelector("#ex-csaudio-panel");
+        if (!panel) return false;
+    }
+    CsAudio_bindEvents(panel);
+    CsAudio_updateUI(panel);
+    return true;
 }
 
-function CsAudio_updateUI() {
+function CsAudio_updateUI(panel = document.getElementById("ex-csaudio-panel")) {
     const helper = CsAudio_helper();
     if (!helper || !CsAudio_config) return;
     const preset = helper.PRESETS[CsAudio_config.preset] || helper.PRESETS.off;
@@ -23133,32 +23125,35 @@ function CsAudio_updateUI() {
     const vodBadge = document.getElementById("ex-csaudio-vod-badge");
     if (vodBtn) vodBtn.classList.toggle("is-on", isEnabled);
     if (vodBadge) vodBadge.textContent = isEnabled ? preset.shortName : "原声";
-    const panel = document.getElementById("ex-csaudio-panel");
     if (!panel) return;
     panel.querySelectorAll(".csaudio__preset").forEach(btn => {
         btn.classList.toggle("is-selected", btn.dataset.preset === CsAudio_config.preset);
     });
-    const limiterInput = document.getElementById("ex-csaudio-limiter");
+    const limiterInput = panel.querySelector("#ex-csaudio-limiter");
     if (limiterInput) limiterInput.checked = Boolean(CsAudio_config.limiter);
-    const gainInput = document.getElementById("ex-csaudio-gain");
-    const gainVal = document.getElementById("ex-csaudio-gain-val");
+    const gainInput = panel.querySelector("#ex-csaudio-gain");
+    const gainVal = panel.querySelector("#ex-csaudio-gain-val");
     if (gainInput) gainInput.value = String(CsAudio_config.gainPercent);
     if (gainVal) gainVal.textContent = CsAudio_config.gainPercent + `%`;
-    const statusEl = document.getElementById("ex-csaudio-status");
+    const statusEl = panel.querySelector("#ex-csaudio-status");
     if (statusEl) if (!isEnabled) statusEl.textContent = "原声直通（零性能开销）"; else if (CsAudio_pendingGesture) statusEl.textContent = preset.shortName + `（点击画面后自动激活）`; else statusEl.textContent = `已启用：` + preset.shortName;
 }
 
-function CsAudio_bindEvents() {
+function CsAudio_bindEvents(panel) {
     const helper = CsAudio_helper();
+    if (!helper) return;
     const switchEl = document.getElementById("vtoolbar-csaudio-switch");
-    if (switchEl && helper) switchEl.addEventListener("click", e => {
-        e.stopPropagation();
-        const next = helper.toggleConfig(CsAudio_config);
-        const label = helper.PRESETS[next.preset]?.name || next.preset;
-        CsAudio_saveAndApply(next, true, "off" === next.preset ? "【CS 音效】已切回原声直通" : `【CS 音效】已开启：` + label);
-    });
-    const panel = document.getElementById("ex-csaudio-panel");
-    if (!panel || !helper) return;
+    if (switchEl && !CsAudio_boundControls.has(switchEl)) {
+        CsAudio_boundControls.add(switchEl);
+        switchEl.addEventListener("click", e => {
+            e.stopPropagation();
+            const next = helper.toggleConfig(CsAudio_config);
+            const label = helper.PRESETS[next.preset]?.name || next.preset;
+            CsAudio_saveAndApply(next, true, "off" === next.preset ? "【CS 音效】已切回原声直通" : `【CS 音效】已开启：` + label);
+        });
+    }
+    if (!panel || CsAudio_boundControls.has(panel)) return;
+    CsAudio_boundControls.add(panel);
     panel.addEventListener("click", e => {
         e.stopPropagation();
         const presetBtn = e.target.closest(".csaudio__preset");
@@ -23168,7 +23163,7 @@ function CsAudio_bindEvents() {
             CsAudio_saveAndApply(next, true, "off" === next.preset ? "【CS 音效】已切回原声直通" : `【CS 音效】已切换：` + label);
         }
     });
-    const limiterInput = document.getElementById("ex-csaudio-limiter");
+    const limiterInput = panel.querySelector("#ex-csaudio-limiter");
     if (limiterInput) limiterInput.addEventListener("change", e => {
         e.stopPropagation();
         CsAudio_saveAndApply({
@@ -23176,7 +23171,7 @@ function CsAudio_bindEvents() {
             limiter: Boolean(limiterInput.checked)
         }, true);
     });
-    const gainInput = document.getElementById("ex-csaudio-gain");
+    const gainInput = panel.querySelector("#ex-csaudio-gain");
     if (gainInput) gainInput.addEventListener("input", e => {
         e.stopPropagation();
         CsAudio_saveAndApply({
@@ -23184,7 +23179,7 @@ function CsAudio_bindEvents() {
             gainPercent: Number(gainInput.value)
         }, true);
     });
-    const resetBtn = document.getElementById("ex-csaudio-reset");
+    const resetBtn = panel.querySelector("#ex-csaudio-reset");
     if (resetBtn) resetBtn.addEventListener("click", e => {
         e.stopPropagation();
         CsAudio_saveAndApply({
@@ -23210,14 +23205,16 @@ function CsAudio_getRuntimeState() {
 function initPkg_VideoTools_CsAudio() {
     const helper = CsAudio_helper();
     if (!helper) return;
-    CsAudio_config = helper.readConfig(CsAudio_storage());
-    CsAudio_insertPanel();
+    const firstInit = !CsAudio_config;
+    if (firstInit) {
+        CsAudio_config = helper.readConfig(CsAudio_storage());
+        globalThis.douyuExCsAudioRuntime = {
+            getState: CsAudio_getRuntimeState
+        };
+    }
     CsAudio_bindEvents();
     CsAudio_updateUI();
-    globalThis.douyuExCsAudioRuntime = {
-        getState: CsAudio_getRuntimeState
-    };
-    if ("off" !== CsAudio_config.preset) void CsAudio_apply(false);
+    if (firstInit && "off" !== CsAudio_config.preset) void CsAudio_apply(false);
 }
 
 function initPkg_CsAudio_VideoPage() {
@@ -23229,14 +23226,11 @@ function initPkg_CsAudio_VideoPage() {
         });
         return;
     }
-    CsAudio_config = helper.readConfig(CsAudio_storage());
     const fab = document.createElement("div");
     fab.id = "ex-csaudio-vod-fab";
     fab.className = "csaudio-vod-fab";
     fab.innerHTML = `
-        <div class="csaudio-vod-popover" id="ex-csaudio-vod-popover">
-            ${CsAudio_getPanelHtml()}
-        </div>
+        <div class="csaudio-vod-popover" id="ex-csaudio-vod-popover"></div>
         <button type="button" class="csaudio-vod-btn" id="ex-csaudio-vod-btn" title="CS 赛事解说音效（6657 玩机器实测校准）">
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
@@ -23249,98 +23243,261 @@ function initPkg_CsAudio_VideoPage() {
     `;
     document.body.appendChild(fab);
     const btn = fab.querySelector("#ex-csaudio-vod-btn");
-    const popover = fab.querySelector("#ex-csaudio-vod-popover");
     btn.addEventListener("click", e => {
         e.stopPropagation();
+        const popover = fab.querySelector("#ex-csaudio-vod-popover");
+        if (!popover) return;
+        if (!popover.classList.contains("is-open") && !CsAudio_ensurePanel()) return;
         popover.classList.toggle("is-open");
     });
     document.addEventListener("click", e => {
-        if (!fab.contains(e.target)) popover.classList.remove("is-open");
+        if (!fab.contains(e.target)) fab.querySelector("#ex-csaudio-vod-popover")?.classList.remove("is-open");
     });
-    CsAudio_bindEvents();
-    CsAudio_updateUI();
-    globalThis.douyuExCsAudioRuntime = {
-        getState: CsAudio_getRuntimeState
-    };
-    let attempts = 0;
-    const waitTimer = setInterval(() => {
-        attempts++;
-        const v = CsAudio_findVideo();
-        if (v || attempts >= 60) {
-            clearInterval(waitTimer);
-            if (v && CsAudio_config && "off" !== CsAudio_config.preset) void CsAudio_apply(false);
-        }
-    }, 500);
+    initPkg_VideoTools_CsAudio();
 }
 
-let videoMetaData = null;
+const MetaData_fields = new Map([ [ "dy_cpu_model", "🤖CPU" ], [ "dy_gpu_model", "🎮显卡" ], [ "dy_device_model", "📱设备" ], [ "dy_os_version", "🖥️系统" ], [ "z_canvas_code", "🎥场景" ] ]);
+
+function MetaData_parseScript(bytes) {
+    const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.length);
+    const decoder = new TextDecoder();
+    const fields = new Map();
+    let pos = 0;
+    function take(size) {
+        const start = pos;
+        pos += size;
+        if (pos > bytes.length) throw Error("Truncated AMF0");
+        return start;
+    }
+    function text(size = view.getUint16(take(2))) {
+        const start = take(size);
+        return decoder.decode(bytes.subarray(start, pos));
+    }
+    function value(depth) {
+        if (depth > 12) throw Error("Nested AMF0");
+        const type = view.getUint8(take(1));
+        switch (type) {
+          case 0:
+            return view.getFloat64(take(8));
+
+          case 1:
+            take(1);
+            return;
+
+          case 2:
+            return text();
+
+          case 3:
+          case 8:
+            if (8 === type) take(4);
+            while (pos < bytes.length) {
+                const key = text();
+                if (!key && 9 === view.getUint8(pos)) {
+                    pos++;
+                    return;
+                }
+                const item = value(depth + 1);
+                if (depth || !MetaData_fields.has(key)) continue;
+                const label = "string" === typeof item ? item.trim() : Number.isFinite(item) ? String(item) : "";
+                if (label) fields.set(key, label.slice(0, 256));
+            }
+            return;
+
+          case 5:
+          case 6:
+            return;
+
+          case 7:
+            take(2);
+            return;
+
+          case 10:
+            for (let n = view.getUint32(take(4)); n > 0; n--) value(depth + 1);
+            return;
+
+          case 11:
+            take(10);
+            return;
+
+          case 12:
+            return text(view.getUint32(take(4)));
+
+          default:
+            throw Error("Unsupported AMF0");
+        }
+    }
+    let event = value(0);
+    if ("@setDataFrame" === event) event = value(0);
+    if ("onMetaData" !== event) return null;
+    if (3 !== bytes[pos] && 8 !== bytes[pos]) throw Error("Invalid onMetaData");
+    value(0);
+    return fields;
+}
+
+async function MetaData_readFlv(reader) {
+    const bytes = new Uint8Array(256 * 1024);
+    const view = new DataView(bytes.buffer);
+    let used = 0;
+    async function need(end) {
+        if (end > bytes.length) throw Error("FLV probe limit");
+        while (used < end) {
+            const {
+                done,
+                value
+            } = await reader.read();
+            if (done || !value.length) throw Error("Incomplete FLV");
+            const part = value.subarray(0, bytes.length - used);
+            bytes.set(part, used);
+            used += part.length;
+        }
+    }
+    await need(9);
+    if (1179407873 !== view.getUint32(0) || view.getUint32(5) < 9) throw Error("Invalid FLV");
+    let offset = view.getUint32(5) + 4;
+    while (offset + 11 <= bytes.length) {
+        const start = offset + 11;
+        await need(start);
+        const end = start + (16777215 & view.getUint32(offset));
+        if (18 === bytes[offset]) {
+            await need(end);
+            const fields = MetaData_parseScript(bytes.subarray(start, end));
+            if (fields) return fields;
+        }
+        offset = end + 4;
+    }
+    return null;
+}
+
+let MetaData_mount;
 
 function initPkg_VideoTools_MetaData() {
-    MetaData_init();
-}
-
-function initPkg_VideoTools_MetaData_Dom() {
-    if (!videoMetaData) return;
-    if (!videoMetaData.dy_cpu_model && !videoMetaData.dy_gpu_model && !videoMetaData.dy_device_model && !videoMetaData.dy_os_version && !videoMetaData.z_canvas_code) return;
-    let a = document.createElement("li");
-    a.id = "ex-metadata";
-    a.innerHTML = `
-    主播配置信息
-    <ul class="metadata__wrap">
-      ${videoMetaData.dy_cpu_model ? `<li title="${videoMetaData.dy_cpu_model}">🤖CPU<br/>${videoMetaData.dy_cpu_model}</li>` : ``}
-      ${videoMetaData.dy_gpu_model ? `<li title="${videoMetaData.dy_gpu_model}">🎮显卡<br/>${videoMetaData.dy_gpu_model}</li>` : ``}
-      ${videoMetaData.dy_device_model ? `<li title="${videoMetaData.dy_device_model}">📱设备<br/>${videoMetaData.dy_device_model}</li>` : ``}
-      ${videoMetaData.dy_os_version ? `<li title="${videoMetaData.dy_os_version}">🖥️系统<br/>${videoMetaData.dy_os_version}</li>` : ``}
-      ${videoMetaData.z_canvas_code ? `<li title="${videoMetaData.z_canvas_code}">🎥场景<br/>${videoMetaData.z_canvas_code}</li>` : ``}
-    </ul>
-    `;
-    let b = document.getElementsByClassName("menu-da2a9e")[0];
-    b.insertBefore(a, b.childNodes[1]);
-}
-
-function MetaData_init() {
-    getRealLive_Douyu(rid, true, false, "1", lurl => {
-        if ("" != lurl || null != lurl) {
-            if ("None" == lurl) {
-                showMessage("房间未开播或其他错误", "error");
-                return;
-            }
-            let lurl_host_arr = String(lurl).split("/live");
-            let lurl_host = "";
-            if (lurl_host_arr.length > 0) lurl_host = lurl_host_arr[0];
-            let id = "Fake";
-            let a = document.createElement("div");
-            let html = "";
-            a.id = "exVideoDiv" + id;
-            a.className = "exVideoDiv";
-            html += "<video controls='controls' class='exVideoPlayer' id='exVideoPlayer" + String(id) + "'></video><div class='exVideoScale' id='exVideoScale" + String(id) + "'></div>";
-            a.innerHTML = html;
-            let b = getValidDom([ ".layout-Main", ".playerWrap__8wGvw", ".live-next-body" ]);
-            b.insertBefore(a, b.childNodes[0]);
-            if (flvjs.isSupported()) {
-                let videoElement = document.getElementById("exVideoPlayer" + id);
-                let flvPlayer = flvjs.createPlayer({
-                    type: "flv",
-                    url: lurl
-                }, {
-                    fixAudioTimestampGap: false
-                });
-                flvPlayer.on("media_info", e => {
-                    if (e && e.metadata) {
-                        videoMetaData = e.metadata;
-                        let box = document.getElementById("exVideoDiv" + String(id));
-                        let exVideoPlayer = document.getElementById("exVideoPlayer" + String(id));
-                        flvPlayer.destroy();
-                        exVideoPlayer.remove();
-                        box.remove();
-                        initPkg_VideoTools_MetaData_Dom();
-                    }
-                });
-                flvPlayer.attachMediaElement(videoElement);
-                flvPlayer.load();
-            }
+    if (MetaData_mount) return MetaData_mount();
+    let room = rid;
+    let pending = null;
+    let cached = null;
+    let failed = false;
+    const entry = document.createElement("li");
+    entry.id = "ex-metadata";
+    entry.tabIndex = 0;
+    entry.setAttribute("role", "menuitem");
+    function render() {
+        const status = pending ? "（查询中…）" : failed ? "（点击重试）" : "（点击查询）";
+        entry.textContent = 0 === cached?.size ? "当前直播流未提供配置" : "主播配置信息" + (cached ? " ▸" : status);
+        entry.setAttribute("aria-busy", String(!!pending));
+        if (!cached?.size) return;
+        const list = document.createElement("ul");
+        list.className = "metadata__wrap";
+        for (var [ key, label ] of MetaData_fields) {
+            if (!cached.has(key)) continue;
+            const row = document.createElement("li");
+            row.title = cached.get(key);
+            row.append(label, document.createElement("br"), row.title);
+            list.appendChild(row);
         }
+        entry.appendChild(list);
+    }
+    function stop() {
+        if (!pending) return;
+        const {
+            timer,
+            controller,
+            reader
+        } = pending;
+        pending = null;
+        clearTimeout(timer);
+        if (reader) {
+            reader.cancel().catch(() => {});
+            reader.releaseLock();
+        }
+        controller.abort();
+    }
+    async function query(event) {
+        event.preventDefault();
+        event.stopPropagation();
+        if (event.repeat || false === event.isTrusted) return;
+        mount();
+        if (pending || cached || !entry.isConnected) return;
+        const request = {
+            controller: new AbortController()
+        };
+        function finish(fields) {
+            if (pending !== request) return;
+            stop();
+            cached = fields ?? null;
+            failed = !cached;
+            mount();
+            render();
+        }
+        pending = request;
+        request.timer = setTimeout(finish, 1e4);
+        render();
+        try {
+            if (!room) return finish();
+            const signal = request.controller.signal;
+            const address = await new Promise(resolve => {
+                signal.addEventListener("abort", () => resolve(null), {
+                    once: true
+                });
+                getRealLive_Douyu(room, true, true, "1", resolve);
+            });
+            if (pending !== request || rid !== room || "string" !== typeof address) return finish();
+            const url = new URL(address);
+            if (!/^https?:$/.test(url.protocol) || url.username || url.password) return finish();
+            url.protocol = "https:";
+            const response = await fetch(url.href, {
+                signal: signal,
+                credentials: "omit",
+                cache: "no-store"
+            });
+            if (pending !== request || rid !== room || !response.ok) {
+                response.body?.cancel().catch(() => {});
+                return finish();
+            }
+            request.reader = response.body.getReader();
+            finish(await MetaData_readFlv(request.reader));
+        } catch {
+            finish();
+        }
+    }
+    function mount() {
+        if (room !== rid) {
+            stop();
+            room = rid;
+            cached = null;
+            failed = false;
+            render();
+        }
+        const menu = document.querySelector(".menu-da2a9e");
+        if (!menu) {
+            entry.remove();
+            return;
+        }
+        if (entry.parentNode === menu) return;
+        observer.disconnect();
+        menu.querySelector("#ex-metadata")?.remove();
+        menu.insertBefore(entry, menu.childNodes[1] || null);
+        observer.observe(menu, {
+            childList: true
+        });
+        observer.observe(menu.parentNode, {
+            childList: true
+        });
+    }
+    entry.addEventListener("click", query);
+    entry.addEventListener("keydown", event => {
+        if ("Enter" === event.key || " " === event.key) query(event);
     });
+    const observer = new MutationObserver(() => {
+        if (!entry.isConnected || room !== rid) mount();
+    });
+    document.addEventListener("contextmenu", () => requestAnimationFrame(mount), true);
+    window.addEventListener("pagehide", () => {
+        stop();
+        render();
+    });
+    MetaData_mount = mount;
+    render();
+    mount();
 }
 
 let icon_pipcontrol_set = `<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAB2klEQVR4AcyUgXHCMAxF7S7SsglsApMAk0AngU1gE/qeiRxMgFC43jXnH8mK9b9sJflIf3z9P4HT6fQFpoGxA3h6BxBKvIHwAHYB4gewZH5zPCUAwZxsibW46ZhS2qfz9YURmOEYFYB8SpqVY5Kkk5zzJPWXYt/9tPVGBVge5Nuc8yznfETUI1JY8gWxPTGPcIdtjuuhAIvnCMT21/gxJNev5Ew8QuPmMD2PhwIs+QSOFVVabUJUEmNHYqVyJpJjynAnsSaNCUT1JbO7KSQkklj4yP4I/YoxAYnqYh2qNjbD10YBpT/EYo57HmMCkRC2ZF2ITPAdC47ONSIRqDu5K0CCzRKSDl5DSOyBu/C5qG+bk8BNgY48EsqbEgnXlrX2wlczGtsUMxAgwaovybdB6jOwBBugldgmr7o1fif1eIw1AiRZxV1yEnwmmUVoBeHkUQ3IE1cjwNwvFJM8lqZygpJjkqQ+E/qutdlN5am7qkBXvWGbZ7K+H5bVBrlkaxqsFfp1bUm4ulUB4m4T0w9Er8kfkvWZvVcFqEoBt+lb4T/e5l1W/mtyZaqAE7AARQTrR6OoR/ESORztv8hdAH8D/u99K2zey+QDAQMCERvtTpy+hesjeovsVvIPAAAA//+5v3LIAAAABklEQVQDAFMMzjFiZ8i8AAAAAElFTkSuQmCC"/>`;
@@ -26286,11 +26443,6 @@ function VideoSR_watchVideoLifecycle() {
         VideoSR_observeTimer = setTimeout(() => {
             VideoSR_observeTimer = null;
             if (!VideoSR_config || "off" === VideoSR_config.mode) return;
-            if (!document.getElementById("ex-videosr-panel")) {
-                VideoSR_insertPanel();
-                VideoSR_bindEvents();
-                VideoSR_updateUI();
-            }
             const cur = VideoSR_findVideo();
             if (cur && cur !== VideoSR_video) {
                 VideoSR_apply();
@@ -26418,10 +26570,15 @@ function VideoSR_getPanelHtml() {
     `;
 }
 
-function VideoSR_insertPanel() {
-    const host = "function" === typeof VideoToolbarMenu_getSRHost ? VideoToolbarMenu_getSRHost() : null;
-    if (!host || document.getElementById("ex-videosr-panel")) return;
-    host.innerHTML = VideoSR_getPanelHtml();
+function VideoSR_ensurePanel() {
+    const host = VideoToolbarMenu_getSRHost();
+    if (!host || !VideoSR_config) return false;
+    if (!document.getElementById("ex-videosr-panel")) {
+        host.innerHTML = VideoSR_getPanelHtml();
+        VideoSR_bindEvents();
+    }
+    VideoSR_updateUI();
+    return true;
 }
 
 function VideoSR_updateStatusLine() {
@@ -26569,9 +26726,7 @@ function initPkg_VideoTools_VideoSR() {
     const helper = VideoSR_helper();
     if (!helper) return;
     VideoSR_config = helper.readConfig(localStorage);
-    VideoSR_insertPanel();
     VideoSR_bindEvents();
-    VideoSR_updateUI();
     globalThis.douyuExVideoSRRuntime = {
         getState: VideoSR_getRuntimeState,
         setSplitPos: pos => {
@@ -26583,7 +26738,7 @@ function initPkg_VideoTools_VideoSR() {
             });
         }
     };
-    if ("off" !== VideoSR_config.mode) VideoSR_apply();
+    if ("off" !== VideoSR_config.mode) VideoSR_apply(); else VideoSR_updateUI();
 }
 
 function initPkg_VideoTools_VideoSpeed() {
@@ -26880,7 +27035,7 @@ function VideoToolbarMenu_showAudioPanel() {
     VideoToolbarMenu_hideSRPanel();
     const host = document.getElementById("ex-vtoolbar-audio-host");
     const audioBtn = document.getElementById("vtoolbar-menu-csaudio");
-    if (!host) return;
+    if (!host || !CsAudio_ensurePanel()) return;
     VideoToolbarMenu_audioExpanded = true;
     host.classList.add("is-visible");
     if (audioBtn) {
@@ -26912,7 +27067,7 @@ function VideoToolbarMenu_showSRPanel() {
     VideoToolbarMenu_hideAudioPanel();
     const host = document.getElementById("ex-vtoolbar-sr-host");
     const srBtn = document.getElementById("vtoolbar-menu-videosr");
-    if (!host) return;
+    if (!host || !VideoSR_ensurePanel()) return;
     VideoToolbarMenu_srExpanded = true;
     host.classList.add("is-visible");
     if (srBtn) {
@@ -29626,18 +29781,21 @@ function douyuExCreateViewingTools() {
     let roomStateAt = 0;
     let statusRequest = null;
     let statusMessage = '等待播放状态';
-    const subscriptions = [];
-    const listen = (el, type, handler, options) => {
+    let dialog = null;
+    // A fullscreen host can disappear while the player and its subscriptions live on.
+    const subscriptions = [], dialogSubscriptions = [];
+    const subscribe = group => (el, type, handler, options) => {
         el.addEventListener(type, handler, options);
-        subscriptions.push(() => el.removeEventListener(type, handler, options));
+        group.push(() => el.removeEventListener(type, handler, options));
     };
+    const listen = subscribe(subscriptions);
     const safe = fn => { try { return fn(); } catch (error) { announce(error.message || '设置暂时不可用'); } };
     const hide = (id, selector, yes) => yes ? StyleHook_set(id, selector + '{display:none!important}') : StyleHook_remove(id);
     const host = () => document.querySelector('#js-player-dialog') || document.querySelector('#js-player-main');
     function announce(text) {
-        const el = document.querySelector('#ex-viewing-feedback');
+        const el = dialog?.isConnected ? dialog.querySelector('#ex-viewing-feedback') : null;
         if (el) el.textContent = text;
-        if (!dialog.open) showMessage(text);
+        if (!el || !dialog.open) showMessage(text);
     }
     function save(patch) {
         store.setSettings(patch);
@@ -29730,16 +29888,13 @@ function douyuExCreateViewingTools() {
         isEnabled: () => active.autoRecover, reloadPlayer,
         onStatus: message => { statusMessage = message; renderStatus(); }
     });
-    StyleHook_set('Ex_Style_ViewingTools', "\n#ex-viewing-dialog{position:fixed;inset:0;margin:auto;width:min(360px,calc(100vw - 32px));max-height:calc(100vh - 40px);box-sizing:border-box;padding:22px;border:1px solid #50545d;border-radius:14px;color:#f4f5f7;background:#20232a;font:14px/1.55 system-ui,sans-serif;overflow:auto;box-shadow:0 16px 60px #0007;z-index:2147483647}\n#ex-viewing-dialog::backdrop{background:#0007}\n#ex-viewing-dialog h2{margin:0;font-size:19px;font-weight:650;color:inherit}\n#ex-viewing-dialog .ex-viewing-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}\n#ex-viewing-dialog p{margin:6px 0 14px;color:#b5bbc7;font-size:12px}\n#ex-viewing-dialog label{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:9px 0;cursor:pointer;color:inherit}\n#ex-viewing-dialog input[type=checkbox]{appearance:auto;width:17px;height:17px;accent-color:#ff851b;cursor:pointer;flex:none}\n#ex-viewing-dialog .ex-viewing-main{font-size:15px;font-weight:600;border-bottom:1px solid #ffffff20;margin-bottom:5px;padding-bottom:14px}\n#ex-viewing-dialog .ex-viewing-group{border-top:1px solid #ffffff20;margin-top:8px;padding-top:8px}\n#ex-viewing-dialog button{border:1px solid #626875;background:#303640;color:#f4f5f7;cursor:pointer;border-radius:6px;padding:7px 11px;font:inherit}\n#ex-viewing-dialog button:hover{background:#424b59}\n#ex-viewing-dialog button:focus-visible,#ex-viewing-dialog input:focus-visible{outline:2px solid #ff9b45;outline-offset:3px}\n#ex-viewing-dialog #ex-viewing-close{border:0;background:transparent;font-size:22px;padding:0 4px;line-height:1.4}\n#ex-viewing-dialog .ex-viewing-actions{display:flex;gap:8px;margin-top:12px}\n#ex-viewing-dialog #ex-viewing-feedback{margin:10px 0 0;min-height:19px;color:#f3bd81;overflow-wrap:anywhere}\n#ex-viewing-dialog [hidden]{display:none!important}\n#ex-viewing-dialog input:disabled{opacity:.45;cursor:default}\n.ex-viewing-open{border:0;border-radius:6px;background:#ffffff12;color:inherit;font:inherit;padding:5px 10px;cursor:pointer;white-space:nowrap}\n");
-    const dialog = document.createElement('dialog');
-    dialog.id = 'ex-viewing-dialog';
-    dialog.setAttribute('aria-labelledby', 'ex-viewing-title');
-    dialog.innerHTML = "\n<div class=\"ex-viewing-header\"><h2 id=\"ex-viewing-title\">观赛设置</h2><button id=\"ex-viewing-close\" type=\"button\" aria-label=\"关闭观赛设置\">×</button></div>\n<p id=\"ex-viewing-scope\"></p>\n<label class=\"ex-viewing-main\" for=\"ex-viewing-watchMode\">一键观赛模式<input type=\"checkbox\" id=\"ex-viewing-watchMode\" data-viewing=\"watchMode\"></label>\n<p>隐藏礼物、活动挂件和装饰特效，保留视频、弹幕和输入框。关闭后恢复下面的个人选择。</p>\n<label for=\"ex-viewing-hideSidebarAds\">隐藏右侧广告<input type=\"checkbox\" id=\"ex-viewing-hideSidebarAds\" data-viewing=\"hideSidebarAds\"></label>\n<label for=\"ex-viewing-hideGifts\">隐藏礼物栏<input type=\"checkbox\" id=\"ex-viewing-hideGifts\" data-viewing=\"hideGifts\"></label>\n<label for=\"ex-viewing-danmakuVisible\">显示画面弹幕<input type=\"checkbox\" id=\"ex-viewing-danmakuVisible\" data-viewing=\"danmakuVisible\"></label>\n<label for=\"ex-viewing-highestQuality\">自动选择最高画质<input type=\"checkbox\" id=\"ex-viewing-highestQuality\" data-viewing=\"highestQuality\"></label>\n<div class=\"ex-viewing-group\">\n<label for=\"ex-viewing-autoRecover\">卡顿自动恢复<input type=\"checkbox\" id=\"ex-viewing-autoRecover\" data-viewing=\"autoRecover\"></label>\n<p>持续卡住后尝试恢复；暂停、后台、断网和下播时不触发。</p>\n<label for=\"ex-viewing-performance\">显示播放性能面板<input type=\"checkbox\" id=\"ex-viewing-performance\" data-viewing=\"performance\"></label>\n<p id=\"ex-viewing-status\"></p>\n</div>\n<div class=\"ex-viewing-group\">\n<label for=\"ex-viewing-room\">只为当前直播间记住设置<input type=\"checkbox\" id=\"ex-viewing-room\"></label>\n<p>关闭后使用全局设置；当前房间的个人配置会保留。</p>\n<div class=\"ex-viewing-actions\"><button id=\"ex-viewing-export\" type=\"button\">备份设置</button><button id=\"ex-viewing-import\" type=\"button\">恢复备份</button></div>\n<p>备份观赛及显示设置，可迁移到其他电脑。</p>\n<input id=\"ex-viewing-file\" type=\"file\" accept=\".json,application/json\" hidden>\n<p id=\"ex-viewing-feedback\" role=\"status\" aria-live=\"polite\"></p>\n</div>\n";
-    document.body.appendChild(dialog);
+    StyleHook_set('Ex_Style_ViewingTools', ".ex-viewing-open{border:0;border-radius:6px;background:#ffffff12;color:inherit;font:inherit;padding:5px 10px;cursor:pointer;white-space:nowrap}\n");
     function renderStatus() {
+        if (!dialog?.isConnected) return;
         dialog.querySelector('#ex-viewing-status').textContent = active.autoRecover ? '自动恢复：' + statusMessage : '自动恢复已关闭';
     }
     function render() {
+        if (!dialog?.isConnected) return;
         active = store.getSettings();
         dialog.querySelector('#ex-viewing-scope').textContent = store.isRoomEnabled() ? '当前房间 ' + store.getRoomId() + ' · 独立设置' : '正在使用全局观赛设置';
         dialog.querySelector('#ex-viewing-room').checked = store.isRoomEnabled();
@@ -29749,53 +29904,82 @@ function douyuExCreateViewingTools() {
         }
         renderStatus();
     }
+    function removeDialog() {
+        dialogSubscriptions.splice(0).forEach(fn => fn());
+        dialog?.remove();
+        dialog = null;
+    }
     function open() {
         if (destroyed) return;
-        render();
-        if (!dialog.open) {
-            (document.fullscreenElement || document.body).appendChild(dialog);
-            dialog.showModal();
+        const parent = document.fullscreenElement || document.body;
+        if (!parent) return;
+        if (!dialog?.isConnected) {
+            removeDialog();
+            dialog = createDialog();
         }
+        if (dialog.parentElement !== parent) {
+            if (dialog.open) dialog.close();
+            parent.appendChild(dialog);
+        }
+        render();
+        if (!dialog.open) dialog.showModal();
     }
-    listen(dialog.querySelector('#ex-viewing-close'), 'click', () => dialog.close());
-    listen(dialog, 'click', event => {
-        event.stopPropagation();
-        if (event.target !== dialog) return;
-        const b = dialog.getBoundingClientRect();
-        if (event.clientX < b.left || event.clientX > b.right || event.clientY < b.top || event.clientY > b.bottom) dialog.close();
-    });
-    listen(dialog, 'keydown', event => event.stopPropagation());
-    listen(dialog, 'cancel', event => event.stopPropagation());
-    listen(dialog, 'change', event => {
-        const key = event.target.dataset.viewing;
-        if (key) safe(() => { save({[key]:event.target.checked}); if (key === 'autoRecover') updateRoomState(); });
-    });
-    listen(dialog.querySelector('#ex-viewing-room'), 'change', event => safe(() => {
-        store.setRoomEnabled(event.target.checked);
-        apply(); render();
-    }));
-    listen(dialog.querySelector('#ex-viewing-export'), 'click', () => safe(() => {
-        const json = JSON.stringify(store.exportBackup(), null, 2);
-        const url = URL.createObjectURL(new Blob([json], {type:'application/json'}));
-        const a = document.createElement('a');
-        a.href = url; a.download = 'DouyuEx-settings-' + new Date().toISOString().slice(0,10) + '.json';
-        document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 10000);
-        announce('备份已导出');
-    }));
-    const fileInput = dialog.querySelector('#ex-viewing-file');
-    listen(dialog.querySelector('#ex-viewing-import'), 'click', () => fileInput.click());
-    listen(fileInput, 'change', async () => {
-        const file = fileInput.files?.[0];
-        fileInput.value = '';
-        if (!file) return;
-        if (file.size > 1024 * 1024) { announce('备份文件不能超过 1 MB'); return; }
-        try {
-            store.importBackup(store.validateBackup(await file.text()));
+    function createDialog() {
+        const on = subscribe(dialogSubscriptions);
+        StyleHook_set('Ex_Style_ViewingDialog', "\n#ex-viewing-dialog{position:fixed;inset:0;margin:auto;width:min(360px,calc(100vw - 32px));max-height:calc(100vh - 40px);box-sizing:border-box;padding:22px;border:1px solid #50545d;border-radius:14px;color:#f4f5f7;background:#20232a;font:14px/1.55 system-ui,sans-serif;overflow:auto;box-shadow:0 16px 60px #0007;z-index:2147483647}\n#ex-viewing-dialog::backdrop{background:#0007}\n#ex-viewing-dialog h2{margin:0;font-size:19px;font-weight:650;color:inherit}\n#ex-viewing-dialog .ex-viewing-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}\n#ex-viewing-dialog p{margin:6px 0 14px;color:#b5bbc7;font-size:12px}\n#ex-viewing-dialog label{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:9px 0;cursor:pointer;color:inherit}\n#ex-viewing-dialog input[type=checkbox]{appearance:auto;width:17px;height:17px;accent-color:#ff851b;cursor:pointer;flex:none}\n#ex-viewing-dialog .ex-viewing-main{font-size:15px;font-weight:600;border-bottom:1px solid #ffffff20;margin-bottom:5px;padding-bottom:14px}\n#ex-viewing-dialog .ex-viewing-group{border-top:1px solid #ffffff20;margin-top:8px;padding-top:8px}\n#ex-viewing-dialog button{border:1px solid #626875;background:#303640;color:#f4f5f7;cursor:pointer;border-radius:6px;padding:7px 11px;font:inherit}\n#ex-viewing-dialog button:hover{background:#424b59}\n#ex-viewing-dialog button:focus-visible,#ex-viewing-dialog input:focus-visible{outline:2px solid #ff9b45;outline-offset:3px}\n#ex-viewing-dialog #ex-viewing-close{border:0;background:transparent;font-size:22px;padding:0 4px;line-height:1.4}\n#ex-viewing-dialog .ex-viewing-actions{display:flex;gap:8px;margin-top:12px}\n#ex-viewing-dialog #ex-viewing-feedback{margin:10px 0 0;min-height:19px;color:#f3bd81;overflow-wrap:anywhere}\n#ex-viewing-dialog [hidden]{display:none!important}\n#ex-viewing-dialog input:disabled{opacity:.45;cursor:default}\n");
+        const node = document.createElement('dialog');
+        node.id = 'ex-viewing-dialog';
+        node.setAttribute('aria-labelledby', 'ex-viewing-title');
+        node.innerHTML = "\n<div class=\"ex-viewing-header\"><h2 id=\"ex-viewing-title\">观赛设置</h2><button id=\"ex-viewing-close\" type=\"button\" aria-label=\"关闭观赛设置\">×</button></div>\n<p id=\"ex-viewing-scope\"></p>\n<label class=\"ex-viewing-main\" for=\"ex-viewing-watchMode\">一键观赛模式<input type=\"checkbox\" id=\"ex-viewing-watchMode\" data-viewing=\"watchMode\"></label>\n<p>隐藏礼物、活动挂件和装饰特效，保留视频、弹幕和输入框。关闭后恢复下面的个人选择。</p>\n<label for=\"ex-viewing-hideSidebarAds\">隐藏右侧广告<input type=\"checkbox\" id=\"ex-viewing-hideSidebarAds\" data-viewing=\"hideSidebarAds\"></label>\n<label for=\"ex-viewing-hideGifts\">隐藏礼物栏<input type=\"checkbox\" id=\"ex-viewing-hideGifts\" data-viewing=\"hideGifts\"></label>\n<label for=\"ex-viewing-danmakuVisible\">显示画面弹幕<input type=\"checkbox\" id=\"ex-viewing-danmakuVisible\" data-viewing=\"danmakuVisible\"></label>\n<label for=\"ex-viewing-highestQuality\">自动选择最高画质<input type=\"checkbox\" id=\"ex-viewing-highestQuality\" data-viewing=\"highestQuality\"></label>\n<div class=\"ex-viewing-group\">\n<label for=\"ex-viewing-autoRecover\">卡顿自动恢复<input type=\"checkbox\" id=\"ex-viewing-autoRecover\" data-viewing=\"autoRecover\"></label>\n<p>持续卡住后尝试恢复；暂停、后台、断网和下播时不触发。</p>\n<label for=\"ex-viewing-performance\">显示播放性能面板<input type=\"checkbox\" id=\"ex-viewing-performance\" data-viewing=\"performance\"></label>\n<p id=\"ex-viewing-status\"></p>\n</div>\n<div class=\"ex-viewing-group\">\n<label for=\"ex-viewing-room\">只为当前直播间记住设置<input type=\"checkbox\" id=\"ex-viewing-room\"></label>\n<p>关闭后使用全局设置；当前房间的个人配置会保留。</p>\n<div class=\"ex-viewing-actions\"><button id=\"ex-viewing-export\" type=\"button\">备份设置</button><button id=\"ex-viewing-import\" type=\"button\">恢复备份</button></div>\n<p>备份观赛及显示设置，可迁移到其他电脑。</p>\n<input id=\"ex-viewing-file\" type=\"file\" accept=\".json,application/json\" hidden>\n<p id=\"ex-viewing-feedback\" role=\"status\" aria-live=\"polite\"></p>\n</div>\n";
+        on(node.querySelector('#ex-viewing-close'), 'click', () => node.close());
+        on(node, 'click', event => {
+            event.stopPropagation();
+            if (event.target !== node) return;
+            const b = node.getBoundingClientRect();
+            if (event.clientX < b.left || event.clientX > b.right || event.clientY < b.top || event.clientY > b.bottom) node.close();
+        });
+        on(node, 'keydown', event => event.stopPropagation());
+        on(node, 'cancel', event => event.stopPropagation());
+        on(node, 'change', event => {
+            const key = event.target.dataset.viewing;
+            if (key) safe(() => { save({[key]:event.target.checked}); if (key === 'autoRecover') updateRoomState(); });
+        });
+        on(node.querySelector('#ex-viewing-room'), 'change', event => safe(() => {
+            store.setRoomEnabled(event.target.checked);
             apply(); render();
-            announce('设置已恢复；其他显示选项刷新页面后生效');
-        } catch (error) { announce('恢复失败：' + error.message); }
-    });
+        }));
+        on(node.querySelector('#ex-viewing-export'), 'click', () => safe(() => {
+            const json = JSON.stringify(store.exportBackup(), null, 2);
+            const url = URL.createObjectURL(new Blob([json], {type:'application/json'}));
+            const a = document.createElement('a');
+            a.href = url; a.download = 'DouyuEx-settings-' + new Date().toISOString().slice(0,10) + '.json';
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 10000);
+            announce('备份已导出');
+        }));
+        const fileInput = node.querySelector('#ex-viewing-file');
+        on(node.querySelector('#ex-viewing-import'), 'click', () => fileInput.click());
+        on(fileInput, 'change', async () => {
+            const file = fileInput.files?.[0];
+            fileInput.value = '';
+            if (!file) return;
+            if (file.size > 1024 * 1024) { announce('备份文件不能超过 1 MB'); return; }
+            try {
+                const text = await file.text();
+                if (dialog !== node || !node.isConnected) return;
+                store.importBackup(store.validateBackup(text));
+                apply(); render();
+                announce('设置已恢复；其他显示选项刷新页面后生效');
+            } catch (error) {
+                if (dialog === node && node.isConnected) announce('恢复失败：' + error.message);
+            }
+        });
+        on(document, 'fullscreenchange', () => {
+            if (!node.open) return;
+            node.close(); open();
+        });
+        return node;
+    }
     listen(document, 'click', event => {
         if (applying || destroyed) return;
         const icon = event.target.closest?.('i');
@@ -29826,10 +30010,6 @@ function douyuExCreateViewingTools() {
     }
     GM_registerMenuCommand('DouyuEx 观赛设置', open);
     GM_registerMenuCommand('切换一键观赛模式', () => safe(() => { save({watchMode:!active.watchMode}); showMessage(active.watchMode ? '观赛模式已开启' : '观赛模式已关闭'); }));
-    listen(document, 'fullscreenchange', () => {
-        if (!dialog.open) return;
-        dialog.close(); open();
-    });
     listen(document, 'visibilitychange', () => { if (!document.hidden) updateRoomState(); });
     function maintenance() {
         if (destroyed) return;
@@ -29839,7 +30019,7 @@ function douyuExCreateViewingTools() {
             apply(); render(); updateRoomState();
         }
         mountButtons();
-        if (dialog.open) {
+        if (dialog?.open && dialog.isConnected) {
             const state = recovery.getState();
             const descriptions = {playing:'正在监测播放',observing:'正在监测播放',paused:'播放器已暂停',hidden:'后台暂停监测',offline:'网络已断开', 'not-live':'等待确认开播状态', 'warming-up':'等待播放进度',disabled:'已关闭'};
             statusMessage = descriptions[state.status] || state.message || statusMessage;
@@ -29853,10 +30033,11 @@ function douyuExCreateViewingTools() {
         destroyed=true; clearInterval(mountTimer); clearInterval(stateTimer);
         statusRequest?.abort(); recovery.destroy(); performancePanel.destroy();
         subscriptions.splice(0).forEach(fn => fn());
-        dialog.remove();
+        if (dialog) StyleHook_remove('Ex_Style_ViewingDialog');
+        removeDialog();
     }
     listen(window, 'pagehide', event => { if (!event.persisted) destroy(); });
-    mountButtons(); apply(true); render(); updateRoomState();
+    mountButtons(); apply(true); updateRoomState();
     function captureRefresh(data) {
         if (applying || destroyed) return;
         const hidden = data.video?.status === true;

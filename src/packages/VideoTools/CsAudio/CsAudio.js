@@ -5,7 +5,8 @@ let CsAudio_graph = null;
 let CsAudio_sourceMap = typeof WeakMap === "function" ? new WeakMap() : null;
 let CsAudio_boundVideo = null;
 let CsAudio_boundSource = null;
-let CsAudio_videoObserver = null;
+let CsAudio_videoWatch = null;
+const CsAudio_boundControls = new WeakSet();
 let CsAudio_pendingGesture = false;
 let CsAudio_gestureListenersBound = false;
 
@@ -14,6 +15,7 @@ function CsAudio_helper() {
 }
 
 function CsAudio_findVideo() {
+    if (!CsAudio_config || CsAudio_config.preset === "off") return null;
     if (typeof douyuExMainVideo === "function") {
         const mainVideo = douyuExMainVideo();
         if (mainVideo) return mainVideo;
@@ -21,15 +23,15 @@ function CsAudio_findVideo() {
     if (typeof liveVideoNode !== "undefined" && liveVideoNode && liveVideoNode.isConnected) {
         return liveVideoNode;
     }
-    const direct = document.querySelector("video");
-    if (direct) return direct;
-    // 兼容 ShadowRoot 播放器（如 v.douyu.com 回放或后续新版播放器）
+    // 回放先查已知的播放器，避免为每次检查遍历整页 ShadowRoot。
+    const replay = document.querySelector("demand-video")?.shadowRoot?.querySelector("video");
+    if (replay) return replay;
     const stack = [document];
     while (stack.length) {
         const root = stack.pop();
-        if (!root || !root.querySelectorAll) continue;
         const found = root.querySelector("video");
         if (found) return found;
+        if (!root.querySelectorAll) continue;
         const hosts = root.querySelectorAll("*");
         for (let i = 0; i < hosts.length; i++) {
             if (hosts[i].shadowRoot) stack.push(hosts[i].shadowRoot);
@@ -183,37 +185,60 @@ function CsAudio_bindGestureUnlock() {
     window.addEventListener("keydown", unlock, { capture: true, passive: true });
 }
 
-function CsAudio_watchVideoLifecycle() {
-    if (CsAudio_videoObserver) return;
-    const videoEl = CsAudio_findVideo();
-    const target = videoEl?.closest?.("#js-player-video-first, #js-player-video, .layout-Player-videoEntity")
+function CsAudio_stopVideoWatch() {
+    const watch = CsAudio_videoWatch;
+    if (!watch) return;
+    CsAudio_videoWatch = null;
+    watch.observer?.disconnect();
+    if (watch.timer !== null) clearTimeout(watch.timer);
+}
+
+function CsAudio_watchVideoLifecycle(video) {
+    if (CsAudio_videoWatch?.video === video) return;
+    CsAudio_stopVideoWatch();
+    const watch = { video, observer: null, timer: null };
+    CsAudio_videoWatch = watch;
+
+    // 用户可能先于播放器启用音效。ShadowRoot 内的挂载不会冒泡到 body，
+    // 仅在等视频时额外重试最多 30 秒，与 DOM 变动检查共用一个定时器。
+    let attempts = 0;
+    const check = () => {
+        watch.timer = null;
+        if (watch !== CsAudio_videoWatch || CsAudio_config.preset === "off") return;
+        const current = CsAudio_findVideo();
+        if (current !== video) {
+            void CsAudio_apply(false, current);
+        } else if (!current && ++attempts < 60) {
+            watch.timer = setTimeout(check, 500);
+        }
+    };
+    if (!video) watch.timer = setTimeout(check, 500);
+
+    const target = video?.closest?.("#js-player-video-first, #js-player-video, .layout-Player-videoEntity")
         || document.getElementById("js-player-video-first")
         || document.getElementById("js-player-video")
         || document.body;
     if (!target || typeof MutationObserver !== "function") return;
-    let timer = null;
-    CsAudio_videoObserver = new MutationObserver(() => {
-        if (!CsAudio_config || CsAudio_config.preset === "off") return;
-        if (timer) return;
-        timer = setTimeout(() => {
-            timer = null;
-            const current = CsAudio_findVideo();
-            if (current && current !== CsAudio_boundVideo) {
-                void CsAudio_apply(false);
-            }
-        }, 250);
+    watch.observer = new MutationObserver(() => {
+        if (watch !== CsAudio_videoWatch || watch.timer !== null) return;
+        watch.timer = setTimeout(check, 250);
     });
-    CsAudio_videoObserver.observe(target, { childList: true, subtree: true });
+    const options = { childList: true, subtree: true };
+    watch.observer.observe(target, options);
+    const replayRoot = document.querySelector("demand-video")?.shadowRoot;
+    if (replayRoot) watch.observer.observe(replayRoot, options);
 }
 
-async function CsAudio_apply(fromUserGesture = false) {
+async function CsAudio_apply(fromUserGesture = false, video) {
     const helper = CsAudio_helper();
-    if (!helper || !CsAudio_config) return false;
-    const params = helper.computeGraphParams(CsAudio_config);
+    const config = CsAudio_config;
+    if (!helper || !config) return false;
+    const params = helper.computeGraphParams(config);
 
     // 未开启状态：若尚未初始化音频图，完全不触碰 <video>；已初始化则平滑切回旁路直通
     if (params.bypass) {
         CsAudio_pendingGesture = false;
+        CsAudio_stopVideoWatch();
         if (CsAudio_graph) {
             CsAudio_applyNodeParams(params);
         }
@@ -229,12 +254,18 @@ async function CsAudio_apply(fromUserGesture = false) {
 
     // 自动播放防静音保护：仅在 AudioContext 成功进入 running 后才接管 <video>
     if (CsAudio_ctx.state === "suspended") {
+        let timeout;
         try {
             await Promise.race([
                 CsAudio_ctx.resume(),
-                new Promise((resolve) => setTimeout(resolve, fromUserGesture ? 800 : 250)),
+                new Promise((resolve) => { timeout = setTimeout(resolve, fromUserGesture ? 800 : 250); }),
             ]);
-        } catch {}
+        } catch {} finally {
+            clearTimeout(timeout);
+        }
+        // 等待解锁期间可能已切回原声或更换预设，不能用旧参数重新接管视频。
+        if (config !== CsAudio_config) return false;
+        video = undefined;
     }
 
     if (CsAudio_ctx.state !== "running") {
@@ -245,17 +276,13 @@ async function CsAudio_apply(fromUserGesture = false) {
     }
 
     CsAudio_pendingGesture = false;
-    const video = CsAudio_findVideo();
-    if (!video) {
-        CsAudio_updateUI();
-        return false;
-    }
-    if (!CsAudio_attachVideo(video)) {
+    if (video === undefined) video = CsAudio_findVideo();
+    CsAudio_watchVideoLifecycle(video);
+    if (!video || !CsAudio_attachVideo(video)) {
         CsAudio_updateUI();
         return false;
     }
     CsAudio_applyNodeParams(params);
-    CsAudio_watchVideoLifecycle();
     CsAudio_updateUI();
     return true;
 }
@@ -349,15 +376,29 @@ function CsAudio_getPanelHtml() {
     `;
 }
 
-function CsAudio_insertPanel() {
-    const host = typeof VideoToolbarMenu_getAudioHost === "function"
-        ? VideoToolbarMenu_getAudioHost()
-        : null;
-    if (!host || document.getElementById("ex-csaudio-panel")) return;
-    host.innerHTML = CsAudio_getPanelHtml();
+// 直播工具栏与回放按钮都在展开前同步调用。以当前宿主为准，允许页面重绘后重建。
+function CsAudio_ensurePanel() {
+    if (!CsAudio_config || !CsAudio_helper()) return false;
+    const host = (typeof VideoToolbarMenu_getAudioHost === "function" && VideoToolbarMenu_getAudioHost())
+        || document.getElementById("ex-csaudio-vod-popover");
+    if (!host || host.isConnected === false) return false;
+    let panel = host.querySelector("#ex-csaudio-panel");
+    if (!panel) {
+        try {
+            host.innerHTML = CsAudio_getPanelHtml();
+        } catch (err) {
+            console.warn("[DouyuEx][CsAudio] 创建音效面板失败:", err);
+            return false;
+        }
+        panel = host.querySelector("#ex-csaudio-panel");
+        if (!panel) return false;
+    }
+    CsAudio_bindEvents(panel);
+    CsAudio_updateUI(panel);
+    return true;
 }
 
-function CsAudio_updateUI() {
+function CsAudio_updateUI(panel = document.getElementById("ex-csaudio-panel")) {
     const helper = CsAudio_helper();
     if (!helper || !CsAudio_config) return;
     const preset = helper.PRESETS[CsAudio_config.preset] || helper.PRESETS.off;
@@ -387,18 +428,17 @@ function CsAudio_updateUI() {
         vodBadge.textContent = isEnabled ? preset.shortName : "原声";
     }
 
-    const panel = document.getElementById("ex-csaudio-panel");
     if (!panel) return;
     panel.querySelectorAll(".csaudio__preset").forEach((btn) => {
         btn.classList.toggle("is-selected", btn.dataset.preset === CsAudio_config.preset);
     });
-    const limiterInput = document.getElementById("ex-csaudio-limiter");
+    const limiterInput = panel.querySelector("#ex-csaudio-limiter");
     if (limiterInput) limiterInput.checked = Boolean(CsAudio_config.limiter);
-    const gainInput = document.getElementById("ex-csaudio-gain");
-    const gainVal = document.getElementById("ex-csaudio-gain-val");
+    const gainInput = panel.querySelector("#ex-csaudio-gain");
+    const gainVal = panel.querySelector("#ex-csaudio-gain-val");
     if (gainInput) gainInput.value = String(CsAudio_config.gainPercent);
     if (gainVal) gainVal.textContent = `${CsAudio_config.gainPercent}%`;
-    const statusEl = document.getElementById("ex-csaudio-status");
+    const statusEl = panel.querySelector("#ex-csaudio-status");
     if (statusEl) {
         if (!isEnabled) {
             statusEl.textContent = "原声直通（零性能开销）";
@@ -410,10 +450,12 @@ function CsAudio_updateUI() {
     }
 }
 
-function CsAudio_bindEvents() {
+function CsAudio_bindEvents(panel) {
     const helper = CsAudio_helper();
+    if (!helper) return;
     const switchEl = document.getElementById("vtoolbar-csaudio-switch");
-    if (switchEl && helper) {
+    if (switchEl && !CsAudio_boundControls.has(switchEl)) {
+        CsAudio_boundControls.add(switchEl);
         switchEl.addEventListener("click", (e) => {
             e.stopPropagation();
             const next = helper.toggleConfig(CsAudio_config);
@@ -424,8 +466,8 @@ function CsAudio_bindEvents() {
         });
     }
 
-    const panel = document.getElementById("ex-csaudio-panel");
-    if (!panel || !helper) return;
+    if (!panel || CsAudio_boundControls.has(panel)) return;
+    CsAudio_boundControls.add(panel);
 
     panel.addEventListener("click", (e) => {
         e.stopPropagation();
@@ -439,7 +481,7 @@ function CsAudio_bindEvents() {
         }
     });
 
-    const limiterInput = document.getElementById("ex-csaudio-limiter");
+    const limiterInput = panel.querySelector("#ex-csaudio-limiter");
     if (limiterInput) {
         limiterInput.addEventListener("change", (e) => {
             e.stopPropagation();
@@ -447,7 +489,7 @@ function CsAudio_bindEvents() {
         });
     }
 
-    const gainInput = document.getElementById("ex-csaudio-gain");
+    const gainInput = panel.querySelector("#ex-csaudio-gain");
     if (gainInput) {
         gainInput.addEventListener("input", (e) => {
             e.stopPropagation();
@@ -455,7 +497,7 @@ function CsAudio_bindEvents() {
         });
     }
 
-    const resetBtn = document.getElementById("ex-csaudio-reset");
+    const resetBtn = panel.querySelector("#ex-csaudio-reset");
     if (resetBtn) {
         resetBtn.addEventListener("click", (e) => {
             e.stopPropagation();
@@ -479,14 +521,14 @@ function CsAudio_getRuntimeState() {
 function initPkg_VideoTools_CsAudio() {
     const helper = CsAudio_helper();
     if (!helper) return;
-    CsAudio_config = helper.readConfig(CsAudio_storage());
-    CsAudio_insertPanel();
+    const firstInit = !CsAudio_config;
+    if (firstInit) {
+        CsAudio_config = helper.readConfig(CsAudio_storage());
+        globalThis.douyuExCsAudioRuntime = { getState: CsAudio_getRuntimeState };
+    }
     CsAudio_bindEvents();
     CsAudio_updateUI();
-    globalThis.douyuExCsAudioRuntime = {
-        getState: CsAudio_getRuntimeState,
-    };
-    if (CsAudio_config.preset !== "off") {
+    if (firstInit && CsAudio_config.preset !== "off") {
         void CsAudio_apply(false);
     }
 }
@@ -500,14 +542,11 @@ function initPkg_CsAudio_VideoPage() {
         return;
     }
 
-    CsAudio_config = helper.readConfig(CsAudio_storage());
     const fab = document.createElement("div");
     fab.id = "ex-csaudio-vod-fab";
     fab.className = "csaudio-vod-fab";
     fab.innerHTML = `
-        <div class="csaudio-vod-popover" id="ex-csaudio-vod-popover">
-            ${CsAudio_getPanelHtml()}
-        </div>
+        <div class="csaudio-vod-popover" id="ex-csaudio-vod-popover"></div>
         <button type="button" class="csaudio-vod-btn" id="ex-csaudio-vod-btn" title="CS 赛事解说音效（6657 玩机器实测校准）">
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
@@ -521,33 +560,18 @@ function initPkg_CsAudio_VideoPage() {
     document.body.appendChild(fab);
 
     const btn = fab.querySelector("#ex-csaudio-vod-btn");
-    const popover = fab.querySelector("#ex-csaudio-vod-popover");
     btn.addEventListener("click", (e) => {
         e.stopPropagation();
+        const popover = fab.querySelector("#ex-csaudio-vod-popover");
+        if (!popover) return;
+        if (!popover.classList.contains("is-open") && !CsAudio_ensurePanel()) return;
         popover.classList.toggle("is-open");
     });
     document.addEventListener("click", (e) => {
         if (!fab.contains(e.target)) {
-            popover.classList.remove("is-open");
+            fab.querySelector("#ex-csaudio-vod-popover")?.classList.remove("is-open");
         }
     });
 
-    CsAudio_bindEvents();
-    CsAudio_updateUI();
-    globalThis.douyuExCsAudioRuntime = {
-        getState: CsAudio_getRuntimeState,
-    };
-
-    // 有界等待回放 ShadowRoot <video> 挂载（最多 30 秒，0 僵尸轮询）
-    let attempts = 0;
-    const waitTimer = setInterval(() => {
-        attempts++;
-        const v = CsAudio_findVideo();
-        if (v || attempts >= 60) {
-            clearInterval(waitTimer);
-            if (v && CsAudio_config && CsAudio_config.preset !== "off") {
-                void CsAudio_apply(false);
-            }
-        }
-    }, 500);
+    initPkg_VideoTools_CsAudio();
 }
