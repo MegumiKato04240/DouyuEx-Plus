@@ -6,6 +6,7 @@ let VideoToolbarMenu_closeTimer = null;
 function initPkg_VideoTools_VideoToolbarMenu() {
     VideoToolbarMenu_insertDom();
     VideoToolbarMenu_bindEvents();
+    initPkg_Safe("StarPromptButtons", starPrompt_mountButtons);
 }
 
 function VideoToolbarMenu_insertDom() {
@@ -207,6 +208,7 @@ function VideoToolbarMenu_open() {
     if (!root) {
         return;
     }
+    if (!root.querySelector("[data-ex-star-open]")) initPkg_Safe("StarPromptButtons", starPrompt_mountButtons);
     VideoToolbarMenu_isOpen = true;
     root.classList.add("is-open");
     const trigger = root.querySelector(".vtoolbar-menu__trigger");

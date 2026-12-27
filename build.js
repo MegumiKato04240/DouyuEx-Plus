@@ -6,17 +6,15 @@ let css = "";
 let js = "";
 
 function handleFolder(folderPath, excludingFileName) {
-  // 读取文件夹中的所有文件和子文件夹
-  fs.readdirSync(folderPath).forEach((item) => {
+  // 固定拼接顺序，避免 Windows 与 Linux 按不同顺序加载 JS 和覆盖 CSS。
+  fs.readdirSync(folderPath).sort().forEach((item) => {
     const itemPath = path.join(folderPath, item);
     if (path.resolve(itemPath) === path.join(__dirname, "src", "server")) return;
     if (fs.statSync(itemPath).isDirectory()) {
       handleFolder(itemPath, excludingFileName);
-    } else {
-      if (item !== excludingFileName) {
+    } else if (item !== excludingFileName) {
       if (item.endsWith(".css")) css += fs.readFileSync(itemPath, "utf8").replace(/\r\n/g, "\n");
-      if (item.endsWith(".js")) js += fs.readFileSync(itemPath, "utf8") + "\r\n";
-      }
+      if (item.endsWith(".js")) js += fs.readFileSync(itemPath, "utf8") + "\n";
     }
   });
 }
@@ -95,12 +93,13 @@ function extractHeader(code) {
   if (idx === -1) return { header: "", body: code };
   const splitPos = idx + endTag.length;
   return {
-    header: code.substring(0, splitPos) + "\r\n",
+    header: code.substring(0, splitPos) + "\n",
     body: code.substring(splitPos),
   };
 }
 
 function build() {
+  if (!fs.existsSync("./dist")) fs.mkdirSync("./dist");
   generateVersion();
   handleFolder("./src", "main.js");
   for (const [token, file] of Object.entries({
@@ -119,17 +118,14 @@ function build() {
     js = js.replace(token, asset.toString("base64"));
   }
   js = js.replace("__DOUYUEX_VENUE_FACTORY__", () => require("./src/server/venue.cjs").toString());
-  css = css.replace(/\r\n/g, "");
-  let template = fs.readFileSync("./src/main.js", "utf8");
+  let template = fs.readFileSync("./src/main.js", "utf8").replace(/\r\n/g, "\n");
   template = template.replace("/*编译器标记 勿删*/", () => css).replace("// 编译器标记 勿删", () => js);
-
-  if (!fs.existsSync("./dist")) fs.mkdirSync("./dist");
 
   const { header, body } = extractHeader(template);
   const shakenBody = treeShake(body);
   const audioNotices = ["ArenaVoices-NOTICE.txt", "AISHELL-3-LICENSE.txt"].map(file =>
     fs.readFileSync(path.join(__dirname, "src/packages/Arena/assets", file), "utf8").trim()
-  ).join("\n\n");
+  ).join("\n\n").replace(/\r\n/g, "\n");
   const scriptHeader = header + "\n/*\n" + audioNotices + "\n*/\n";
 
   fs.writeFileSync("./dist/douyuex.js", scriptHeader + shakenBody);

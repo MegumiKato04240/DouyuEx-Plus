@@ -3,7 +3,7 @@
 // @name         DouyuEx-Plus - 斗鱼观赛增强版
 // @namespace    https://github.com/MegumiKato04240/DouyuEx-Plus
 // @icon         data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iMTA4cHgiIGhlaWdodD0iMTA4cHgiIHZpZXdCb3g9IjAgMCAxMDggMTA4IiB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiPgogICAgPHRpdGxlPueyvueBteeQgzwvdGl0bGU+CiAgICA8ZyBpZD0i6aG16Z2iLTEiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPgogICAgICAgIDxnIGlkPSLnsr7ngbXnkIMiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuODMwNzY5LCAwLjgzMDc2OSkiIGZpbGwtcnVsZT0ibm9uemVybyI+CiAgICAgICAgICAgIDxwYXRoIGQ9Ik01My4xNjkyMzA3LDEwNi4zMzg0NjEgQzIzLjgyNzY5MjIsMTA2LjMzODQ2MSAwLDgyLjUxMDc2OTIgMCw1My4xNjkyMzA3IEMwLDUxLjAwMzA3NjkgMS43NzIzMDc3NSw0OS4yMzA3NjkyIDMuOTM4NDYxNSw0OS4yMzA3NjkyIEwzMy40NzY5MjMsNDkuMjMwNzY5MiBDMzUuNjQzMDc2OSw0OS4yMzA3NjkyIDM3LjQxNTM4NDUsNTEuMDAzMDc3IDM3LjQxNTM4NDYsNTMuMTY5MjMwNyBDMzcuNDE1Mzg0Niw2MS44MzM4NDYxIDQ0LjUwNDYxNTQsNjguOTIzMDc2OSA1My4xNjkyMzA3LDY4LjkyMzA3NjkgQzYxLjgzMzg0NjEsNjguOTIzMDc2OSA2OC45MjMwNzY5LDYxLjgzMzg0NjEgNjguOTIzMDc2OSw1My4xNjkyMzA3IEM2OC45MjMwNzY5LDUxLjAwMzA3NjkgNzAuNjk1Mzg0Niw0OS4yMzA3NjkyIDcyLjg2MTUzODUsNDkuMjMwNzY5MiBMMTAyLjQsNDkuMjMwNzY5MiBDMTA0LjU2NjE1NCw0OS4yMzA3NjkyIDEwNi4zMzg0NjEsNTEuMDAzMDc3IDEwNi4zMzg0NjEsNTMuMTY5MjMwNyBDMTA2LjMzODQ2MSw4Mi41MTA3NjkyIDgyLjUxMDc2OTIsMTA2LjMzODQ2MSA1My4xNjkyMzA3LDEwNi4zMzg0NjEgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iIzMzMzYzQSI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNOC4wNzM4NDYxMiw1Ny4xMDc2OTIyIEMxMC4wNDMwNzY5LDgwLjI0NjE1MzcgMjkuNTM4NDYxNSw5OC40NjE1Mzg1IDUzLjE2OTIzMDcsOTguNDYxNTM4NSBDNzYuOCw5OC40NjE1Mzg1IDk2LjI5NTM4NDYsODAuMjQ2MTUzOSA5OC4yNjQ2MTU0LDU3LjEwNzY5MjIgTDc2LjUwNDYxNTQsNTcuMTA3NjkyMiBDNzQuNjMzODQ2MSw2OC4yMzM4NDYxIDY0Ljg4NjE1MzksNzYuOCA1My4xNjkyMzA3LDc2LjggQzQxLjQ1MjMwNzYsNzYuOCAzMS43MDQ2MTU0LDY4LjIzMzg0NjEgMjkuODMzODQ2MSw1Ny4xMDc2OTIyIEw4LjA3Mzg0NjEyLDU3LjEwNzY5MjIgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iI0ZGRkZGRiI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNNTMuMTY5MjMwOCwzLjkzODQ2MTUgQzI1Ljk5Mzg0NjEsMy45Mzg0NjE1IDMuOTM4NDYxNSwyNS45OTM4NDYxIDMuOTM4NDYxNSw1My4xNjkyMzA3IEwzMy40NzY5MjMsNTMuMTY5MjMwNyBDMzMuNDc2OTIzLDQyLjMzODQ2MTUgNDIuMzM4NDYxNSwzMy40NzY5MjMgNTMuMTY5MjMwOCwzMy40NzY5MjMgQzY0LDMzLjQ3NjkyMyA3Mi44NjE1Mzg1LDQyLjMzODQ2MTUgNzIuODYxNTM4NSw1My4xNjkyMzA3IEwxMDIuNCw1My4xNjkyMzA3IEMxMDIuNCwyNS45OTM4NDYxIDgwLjM0NDYxNTQsMy45Mzg0NjE1IDUzLjE2OTIzMDgsMy45Mzg0NjE1IFoiIGlkPSLot6/lvoQiIGZpbGw9IiNENjA5MDkiPjwvcGF0aD4KICAgICAgICAgICAgPHBhdGggZD0iTTEwMi40LDU3LjEwNzY5MjIgTDcyLjg2MTUzODUsNTcuMTA3NjkyMiBDNzAuNjk1Mzg0Niw1Ny4xMDc2OTIyIDY4LjkyMzA3Nyw1NS4zMzUzODQ1IDY4LjkyMzA3NjksNTMuMTY5MjMwNyBDNjguOTIzMDc2OSw0NC41MDQ2MTU0IDYxLjgzMzg0NjEsMzcuNDE1Mzg0NiA1My4xNjkyMzA3LDM3LjQxNTM4NDYgQzQ0LjUwNDYxNTQsMzcuNDE1Mzg0NiAzNy40MTUzODQ2LDQ0LjUwNDYxNTQgMzcuNDE1Mzg0Niw1My4xNjkyMzA3IEMzNy40MTUzODQ2LDU1LjMzNTM4NDYgMzUuNjQzMDc2OSw1Ny4xMDc2OTIyIDMzLjQ3NjkyMyw1Ny4xMDc2OTIyIEwzLjkzODQ2MTUsNTcuMTA3NjkyMiBDMS43NzIzMDc2Miw1Ny4xMDc2OTIyIDAsNTUuMzM1Mzg0NSAwLDUzLjE2OTIzMDcgQzAsMjMuODI3NjkyMiAyMy44Mjc2OTIzLDAgNTMuMTY5MjMwNywwIEM4Mi41MTA3NjkyLDAgMTA2LjMzODQ2MSwyMy44Mjc2OTIyIDEwNi4zMzg0NjEsNTMuMTY5MjMwNyBDMTA2LjMzODQ2MSw1NS4zMzUzODQ2IDEwNC41NjYxNTQsNTcuMTA3NjkyMiAxMDIuNCw1Ny4xMDc2OTIyIFoiIGlkPSLot6/lvoQiIGZpbGw9IiMzMzM2M0EiPjwvcGF0aD4KICAgICAgICAgICAgPHBhdGggZD0iTTc2LjUwNDYxNTQsNDkuMjMwNzY5MyBMOTguMzYzMDc2OSw0OS4yMzA3NjkzIEM5Ni4yOTUzODQ2LDI2LjA5MjMwNzYgNzYuOCw3Ljg3NjkyMyA1My4xNjkyMzA3LDcuODc2OTIzIEMyOS41Mzg0NjE1LDcuODc2OTIzIDEwLjA0MzA3NjksMjYuMDkyMzA3NiA4LjA3Mzg0NjEyLDQ5LjIzMDc2OTMgTDI5LjkzMjMwNzYsNDkuMjMwNzY5MyBDMzEuNzA0NjE1NCwzOC4xMDQ2MTU0IDQxLjQ1MjMwNzYsMjkuNTM4NDYxNSA1My4xNjkyMzA3LDI5LjUzODQ2MTUgQzY0Ljg4NjE1MzksMjkuNTM4NDYxNSA3NC42MzM4NDYxLDM4LjEwNDYxNTQgNzYuNTA0NjE1NCw0OS4yMzA3NjkzIEw3Ni41MDQ2MTU0LDQ5LjIzMDc2OTMgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iI0Q2MDkwOSI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNNTMuMTY5MjMwNyw3Ni44IEM0MC4xNzIzMDc2LDc2LjggMjkuNTM4NDYxNSw2Ni4xNjYxNTM5IDI5LjUzODQ2MTUsNTMuMTY5MjMwNyBDMjkuNTM4NDYxNSw0MC4xNzIzMDc2IDQwLjE3MjMwNzYsMjkuNTM4NDYxNSA1My4xNjkyMzA3LDI5LjUzODQ2MTUgQzY2LjE2NjE1MzksMjkuNTM4NDYxNSA3Ni44LDQwLjE3MjMwNzYgNzYuOCw1My4xNjkyMzA3IEM3Ni44LDY2LjE2NjE1MzkgNjYuMTY2MTUzOSw3Ni44IDUzLjE2OTIzMDcsNzYuOCBaIiBpZD0i6Lev5b6EIiBmaWxsPSIjMzMzNjNBIj48L3BhdGg+CiAgICAgICAgICAgIDxwYXRoIGQ9Ik01My4xNjkyMzA3LDM3LjQxNTM4NDYgQzQ0LjUwNDYxNTQsMzcuNDE1Mzg0NiAzNy40MTUzODQ2LDQ0LjUwNDYxNTQgMzcuNDE1Mzg0Niw1My4xNjkyMzA3IEMzNy40MTUzODQ2LDYxLjgzMzg0NjEgNDQuNTA0NjE1NCw2OC45MjMwNzY5IDUzLjE2OTIzMDcsNjguOTIzMDc2OSBDNjEuODMzODQ2MSw2OC45MjMwNzY5IDY4LjkyMzA3NjksNjEuODMzODQ2MSA2OC45MjMwNzY5LDUzLjE2OTIzMDcgQzY4LjkyMzA3NjksNDQuNTA0NjE1NCA2MS44MzM4NDYxLDM3LjQxNTM4NDYgNTMuMTY5MjMwNywzNy40MTUzODQ2IEw1My4xNjkyMzA3LDM3LjQxNTM4NDYgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iI0ZGRkZGRiI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNNDMuMzIzMDc2OSw1My4xNjkyMzA3IEM0My4zMjMwNzY5LDU4LjYwNzExMTQgNDcuNzMxMzUwMSw2My4wMTUzODQ2IDUzLjE2OTIzMDcsNjMuMDE1Mzg0NiBDNTguNjA3MTExNCw2My4wMTUzODQ2IDYzLjAxNTM4NDYsNTguNjA3MTExNCA2My4wMTUzODQ2LDUzLjE2OTIzMDcgQzYzLjAxNTM4NDYsNDcuNzMxMzUwMSA1OC42MDcxMTE0LDQzLjMyMzA3NjkgNTMuMTY5MjMwNyw0My4zMjMwNzY5IEM0Ny43MzEzNTAxLDQzLjMyMzA3NjkgNDMuMzIzMDc2OSw0Ny43MzEzNTAxIDQzLjMyMzA3NjksNTMuMTY5MjMwNyBaIiBpZD0i6Lev5b6EIiBmaWxsPSIjMzMzNjNBIj48L3BhdGg+CiAgICAgICAgPC9nPgogICAgPC9nPgo8L3N2Zz4=
-// @version      2026.12.24.03
+// @version      2026.12.27.01
 // @description  DouyuEx-Plus 斗鱼观赛增强脚本（基于 DouyuEx 衍生）：WebGL 实时超分与拖拽对比、6657 CS 赛事解说音效（直播/回放通用）、Arena 场馆零损提速、一键纯净观赛、卡顿自恢复、原画秒开、屏蔽广告与 P2P、同屏多开、自动更新等
 // @author       MegumiKato04240 (based on DouyuEx by qianjiachun)
 // @homepageURL  https://github.com/MegumiKato04240/DouyuEx-Plus
@@ -989,7 +989,111 @@ function initStyles() {
 
 .ex-icon svg:hover {
     transform: scale(1.1);
-}.extool {
+}.ex-panel {
+	position: absolute;
+	bottom: 32px;
+	right: 0px;
+	background-color: rgba(255,255,255,0.9);
+	border: 2px rgb(234,173,26) solid;
+	z-index: 1428;
+	user-select: none;
+	visibility: hidden;
+	opacity: 0;
+	transform: translateY(8px);
+	pointer-events: none;
+	transition: transform 200ms ease, opacity 200ms ease, visibility 0s 200ms;
+	overflow: visible;
+}
+.ex-panel.ex-panel--open {
+	visibility: visible;
+	opacity: 1;
+	transform: none;
+	pointer-events: auto;
+	transition-delay: 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+	.ex-panel { transition: none; }
+}
+
+.ex-panel__close {
+	position: absolute;
+	top: -9px;
+	right: -9px;
+	z-index: 3;
+	width: 18px;
+	height: 18px;
+	padding: 0;
+	margin: 0;
+	border: none;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.95);
+	color: #64748b;
+	font-size: 14px;
+	line-height: 16px;
+	text-align: center;
+	cursor: pointer;
+	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+	transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.ex-panel__close:hover {
+	color: #fff;
+	background: #f60;
+}
+
+.ex-panel__close:focus-visible {
+	outline: 2px solid #ff7700;
+	outline-offset: 1px;
+}
+
+/* 隐藏礼物栏时挂到播放器层，位置由 ExPanel_updateFloatingPosition 计算（视频工具条上方） */
+.ex-panel.ex-panel--floating {
+	position: fixed;
+	z-index: 10000;
+}
+.ex-panel__wrap {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 100%;
+	position: relative;
+	z-index: 1;
+}
+.ex-panel__icon {
+	margin: 0 10px;
+	display: block;
+	position: relative;
+	padding: 5px;
+	transition: 0.5s;
+}
+.ex-panel__icon:hover {
+	transform: scale(1.15);
+}
+.ex-panel__arena {
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+    background: transparent;
+}
+.ex-panel__arena img { display: block; }
+.ex-panel__arena:focus-visible { outline: 2px solid #b45008; outline-offset: 2px; }
+.ex-panel__tip {
+	display:none;
+	background:#f00;
+	border-radius:50%;
+	width:8px;
+	height:8px;
+	top:0px;
+	right:0px;
+	position:absolute;
+}
+
+/* 新版斗鱼右侧弹幕Panel的bottom */
+.live-next-body .layout-Player-chat>* {
+	bottom: 0 !important;
+}
+.extool {
 	background-color: rgba(255,255,255,0.9);
 	width: 100%;
 	max-height: 320px;
@@ -1157,110 +1261,6 @@ function initStyles() {
 	position: absolute;
 	z-index: 50;
 	pointer-events: none;
-}
-.ex-panel {
-	position: absolute;
-	bottom: 32px;
-	right: 0px;
-	background-color: rgba(255,255,255,0.9);
-	border: 2px rgb(234,173,26) solid;
-	z-index: 1428;
-	user-select: none;
-	visibility: hidden;
-	opacity: 0;
-	transform: translateY(8px);
-	pointer-events: none;
-	transition: transform 200ms ease, opacity 200ms ease, visibility 0s 200ms;
-	overflow: visible;
-}
-.ex-panel.ex-panel--open {
-	visibility: visible;
-	opacity: 1;
-	transform: none;
-	pointer-events: auto;
-	transition-delay: 0s;
-}
-@media (prefers-reduced-motion: reduce) {
-	.ex-panel { transition: none; }
-}
-
-.ex-panel__close {
-	position: absolute;
-	top: -9px;
-	right: -9px;
-	z-index: 3;
-	width: 18px;
-	height: 18px;
-	padding: 0;
-	margin: 0;
-	border: none;
-	border-radius: 50%;
-	background: rgba(255, 255, 255, 0.95);
-	color: #64748b;
-	font-size: 14px;
-	line-height: 16px;
-	text-align: center;
-	cursor: pointer;
-	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
-	transition: color 0.15s ease, background-color 0.15s ease;
-}
-
-.ex-panel__close:hover {
-	color: #fff;
-	background: #f60;
-}
-
-.ex-panel__close:focus-visible {
-	outline: 2px solid #ff7700;
-	outline-offset: 1px;
-}
-
-/* 隐藏礼物栏时挂到播放器层，位置由 ExPanel_updateFloatingPosition 计算（视频工具条上方） */
-.ex-panel.ex-panel--floating {
-	position: fixed;
-	z-index: 10000;
-}
-.ex-panel__wrap {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	width: 100%;
-	height: 100%;
-	position: relative;
-	z-index: 1;
-}
-.ex-panel__icon {
-	margin: 0 10px;
-	display: block;
-	position: relative;
-	padding: 5px;
-	transition: 0.5s;
-}
-.ex-panel__icon:hover {
-	transform: scale(1.15);
-}
-.ex-panel__arena {
-    border: 0;
-    border-radius: 6px;
-    cursor: pointer;
-    background: transparent;
-}
-.ex-panel__arena img { display: block; }
-.ex-panel__arena:focus-visible { outline: 2px solid #b45008; outline-offset: 2px; }
-.ex-panel__tip {
-	display:none;
-	background:#f00;
-	border-radius:50%;
-	width:8px;
-	height:8px;
-	top:0px;
-	right:0px;
-	position:absolute;
-}
-
-/* 新版斗鱼右侧弹幕Panel的bottom */
-.live-next-body .layout-Player-chat>* {
-	bottom: 0 !important;
 }
 .text-879f3e {
   height: auto !important;
@@ -2685,46 +2685,7 @@ function initStyles() {
         transition: none;
     }
 }
-
-#ex-videospeed:hover > .videospeed__wrap {
-    display: block;
-}
-
-.videospeed__wrap {
-    display: none;
-    margin: 0;
-    padding: 0;
-    border: 1px solid #e5e5e5;
-    background: #fff;
-    position: absolute;
-    left: 199px;
-    min-width: 100px;
-    top: 120px;
-}
-
-
-.videospeed__panel {
-    position: absolute;
-    border: 1px solid #000;
-    border-radius: 4px;
-    transform: translateY(calc(-4px - 100%)) translateX(-50%);
-    left: 33%;
-    background-color: #000;
-    opacity: .75;
-    width: 70px;
-}
-
-.videospeed__panel li {
-    padding: 0 2px;
-    white-space: nowrap;
-    color: #fff;
-    text-align: center;
-    cursor: pointer;
-}
-
-.videospeed__panel li:hover {
-    background-color: rgb(85, 85, 85);
-}  /* 用途：WebGL 实时超分覆盖层（严格位于视频之上、弹幕之下）与精灵球超分设置面板样式 */
+/* 用途：WebGL 实时超分覆盖层（严格位于视频之上、弹幕之下）与精灵球超分设置面板样式 */
 .ex-videosr-canvas {
     position: absolute;
     pointer-events: none;
@@ -3066,7 +3027,46 @@ function initStyles() {
     border-color: #7dd3fc;
     color: #7dd3fc;
 }
-#ex-videosync {
+
+#ex-videospeed:hover > .videospeed__wrap {
+    display: block;
+}
+
+.videospeed__wrap {
+    display: none;
+    margin: 0;
+    padding: 0;
+    border: 1px solid #e5e5e5;
+    background: #fff;
+    position: absolute;
+    left: 199px;
+    min-width: 100px;
+    top: 120px;
+}
+
+
+.videospeed__panel {
+    position: absolute;
+    border: 1px solid #000;
+    border-radius: 4px;
+    transform: translateY(calc(-4px - 100%)) translateX(-50%);
+    left: 33%;
+    background-color: #000;
+    opacity: .75;
+    width: 70px;
+}
+
+.videospeed__panel li {
+    padding: 0 2px;
+    white-space: nowrap;
+    color: #fff;
+    text-align: center;
+    cursor: pointer;
+}
+
+.videospeed__panel li:hover {
+    background-color: rgb(85, 85, 85);
+}  #ex-videosync {
     float: left;
     width: 24px;
     height: 24px;
@@ -13069,39 +13069,6 @@ function initPkg_DisableCloseJump_Timer() {
     }, 1e3);
 }
 
-function getVideoStreamUrl(vid, sign) {
-    return new Promise(resolve => {
-        fetch("https://v.douyu.com/api/stream/getStreamUrl", {
-            method: "POST",
-            mode: "no-cors",
-            credentials: "include",
-            headers: {
-                "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8"
-            },
-            body: sign + `&vid=` + vid
-        }).then(result => result.json()).then(ret => {
-            resolve(ret);
-        }).catch(err => {
-            console.log("请求失败!", err);
-        });
-    });
-}
-
-function getVideoBarrageByTime(vid, pre = 0) {
-    if (pre < 0) return;
-    return new Promise(resolve => {
-        fetch(`https://v.douyu.com/wgapi/vod/center/getBarrageListByPage?vid=${vid}&offset=` + pre, {
-            method: "GET",
-            mode: "no-cors",
-            credentials: "include"
-        }).then(result => result.json()).then(ret => {
-            resolve(ret);
-        }).catch(err => {
-            console.log("请求失败!", err);
-        });
-    });
-}
-
 let dyVideoBarrage_domhook_videoChange = null;
 
 let dyVideoBarrage_hasRendered = false;
@@ -13396,6 +13363,39 @@ function initPkg_DyVideoDownload_Func() {
     });
 }
 
+function getVideoStreamUrl(vid, sign) {
+    return new Promise(resolve => {
+        fetch("https://v.douyu.com/api/stream/getStreamUrl", {
+            method: "POST",
+            mode: "no-cors",
+            credentials: "include",
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8"
+            },
+            body: sign + `&vid=` + vid
+        }).then(result => result.json()).then(ret => {
+            resolve(ret);
+        }).catch(err => {
+            console.log("请求失败!", err);
+        });
+    });
+}
+
+function getVideoBarrageByTime(vid, pre = 0) {
+    if (pre < 0) return;
+    return new Promise(resolve => {
+        fetch(`https://v.douyu.com/wgapi/vod/center/getBarrageListByPage?vid=${vid}&offset=` + pre, {
+            method: "GET",
+            mode: "no-cors",
+            credentials: "include"
+        }).then(result => result.json()).then(ret => {
+            resolve(ret);
+        }).catch(err => {
+            console.log("请求失败!", err);
+        });
+    });
+}
+
 const PokeballIcon_svg = `<svg class="icon" width="24" height="24" viewBox="0 0 108 108" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <g id="页面-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
         <g id="精灵球" transform="translate(0.830769, 0.830769)" fill-rule="nonzero">
@@ -13431,6 +13431,170 @@ function initPkg_ExIcon_insertDom() {
 
 function initPkg_ExIcon_Func() {
     document.getElementsByClassName("ex-icon")[0].addEventListener("click", showExPanel);
+}
+
+let ExPanel_anchorParent = null;
+
+let ExPanel_anchorNextSibling = null;
+
+function initPkg_ExPanel() {
+    initPkg_ExPanel_insertDom();
+    let exPanelDOM = document.querySelector(`.ex-panel`);
+    exPanelDOM.addEventListener(`mouseenter`, () => {
+        clearTimeout(exPanelTimer);
+    });
+    exPanelDOM.addEventListener("mouseleave", () => ExPanel_scheduleClose(800));
+    exPanelDOM.addEventListener("focusout", event => {
+        if (!exPanelDOM.contains(event.relatedTarget)) ExPanel_scheduleClose(800);
+    });
+    const closeBtn = exPanelDOM.querySelector(".ex-panel__close");
+    if (closeBtn) closeBtn.addEventListener("click", e => {
+        e.stopPropagation();
+        hideExPanel();
+    });
+    if (!window.__douyuExOutsideCloseBound) {
+        window.__douyuExOutsideCloseBound = true;
+        const protectedSelectors = ".ex-panel, .ex-icon, #ex-vtoolbar-menu, #ex-viewing-dialog, .postbird-box-container, .extool, .livetool, .bloop, .exlottery, .ChatToolBar-DanmakuTail, .ChatToolBar-DanmakuTail-Panel";
+        document.addEventListener("click", event => {
+            const panel = document.querySelector(".ex-panel.ex-panel--open");
+            if (!panel) return;
+            const target = event.target;
+            if (target && "function" === typeof target.closest && target.closest(protectedSelectors)) return;
+            hideExPanel();
+        }, true);
+    }
+}
+
+function ExPanel_getGiftBarAnchor() {
+    return document.querySelector(".PlayerToolbar-ContentCell .PlayerToolbar-Wealth") || document.querySelector(".PlayerToolbar-ContentRow");
+}
+
+function ExPanel_isGiftBarHidden() {
+    const row = document.getElementsByClassName("PlayerToolbar-ContentRow")[0];
+    return !!(row && "hidden" === row.style.visibility);
+}
+
+function ExPanel_getFloatingHost() {
+    return document.getElementById("js-player-dialog") || document.getElementsByClassName("room-Player-Box")[0] || document.body;
+}
+
+function ExPanel_saveAnchor(panel) {
+    if (!ExPanel_anchorParent) {
+        ExPanel_anchorParent = panel.parentNode;
+        ExPanel_anchorNextSibling = panel.nextSibling;
+    }
+}
+
+function ExPanel_updateFloatingPosition() {
+    const panel = document.querySelector(".ex-panel.ex-panel--floating");
+    if (!panel) return;
+    const playerToolbar = document.getElementById("js-player-toolbar");
+    const vtoolbarMenu = document.getElementById("ex-vtoolbar-menu");
+    const gap = 8;
+    panel.style.position = "fixed";
+    panel.style.top = "auto";
+    if (vtoolbarMenu) {
+        const menuRect = vtoolbarMenu.getBoundingClientRect();
+        panel.style.bottom = window.innerHeight - menuRect.top + gap + `px`;
+        const panelWidth = panel.offsetWidth || panel.scrollWidth || 320;
+        let left = menuRect.left + menuRect.width / 2 - panelWidth / 2;
+        left = Math.max(8, Math.min(left, window.innerWidth - panelWidth - 8));
+        panel.style.left = left + `px`;
+        panel.style.right = "auto";
+    } else if (playerToolbar) {
+        const toolbarRect = playerToolbar.getBoundingClientRect();
+        panel.style.bottom = window.innerHeight - toolbarRect.top + gap + `px`;
+        const panelWidth = panel.offsetWidth || panel.scrollWidth || 320;
+        let left = toolbarRect.left + toolbarRect.width / 2 - panelWidth / 2;
+        left = Math.max(8, Math.min(left, window.innerWidth - panelWidth - 8));
+        panel.style.left = left + `px`;
+        panel.style.right = "auto";
+    } else {
+        panel.style.bottom = "72px";
+        panel.style.right = "12px";
+        panel.style.left = "";
+    }
+}
+
+function ExPanel_attachToFloatingHost() {
+    const panel = document.querySelector(".ex-panel");
+    if (!panel || panel.classList.contains("ex-panel--floating")) {
+        ExPanel_updateFloatingPosition();
+        return;
+    }
+    ExPanel_saveAnchor(panel);
+    ExPanel_getFloatingHost().appendChild(panel);
+    panel.classList.add("ex-panel--floating");
+    ExPanel_updateFloatingPosition();
+}
+
+function ExPanel_restoreToGiftBar() {
+    const panel = document.querySelector(".ex-panel");
+    const anchor = ExPanel_getGiftBarAnchor();
+    if (!panel || !anchor || !panel.classList.contains("ex-panel--floating")) return;
+    if (ExPanel_anchorNextSibling && ExPanel_anchorNextSibling.parentNode === anchor) anchor.insertBefore(panel, ExPanel_anchorNextSibling); else anchor.insertBefore(panel, anchor.childNodes[0]);
+    panel.classList.remove("ex-panel--floating");
+}
+
+function ExPanel_syncHost() {
+    if (ExPanel_isGiftBarHidden()) ExPanel_attachToFloatingHost(); else ExPanel_restoreToGiftBar();
+}
+
+function ExPanel_onGiftBarHide() {
+    const panel = document.querySelector(".ex-panel");
+    if (panel?.classList.contains("ex-panel--open")) {
+        ExPanel_attachToFloatingHost();
+        ExPanel_updateFloatingPosition();
+    }
+}
+
+function ExPanel_onGiftBarShow() {
+    ExPanel_restoreToGiftBar();
+}
+
+function initPkg_ExPanel_insertDom() {
+    let a = document.createElement("div");
+    a.className = "ex-panel";
+    a.innerHTML = `<button type="button" class="ex-panel__close" title="关闭工具条" aria-label="关闭 DouyuEx 工具条">×</button><div class="ex-panel__wrap"></div>`;
+    let b = ExPanel_getGiftBarAnchor();
+    if (!b) {
+        b = ExPanel_getFloatingHost();
+        a.classList.add("ex-panel--floating");
+    } else {
+        const domPlayerToolbar = document.querySelector(".PlayerToolbar");
+        if (domPlayerToolbar) a.style.bottom = domPlayerToolbar.offsetHeight + "px"; else a.style.bottom = "76px";
+    }
+    b.insertBefore(a, b.childNodes[0]);
+    ExPanel_saveAnchor(a);
+    if (ExPanel_isGiftBarHidden()) ExPanel_attachToFloatingHost();
+}
+
+function hideExPanel() {
+    const exPanelDOM = document.querySelector(".ex-panel");
+    if (!exPanelDOM) return;
+    clearTimeout(exPanelTimer);
+    exPanelTimer = null;
+    exPanelDOM.classList.remove("ex-panel--open");
+}
+
+function ExPanel_scheduleClose(delay) {
+    clearTimeout(exPanelTimer);
+    exPanelTimer = setTimeout(() => {
+        const panel = document.querySelector(".ex-panel");
+        if (!panel?.matches(":hover, :has(:focus-visible)")) hideExPanel();
+    }, delay);
+}
+
+function showExPanel() {
+    let a = document.getElementsByClassName("ex-panel")[0];
+    if (!a) return;
+    ExPanel_syncHost();
+    if (!a.classList.contains("ex-panel--open")) {
+        if (!a.querySelector("[data-ex-star-open]")) initPkg_Safe("StarPromptButtons", starPrompt_mountButtons);
+        a.classList.add("ex-panel--open");
+        ExPanel_scheduleClose(2e3);
+        if (a.classList.contains("ex-panel--floating")) ExPanel_updateFloatingPosition();
+    } else hideExPanel();
 }
 
 function initPkg_ExpandTool() {
@@ -14767,169 +14931,6 @@ function getTreasure_Existing() {
 
 function getTslist(callback) {
     unsafeWindow.socketProxy?.socketStream?.subscribe?.("tslist", callback);
-}
-
-let ExPanel_anchorParent = null;
-
-let ExPanel_anchorNextSibling = null;
-
-function initPkg_ExPanel() {
-    initPkg_ExPanel_insertDom();
-    let exPanelDOM = document.querySelector(`.ex-panel`);
-    exPanelDOM.addEventListener(`mouseenter`, () => {
-        clearTimeout(exPanelTimer);
-    });
-    exPanelDOM.addEventListener("mouseleave", () => ExPanel_scheduleClose(800));
-    exPanelDOM.addEventListener("focusout", event => {
-        if (!exPanelDOM.contains(event.relatedTarget)) ExPanel_scheduleClose(800);
-    });
-    const closeBtn = exPanelDOM.querySelector(".ex-panel__close");
-    if (closeBtn) closeBtn.addEventListener("click", e => {
-        e.stopPropagation();
-        hideExPanel();
-    });
-    if (!window.__douyuExOutsideCloseBound) {
-        window.__douyuExOutsideCloseBound = true;
-        const protectedSelectors = ".ex-panel, .ex-icon, #ex-vtoolbar-menu, #ex-viewing-dialog, .postbird-box-container, .extool, .livetool, .bloop, .exlottery, .ChatToolBar-DanmakuTail, .ChatToolBar-DanmakuTail-Panel";
-        document.addEventListener("click", event => {
-            const panel = document.querySelector(".ex-panel.ex-panel--open");
-            if (!panel) return;
-            const target = event.target;
-            if (target && "function" === typeof target.closest && target.closest(protectedSelectors)) return;
-            hideExPanel();
-        }, true);
-    }
-}
-
-function ExPanel_getGiftBarAnchor() {
-    return document.querySelector(".PlayerToolbar-ContentCell .PlayerToolbar-Wealth") || document.querySelector(".PlayerToolbar-ContentRow");
-}
-
-function ExPanel_isGiftBarHidden() {
-    const row = document.getElementsByClassName("PlayerToolbar-ContentRow")[0];
-    return !!(row && "hidden" === row.style.visibility);
-}
-
-function ExPanel_getFloatingHost() {
-    return document.getElementById("js-player-dialog") || document.getElementsByClassName("room-Player-Box")[0] || document.body;
-}
-
-function ExPanel_saveAnchor(panel) {
-    if (!ExPanel_anchorParent) {
-        ExPanel_anchorParent = panel.parentNode;
-        ExPanel_anchorNextSibling = panel.nextSibling;
-    }
-}
-
-function ExPanel_updateFloatingPosition() {
-    const panel = document.querySelector(".ex-panel.ex-panel--floating");
-    if (!panel) return;
-    const playerToolbar = document.getElementById("js-player-toolbar");
-    const vtoolbarMenu = document.getElementById("ex-vtoolbar-menu");
-    const gap = 8;
-    panel.style.position = "fixed";
-    panel.style.top = "auto";
-    if (vtoolbarMenu) {
-        const menuRect = vtoolbarMenu.getBoundingClientRect();
-        panel.style.bottom = window.innerHeight - menuRect.top + gap + `px`;
-        const panelWidth = panel.offsetWidth || panel.scrollWidth || 320;
-        let left = menuRect.left + menuRect.width / 2 - panelWidth / 2;
-        left = Math.max(8, Math.min(left, window.innerWidth - panelWidth - 8));
-        panel.style.left = left + `px`;
-        panel.style.right = "auto";
-    } else if (playerToolbar) {
-        const toolbarRect = playerToolbar.getBoundingClientRect();
-        panel.style.bottom = window.innerHeight - toolbarRect.top + gap + `px`;
-        const panelWidth = panel.offsetWidth || panel.scrollWidth || 320;
-        let left = toolbarRect.left + toolbarRect.width / 2 - panelWidth / 2;
-        left = Math.max(8, Math.min(left, window.innerWidth - panelWidth - 8));
-        panel.style.left = left + `px`;
-        panel.style.right = "auto";
-    } else {
-        panel.style.bottom = "72px";
-        panel.style.right = "12px";
-        panel.style.left = "";
-    }
-}
-
-function ExPanel_attachToFloatingHost() {
-    const panel = document.querySelector(".ex-panel");
-    if (!panel || panel.classList.contains("ex-panel--floating")) {
-        ExPanel_updateFloatingPosition();
-        return;
-    }
-    ExPanel_saveAnchor(panel);
-    ExPanel_getFloatingHost().appendChild(panel);
-    panel.classList.add("ex-panel--floating");
-    ExPanel_updateFloatingPosition();
-}
-
-function ExPanel_restoreToGiftBar() {
-    const panel = document.querySelector(".ex-panel");
-    const anchor = ExPanel_getGiftBarAnchor();
-    if (!panel || !anchor || !panel.classList.contains("ex-panel--floating")) return;
-    if (ExPanel_anchorNextSibling && ExPanel_anchorNextSibling.parentNode === anchor) anchor.insertBefore(panel, ExPanel_anchorNextSibling); else anchor.insertBefore(panel, anchor.childNodes[0]);
-    panel.classList.remove("ex-panel--floating");
-}
-
-function ExPanel_syncHost() {
-    if (ExPanel_isGiftBarHidden()) ExPanel_attachToFloatingHost(); else ExPanel_restoreToGiftBar();
-}
-
-function ExPanel_onGiftBarHide() {
-    const panel = document.querySelector(".ex-panel");
-    if (panel?.classList.contains("ex-panel--open")) {
-        ExPanel_attachToFloatingHost();
-        ExPanel_updateFloatingPosition();
-    }
-}
-
-function ExPanel_onGiftBarShow() {
-    ExPanel_restoreToGiftBar();
-}
-
-function initPkg_ExPanel_insertDom() {
-    let a = document.createElement("div");
-    a.className = "ex-panel";
-    a.innerHTML = `<button type="button" class="ex-panel__close" title="关闭工具条" aria-label="关闭 DouyuEx 工具条">×</button><div class="ex-panel__wrap"></div>`;
-    let b = ExPanel_getGiftBarAnchor();
-    if (!b) {
-        b = ExPanel_getFloatingHost();
-        a.classList.add("ex-panel--floating");
-    } else {
-        const domPlayerToolbar = document.querySelector(".PlayerToolbar");
-        if (domPlayerToolbar) a.style.bottom = domPlayerToolbar.offsetHeight + "px"; else a.style.bottom = "76px";
-    }
-    b.insertBefore(a, b.childNodes[0]);
-    ExPanel_saveAnchor(a);
-    if (ExPanel_isGiftBarHidden()) ExPanel_attachToFloatingHost();
-}
-
-function hideExPanel() {
-    const exPanelDOM = document.querySelector(".ex-panel");
-    if (!exPanelDOM) return;
-    clearTimeout(exPanelTimer);
-    exPanelTimer = null;
-    exPanelDOM.classList.remove("ex-panel--open");
-}
-
-function ExPanel_scheduleClose(delay) {
-    clearTimeout(exPanelTimer);
-    exPanelTimer = setTimeout(() => {
-        const panel = document.querySelector(".ex-panel");
-        if (!panel?.matches(":hover, :has(:focus-visible)")) hideExPanel();
-    }, delay);
-}
-
-function showExPanel() {
-    let a = document.getElementsByClassName("ex-panel")[0];
-    if (!a) return;
-    ExPanel_syncHost();
-    if (!a.classList.contains("ex-panel--open")) {
-        a.classList.add("ex-panel--open");
-        ExPanel_scheduleClose(2e3);
-        if (a.classList.contains("ex-panel--floating")) ExPanel_updateFloatingPosition();
-    } else hideExPanel();
 }
 
 function initPkg_FansBadgeList() {
@@ -20768,7 +20769,7 @@ function starPrompt_mount(recordState) {
         dialog.setAttribute("open", "");
     }
     try {
-        dialog.querySelector("#ex-star-prompt-star").focus({
+        dialog.querySelector("#ex-star-prompt-later").focus({
             preventScroll: true
         });
     } catch (e) {}
@@ -20780,8 +20781,9 @@ function starPrompt_mount(recordState) {
 }
 
 function starPrompt_show() {
-    if (starPrompt_shown) return false;
+    if (starPrompt_shown || document.hidden) return false;
     if (!starPrompt_shouldShow(starPrompt_readState(), Date.now())) return false;
+    if (document.querySelector("dialog[open]")) return false;
     if (!starPrompt_mount(true)) return false;
     starPrompt_shown = true;
     return true;
@@ -20789,7 +20791,9 @@ function starPrompt_show() {
 
 function starPrompt_open() {
     try {
-        return starPrompt_mount(false);
+        if (!starPrompt_mount(false)) return false;
+        starPrompt_shown = true;
+        return true;
     } catch (e) {
         console.warn("[DouyuEx][StarPrompt] 打开弹窗失败：", e);
         return false;
@@ -20797,76 +20801,61 @@ function starPrompt_open() {
 }
 
 function starPrompt_mountButtons() {
-    let mountedMenu = false;
-    let mountedToolbar = false;
     const menu = document.querySelector("#ex-vtoolbar-menu .vtoolbar-menu__dropdown");
-    if (menu) {
-        mountedMenu = !!menu.querySelector("[data-ex-star-open]");
-        if (!mountedMenu) {
-            const button = document.createElement("button");
-            button.type = "button";
-            button.className = "vtoolbar-menu__item";
-            button.dataset.exStarOpen = "menu";
-            button.setAttribute("role", "menuitem");
-            button.innerHTML = `<span class="vtoolbar-menu__item-icon" aria-hidden="true"><img class="ex-star-prompt__icon" src="${STAR_PROMPT_ICON}" alt=""></span><span class="vtoolbar-menu__item-label">支持项目</span>`;
-            button.addEventListener("click", e => {
-                e.stopPropagation();
-                if ("function" === typeof VideoToolbarMenu_close) VideoToolbarMenu_close();
-                starPrompt_open();
-            });
-            const divider = menu.querySelector(".vtoolbar-menu__divider");
-            if (divider && divider.parentNode === menu) menu.insertBefore(button, divider.nextSibling); else menu.appendChild(button);
-            mountedMenu = true;
-        }
+    if (menu && !menu.querySelector("[data-ex-star-open]")) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "vtoolbar-menu__item";
+        button.dataset.exStarOpen = "menu";
+        button.setAttribute("role", "menuitem");
+        button.innerHTML = `<span class="vtoolbar-menu__item-icon" aria-hidden="true"><img class="ex-star-prompt__icon" src="${STAR_PROMPT_ICON}" alt=""></span><span class="vtoolbar-menu__item-label">支持项目</span>`;
+        button.addEventListener("click", e => {
+            e.stopPropagation();
+            if ("function" === typeof VideoToolbarMenu_close) VideoToolbarMenu_close();
+            starPrompt_open();
+        });
+        const divider = menu.querySelector(".vtoolbar-menu__divider");
+        if (divider && divider.parentNode === menu) menu.insertBefore(button, divider.nextSibling); else menu.appendChild(button);
     }
     const toolbar = document.querySelector(".ex-panel__wrap");
-    if (toolbar) {
-        mountedToolbar = !!toolbar.querySelector("[data-ex-star-open]");
-        if (!mountedToolbar) {
-            const button = document.createElement("button");
-            button.type = "button";
-            button.className = "ex-panel__icon ex-star-prompt__open";
-            button.dataset.exStarOpen = "toolbar";
-            button.title = "支持项目";
-            button.setAttribute("aria-label", "支持项目");
-            button.innerHTML = `<img class="ex-star-prompt__icon" src="${STAR_PROMPT_ICON}" alt="">`;
-            button.addEventListener("click", e => {
-                e.stopPropagation();
-                if ("function" === typeof hideExPanel) hideExPanel();
-                starPrompt_open();
-            });
-            toolbar.appendChild(button);
-            mountedToolbar = true;
-        }
+    if (toolbar && !toolbar.querySelector("[data-ex-star-open]")) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "ex-panel__icon ex-star-prompt__open";
+        button.dataset.exStarOpen = "toolbar";
+        button.title = "支持项目";
+        button.setAttribute("aria-label", "支持项目");
+        button.innerHTML = `<img class="ex-star-prompt__icon" src="${STAR_PROMPT_ICON}" alt="">`;
+        button.addEventListener("click", e => {
+            e.stopPropagation();
+            if ("function" === typeof hideExPanel) hideExPanel();
+            starPrompt_open();
+        });
+        toolbar.appendChild(button);
     }
-    return mountedMenu && mountedToolbar;
 }
 
 function initPkg_StarPrompt() {
     if (starPrompt_initialized) return;
     starPrompt_initialized = true;
-    try {
-        starPrompt_mountButtons();
-    } catch (e) {}
-    let tries = 0;
-    const timer = setInterval(() => {
-        tries++;
-        let done = false;
-        try {
-            done = starPrompt_mountButtons();
-        } catch (e) {}
-        if (done || tries >= 90) clearInterval(timer);
-    }, 2e3);
-    setTimeout(() => {
+    function showWhenVisible() {
+        if (document.hidden) {
+            document.addEventListener("visibilitychange", showWhenVisible, {
+                once: true
+            });
+            return;
+        }
         try {
             starPrompt_show();
         } catch (e) {
             console.warn("[DouyuEx][StarPrompt] 提示弹窗初始化失败：", e);
         }
-    }, STAR_PROMPT_DELAY_MS);
+    }
+    setTimeout(showWhenVisible, STAR_PROMPT_DELAY_MS);
+    starPrompt_mountButtons();
 }
 
-var curVersion = "2026.12.24.03";
+var curVersion = "2026.12.27.01";
 
 var isNeedUpdate = false;
 
@@ -21074,32 +21063,6 @@ function VideoTime_setShowTime(timeStr) {
         dom.style.backgroundColor = "rgba(0,0,0,0.4)";
         dom.innerHTML = timeStr;
     }
-}
-
-var gifworkerStr = `(function e(t,n,r){function s(o,u){if(!n[o]){if(!t[o]){var a=typeof require=="function"&&require;if(!u&&a)return a(o,!0);if(i)return i(o,!0);var f=new Error("Cannot find module '"+o+"'");throw f.code="MODULE_NOT_FOUND",f}var l=n[o]={exports:{}};t[o][0].call(l.exports,function(e){var n=t[o][1][e];return s(n?n:e)},l,l.exports,e,t,n,r)}return n[o].exports}var i=typeof require=="function"&&require;for(var o=0;o<r.length;o++)s(r[o]);return s})({1:[function(require,module,exports){var NeuQuant=require("./TypedNeuQuant.js");var LZWEncoder=require("./LZWEncoder.js");function ByteArray(){this.page=-1;this.pages=[];this.newPage()}ByteArray.pageSize=4096;ByteArray.charMap={};for(var i=0;i<256;i++)ByteArray.charMap[i]=String.fromCharCode(i);ByteArray.prototype.newPage=function(){this.pages[++this.page]=new Uint8Array(ByteArray.pageSize);this.cursor=0};ByteArray.prototype.getData=function(){var rv="";for(var p=0;p<this.pages.length;p++){for(var i=0;i<ByteArray.pageSize;i++){rv+=ByteArray.charMap[this.pages[p][i]]}}return rv};ByteArray.prototype.writeByte=function(val){if(this.cursor>=ByteArray.pageSize)this.newPage();this.pages[this.page][this.cursor++]=val};ByteArray.prototype.writeUTFBytes=function(string){for(var l=string.length,i=0;i<l;i++)this.writeByte(string.charCodeAt(i))};ByteArray.prototype.writeBytes=function(array,offset,length){for(var l=length||array.length,i=offset||0;i<l;i++)this.writeByte(array[i])};function GIFEncoder(width,height){this.width=~~width;this.height=~~height;this.transparent=null;this.transIndex=0;this.repeat=-1;this.delay=0;this.image=null;this.pixels=null;this.indexedPixels=null;this.colorDepth=null;this.colorTab=null;this.neuQuant=null;this.usedEntry=new Array;this.palSize=7;this.dispose=-1;this.firstFrame=true;this.sample=10;this.dither=false;this.globalPavarte=false;this.out=new ByteArray}GIFEncoder.prototype.setDelay=function(milliseconds){this.delay=Math.round(milliseconds/10)};GIFEncoder.prototype.setFrameRate=function(fps){this.delay=Math.round(100/fps)};GIFEncoder.prototype.setDispose=function(disposalCode){if(disposalCode>=0)this.dispose=disposalCode};GIFEncoder.prototype.setRepeat=function(repeat){this.repeat=repeat};GIFEncoder.prototype.setTransparent=function(color){this.transparent=color};GIFEncoder.prototype.addFrame=function(imageData){this.image=imageData;this.colorTab=this.globalPavarte&&this.globalPavarte.slice?this.globalPavarte:null;this.getImagePixels();this.analyzePixels();if(this.globalPavarte===true)this.globalPavarte=this.colorTab;if(this.firstFrame){this.writeLSD();this.writePavarte();if(this.repeat>=0){this.writeNetscapeExt()}}this.writeGraphicCtrlExt();this.writeImageDesc();if(!this.firstFrame&&!this.globalPavarte)this.writePavarte();this.writePixels();this.firstFrame=false};GIFEncoder.prototype.finish=function(){this.out.writeByte(59)};GIFEncoder.prototype.setQuality=function(quality){if(quality<1)quality=1;this.sample=quality};GIFEncoder.prototype.setDither=function(dither){if(dither===true)dither="FloydSteinberg";this.dither=dither};GIFEncoder.prototype.setGlobalPavarte=function(pavarte){this.globalPavarte=pavarte};GIFEncoder.prototype.getGlobalPavarte=function(){return this.globalPavarte&&this.globalPavarte.slice&&this.globalPavarte.slice(0)||this.globalPavarte};GIFEncoder.prototype.writeHeader=function(){this.out.writeUTFBytes("GIF89a")};GIFEncoder.prototype.analyzePixels=function(){if(!this.colorTab){this.neuQuant=new NeuQuant(this.pixels,this.sample);this.neuQuant.buildColormap();this.colorTab=this.neuQuant.getColormap()}if(this.dither){this.ditherPixels(this.dither.replace("-serpentine",""),this.dither.match(/-serpentine/)!==null)}else{this.indexPixels()}this.pixels=null;this.colorDepth=8;this.palSize=7;if(this.transparent!==null){this.transIndex=this.findClosest(this.transparent,true)}};GIFEncoder.prototype.indexPixels=function(imgq){var nPix=this.pixels.length/3;this.indexedPixels=new Uint8Array(nPix);var k=0;for(var j=0;j<nPix;j++){var index=this.findClosestRGB(this.pixels[k++]&255,this.pixels[k++]&255,this.pixels[k++]&255);this.usedEntry[index]=true;this.indexedPixels[j]=index}};GIFEncoder.prototype.ditherPixels=function(kernel,serpentine){var kernels={FalseFloydSteinberg:[[3/8,1,0],[3/8,0,1],[2/8,1,1]],FloydSteinberg:[[7/16,1,0],[3/16,-1,1],[5/16,0,1],[1/16,1,1]],Stucki:[[8/42,1,0],[4/42,2,0],[2/42,-2,1],[4/42,-1,1],[8/42,0,1],[4/42,1,1],[2/42,2,1],[1/42,-2,2],[2/42,-1,2],[4/42,0,2],[2/42,1,2],[1/42,2,2]],Atkinson:[[1/8,1,0],[1/8,2,0],[1/8,-1,1],[1/8,0,1],[1/8,1,1],[1/8,0,2]]};if(!kernel||!kernels[kernel]){throw"Unknown dithering kernel: "+kernel}var ds=kernels[kernel];var index=0,height=this.height,width=this.width,data=this.pixels;var direction=serpentine?-1:1;this.indexedPixels=new Uint8Array(this.pixels.length/3);for(var y=0;y<height;y++){if(serpentine)direction=direction*-1;for(var x=direction==1?0:width-1,xend=direction==1?width:0;x!==xend;x+=direction){index=y*width+x;var idx=index*3;var r1=data[idx];var g1=data[idx+1];var b1=data[idx+2];idx=this.findClosestRGB(r1,g1,b1);this.usedEntry[idx]=true;this.indexedPixels[index]=idx;idx*=3;var r2=this.colorTab[idx];var g2=this.colorTab[idx+1];var b2=this.colorTab[idx+2];var er=r1-r2;var eg=g1-g2;var eb=b1-b2;for(var i=direction==1?0:ds.length-1,end=direction==1?ds.length:0;i!==end;i+=direction){var x1=ds[i][1];var y1=ds[i][2];if(x1+x>=0&&x1+x<width&&y1+y>=0&&y1+y<height){var d=ds[i][0];idx=index+x1+y1*width;idx*=3;data[idx]=Math.max(0,Math.min(255,data[idx]+er*d));data[idx+1]=Math.max(0,Math.min(255,data[idx+1]+eg*d));data[idx+2]=Math.max(0,Math.min(255,data[idx+2]+eb*d))}}}}};GIFEncoder.prototype.findClosest=function(c,used){return this.findClosestRGB((c&16711680)>>16,(c&65280)>>8,c&255,used)};GIFEncoder.prototype.findClosestRGB=function(r,g,b,used){if(this.colorTab===null)return-1;if(this.neuQuant&&!used){return this.neuQuant.lookupRGB(r,g,b)}var c=b|g<<8|r<<16;var minpos=0;var dmin=256*256*256;var len=this.colorTab.length;for(var i=0,index=0;i<len;index++){var dr=r-(this.colorTab[i++]&255);var dg=g-(this.colorTab[i++]&255);var db=b-(this.colorTab[i++]&255);var d=dr*dr+dg*dg+db*db;if((!used||this.usedEntry[index])&&d<dmin){dmin=d;minpos=index}}return minpos};GIFEncoder.prototype.getImagePixels=function(){var w=this.width;var h=this.height;this.pixels=new Uint8Array(w*h*3);var data=this.image;var srcPos=0;var count=0;for(var i=0;i<h;i++){for(var j=0;j<w;j++){this.pixels[count++]=data[srcPos++];this.pixels[count++]=data[srcPos++];this.pixels[count++]=data[srcPos++];srcPos++}}};GIFEncoder.prototype.writeGraphicCtrlExt=function(){this.out.writeByte(33);this.out.writeByte(249);this.out.writeByte(4);var transp,disp;if(this.transparent===null){transp=0;disp=0}else{transp=1;disp=2}if(this.dispose>=0){disp=dispose&7}disp<<=2;this.out.writeByte(0|disp|0|transp);this.writeShort(this.delay);this.out.writeByte(this.transIndex);this.out.writeByte(0)};GIFEncoder.prototype.writeImageDesc=function(){this.out.writeByte(44);this.writeShort(0);this.writeShort(0);this.writeShort(this.width);this.writeShort(this.height);if(this.firstFrame||this.globalPavarte){this.out.writeByte(0)}else{this.out.writeByte(128|0|0|0|this.palSize)}};GIFEncoder.prototype.writeLSD=function(){this.writeShort(this.width);this.writeShort(this.height);this.out.writeByte(128|112|0|this.palSize);this.out.writeByte(0);this.out.writeByte(0)};GIFEncoder.prototype.writeNetscapeExt=function(){this.out.writeByte(33);this.out.writeByte(255);this.out.writeByte(11);this.out.writeUTFBytes("NETSCAPE2.0");this.out.writeByte(3);this.out.writeByte(1);this.writeShort(this.repeat);this.out.writeByte(0)};GIFEncoder.prototype.writePavarte=function(){this.out.writeBytes(this.colorTab);var n=3*256-this.colorTab.length;for(var i=0;i<n;i++)this.out.writeByte(0)};GIFEncoder.prototype.writeShort=function(pValue){this.out.writeByte(pValue&255);this.out.writeByte(pValue>>8&255)};GIFEncoder.prototype.writePixels=function(){var enc=new LZWEncoder(this.width,this.height,this.indexedPixels,this.colorDepth);enc.encode(this.out)};GIFEncoder.prototype.stream=function(){return this.out};module.exports=GIFEncoder},{"./LZWEncoder.js":2,"./TypedNeuQuant.js":3}],2:[function(require,module,exports){var EOF=-1;var BITS=12;var HSIZE=5003;var masks=[0,1,3,7,15,31,63,127,255,511,1023,2047,4095,8191,16383,32767,65535];function LZWEncoder(width,height,pixels,colorDepth){var initCodeSize=Math.max(2,colorDepth);var accum=new Uint8Array(256);var htab=new Int32Array(HSIZE);var codetab=new Int32Array(HSIZE);var cur_accum,cur_bits=0;var a_count;var free_ent=0;var maxcode;var clear_flg=false;var g_init_bits,ClearCode,EOFCode;function char_out(c,outs){accum[a_count++]=c;if(a_count>=254)flush_char(outs)}function cl_block(outs){cl_hash(HSIZE);free_ent=ClearCode+2;clear_flg=true;output(ClearCode,outs)}function cl_hash(hsize){for(var i=0;i<hsize;++i)htab[i]=-1}function compress(init_bits,outs){var fcode,c,i,ent,disp,hsize_reg,hshift;g_init_bits=init_bits;clear_flg=false;n_bits=g_init_bits;maxcode=MAXCODE(n_bits);ClearCode=1<<init_bits-1;EOFCode=ClearCode+1;free_ent=ClearCode+2;a_count=0;ent=nextPixel();hshift=0;for(fcode=HSIZE;fcode<65536;fcode*=2)++hshift;hshift=8-hshift;hsize_reg=HSIZE;cl_hash(hsize_reg);output(ClearCode,outs);outer_loop:while((c=nextPixel())!=EOF){fcode=(c<<BITS)+ent;i=c<<hshift^ent;if(htab[i]===fcode){ent=codetab[i];continue}else if(htab[i]>=0){disp=hsize_reg-i;if(i===0)disp=1;do{if((i-=disp)<0)i+=hsize_reg;if(htab[i]===fcode){ent=codetab[i];continue outer_loop}}while(htab[i]>=0)}output(ent,outs);ent=c;if(free_ent<1<<BITS){codetab[i]=free_ent++;htab[i]=fcode}else{cl_block(outs)}}output(ent,outs);output(EOFCode,outs)}function encode(outs){outs.writeByte(initCodeSize);remaining=width*height;curPixel=0;compress(initCodeSize+1,outs);outs.writeByte(0)}function flush_char(outs){if(a_count>0){outs.writeByte(a_count);outs.writeBytes(accum,0,a_count);a_count=0}}function MAXCODE(n_bits){return(1<<n_bits)-1}function nextPixel(){if(remaining===0)return EOF;--remaining;var pix=pixels[curPixel++];return pix&255}function output(code,outs){cur_accum&=masks[cur_bits];if(cur_bits>0)cur_accum|=code<<cur_bits;else cur_accum=code;cur_bits+=n_bits;while(cur_bits>=8){char_out(cur_accum&255,outs);cur_accum>>=8;cur_bits-=8}if(free_ent>maxcode||clear_flg){if(clear_flg){maxcode=MAXCODE(n_bits=g_init_bits);clear_flg=false}else{++n_bits;if(n_bits==BITS)maxcode=1<<BITS;else maxcode=MAXCODE(n_bits)}}if(code==EOFCode){while(cur_bits>0){char_out(cur_accum&255,outs);cur_accum>>=8;cur_bits-=8}flush_char(outs)}}this.encode=encode}module.exports=LZWEncoder},{}],3:[function(require,module,exports){var ncycles=100;var netsize=256;var maxnetpos=netsize-1;var netbiasshift=4;var intbiasshift=16;var intbias=1<<intbiasshift;var gammashift=10;var gamma=1<<gammashift;var betashift=10;var beta=intbias>>betashift;var betagamma=intbias<<gammashift-betashift;var initrad=netsize>>3;var radiusbiasshift=6;var radiusbias=1<<radiusbiasshift;var initradius=initrad*radiusbias;var radiusdec=30;var alphabiasshift=10;var initalpha=1<<alphabiasshift;var alphadec;var radbiasshift=8;var radbias=1<<radbiasshift;var alpharadbshift=alphabiasshift+radbiasshift;var alpharadbias=1<<alpharadbshift;var prime1=499;var prime2=491;var prime3=487;var prime4=503;var minpicturebytes=3*prime4;function NeuQuant(pixels,samplefac){var network;var netindex;var bias;var freq;var radpower;function init(){network=[];netindex=new Int32Array(256);bias=new Int32Array(netsize);freq=new Int32Array(netsize);radpower=new Int32Array(netsize>>3);var i,v;for(i=0;i<netsize;i++){v=(i<<netbiasshift+8)/netsize;network[i]=new Float64Array([v,v,v,0]);freq[i]=intbias/netsize;bias[i]=0}}function unbiasnet(){for(var i=0;i<netsize;i++){network[i][0]>>=netbiasshift;network[i][1]>>=netbiasshift;network[i][2]>>=netbiasshift;network[i][3]=i}}function altersingle(alpha,i,b,g,r){network[i][0]-=alpha*(network[i][0]-b)/initalpha;network[i][1]-=alpha*(network[i][1]-g)/initalpha;network[i][2]-=alpha*(network[i][2]-r)/initalpha}function alterneigh(radius,i,b,g,r){var lo=Math.abs(i-radius);var hi=Math.min(i+radius,netsize);var j=i+1;var k=i-1;var m=1;var p,a;while(j<hi||k>lo){a=radpower[m++];if(j<hi){p=network[j++];p[0]-=a*(p[0]-b)/alpharadbias;p[1]-=a*(p[1]-g)/alpharadbias;p[2]-=a*(p[2]-r)/alpharadbias}if(k>lo){p=network[k--];p[0]-=a*(p[0]-b)/alpharadbias;p[1]-=a*(p[1]-g)/alpharadbias;p[2]-=a*(p[2]-r)/alpharadbias}}}function contest(b,g,r){var bestd=~(1<<31);var bestbiasd=bestd;var bestpos=-1;var bestbiaspos=bestpos;var i,n,dist,biasdist,betafreq;for(i=0;i<netsize;i++){n=network[i];dist=Math.abs(n[0]-b)+Math.abs(n[1]-g)+Math.abs(n[2]-r);if(dist<bestd){bestd=dist;bestpos=i}biasdist=dist-(bias[i]>>intbiasshift-netbiasshift);if(biasdist<bestbiasd){bestbiasd=biasdist;bestbiaspos=i}betafreq=freq[i]>>betashift;freq[i]-=betafreq;bias[i]+=betafreq<<gammashift}freq[bestpos]+=beta;bias[bestpos]-=betagamma;return bestbiaspos}function inxbuild(){var i,j,p,q,smallpos,smallval,previouscol=0,startpos=0;for(i=0;i<netsize;i++){p=network[i];smallpos=i;smallval=p[1];for(j=i+1;j<netsize;j++){q=network[j];if(q[1]<smallval){smallpos=j;smallval=q[1]}}q=network[smallpos];if(i!=smallpos){j=q[0];q[0]=p[0];p[0]=j;j=q[1];q[1]=p[1];p[1]=j;j=q[2];q[2]=p[2];p[2]=j;j=q[3];q[3]=p[3];p[3]=j}if(smallval!=previouscol){netindex[previouscol]=startpos+i>>1;for(j=previouscol+1;j<smallval;j++)netindex[j]=i;previouscol=smallval;startpos=i}}netindex[previouscol]=startpos+maxnetpos>>1;for(j=previouscol+1;j<256;j++)netindex[j]=maxnetpos}function inxsearch(b,g,r){var a,p,dist;var bestd=1e3;var best=-1;var i=netindex[g];var j=i-1;while(i<netsize||j>=0){if(i<netsize){p=network[i];dist=p[1]-g;if(dist>=bestd)i=netsize;else{i++;if(dist<0)dist=-dist;a=p[0]-b;if(a<0)a=-a;dist+=a;if(dist<bestd){a=p[2]-r;if(a<0)a=-a;dist+=a;if(dist<bestd){bestd=dist;best=p[3]}}}}if(j>=0){p=network[j];dist=g-p[1];if(dist>=bestd)j=-1;else{j--;if(dist<0)dist=-dist;a=p[0]-b;if(a<0)a=-a;dist+=a;if(dist<bestd){a=p[2]-r;if(a<0)a=-a;dist+=a;if(dist<bestd){bestd=dist;best=p[3]}}}}}return best}function learn(){var i;var lengthcount=pixels.length;var alphadec=30+(samplefac-1)/3;var samplepixels=lengthcount/(3*samplefac);var delta=~~(samplepixels/ncycles);var alpha=initalpha;var radius=initradius;var rad=radius>>radiusbiasshift;if(rad<=1)rad=0;for(i=0;i<rad;i++)radpower[i]=alpha*((rad*rad-i*i)*radbias/(rad*rad));var step;if(lengthcount<minpicturebytes){samplefac=1;step=3}else if(lengthcount%prime1!==0){step=3*prime1}else if(lengthcount%prime2!==0){step=3*prime2}else if(lengthcount%prime3!==0){step=3*prime3}else{step=3*prime4}var b,g,r,j;var pix=0;i=0;while(i<samplepixels){b=(pixels[pix]&255)<<netbiasshift;g=(pixels[pix+1]&255)<<netbiasshift;r=(pixels[pix+2]&255)<<netbiasshift;j=contest(b,g,r);altersingle(alpha,j,b,g,r);if(rad!==0)alterneigh(rad,j,b,g,r);pix+=step;if(pix>=lengthcount)pix-=lengthcount;i++;if(delta===0)delta=1;if(i%delta===0){alpha-=alpha/alphadec;radius-=radius/radiusdec;rad=radius>>radiusbiasshift;if(rad<=1)rad=0;for(j=0;j<rad;j++)radpower[j]=alpha*((rad*rad-j*j)*radbias/(rad*rad))}}}function buildColormap(){init();learn();unbiasnet();inxbuild()}this.buildColormap=buildColormap;function getColormap(){var map=[];var index=[];for(var i=0;i<netsize;i++)index[network[i][3]]=i;var k=0;for(var l=0;l<netsize;l++){var j=index[l];map[k++]=network[j][0];map[k++]=network[j][1];map[k++]=network[j][2]}return map}this.getColormap=getColormap;this.lookupRGB=inxsearch}module.exports=NeuQuant},{}],4:[function(require,module,exports){var GIFEncoder,renderFrame;GIFEncoder=require("./GIFEncoder.js");renderFrame=function(frame){var encoder,page,stream,transfer;encoder=new GIFEncoder(frame.width,frame.height);if(frame.index===0){encoder.writeHeader()}else{encoder.firstFrame=false}encoder.setTransparent(frame.transparent);encoder.setRepeat(frame.repeat);encoder.setDelay(frame.delay);encoder.setQuality(frame.quality);encoder.setDither(frame.dither);encoder.setGlobalPavarte(frame.globalPavarte);encoder.addFrame(frame.data);if(frame.last){encoder.finish()}if(frame.globalPavarte===true){frame.globalPavarte=encoder.getGlobalPavarte()}stream=encoder.stream();frame.data=stream.pages;frame.cursor=stream.cursor;frame.pageSize=stream.constructor.pageSize;if(frame.canTransfer){transfer=function(){var i,len,ref,results;ref=frame.data;results=[];for(i=0,len=ref.length;i<len;i++){page=ref[i];results.push(page.buffer)}return results}();return self.postMessage(frame,transfer)}else{return self.postMessage(frame)}};self.onmessage=function(event){return renderFrame(event.data)}},{"./GIFEncoder.js":1}]},{},[4]);`;
-
-var gifworkerBlob = URL.createObjectURL(new Blob([ gifworkerStr ], {
-    type: "application/javascript"
-}));
-
-var camera_canvas;
-
-var camera_canvas_img;
-
-var camera_width;
-
-var camera_height;
-
-var camera_anchorName;
-
-const camera_fps = 83;
-
-function cameraAddFrame(node, camera_canvas, gif, fps) {
-    camera_canvas.getContext("2d").drawImage(node, 0, 0, camera_canvas.width, camera_canvas.height);
-    gif.addFrame(camera_canvas, {
-        copy: true,
-        delay: fps
-    });
 }
 
 function Camera_getVideo() {
@@ -21418,6 +21381,32 @@ function initPkg_VideoTools_Camera_Video_Func() {
             el.dispatchEvent(evt);
             document.body.removeChild(el);
         }
+    });
+}
+
+var gifworkerStr = `(function e(t,n,r){function s(o,u){if(!n[o]){if(!t[o]){var a=typeof require=="function"&&require;if(!u&&a)return a(o,!0);if(i)return i(o,!0);var f=new Error("Cannot find module '"+o+"'");throw f.code="MODULE_NOT_FOUND",f}var l=n[o]={exports:{}};t[o][0].call(l.exports,function(e){var n=t[o][1][e];return s(n?n:e)},l,l.exports,e,t,n,r)}return n[o].exports}var i=typeof require=="function"&&require;for(var o=0;o<r.length;o++)s(r[o]);return s})({1:[function(require,module,exports){var NeuQuant=require("./TypedNeuQuant.js");var LZWEncoder=require("./LZWEncoder.js");function ByteArray(){this.page=-1;this.pages=[];this.newPage()}ByteArray.pageSize=4096;ByteArray.charMap={};for(var i=0;i<256;i++)ByteArray.charMap[i]=String.fromCharCode(i);ByteArray.prototype.newPage=function(){this.pages[++this.page]=new Uint8Array(ByteArray.pageSize);this.cursor=0};ByteArray.prototype.getData=function(){var rv="";for(var p=0;p<this.pages.length;p++){for(var i=0;i<ByteArray.pageSize;i++){rv+=ByteArray.charMap[this.pages[p][i]]}}return rv};ByteArray.prototype.writeByte=function(val){if(this.cursor>=ByteArray.pageSize)this.newPage();this.pages[this.page][this.cursor++]=val};ByteArray.prototype.writeUTFBytes=function(string){for(var l=string.length,i=0;i<l;i++)this.writeByte(string.charCodeAt(i))};ByteArray.prototype.writeBytes=function(array,offset,length){for(var l=length||array.length,i=offset||0;i<l;i++)this.writeByte(array[i])};function GIFEncoder(width,height){this.width=~~width;this.height=~~height;this.transparent=null;this.transIndex=0;this.repeat=-1;this.delay=0;this.image=null;this.pixels=null;this.indexedPixels=null;this.colorDepth=null;this.colorTab=null;this.neuQuant=null;this.usedEntry=new Array;this.palSize=7;this.dispose=-1;this.firstFrame=true;this.sample=10;this.dither=false;this.globalPavarte=false;this.out=new ByteArray}GIFEncoder.prototype.setDelay=function(milliseconds){this.delay=Math.round(milliseconds/10)};GIFEncoder.prototype.setFrameRate=function(fps){this.delay=Math.round(100/fps)};GIFEncoder.prototype.setDispose=function(disposalCode){if(disposalCode>=0)this.dispose=disposalCode};GIFEncoder.prototype.setRepeat=function(repeat){this.repeat=repeat};GIFEncoder.prototype.setTransparent=function(color){this.transparent=color};GIFEncoder.prototype.addFrame=function(imageData){this.image=imageData;this.colorTab=this.globalPavarte&&this.globalPavarte.slice?this.globalPavarte:null;this.getImagePixels();this.analyzePixels();if(this.globalPavarte===true)this.globalPavarte=this.colorTab;if(this.firstFrame){this.writeLSD();this.writePavarte();if(this.repeat>=0){this.writeNetscapeExt()}}this.writeGraphicCtrlExt();this.writeImageDesc();if(!this.firstFrame&&!this.globalPavarte)this.writePavarte();this.writePixels();this.firstFrame=false};GIFEncoder.prototype.finish=function(){this.out.writeByte(59)};GIFEncoder.prototype.setQuality=function(quality){if(quality<1)quality=1;this.sample=quality};GIFEncoder.prototype.setDither=function(dither){if(dither===true)dither="FloydSteinberg";this.dither=dither};GIFEncoder.prototype.setGlobalPavarte=function(pavarte){this.globalPavarte=pavarte};GIFEncoder.prototype.getGlobalPavarte=function(){return this.globalPavarte&&this.globalPavarte.slice&&this.globalPavarte.slice(0)||this.globalPavarte};GIFEncoder.prototype.writeHeader=function(){this.out.writeUTFBytes("GIF89a")};GIFEncoder.prototype.analyzePixels=function(){if(!this.colorTab){this.neuQuant=new NeuQuant(this.pixels,this.sample);this.neuQuant.buildColormap();this.colorTab=this.neuQuant.getColormap()}if(this.dither){this.ditherPixels(this.dither.replace("-serpentine",""),this.dither.match(/-serpentine/)!==null)}else{this.indexPixels()}this.pixels=null;this.colorDepth=8;this.palSize=7;if(this.transparent!==null){this.transIndex=this.findClosest(this.transparent,true)}};GIFEncoder.prototype.indexPixels=function(imgq){var nPix=this.pixels.length/3;this.indexedPixels=new Uint8Array(nPix);var k=0;for(var j=0;j<nPix;j++){var index=this.findClosestRGB(this.pixels[k++]&255,this.pixels[k++]&255,this.pixels[k++]&255);this.usedEntry[index]=true;this.indexedPixels[j]=index}};GIFEncoder.prototype.ditherPixels=function(kernel,serpentine){var kernels={FalseFloydSteinberg:[[3/8,1,0],[3/8,0,1],[2/8,1,1]],FloydSteinberg:[[7/16,1,0],[3/16,-1,1],[5/16,0,1],[1/16,1,1]],Stucki:[[8/42,1,0],[4/42,2,0],[2/42,-2,1],[4/42,-1,1],[8/42,0,1],[4/42,1,1],[2/42,2,1],[1/42,-2,2],[2/42,-1,2],[4/42,0,2],[2/42,1,2],[1/42,2,2]],Atkinson:[[1/8,1,0],[1/8,2,0],[1/8,-1,1],[1/8,0,1],[1/8,1,1],[1/8,0,2]]};if(!kernel||!kernels[kernel]){throw"Unknown dithering kernel: "+kernel}var ds=kernels[kernel];var index=0,height=this.height,width=this.width,data=this.pixels;var direction=serpentine?-1:1;this.indexedPixels=new Uint8Array(this.pixels.length/3);for(var y=0;y<height;y++){if(serpentine)direction=direction*-1;for(var x=direction==1?0:width-1,xend=direction==1?width:0;x!==xend;x+=direction){index=y*width+x;var idx=index*3;var r1=data[idx];var g1=data[idx+1];var b1=data[idx+2];idx=this.findClosestRGB(r1,g1,b1);this.usedEntry[idx]=true;this.indexedPixels[index]=idx;idx*=3;var r2=this.colorTab[idx];var g2=this.colorTab[idx+1];var b2=this.colorTab[idx+2];var er=r1-r2;var eg=g1-g2;var eb=b1-b2;for(var i=direction==1?0:ds.length-1,end=direction==1?ds.length:0;i!==end;i+=direction){var x1=ds[i][1];var y1=ds[i][2];if(x1+x>=0&&x1+x<width&&y1+y>=0&&y1+y<height){var d=ds[i][0];idx=index+x1+y1*width;idx*=3;data[idx]=Math.max(0,Math.min(255,data[idx]+er*d));data[idx+1]=Math.max(0,Math.min(255,data[idx+1]+eg*d));data[idx+2]=Math.max(0,Math.min(255,data[idx+2]+eb*d))}}}}};GIFEncoder.prototype.findClosest=function(c,used){return this.findClosestRGB((c&16711680)>>16,(c&65280)>>8,c&255,used)};GIFEncoder.prototype.findClosestRGB=function(r,g,b,used){if(this.colorTab===null)return-1;if(this.neuQuant&&!used){return this.neuQuant.lookupRGB(r,g,b)}var c=b|g<<8|r<<16;var minpos=0;var dmin=256*256*256;var len=this.colorTab.length;for(var i=0,index=0;i<len;index++){var dr=r-(this.colorTab[i++]&255);var dg=g-(this.colorTab[i++]&255);var db=b-(this.colorTab[i++]&255);var d=dr*dr+dg*dg+db*db;if((!used||this.usedEntry[index])&&d<dmin){dmin=d;minpos=index}}return minpos};GIFEncoder.prototype.getImagePixels=function(){var w=this.width;var h=this.height;this.pixels=new Uint8Array(w*h*3);var data=this.image;var srcPos=0;var count=0;for(var i=0;i<h;i++){for(var j=0;j<w;j++){this.pixels[count++]=data[srcPos++];this.pixels[count++]=data[srcPos++];this.pixels[count++]=data[srcPos++];srcPos++}}};GIFEncoder.prototype.writeGraphicCtrlExt=function(){this.out.writeByte(33);this.out.writeByte(249);this.out.writeByte(4);var transp,disp;if(this.transparent===null){transp=0;disp=0}else{transp=1;disp=2}if(this.dispose>=0){disp=dispose&7}disp<<=2;this.out.writeByte(0|disp|0|transp);this.writeShort(this.delay);this.out.writeByte(this.transIndex);this.out.writeByte(0)};GIFEncoder.prototype.writeImageDesc=function(){this.out.writeByte(44);this.writeShort(0);this.writeShort(0);this.writeShort(this.width);this.writeShort(this.height);if(this.firstFrame||this.globalPavarte){this.out.writeByte(0)}else{this.out.writeByte(128|0|0|0|this.palSize)}};GIFEncoder.prototype.writeLSD=function(){this.writeShort(this.width);this.writeShort(this.height);this.out.writeByte(128|112|0|this.palSize);this.out.writeByte(0);this.out.writeByte(0)};GIFEncoder.prototype.writeNetscapeExt=function(){this.out.writeByte(33);this.out.writeByte(255);this.out.writeByte(11);this.out.writeUTFBytes("NETSCAPE2.0");this.out.writeByte(3);this.out.writeByte(1);this.writeShort(this.repeat);this.out.writeByte(0)};GIFEncoder.prototype.writePavarte=function(){this.out.writeBytes(this.colorTab);var n=3*256-this.colorTab.length;for(var i=0;i<n;i++)this.out.writeByte(0)};GIFEncoder.prototype.writeShort=function(pValue){this.out.writeByte(pValue&255);this.out.writeByte(pValue>>8&255)};GIFEncoder.prototype.writePixels=function(){var enc=new LZWEncoder(this.width,this.height,this.indexedPixels,this.colorDepth);enc.encode(this.out)};GIFEncoder.prototype.stream=function(){return this.out};module.exports=GIFEncoder},{"./LZWEncoder.js":2,"./TypedNeuQuant.js":3}],2:[function(require,module,exports){var EOF=-1;var BITS=12;var HSIZE=5003;var masks=[0,1,3,7,15,31,63,127,255,511,1023,2047,4095,8191,16383,32767,65535];function LZWEncoder(width,height,pixels,colorDepth){var initCodeSize=Math.max(2,colorDepth);var accum=new Uint8Array(256);var htab=new Int32Array(HSIZE);var codetab=new Int32Array(HSIZE);var cur_accum,cur_bits=0;var a_count;var free_ent=0;var maxcode;var clear_flg=false;var g_init_bits,ClearCode,EOFCode;function char_out(c,outs){accum[a_count++]=c;if(a_count>=254)flush_char(outs)}function cl_block(outs){cl_hash(HSIZE);free_ent=ClearCode+2;clear_flg=true;output(ClearCode,outs)}function cl_hash(hsize){for(var i=0;i<hsize;++i)htab[i]=-1}function compress(init_bits,outs){var fcode,c,i,ent,disp,hsize_reg,hshift;g_init_bits=init_bits;clear_flg=false;n_bits=g_init_bits;maxcode=MAXCODE(n_bits);ClearCode=1<<init_bits-1;EOFCode=ClearCode+1;free_ent=ClearCode+2;a_count=0;ent=nextPixel();hshift=0;for(fcode=HSIZE;fcode<65536;fcode*=2)++hshift;hshift=8-hshift;hsize_reg=HSIZE;cl_hash(hsize_reg);output(ClearCode,outs);outer_loop:while((c=nextPixel())!=EOF){fcode=(c<<BITS)+ent;i=c<<hshift^ent;if(htab[i]===fcode){ent=codetab[i];continue}else if(htab[i]>=0){disp=hsize_reg-i;if(i===0)disp=1;do{if((i-=disp)<0)i+=hsize_reg;if(htab[i]===fcode){ent=codetab[i];continue outer_loop}}while(htab[i]>=0)}output(ent,outs);ent=c;if(free_ent<1<<BITS){codetab[i]=free_ent++;htab[i]=fcode}else{cl_block(outs)}}output(ent,outs);output(EOFCode,outs)}function encode(outs){outs.writeByte(initCodeSize);remaining=width*height;curPixel=0;compress(initCodeSize+1,outs);outs.writeByte(0)}function flush_char(outs){if(a_count>0){outs.writeByte(a_count);outs.writeBytes(accum,0,a_count);a_count=0}}function MAXCODE(n_bits){return(1<<n_bits)-1}function nextPixel(){if(remaining===0)return EOF;--remaining;var pix=pixels[curPixel++];return pix&255}function output(code,outs){cur_accum&=masks[cur_bits];if(cur_bits>0)cur_accum|=code<<cur_bits;else cur_accum=code;cur_bits+=n_bits;while(cur_bits>=8){char_out(cur_accum&255,outs);cur_accum>>=8;cur_bits-=8}if(free_ent>maxcode||clear_flg){if(clear_flg){maxcode=MAXCODE(n_bits=g_init_bits);clear_flg=false}else{++n_bits;if(n_bits==BITS)maxcode=1<<BITS;else maxcode=MAXCODE(n_bits)}}if(code==EOFCode){while(cur_bits>0){char_out(cur_accum&255,outs);cur_accum>>=8;cur_bits-=8}flush_char(outs)}}this.encode=encode}module.exports=LZWEncoder},{}],3:[function(require,module,exports){var ncycles=100;var netsize=256;var maxnetpos=netsize-1;var netbiasshift=4;var intbiasshift=16;var intbias=1<<intbiasshift;var gammashift=10;var gamma=1<<gammashift;var betashift=10;var beta=intbias>>betashift;var betagamma=intbias<<gammashift-betashift;var initrad=netsize>>3;var radiusbiasshift=6;var radiusbias=1<<radiusbiasshift;var initradius=initrad*radiusbias;var radiusdec=30;var alphabiasshift=10;var initalpha=1<<alphabiasshift;var alphadec;var radbiasshift=8;var radbias=1<<radbiasshift;var alpharadbshift=alphabiasshift+radbiasshift;var alpharadbias=1<<alpharadbshift;var prime1=499;var prime2=491;var prime3=487;var prime4=503;var minpicturebytes=3*prime4;function NeuQuant(pixels,samplefac){var network;var netindex;var bias;var freq;var radpower;function init(){network=[];netindex=new Int32Array(256);bias=new Int32Array(netsize);freq=new Int32Array(netsize);radpower=new Int32Array(netsize>>3);var i,v;for(i=0;i<netsize;i++){v=(i<<netbiasshift+8)/netsize;network[i]=new Float64Array([v,v,v,0]);freq[i]=intbias/netsize;bias[i]=0}}function unbiasnet(){for(var i=0;i<netsize;i++){network[i][0]>>=netbiasshift;network[i][1]>>=netbiasshift;network[i][2]>>=netbiasshift;network[i][3]=i}}function altersingle(alpha,i,b,g,r){network[i][0]-=alpha*(network[i][0]-b)/initalpha;network[i][1]-=alpha*(network[i][1]-g)/initalpha;network[i][2]-=alpha*(network[i][2]-r)/initalpha}function alterneigh(radius,i,b,g,r){var lo=Math.abs(i-radius);var hi=Math.min(i+radius,netsize);var j=i+1;var k=i-1;var m=1;var p,a;while(j<hi||k>lo){a=radpower[m++];if(j<hi){p=network[j++];p[0]-=a*(p[0]-b)/alpharadbias;p[1]-=a*(p[1]-g)/alpharadbias;p[2]-=a*(p[2]-r)/alpharadbias}if(k>lo){p=network[k--];p[0]-=a*(p[0]-b)/alpharadbias;p[1]-=a*(p[1]-g)/alpharadbias;p[2]-=a*(p[2]-r)/alpharadbias}}}function contest(b,g,r){var bestd=~(1<<31);var bestbiasd=bestd;var bestpos=-1;var bestbiaspos=bestpos;var i,n,dist,biasdist,betafreq;for(i=0;i<netsize;i++){n=network[i];dist=Math.abs(n[0]-b)+Math.abs(n[1]-g)+Math.abs(n[2]-r);if(dist<bestd){bestd=dist;bestpos=i}biasdist=dist-(bias[i]>>intbiasshift-netbiasshift);if(biasdist<bestbiasd){bestbiasd=biasdist;bestbiaspos=i}betafreq=freq[i]>>betashift;freq[i]-=betafreq;bias[i]+=betafreq<<gammashift}freq[bestpos]+=beta;bias[bestpos]-=betagamma;return bestbiaspos}function inxbuild(){var i,j,p,q,smallpos,smallval,previouscol=0,startpos=0;for(i=0;i<netsize;i++){p=network[i];smallpos=i;smallval=p[1];for(j=i+1;j<netsize;j++){q=network[j];if(q[1]<smallval){smallpos=j;smallval=q[1]}}q=network[smallpos];if(i!=smallpos){j=q[0];q[0]=p[0];p[0]=j;j=q[1];q[1]=p[1];p[1]=j;j=q[2];q[2]=p[2];p[2]=j;j=q[3];q[3]=p[3];p[3]=j}if(smallval!=previouscol){netindex[previouscol]=startpos+i>>1;for(j=previouscol+1;j<smallval;j++)netindex[j]=i;previouscol=smallval;startpos=i}}netindex[previouscol]=startpos+maxnetpos>>1;for(j=previouscol+1;j<256;j++)netindex[j]=maxnetpos}function inxsearch(b,g,r){var a,p,dist;var bestd=1e3;var best=-1;var i=netindex[g];var j=i-1;while(i<netsize||j>=0){if(i<netsize){p=network[i];dist=p[1]-g;if(dist>=bestd)i=netsize;else{i++;if(dist<0)dist=-dist;a=p[0]-b;if(a<0)a=-a;dist+=a;if(dist<bestd){a=p[2]-r;if(a<0)a=-a;dist+=a;if(dist<bestd){bestd=dist;best=p[3]}}}}if(j>=0){p=network[j];dist=g-p[1];if(dist>=bestd)j=-1;else{j--;if(dist<0)dist=-dist;a=p[0]-b;if(a<0)a=-a;dist+=a;if(dist<bestd){a=p[2]-r;if(a<0)a=-a;dist+=a;if(dist<bestd){bestd=dist;best=p[3]}}}}}return best}function learn(){var i;var lengthcount=pixels.length;var alphadec=30+(samplefac-1)/3;var samplepixels=lengthcount/(3*samplefac);var delta=~~(samplepixels/ncycles);var alpha=initalpha;var radius=initradius;var rad=radius>>radiusbiasshift;if(rad<=1)rad=0;for(i=0;i<rad;i++)radpower[i]=alpha*((rad*rad-i*i)*radbias/(rad*rad));var step;if(lengthcount<minpicturebytes){samplefac=1;step=3}else if(lengthcount%prime1!==0){step=3*prime1}else if(lengthcount%prime2!==0){step=3*prime2}else if(lengthcount%prime3!==0){step=3*prime3}else{step=3*prime4}var b,g,r,j;var pix=0;i=0;while(i<samplepixels){b=(pixels[pix]&255)<<netbiasshift;g=(pixels[pix+1]&255)<<netbiasshift;r=(pixels[pix+2]&255)<<netbiasshift;j=contest(b,g,r);altersingle(alpha,j,b,g,r);if(rad!==0)alterneigh(rad,j,b,g,r);pix+=step;if(pix>=lengthcount)pix-=lengthcount;i++;if(delta===0)delta=1;if(i%delta===0){alpha-=alpha/alphadec;radius-=radius/radiusdec;rad=radius>>radiusbiasshift;if(rad<=1)rad=0;for(j=0;j<rad;j++)radpower[j]=alpha*((rad*rad-j*j)*radbias/(rad*rad))}}}function buildColormap(){init();learn();unbiasnet();inxbuild()}this.buildColormap=buildColormap;function getColormap(){var map=[];var index=[];for(var i=0;i<netsize;i++)index[network[i][3]]=i;var k=0;for(var l=0;l<netsize;l++){var j=index[l];map[k++]=network[j][0];map[k++]=network[j][1];map[k++]=network[j][2]}return map}this.getColormap=getColormap;this.lookupRGB=inxsearch}module.exports=NeuQuant},{}],4:[function(require,module,exports){var GIFEncoder,renderFrame;GIFEncoder=require("./GIFEncoder.js");renderFrame=function(frame){var encoder,page,stream,transfer;encoder=new GIFEncoder(frame.width,frame.height);if(frame.index===0){encoder.writeHeader()}else{encoder.firstFrame=false}encoder.setTransparent(frame.transparent);encoder.setRepeat(frame.repeat);encoder.setDelay(frame.delay);encoder.setQuality(frame.quality);encoder.setDither(frame.dither);encoder.setGlobalPavarte(frame.globalPavarte);encoder.addFrame(frame.data);if(frame.last){encoder.finish()}if(frame.globalPavarte===true){frame.globalPavarte=encoder.getGlobalPavarte()}stream=encoder.stream();frame.data=stream.pages;frame.cursor=stream.cursor;frame.pageSize=stream.constructor.pageSize;if(frame.canTransfer){transfer=function(){var i,len,ref,results;ref=frame.data;results=[];for(i=0,len=ref.length;i<len;i++){page=ref[i];results.push(page.buffer)}return results}();return self.postMessage(frame,transfer)}else{return self.postMessage(frame)}};self.onmessage=function(event){return renderFrame(event.data)}},{"./GIFEncoder.js":1}]},{},[4]);`;
+
+var gifworkerBlob = URL.createObjectURL(new Blob([ gifworkerStr ], {
+    type: "application/javascript"
+}));
+
+var camera_canvas;
+
+var camera_canvas_img;
+
+var camera_width;
+
+var camera_height;
+
+var camera_anchorName;
+
+const camera_fps = 83;
+
+function cameraAddFrame(node, camera_canvas, gif, fps) {
+    camera_canvas.getContext("2d").drawImage(node, 0, 0, camera_canvas.width, camera_canvas.height);
+    gif.addFrame(camera_canvas, {
+        copy: true,
+        delay: fps
     });
 }
 
@@ -23906,54 +23895,6 @@ function initPkg_VideoTools_VideoRecall_Func() {
     document.addEventListener("keydown", VideoRecall_keydownHandler, true);
 }
 
-function initPkg_VideoTools_VideoSpeed() {
-    initPkg_VideoTools_VideoSpeed_Dom();
-    initPkg_VideoTools_VideoSpeed_Func();
-}
-
-function initPkg_VideoTools_VideoSpeed_Dom() {
-    VideoSpeed_insertIcon();
-}
-
-function VideoSpeed_insertIcon() {
-    let a = document.createElement("li");
-    a.id = "ex-videospeed";
-    a.innerHTML = `
-    倍速播放
-    <ul class="videospeed__wrap">
-        <li id="videospeed__2.0">2.0x</li>
-        <li id="videospeed__1.5">1.5x</li>
-        <li id="videospeed__1.25">1.25x</li>
-        <li id="videospeed__1.0">1.0x</li>
-        <li id="videospeed__0.75">0.75x</li>
-        <li id="videospeed__0.5">0.5x</li>
-    </ul>
-    `;
-    let b = document.getElementsByClassName("menu-da2a9e")[0];
-    b.insertBefore(a, b.childNodes[1]);
-}
-
-function initPkg_VideoTools_VideoSpeed_Func() {
-    document.getElementById("videospeed__2.0").addEventListener("click", () => {
-        liveVideoNode.playbackRate = 2;
-    });
-    document.getElementById("videospeed__1.5").addEventListener("click", () => {
-        liveVideoNode.playbackRate = 1.5;
-    });
-    document.getElementById("videospeed__1.25").addEventListener("click", () => {
-        liveVideoNode.playbackRate = 1.25;
-    });
-    document.getElementById("videospeed__1.0").addEventListener("click", () => {
-        liveVideoNode.playbackRate = 1;
-    });
-    document.getElementById("videospeed__0.75").addEventListener("click", () => {
-        liveVideoNode.playbackRate = .75;
-    });
-    document.getElementById("videospeed__0.5").addEventListener("click", () => {
-        liveVideoNode.playbackRate = .5;
-    });
-}
-
 let VideoSR_config = null;
 
 let VideoSR_canvas = null;
@@ -24004,11 +23945,7 @@ let VideoSR_needsDraw = true;
 
 let VideoSR_layoutDirty = true;
 
-let VideoSR_viewportDirty = true;
-
 let VideoSR_contextLost = false;
-
-let VideoSR_uniformsKey = "";
 
 let VideoSR_uploadCount = 0;
 
@@ -24023,8 +23960,6 @@ let VideoSR_splitRightTag = null;
 let VideoSR_overlayKey = "";
 
 let VideoSR_drawRafId = 0;
-
-let VideoSR_wakeTimer = null;
 
 let VideoSR_observeTimer = null;
 
@@ -24041,8 +23976,6 @@ let VideoSR_docEventsBound = false;
 let VideoSR_observedVideo = null;
 
 let VideoSR_watchingTarget = null;
-
-let VideoSR_inArenaLast = false;
 
 let VideoSR_lastLayoutCheckAt = 0;
 
@@ -24442,7 +24375,6 @@ function VideoSR_initGL(canvas) {
     gl.uniform1i(VideoSR_uniforms.uTex, 0);
     gl.viewport(0, 0, canvas.width || 2, canvas.height || 2);
     VideoSR_textureReady = false;
-    VideoSR_uniformsKey = "";
     VideoSR_appliedConfig = null;
 }
 
@@ -24487,11 +24419,11 @@ function VideoSR_syncLayout() {
         VideoSR_canvas.height = ph;
         if (VideoSR_gl) VideoSR_gl.viewport(0, 0, pw, ph);
     }
-    VideoSR_syncSplitOverlay(true);
     return true;
 }
 
 function VideoSR_requestDraw() {
+    if (!VideoSR_config || "off" === VideoSR_config.mode || VideoSR_isSuspended()) return;
     VideoSR_needsDraw = true;
     if (VideoSR_drawRafId || "function" !== typeof requestAnimationFrame) return;
     VideoSR_drawRafId = requestAnimationFrame(() => {
@@ -24526,13 +24458,12 @@ function VideoSR_ensureSplitOverlay(video) {
             if (!VideoSR_splitRect && "function" === typeof VideoSR_splitOverlay.getBoundingClientRect) VideoSR_splitRect = VideoSR_splitOverlay.getBoundingClientRect();
             const rect = VideoSR_splitRect;
             if (!rect || !rect.width) return;
-            const ratio = (clientX - rect.left) / rect.width;
+            const splitPos = helper.clampSplitPos((clientX - rect.left) / rect.width);
+            if (splitPos === VideoSR_config.splitPos) return;
             VideoSR_config = {
                 ...VideoSR_config,
-                splitPos: helper.clampSplitPos(ratio)
+                splitPos: splitPos
             };
-            VideoSR_needsDraw = true;
-            VideoSR_syncSplitOverlay(false);
             VideoSR_requestDraw();
         };
         handle?.addEventListener("pointerdown", e => {
@@ -24653,12 +24584,10 @@ function VideoSR_bindCanvasEvents(canvas) {
     canvas.addEventListener("webglcontextrestored", () => {
         VideoSR_contextLost = false;
         VideoSR_textureReady = false;
-        VideoSR_uniformsKey = "";
         VideoSR_appliedConfig = null;
         VideoSR_layout = null;
         try {
             VideoSR_initGL(canvas);
-            VideoSR_viewportDirty = true;
             if (VideoSR_canvas) VideoSR_canvas.style.display = "none";
             VideoSR_renderOneFrame(true);
             VideoSR_scheduleNext();
@@ -24742,18 +24671,7 @@ function VideoSR_bindVideoEvents(video) {
 function VideoSR_bindDocumentEvents() {
     if (VideoSR_docEventsBound || "undefined" === typeof document || "function" !== typeof document.addEventListener) return;
     VideoSR_docEventsBound = true;
-    document.addEventListener("visibilitychange", () => {
-        if (!VideoSR_config || "off" === VideoSR_config.mode) return;
-        if (document.hidden) {
-            VideoSR_cancelLoop();
-            if (VideoSR_splitOverlay) VideoSR_splitOverlay.style.display = "none";
-        } else {
-            VideoSR_layoutDirty = true;
-            VideoSR_needsDraw = true;
-            VideoSR_renderOneFrame(true);
-            VideoSR_scheduleNext();
-        }
-    });
+    document.addEventListener("visibilitychange", VideoSR_syncVisibility);
     const markLayoutDirty = () => {
         if (!VideoSR_config || "off" === VideoSR_config.mode) return;
         VideoSR_layoutDirty = true;
@@ -24858,21 +24776,21 @@ function VideoSR_isSuspended() {
     return Boolean(document.hidden || VideoSR_arenaActive);
 }
 
-function VideoSR_scheduleWake() {
-    if (VideoSR_wakeTimer || "function" !== typeof setTimeout) return;
-    VideoSR_wakeTimer = setTimeout(() => {
-        VideoSR_wakeTimer = null;
-        if (!VideoSR_config || "off" === VideoSR_config.mode || VideoSR_failedReason || VideoSR_contextLost) return;
-        VideoSR_arenaActive = VideoSR_readArenaActive();
-        if (VideoSR_isSuspended()) {
-            VideoSR_scheduleWake();
-            return;
-        }
+function VideoSR_suspend() {
+    VideoSR_cancelLoop();
+    if (VideoSR_canvas) VideoSR_canvas.style.display = "none";
+    if (VideoSR_splitOverlay) VideoSR_splitOverlay.style.display = "none";
+}
+
+function VideoSR_syncVisibility() {
+    if (!VideoSR_config || "off" === VideoSR_config.mode || !VideoSR_video) return;
+    VideoSR_arenaActive = VideoSR_readArenaActive();
+    if (VideoSR_isSuspended()) VideoSR_suspend(); else {
         VideoSR_layoutDirty = true;
-        VideoSR_needsDraw = true;
         VideoSR_renderOneFrame(true);
         VideoSR_scheduleNext();
-    }, 1200);
+    }
+    VideoSR_updateStatusLine();
 }
 
 function VideoSR_renderOneFrame(forceRedraw = false) {
@@ -24880,10 +24798,7 @@ function VideoSR_renderOneFrame(forceRedraw = false) {
     if (!helper || !VideoSR_config || "off" === VideoSR_config.mode) return false;
     if (!VideoSR_gl || !VideoSR_canvas || !VideoSR_video || VideoSR_contextLost || VideoSR_failedReason) return false;
     if (VideoSR_isSuspended()) {
-        if ("none" !== VideoSR_canvas.style.display) VideoSR_canvas.style.display = "none";
-        if (VideoSR_splitOverlay) VideoSR_splitOverlay.style.display = "none";
-        VideoSR_cancelLoop();
-        VideoSR_scheduleWake();
+        VideoSR_suspend();
         return false;
     }
     if (VideoSR_video.readyState < 2 || !VideoSR_video.videoWidth || !VideoSR_video.videoHeight) return false;
@@ -24896,12 +24811,16 @@ function VideoSR_renderOneFrame(forceRedraw = false) {
     if (!VideoSR_layout || VideoSR_layoutDirty || layoutNow - VideoSR_lastLayoutCheckAt >= 1e3) {
         VideoSR_lastLayoutCheckAt = layoutNow;
         VideoSR_arenaActive = VideoSR_readArenaActive();
+        if (VideoSR_arenaActive) {
+            VideoSR_suspend();
+            return false;
+        }
         VideoSR_syncLayout();
     }
     if (!VideoSR_layout) return false;
     const quality = "function" === typeof VideoSR_video.getVideoPlaybackQuality ? VideoSR_video.getVideoPlaybackQuality() : null;
     const frames = quality?.totalVideoFrames || 0;
-    const frameToken = frames > 0 ? `f:` + frames : `t:` + VideoSR_video.currentTime;
+    const frameToken = frames > 0 ? frames : `t:` + VideoSR_video.currentTime;
     const frameChanged = frameToken !== VideoSR_lastFrame;
     const needUpload = !VideoSR_textureReady || VideoSR_forceUpload || frameChanged;
     const configDirty = VideoSR_appliedConfig !== VideoSR_config;
@@ -24913,13 +24832,12 @@ function VideoSR_renderOneFrame(forceRedraw = false) {
         gl.activeTexture(gl.TEXTURE0);
         gl.bindTexture(gl.TEXTURE_2D, VideoSR_tex);
         gl.useProgram(VideoSR_prog);
-        const u = helper.computeShaderUniforms(VideoSR_config);
-        const {
-            vw,
-            vh
-        } = VideoSR_layout;
-        const uKey = [ u.shaderMode, u.sharpness, u.shadowLift, u.vibrance, u.splitPos, u.denoise || 0, u.localContrast || 0, vw, vh, VideoSR_canvas.width, VideoSR_canvas.height ].join("|");
-        if (uKey !== VideoSR_uniformsKey || configDirty || VideoSR_layoutDirty) {
+        if (configDirty || VideoSR_layoutDirty) {
+            const u = helper.computeShaderUniforms(VideoSR_config);
+            const {
+                vw,
+                vh
+            } = VideoSR_layout;
             gl.uniform2f(VideoSR_uniforms.uSrcSize, vw, vh);
             gl.uniform2f(VideoSR_uniforms.uOutSize, VideoSR_canvas.width, VideoSR_canvas.height);
             gl.uniform2f(VideoSR_uniforms.uTexel, 1 / vw, 1 / vh);
@@ -24930,9 +24848,8 @@ function VideoSR_renderOneFrame(forceRedraw = false) {
             gl.uniform1f(VideoSR_uniforms.uSplitPos, u.splitPos);
             if (null != VideoSR_uniforms.uDenoise) gl.uniform1f(VideoSR_uniforms.uDenoise, u.denoise || 0);
             if (null != VideoSR_uniforms.uLocalContrast) gl.uniform1f(VideoSR_uniforms.uLocalContrast, u.localContrast || 0);
-            VideoSR_uniformsKey = uKey;
+            VideoSR_appliedConfig = VideoSR_config;
         }
-        VideoSR_appliedConfig = VideoSR_config;
         if (needUpload) {
             gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, VideoSR_video);
             VideoSR_textureReady = true;
@@ -24941,14 +24858,14 @@ function VideoSR_renderOneFrame(forceRedraw = false) {
             VideoSR_uploadCount++;
         }
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        if (configDirty || VideoSR_layoutDirty) VideoSR_syncSplitOverlay(VideoSR_layoutDirty);
         VideoSR_needsDraw = false;
         VideoSR_layoutDirty = false;
-        VideoSR_syncSplitOverlay(false);
         const dt = nowFn() - t0;
         VideoSR_lastDrawMs = dt;
         VideoSR_avgDrawMs = 0 === VideoSR_frameCount ? dt : .9 * VideoSR_avgDrawMs + .1 * dt;
         VideoSR_frameCount++;
-        const now = nowFn();
+        const now = t0 + dt;
         if (now - VideoSR_lastStatusAt > 900) {
             VideoSR_lastStatusAt = now;
             VideoSR_updateStatusLine();
@@ -24969,8 +24886,7 @@ function VideoSR_scheduleNext() {
         return;
     }
     if (VideoSR_isSuspended()) {
-        VideoSR_cancelLoop();
-        VideoSR_scheduleWake();
+        VideoSR_suspend();
         return;
     }
     if (true === VideoSR_video.paused) return;
@@ -24994,7 +24910,7 @@ function VideoSR_persistNow() {
         VideoSR_persistTimer = null;
     }
     const helper = VideoSR_helper();
-    if (helper && VideoSR_config) VideoSR_config = helper.writeConfig(localStorage, VideoSR_config);
+    if (helper && VideoSR_config) helper.writeConfig(localStorage, VideoSR_config);
 }
 
 function VideoSR_schedulePersist() {
@@ -25007,10 +24923,12 @@ function VideoSR_schedulePersist() {
 }
 
 function VideoSR_stop() {
-    VideoSR_cancelLoop();
-    if (VideoSR_wakeTimer && "function" === typeof clearTimeout) {
-        clearTimeout(VideoSR_wakeTimer);
-        VideoSR_wakeTimer = null;
+    VideoSR_suspend();
+    if ("off" === VideoSR_config?.mode || VideoSR_failedReason) {
+        VideoSR_observer?.disconnect();
+        VideoSR_watchingTarget = null;
+        if (VideoSR_observeTimer) clearTimeout(VideoSR_observeTimer);
+        VideoSR_observeTimer = null;
     }
     if (VideoSR_resizeObserver) {
         try {
@@ -25022,13 +24940,11 @@ function VideoSR_stop() {
     VideoSR_video = null;
     VideoSR_layout = null;
     VideoSR_appliedConfig = null;
-    VideoSR_uniformsKey = "";
     VideoSR_lastFrame = null;
     VideoSR_textureReady = false;
     VideoSR_needsDraw = true;
     VideoSR_layoutDirty = true;
-    if (VideoSR_canvas) VideoSR_canvas.style.display = "none";
-    if (VideoSR_splitOverlay) VideoSR_splitOverlay.style.display = "none";
+    VideoSR_arenaActive = false;
 }
 
 function VideoSR_watchTarget() {
@@ -25041,8 +24957,12 @@ function VideoSR_watchVideoLifecycle() {
     const target = VideoSR_watchTarget();
     if (!target) return;
     if (VideoSR_observer && VideoSR_watchingTarget === target && false !== target.isConnected) return;
-    if (!VideoSR_observer) VideoSR_observer = new MutationObserver(() => {
+    if (!VideoSR_observer) VideoSR_observer = new MutationObserver(records => {
         if (!VideoSR_config || "off" === VideoSR_config.mode) return;
+        if (records.some(record => "attributes" === record.type)) {
+            if (VideoSR_arenaActive !== VideoSR_readArenaActive()) VideoSR_syncVisibility();
+            if (!records.some(record => "childList" === record.type)) return;
+        }
         if (VideoSR_observeTimer || "function" !== typeof setTimeout) return;
         VideoSR_observeTimer = setTimeout(() => {
             VideoSR_observeTimer = null;
@@ -25067,28 +24987,22 @@ function VideoSR_watchVideoLifecycle() {
                 VideoSR_watchingTarget = null;
                 VideoSR_watchVideoLifecycle();
             }
-            VideoSR_arenaActive = VideoSR_readArenaActive();
-            const arenaNow = VideoSR_isSuspended();
-            if (arenaNow !== VideoSR_inArenaLast) {
-                VideoSR_inArenaLast = arenaNow;
-                if (!arenaNow) {
-                    VideoSR_layoutDirty = true;
-                    VideoSR_needsDraw = true;
-                    VideoSR_renderOneFrame(true);
-                    VideoSR_scheduleNext();
-                } else VideoSR_cancelLoop();
-            }
+            if (VideoSR_arenaActive !== VideoSR_readArenaActive()) VideoSR_syncVisibility();
         }, 200);
     }); else try {
         VideoSR_observer.disconnect();
     } catch {}
     VideoSR_watchingTarget = target;
-    try {
-        VideoSR_observer.observe(target, {
-            childList: true,
-            subtree: true
-        });
-    } catch {}
+    const stage = {
+        attributes: true,
+        attributeFilter: [ "data-ex-arena-stage" ]
+    };
+    VideoSR_observer.observe(target, {
+        childList: true,
+        subtree: true,
+        ...stage
+    });
+    for (let node = target.parentElement; node; node = node.parentElement) VideoSR_observer.observe(node, stage);
 }
 
 function VideoSR_apply() {
@@ -25282,16 +25196,16 @@ function VideoSR_bindEvents() {
         sharpInput.addEventListener("input", e => {
             e.stopPropagation();
             if (!VideoSR_config) return;
+            const sharpness = helper.clampSharpness(sharpInput.value);
+            if (sharpness === VideoSR_config.sharpness) return;
             VideoSR_config = {
                 ...VideoSR_config,
-                sharpness: helper.clampSharpness(sharpInput.value)
+                sharpness: sharpness
             };
-            VideoSR_needsDraw = true;
             const sharpVal = document.getElementById("ex-videosr-sharp-val");
             if (sharpVal) sharpVal.textContent = VideoSR_config.sharpness + `%`;
-            VideoSR_renderOneFrame(false);
+            VideoSR_requestDraw();
             VideoSR_schedulePersist();
-            VideoSR_updateStatusLine();
         });
         sharpInput.addEventListener("change", () => VideoSR_persistNow());
     }
@@ -25353,6 +25267,54 @@ function initPkg_VideoTools_VideoSR() {
     if ("off" !== VideoSR_config.mode) VideoSR_apply();
 }
 
+function initPkg_VideoTools_VideoSpeed() {
+    initPkg_VideoTools_VideoSpeed_Dom();
+    initPkg_VideoTools_VideoSpeed_Func();
+}
+
+function initPkg_VideoTools_VideoSpeed_Dom() {
+    VideoSpeed_insertIcon();
+}
+
+function VideoSpeed_insertIcon() {
+    let a = document.createElement("li");
+    a.id = "ex-videospeed";
+    a.innerHTML = `
+    倍速播放
+    <ul class="videospeed__wrap">
+        <li id="videospeed__2.0">2.0x</li>
+        <li id="videospeed__1.5">1.5x</li>
+        <li id="videospeed__1.25">1.25x</li>
+        <li id="videospeed__1.0">1.0x</li>
+        <li id="videospeed__0.75">0.75x</li>
+        <li id="videospeed__0.5">0.5x</li>
+    </ul>
+    `;
+    let b = document.getElementsByClassName("menu-da2a9e")[0];
+    b.insertBefore(a, b.childNodes[1]);
+}
+
+function initPkg_VideoTools_VideoSpeed_Func() {
+    document.getElementById("videospeed__2.0").addEventListener("click", () => {
+        liveVideoNode.playbackRate = 2;
+    });
+    document.getElementById("videospeed__1.5").addEventListener("click", () => {
+        liveVideoNode.playbackRate = 1.5;
+    });
+    document.getElementById("videospeed__1.25").addEventListener("click", () => {
+        liveVideoNode.playbackRate = 1.25;
+    });
+    document.getElementById("videospeed__1.0").addEventListener("click", () => {
+        liveVideoNode.playbackRate = 1;
+    });
+    document.getElementById("videospeed__0.75").addEventListener("click", () => {
+        liveVideoNode.playbackRate = .75;
+    });
+    document.getElementById("videospeed__0.5").addEventListener("click", () => {
+        liveVideoNode.playbackRate = .5;
+    });
+}
+
 function initPkg_VideoTools_VideoSync() {
     initPkg_VideoTools_VideoSync_Dom();
     initPkg_VideoTools_VideoSync_Func();
@@ -25403,6 +25365,7 @@ let VideoToolbarMenu_closeTimer = null;
 function initPkg_VideoTools_VideoToolbarMenu() {
     VideoToolbarMenu_insertDom();
     VideoToolbarMenu_bindEvents();
+    initPkg_Safe("StarPromptButtons", starPrompt_mountButtons);
 }
 
 function VideoToolbarMenu_insertDom() {
@@ -25571,6 +25534,7 @@ function VideoToolbarMenu_onKeydown(e) {
 function VideoToolbarMenu_open() {
     const root = document.getElementById("ex-vtoolbar-menu");
     if (!root) return;
+    if (!root.querySelector("[data-ex-star-open]")) initPkg_Safe("StarPromptButtons", starPrompt_mountButtons);
     VideoToolbarMenu_isOpen = true;
     root.classList.add("is-open");
     const trigger = root.querySelector(".vtoolbar-menu__trigger");
@@ -25914,6 +25878,77 @@ function VolumeMouseScrolling_Handler(volume) {
     }, 300);
 }
 
+class ASS {
+    constructor(options) {
+        let defaultOptions = {
+            width: 1920,
+            height: 1080,
+            fontSize: 36,
+            alpha: this._prefixInteger(Number(0).toString(16), 2),
+            stayTime: 10,
+            title: "Default"
+        };
+        this.options = {
+            ...defaultOptions,
+            ...options,
+            ...options ? options.alpha ? this._prefixInteger(this.options.alpha.toString(16), 2) : {} : {}
+        };
+        this.lines = 20;
+        this.lineBase = this.options.height / this.lines;
+        this.currentLine = 0;
+        this.diffTime = 1500;
+    }
+    generate(list) {
+        let sortList = list.sort((a, b) => a.time - b.time);
+        let result = this._getScriptInfo() + this._getV4Styles() + this._getEvents();
+        for (let i = 0; i < sortList.length; i++) {
+            if (i > 0 && sortList[i].time - sortList[i - 1].time <= this.diffTime) this.currentLine++; else this.currentLine = 0;
+            if (this.currentLine >= this.lines) this.currentLine = 0;
+            let item = sortList[i];
+            let endTime = Number(item.time) + 1e3 * Number(this.options.stayTime);
+            let heightOffset = this.lineBase * this.currentLine + this.options.fontSize;
+            let fontWidth = this.options.fontSize * item.txt.length;
+            result += `Dialogue: 0,${formatSeconds2(Number(item.time) / 1e3)}.00,${formatSeconds2(endTime / 1e3)}.00,Color${item.color},,0,0,0,,{\\move(${this.options.width + fontWidth},${heightOffset},${-fontWidth},${heightOffset})}${item.txt}
+`;
+        }
+        return result;
+    }
+    _prefixInteger(num, length) {
+        num = "" + num;
+        return Array(length + 1 - num.length).join("0") + num;
+    }
+    _getScriptInfo() {
+        return `[Script Info]
+; DouyuEx-Plus - Maintained by MegumiKato04240 (based on DouyuEx by qianjiachun)
+; https://github.com/MegumiKato04240/DouyuEx-Plus
+ScriptType: v4.00+
+Title: ${this.options.title}
+PlayResX: ${this.options.width}
+PlayResY: ${this.options.height}
+`;
+    }
+    _getV4Styles() {
+        return `
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Color0,黑体,${this.options.fontSize},&H${this.options.alpha}FFFFFF,&H80000000,&H80000000,&H80000000,0,0,0,0,100,100,0,0,0,0,0,0,0,0,0,134
+Style: Color7,黑体,${this.options.fontSize},&H${this.options.alpha}5456FF,&H80000000,&H80000000,&H80000000,0,0,0,0,100,100,0,0,0,0,0,0,0,0,0,134
+Style: Color8,黑体,${this.options.fontSize},&H${this.options.alpha}2375FF,&H80000000,&H80000000,&H80000000,0,0,0,0,100,100,0,0,0,0,0,0,0,0,0,134
+Style: Color9,黑体,${this.options.fontSize},&H${this.options.alpha}B369FE,&H80000000,&H80000000,&H80000000,0,0,0,0,100,100,0,0,0,0,0,0,0,0,0,134
+Style: Color10,黑体,${this.options.fontSize},&H${this.options.alpha}00BCFF,&H80000000,&H80000000,&H80000000,0,0,0,0,100,100,0,0,0,0,0,0,0,0,0,134
+Style: Color11,黑体,${this.options.fontSize},&H${this.options.alpha}46C978,&H80000000,&H80000000,&H80000000,0,0,0,0,100,100,0,0,0,0,0,0,0,0,0,134
+Style: Color12,黑体,${this.options.fontSize},&H${this.options.alpha}FF7F9E,&H80000000,&H80000000,&H80000000,0,0,0,0,100,100,0,0,0,0,0,0,0,0,0,134
+Style: Color13,黑体,${this.options.fontSize},&H${this.options.alpha}FF9B3D,&H80000000,&H80000000,&H80000000,0,0,0,0,100,100,0,0,0,0,0,0,0,0,0,134
+`;
+    }
+    _getEvents() {
+        return `
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+`;
+    }
+}
+
 function doSign(alias) {
     return new Promise(resolve => {
         fetch("https://www.douyu.com/japi/carnival/nc/hostSnowSign/doSign", {
@@ -26065,77 +26100,6 @@ function getActRemaining(id) {
             resolve(ret);
         });
     });
-}
-
-class ASS {
-    constructor(options) {
-        let defaultOptions = {
-            width: 1920,
-            height: 1080,
-            fontSize: 36,
-            alpha: this._prefixInteger(Number(0).toString(16), 2),
-            stayTime: 10,
-            title: "Default"
-        };
-        this.options = {
-            ...defaultOptions,
-            ...options,
-            ...options ? options.alpha ? this._prefixInteger(this.options.alpha.toString(16), 2) : {} : {}
-        };
-        this.lines = 20;
-        this.lineBase = this.options.height / this.lines;
-        this.currentLine = 0;
-        this.diffTime = 1500;
-    }
-    generate(list) {
-        let sortList = list.sort((a, b) => a.time - b.time);
-        let result = this._getScriptInfo() + this._getV4Styles() + this._getEvents();
-        for (let i = 0; i < sortList.length; i++) {
-            if (i > 0 && sortList[i].time - sortList[i - 1].time <= this.diffTime) this.currentLine++; else this.currentLine = 0;
-            if (this.currentLine >= this.lines) this.currentLine = 0;
-            let item = sortList[i];
-            let endTime = Number(item.time) + 1e3 * Number(this.options.stayTime);
-            let heightOffset = this.lineBase * this.currentLine + this.options.fontSize;
-            let fontWidth = this.options.fontSize * item.txt.length;
-            result += `Dialogue: 0,${formatSeconds2(Number(item.time) / 1e3)}.00,${formatSeconds2(endTime / 1e3)}.00,Color${item.color},,0,0,0,,{\\move(${this.options.width + fontWidth},${heightOffset},${-fontWidth},${heightOffset})}${item.txt}
-`;
-        }
-        return result;
-    }
-    _prefixInteger(num, length) {
-        num = "" + num;
-        return Array(length + 1 - num.length).join("0") + num;
-    }
-    _getScriptInfo() {
-        return `[Script Info]
-; DouyuEx-Plus - Maintained by MegumiKato04240 (based on DouyuEx by qianjiachun)
-; https://github.com/MegumiKato04240/DouyuEx-Plus
-ScriptType: v4.00+
-Title: ${this.options.title}
-PlayResX: ${this.options.width}
-PlayResY: ${this.options.height}
-`;
-    }
-    _getV4Styles() {
-        return `
-[V4+ Styles]
-Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Color0,黑体,${this.options.fontSize},&H${this.options.alpha}FFFFFF,&H80000000,&H80000000,&H80000000,0,0,0,0,100,100,0,0,0,0,0,0,0,0,0,134
-Style: Color7,黑体,${this.options.fontSize},&H${this.options.alpha}5456FF,&H80000000,&H80000000,&H80000000,0,0,0,0,100,100,0,0,0,0,0,0,0,0,0,134
-Style: Color8,黑体,${this.options.fontSize},&H${this.options.alpha}2375FF,&H80000000,&H80000000,&H80000000,0,0,0,0,100,100,0,0,0,0,0,0,0,0,0,134
-Style: Color9,黑体,${this.options.fontSize},&H${this.options.alpha}B369FE,&H80000000,&H80000000,&H80000000,0,0,0,0,100,100,0,0,0,0,0,0,0,0,0,134
-Style: Color10,黑体,${this.options.fontSize},&H${this.options.alpha}00BCFF,&H80000000,&H80000000,&H80000000,0,0,0,0,100,100,0,0,0,0,0,0,0,0,0,134
-Style: Color11,黑体,${this.options.fontSize},&H${this.options.alpha}46C978,&H80000000,&H80000000,&H80000000,0,0,0,0,100,100,0,0,0,0,0,0,0,0,0,134
-Style: Color12,黑体,${this.options.fontSize},&H${this.options.alpha}FF7F9E,&H80000000,&H80000000,&H80000000,0,0,0,0,100,100,0,0,0,0,0,0,0,0,0,134
-Style: Color13,黑体,${this.options.fontSize},&H${this.options.alpha}FF9B3D,&H80000000,&H80000000,&H80000000,0,0,0,0,100,100,0,0,0,0,0,0,0,0,0,134
-`;
-    }
-    _getEvents() {
-        return `
-[Events]
-Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-`;
-    }
 }
 
 class CClick {
@@ -27280,6 +27244,21 @@ function responseHook(callback) {
     responseHookCallbackList.push(callback);
 }
 
+function stt_unescape(v) {
+    if (!v) return;
+    return v.toString().replace(/@S/g, "/").replace(/@A/g, "@");
+}
+
+function stt_deserialize(raw) {
+    if (!raw) return;
+    if (raw.includes("//")) return raw.split("//").filter(e => "" !== e).map(item => stt_deserialize(item));
+    if (raw.includes("@=")) return raw.split("/").filter(e => "" !== e).reduce((o, s) => {
+        const [ k, v ] = s.split("@=");
+        o[k] = stt_deserialize(stt_unescape(v));
+        return o;
+    }, {}); else if (raw.includes("@A=")) return stt_deserialize(stt_unescape(raw)); else return raw.toString();
+}
+
 let scriptHookCallbackList = [];
 
 function applyInlineScriptHooks(node) {
@@ -27343,21 +27322,6 @@ function fetchAndReplace(url, callbacks, targetNode) {
 
 function scriptHook(callback) {
     scriptHookCallbackList.push(callback);
-}
-
-function stt_unescape(v) {
-    if (!v) return;
-    return v.toString().replace(/@S/g, "/").replace(/@A/g, "@");
-}
-
-function stt_deserialize(raw) {
-    if (!raw) return;
-    if (raw.includes("//")) return raw.split("//").filter(e => "" !== e).map(item => stt_deserialize(item));
-    if (raw.includes("@=")) return raw.split("/").filter(e => "" !== e).reduce((o, s) => {
-        const [ k, v ] = s.split("@=");
-        o[k] = stt_deserialize(stt_unescape(v));
-        return o;
-    }, {}); else if (raw.includes("@A=")) return stt_deserialize(stt_unescape(raw)); else return raw.toString();
 }
 
 function StyleHook_set(styleName, styleText) {

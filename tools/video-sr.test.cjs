@@ -100,6 +100,7 @@ test("超分跳过重复帧，布局读取改为脏标记 + 每秒兜底轮询�
   let frame = 1;
   let draws = 0;
   let uploads = 0;
+  let uniformCalculations = 0;
   let next = null;
   let clock = 1000;
   const reads = { clientWidth: 0, clientHeight: 0, offsetLeft: 0, offsetTop: 0 };
@@ -122,7 +123,11 @@ test("超分跳过重复帧，布局读取改为脏标记 + 每秒兜底轮询�
     texImage2D() { uploads++; }, drawArrays() { draws++; },
   };
   const context = vm.createContext({
-    video, canvas, gl, douyuExVideoSR: videoSR, window: { devicePixelRatio: 1 },
+    video, canvas, gl, window: { devicePixelRatio: 1 },
+    douyuExVideoSR: { ...videoSR, computeShaderUniforms(config) {
+      uniformCalculations++;
+      return videoSR.computeShaderUniforms(config);
+    } },
     document: { getElementById: () => null, querySelectorAll: () => [] },
     performance: { now: () => clock },
     requestAnimationFrame(callback) { next = callback; return 1; },
@@ -153,6 +158,7 @@ test("超分跳过重复帧，布局读取改为脏标记 + 每秒兜底轮询�
   assert.equal(reads.offsetTop, 1);
   assert.equal(uploads, 31);
   assert.equal(draws, 31);
+  assert.equal(uniformCalculations, 1, "连续播放且尺寸与配置不变，只计算首帧参数");
 
   // 脏标记（ResizeObserver / 窗口缩放 / 全屏 / 视频尺寸事件）立即生效
   box.clientWidth = 320;
@@ -182,6 +188,7 @@ test("超分跳过重复帧，布局读取改为脏标记 + 每秒兜底轮询�
   tick();
   assert.equal(uploads, uploadsBefore, "配置变化不应重传纹理");
   assert.equal(draws, drawsBefore + 1);
+  assert.equal(uniformCalculations, 4, "两次尺寸变化和分屏调节各刷新一次参数");
 
   // 上传失败后停止调度并回退原画
   gl.texImage2D = () => { throw Error("upload failed"); };
@@ -190,4 +197,85 @@ test("超分跳过重复帧，布局读取改为脏标记 + 每秒兜底轮询�
   assert.equal(next, null);
   assert.equal(canvas.style.display, "none");
   assert.equal(vm.runInContext("VideoSR_failedReason", context), "upload failed");
+});
+
+test("场馆切换与页面可见性共同控制超分，暂停时也能隐藏、恢复并释放监听", () => {
+  const source = fs.readFileSync(require.resolve("../src/packages/VideoTools/VideoSR/VideoSR.js"), "utf8");
+  const stage = {};
+  const player = { parentElement: stage };
+  let inArena = false;
+  const video = { paused: true, closest: sel => sel === "[data-ex-arena-stage]" ? (inArena ? stage : null) : player };
+  const watched = new Map();
+  const listeners = {};
+  const canvas = { style: { display: "block" } };
+  const split = { style: { display: "block" } };
+  let notify, draws = 0;
+  const document = {
+    hidden: false, querySelector: () => video, getElementById: () => null,
+    addEventListener(type, handler) { listeners[type] = handler; },
+  };
+  const context = vm.createContext({
+    canvas, video, split, document, douyuExVideoSR: videoSR,
+    setTimeout() { assert.fail("不应轮询休眠状态"); },
+    MutationObserver: class {
+      constructor(handler) { notify = handler; }
+      observe(target, options) { watched.set(target, options); }
+      disconnect() { watched.clear(); }
+    },
+  });
+  vm.runInContext(source, context);
+  vm.runInContext(`VideoSR_config = {mode:'cas', splitCompare:true}; VideoSR_video = video;
+    VideoSR_canvas = canvas; VideoSR_splitOverlay = split;
+    VideoSR_bindDocumentEvents(); VideoSR_watchVideoLifecycle();`, context);
+  context.VideoSR_renderOneFrame = () => { draws++; canvas.style.display = split.style.display = "block"; };
+  const changeStage = value => {
+    assert.ok(watched.get(stage)?.attributeFilter.includes("data-ex-arena-stage"));
+    inArena = value;
+    notify([{ type: "attributes", attributeName: "data-ex-arena-stage", target: stage }]);
+  };
+  changeStage(true);
+  assert.equal(canvas.style.display, "none");
+  assert.equal(split.style.display, "none");
+  document.hidden = true;
+  listeners.visibilitychange();
+  changeStage(false);
+  assert.equal(draws, 0);
+  document.hidden = false;
+  listeners.visibilitychange();
+  assert.equal(draws, 1);
+  assert.equal(context.VideoSR_getRuntimeState().loopActive, false);
+  changeStage(true);
+  changeStage(false);
+  assert.equal(draws, 2);
+  vm.runInContext("VideoSR_config = {mode:'off'}; VideoSR_stop();", context);
+  assert.equal(watched.size, 0);
+  assert.equal(canvas.style.display, "none");
+});
+
+test("锐化滑块同一帧输入多次只重绘一次，保留最终值", () => {
+  const source = fs.readFileSync(require.resolve("../src/packages/VideoTools/VideoSR/VideoSR.js"), "utf8");
+  const input = { addEventListener(type, fn) { this[type] = fn; } };
+  const panel = { dataset: {}, addEventListener() {} };
+  const elements = { "ex-videosr-panel": panel, "ex-videosr-sharp": input };
+  let raf, draws = 0, stored;
+  const context = vm.createContext({
+    document: { getElementById: id => elements[id] }, douyuExVideoSR: videoSR,
+    localStorage: { setItem(key, value) { stored = JSON.parse(value); } },
+    requestAnimationFrame(fn) { assert.equal(raf, undefined); raf = fn; return 1; },
+    setTimeout: () => 1, clearTimeout() {},
+  });
+  vm.runInContext(source, context);
+  vm.runInContext("VideoSR_config = {mode:'cs-6657', sharpness:70}; VideoSR_bindEvents();", context);
+  context.VideoSR_renderOneFrame = () => { draws++; };
+  for (const value of [75, 80, 85, 90]) {
+    input.value = String(value);
+    input.input({ stopPropagation() {} });
+  }
+  assert.equal(draws, 0);
+  assert.equal(stored, undefined);
+  input.change();
+  raf();
+  assert.equal(draws, 1);
+  assert.equal(stored.sharpness, 90);
+  assert.equal(context.VideoSR_getRuntimeState().config.sharpness, 90);
 });

@@ -156,7 +156,7 @@ function starPrompt_mount(recordState) {
         dialog.setAttribute("open", "");
     }
     try {
-        dialog.querySelector("#ex-star-prompt-star").focus({ preventScroll: true });
+        dialog.querySelector("#ex-star-prompt-later").focus({ preventScroll: true });
     } catch (e) {}
 
     if (recordState) {
@@ -167,8 +167,9 @@ function starPrompt_mount(recordState) {
 
 // 自动提示：首次使用 + 每 7 天；挂载成功才记录时间，避免加载失败白白跳过 7 天
 function starPrompt_show() {
-    if (starPrompt_shown) return false;
+    if (starPrompt_shown || document.hidden) return false;
     if (!starPrompt_shouldShow(starPrompt_readState(), Date.now())) return false;
+    if (document.querySelector("dialog[open]")) return false;
     if (!starPrompt_mount(true)) return false;
     starPrompt_shown = true;
     return true;
@@ -177,84 +178,68 @@ function starPrompt_show() {
 // 手动打开（「支持项目」按钮）：不受 7 天间隔限制，也不改写提示时间
 function starPrompt_open() {
     try {
-        return starPrompt_mount(false);
+        if (!starPrompt_mount(false)) return false;
+        // 本页已主动看过，不在初始化延时结束后再次弹出；不更改跨页面的 7 天计时。
+        starPrompt_shown = true;
+        return true;
     } catch (e) {
         console.warn("[DouyuEx][StarPrompt] 打开弹窗失败：", e);
         return false;
     }
 }
 
-// 在精灵球菜单与 DouyuEx 工具条挂「支持项目」入口（幂等，容器被重绘后自动补回）
+// 在初始化和入口重建时调用，不等待定时器轮询。
 function starPrompt_mountButtons() {
-    let mountedMenu = false;
-    let mountedToolbar = false;
-
     const menu = document.querySelector("#ex-vtoolbar-menu .vtoolbar-menu__dropdown");
-    if (menu) {
-        mountedMenu = !!menu.querySelector("[data-ex-star-open]");
-        if (!mountedMenu) {
-            const button = document.createElement("button");
-            button.type = "button";
-            button.className = "vtoolbar-menu__item";
-            button.dataset.exStarOpen = "menu";
-            button.setAttribute("role", "menuitem");
-            button.innerHTML = `<span class="vtoolbar-menu__item-icon" aria-hidden="true"><img class="ex-star-prompt__icon" src="${STAR_PROMPT_ICON}" alt=""></span><span class="vtoolbar-menu__item-label">支持项目</span>`;
-            button.addEventListener("click", (e) => {
-                e.stopPropagation();
-                if (typeof VideoToolbarMenu_close === "function") VideoToolbarMenu_close();
-                starPrompt_open();
-            });
-            const divider = menu.querySelector(".vtoolbar-menu__divider");
-            if (divider && divider.parentNode === menu) menu.insertBefore(button, divider.nextSibling);
-            else menu.appendChild(button);
-            mountedMenu = true;
-        }
+    if (menu && !menu.querySelector("[data-ex-star-open]")) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "vtoolbar-menu__item";
+        button.dataset.exStarOpen = "menu";
+        button.setAttribute("role", "menuitem");
+        button.innerHTML = `<span class="vtoolbar-menu__item-icon" aria-hidden="true"><img class="ex-star-prompt__icon" src="${STAR_PROMPT_ICON}" alt=""></span><span class="vtoolbar-menu__item-label">支持项目</span>`;
+        button.addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (typeof VideoToolbarMenu_close === "function") VideoToolbarMenu_close();
+            starPrompt_open();
+        });
+        const divider = menu.querySelector(".vtoolbar-menu__divider");
+        if (divider && divider.parentNode === menu) menu.insertBefore(button, divider.nextSibling);
+        else menu.appendChild(button);
     }
 
     const toolbar = document.querySelector(".ex-panel__wrap");
-    if (toolbar) {
-        mountedToolbar = !!toolbar.querySelector("[data-ex-star-open]");
-        if (!mountedToolbar) {
-            const button = document.createElement("button");
-            button.type = "button";
-            button.className = "ex-panel__icon ex-star-prompt__open";
-            button.dataset.exStarOpen = "toolbar";
-            button.title = "支持项目";
-            button.setAttribute("aria-label", "支持项目");
-            button.innerHTML = `<img class="ex-star-prompt__icon" src="${STAR_PROMPT_ICON}" alt="">`;
-            button.addEventListener("click", (e) => {
-                e.stopPropagation();
-                if (typeof hideExPanel === "function") hideExPanel();
-                starPrompt_open();
-            });
-            toolbar.appendChild(button);
-            mountedToolbar = true;
-        }
+    if (toolbar && !toolbar.querySelector("[data-ex-star-open]")) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "ex-panel__icon ex-star-prompt__open";
+        button.dataset.exStarOpen = "toolbar";
+        button.title = "支持项目";
+        button.setAttribute("aria-label", "支持项目");
+        button.innerHTML = `<img class="ex-star-prompt__icon" src="${STAR_PROMPT_ICON}" alt="">`;
+        button.addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (typeof hideExPanel === "function") hideExPanel();
+            starPrompt_open();
+        });
+        toolbar.appendChild(button);
     }
-
-    return mountedMenu && mountedToolbar;
 }
 
 function initPkg_StarPrompt() {
     if (starPrompt_initialized) return;
     starPrompt_initialized = true;
-    try {
-        starPrompt_mountButtons();
-    } catch (e) {}
-    let tries = 0;
-    const timer = setInterval(() => {
-        tries++;
-        let done = false;
-        try {
-            done = starPrompt_mountButtons();
-        } catch (e) {}
-        if (done || tries >= 90) clearInterval(timer);
-    }, 2000);
-    setTimeout(() => {
+    function showWhenVisible() {
+        if (document.hidden) {
+            document.addEventListener("visibilitychange", showWhenVisible, { once: true });
+            return;
+        }
         try {
             starPrompt_show();
         } catch (e) {
             console.warn("[DouyuEx][StarPrompt] 提示弹窗初始化失败：", e);
         }
-    }, STAR_PROMPT_DELAY_MS);
+    }
+    setTimeout(showWhenVisible, STAR_PROMPT_DELAY_MS);
+    starPrompt_mountButtons();
 }

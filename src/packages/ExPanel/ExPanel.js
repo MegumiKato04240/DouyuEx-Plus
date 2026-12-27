@@ -186,6 +186,7 @@ function showExPanel() {
     }
     ExPanel_syncHost();
     if (!a.classList.contains("ex-panel--open")) {
+        if (!a.querySelector("[data-ex-star-open]")) initPkg_Safe("StarPromptButtons", starPrompt_mountButtons);
         a.classList.add("ex-panel--open");
         ExPanel_scheduleClose(2000);
         if (a.classList.contains("ex-panel--floating")) {

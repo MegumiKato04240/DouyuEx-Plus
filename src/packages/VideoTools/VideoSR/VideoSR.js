@@ -24,9 +24,7 @@ let VideoSR_textureReady = false;
 let VideoSR_forceUpload = false;
 let VideoSR_needsDraw = true;
 let VideoSR_layoutDirty = true;
-let VideoSR_viewportDirty = true;
 let VideoSR_contextLost = false;
-let VideoSR_uniformsKey = "";
 let VideoSR_uploadCount = 0;
 let VideoSR_splitRect = null;
 let VideoSR_splitHandle = null;
@@ -34,7 +32,6 @@ let VideoSR_splitLeftTag = null;
 let VideoSR_splitRightTag = null;
 let VideoSR_overlayKey = "";
 let VideoSR_drawRafId = 0;
-let VideoSR_wakeTimer = null;
 let VideoSR_observeTimer = null;
 let VideoSR_persistTimer = null;
 let VideoSR_boundVideo = null;
@@ -43,7 +40,6 @@ let VideoSR_canvasEventsBound = false;
 let VideoSR_docEventsBound = false;
 let VideoSR_observedVideo = null;
 let VideoSR_watchingTarget = null;
-let VideoSR_inArenaLast = false;
 let VideoSR_lastLayoutCheckAt = 0;
 let VideoSR_arenaActive = false;
 
@@ -439,7 +435,6 @@ function VideoSR_initGL(canvas) {
     gl.uniform1i(VideoSR_uniforms.uTex, 0);
     gl.viewport(0, 0, canvas.width || 2, canvas.height || 2);
     VideoSR_textureReady = false;
-    VideoSR_uniformsKey = "";
     VideoSR_appliedConfig = null;
 }
 
@@ -479,11 +474,11 @@ function VideoSR_syncLayout() {
         VideoSR_canvas.height = ph;
         if (VideoSR_gl) VideoSR_gl.viewport(0, 0, pw, ph);
     }
-    VideoSR_syncSplitOverlay(true);
     return true;
 }
 
 function VideoSR_requestDraw() {
+    if (!VideoSR_config || VideoSR_config.mode === "off" || VideoSR_isSuspended()) return;
     VideoSR_needsDraw = true;
     if (VideoSR_drawRafId || typeof requestAnimationFrame !== "function") return;
     VideoSR_drawRafId = requestAnimationFrame(() => {
@@ -521,10 +516,9 @@ function VideoSR_ensureSplitOverlay(video) {
             }
             const rect = VideoSR_splitRect;
             if (!rect || !rect.width) return;
-            const ratio = (clientX - rect.left) / rect.width;
-            VideoSR_config = { ...VideoSR_config, splitPos: helper.clampSplitPos(ratio) };
-            VideoSR_needsDraw = true;
-            VideoSR_syncSplitOverlay(false);
+            const splitPos = helper.clampSplitPos((clientX - rect.left) / rect.width);
+            if (splitPos === VideoSR_config.splitPos) return;
+            VideoSR_config = { ...VideoSR_config, splitPos };
             // 拖分屏只改 uniform 重绘已有纹理，绝不重新上传视频纹理
             VideoSR_requestDraw();
         };
@@ -648,12 +642,10 @@ function VideoSR_bindCanvasEvents(canvas) {
     canvas.addEventListener("webglcontextrestored", () => {
         VideoSR_contextLost = false;
         VideoSR_textureReady = false;
-        VideoSR_uniformsKey = "";
         VideoSR_appliedConfig = null;
         VideoSR_layout = null;
         try {
             VideoSR_initGL(canvas);
-            VideoSR_viewportDirty = true;
             if (VideoSR_canvas) VideoSR_canvas.style.display = "none";
             VideoSR_renderOneFrame(true);
             VideoSR_scheduleNext();
@@ -740,18 +732,7 @@ function VideoSR_bindVideoEvents(video) {
 function VideoSR_bindDocumentEvents() {
     if (VideoSR_docEventsBound || typeof document === "undefined" || typeof document.addEventListener !== "function") return;
     VideoSR_docEventsBound = true;
-    document.addEventListener("visibilitychange", () => {
-        if (!VideoSR_config || VideoSR_config.mode === "off") return;
-        if (document.hidden) {
-            VideoSR_cancelLoop();
-            if (VideoSR_splitOverlay) VideoSR_splitOverlay.style.display = "none";
-        } else {
-            VideoSR_layoutDirty = true;
-            VideoSR_needsDraw = true;
-            VideoSR_renderOneFrame(true);
-            VideoSR_scheduleNext();
-        }
-    });
+    document.addEventListener("visibilitychange", VideoSR_syncVisibility);
     // 窗口缩放与全屏切换会改变视频盒尺寸：主动标脏，交给 rAF 合并重绘
     const markLayoutDirty = () => {
         if (!VideoSR_config || VideoSR_config.mode === "off") return;
@@ -852,8 +833,7 @@ function VideoSR_cancelLoop() {
     }
 }
 
-// 场馆状态改为缓存判定：closest()/querySelector 虽不触发强制布局，但每帧重复查 DOM 仍是白开销，
-// 由生命周期观察器（200ms）、唤醒定时器与每秒兜底轮询负责刷新。
+// 场馆标记在播放器祖先节点上，由生命周期观察器更新缓存，不在每帧查询 DOM。
 function VideoSR_readArenaActive() {
     if (typeof VideoSR_video?.closest === "function") return Boolean(VideoSR_video.closest("[data-ex-arena-stage]"));
     return typeof document.querySelector === "function" && Boolean(document.querySelector("[data-ex-arena-stage]"));
@@ -863,21 +843,23 @@ function VideoSR_isSuspended() {
     return Boolean(document.hidden || VideoSR_arenaActive);
 }
 
-function VideoSR_scheduleWake() {
-    if (VideoSR_wakeTimer || typeof setTimeout !== "function") return;
-    VideoSR_wakeTimer = setTimeout(() => {
-        VideoSR_wakeTimer = null;
-        if (!VideoSR_config || VideoSR_config.mode === "off" || VideoSR_failedReason || VideoSR_contextLost) return;
-        VideoSR_arenaActive = VideoSR_readArenaActive();
-        if (VideoSR_isSuspended()) {
-            VideoSR_scheduleWake();
-            return;
-        }
+function VideoSR_suspend() {
+    VideoSR_cancelLoop();
+    if (VideoSR_canvas) VideoSR_canvas.style.display = "none";
+    if (VideoSR_splitOverlay) VideoSR_splitOverlay.style.display = "none";
+}
+
+function VideoSR_syncVisibility() {
+    if (!VideoSR_config || VideoSR_config.mode === "off" || !VideoSR_video) return;
+    VideoSR_arenaActive = VideoSR_readArenaActive();
+    if (VideoSR_isSuspended()) {
+        VideoSR_suspend();
+    } else {
         VideoSR_layoutDirty = true;
-        VideoSR_needsDraw = true;
         VideoSR_renderOneFrame(true);
         VideoSR_scheduleNext();
-    }, 1200);
+    }
+    VideoSR_updateStatusLine();
 }
 
 function VideoSR_renderOneFrame(forceRedraw = false) {
@@ -887,10 +869,7 @@ function VideoSR_renderOneFrame(forceRedraw = false) {
 
     // 场馆模式开启或页面后台时自动休眠零开销
     if (VideoSR_isSuspended()) {
-        if (VideoSR_canvas.style.display !== "none") VideoSR_canvas.style.display = "none";
-        if (VideoSR_splitOverlay) VideoSR_splitOverlay.style.display = "none";
-        VideoSR_cancelLoop();
-        VideoSR_scheduleWake();
+        VideoSR_suspend();
         return false;
     }
     if (VideoSR_video.readyState < 2 || !VideoSR_video.videoWidth || !VideoSR_video.videoHeight) {
@@ -909,13 +888,17 @@ function VideoSR_renderOneFrame(forceRedraw = false) {
     if (!VideoSR_layout || VideoSR_layoutDirty || layoutNow - VideoSR_lastLayoutCheckAt >= 1000) {
         VideoSR_lastLayoutCheckAt = layoutNow;
         VideoSR_arenaActive = VideoSR_readArenaActive();
+        if (VideoSR_arenaActive) {
+            VideoSR_suspend();
+            return false;
+        }
         VideoSR_syncLayout();
     }
     if (!VideoSR_layout) return false;
 
     const quality = typeof VideoSR_video.getVideoPlaybackQuality === "function" ? VideoSR_video.getVideoPlaybackQuality() : null;
     const frames = quality?.totalVideoFrames || 0;
-    const frameToken = frames > 0 ? `f:${frames}` : `t:${VideoSR_video.currentTime}`;
+    const frameToken = frames > 0 ? frames : `t:${VideoSR_video.currentTime}`;
     const frameChanged = frameToken !== VideoSR_lastFrame;
     const needUpload = !VideoSR_textureReady || VideoSR_forceUpload || frameChanged;
     const configDirty = VideoSR_appliedConfig !== VideoSR_config;
@@ -931,13 +914,10 @@ function VideoSR_renderOneFrame(forceRedraw = false) {
         gl.activeTexture(gl.TEXTURE0);
         gl.bindTexture(gl.TEXTURE_2D, VideoSR_tex);
         gl.useProgram(VideoSR_prog);
-        const u = helper.computeShaderUniforms(VideoSR_config);
-        const { vw, vh } = VideoSR_layout;
-        const uKey = [
-            u.shaderMode, u.sharpness, u.shadowLift, u.vibrance, u.splitPos,
-            u.denoise || 0, u.localContrast || 0, vw, vh, VideoSR_canvas.width, VideoSR_canvas.height,
-        ].join("|");
-        if (uKey !== VideoSR_uniformsKey || configDirty || VideoSR_layoutDirty) {
+        // 配置按对象替换，布局变化单独标脏，普通视频帧无需归一化参数或拼接缓存键。
+        if (configDirty || VideoSR_layoutDirty) {
+            const u = helper.computeShaderUniforms(VideoSR_config);
+            const { vw, vh } = VideoSR_layout;
             gl.uniform2f(VideoSR_uniforms.uSrcSize, vw, vh);
             gl.uniform2f(VideoSR_uniforms.uOutSize, VideoSR_canvas.width, VideoSR_canvas.height);
             gl.uniform2f(VideoSR_uniforms.uTexel, 1 / vw, 1 / vh);
@@ -948,9 +928,8 @@ function VideoSR_renderOneFrame(forceRedraw = false) {
             gl.uniform1f(VideoSR_uniforms.uSplitPos, u.splitPos);
             if (VideoSR_uniforms.uDenoise != null) gl.uniform1f(VideoSR_uniforms.uDenoise, u.denoise || 0);
             if (VideoSR_uniforms.uLocalContrast != null) gl.uniform1f(VideoSR_uniforms.uLocalContrast, u.localContrast || 0);
-            VideoSR_uniformsKey = uKey;
+            VideoSR_appliedConfig = VideoSR_config;
         }
-        VideoSR_appliedConfig = VideoSR_config;
         if (needUpload) {
             gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, VideoSR_video);
             VideoSR_textureReady = true;
@@ -959,15 +938,15 @@ function VideoSR_renderOneFrame(forceRedraw = false) {
             VideoSR_uploadCount++;
         }
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        if (configDirty || VideoSR_layoutDirty) VideoSR_syncSplitOverlay(VideoSR_layoutDirty);
         VideoSR_needsDraw = false;
         VideoSR_layoutDirty = false;
-        VideoSR_syncSplitOverlay(false);
 
         const dt = nowFn() - t0;
         VideoSR_lastDrawMs = dt;
         VideoSR_avgDrawMs = VideoSR_frameCount === 0 ? dt : (VideoSR_avgDrawMs * 0.9 + dt * 0.1);
         VideoSR_frameCount++;
-        const now = nowFn();
+        const now = t0 + dt;
         if (now - VideoSR_lastStatusAt > 900) {
             VideoSR_lastStatusAt = now;
             VideoSR_updateStatusLine();
@@ -987,8 +966,7 @@ function VideoSR_scheduleNext() {
         return;
     }
     if (VideoSR_isSuspended()) {
-        VideoSR_cancelLoop();
-        VideoSR_scheduleWake();
+        VideoSR_suspend();
         return;
     }
     if (VideoSR_video.paused === true) return;
@@ -1017,7 +995,7 @@ function VideoSR_persistNow() {
     }
     const helper = VideoSR_helper();
     if (helper && VideoSR_config) {
-        VideoSR_config = helper.writeConfig(localStorage, VideoSR_config);
+        helper.writeConfig(localStorage, VideoSR_config);
     }
 }
 
@@ -1031,10 +1009,13 @@ function VideoSR_schedulePersist() {
 }
 
 function VideoSR_stop() {
-    VideoSR_cancelLoop();
-    if (VideoSR_wakeTimer && typeof clearTimeout === "function") {
-        clearTimeout(VideoSR_wakeTimer);
-        VideoSR_wakeTimer = null;
+    VideoSR_suspend();
+    // 暂无视频时保留监听，等播放器创建；主动关闭或失败后不再响应 DOM 变更。
+    if (VideoSR_config?.mode === "off" || VideoSR_failedReason) {
+        VideoSR_observer?.disconnect();
+        VideoSR_watchingTarget = null;
+        if (VideoSR_observeTimer) clearTimeout(VideoSR_observeTimer);
+        VideoSR_observeTimer = null;
     }
     if (VideoSR_resizeObserver) {
         try { VideoSR_resizeObserver.disconnect(); } catch {}
@@ -1044,17 +1025,11 @@ function VideoSR_stop() {
     VideoSR_video = null;
     VideoSR_layout = null;
     VideoSR_appliedConfig = null;
-    VideoSR_uniformsKey = "";
     VideoSR_lastFrame = null;
     VideoSR_textureReady = false;
     VideoSR_needsDraw = true;
     VideoSR_layoutDirty = true;
-    if (VideoSR_canvas) {
-        VideoSR_canvas.style.display = "none";
-    }
-    if (VideoSR_splitOverlay) {
-        VideoSR_splitOverlay.style.display = "none";
-    }
+    VideoSR_arenaActive = false;
 }
 
 function VideoSR_watchTarget() {
@@ -1071,8 +1046,12 @@ function VideoSR_watchVideoLifecycle() {
     if (!target) return;
     if (VideoSR_observer && VideoSR_watchingTarget === target && target.isConnected !== false) return;
     if (!VideoSR_observer) {
-        VideoSR_observer = new MutationObserver(() => {
+        VideoSR_observer = new MutationObserver((records) => {
             if (!VideoSR_config || VideoSR_config.mode === "off") return;
+            if (records.some(record => record.type === "attributes")) {
+                if (VideoSR_arenaActive !== VideoSR_readArenaActive()) VideoSR_syncVisibility();
+                if (!records.some(record => record.type === "childList")) return;
+            }
             if (VideoSR_observeTimer || typeof setTimeout !== "function") return;
             VideoSR_observeTimer = setTimeout(() => {
                 VideoSR_observeTimer = null;
@@ -1098,27 +1077,19 @@ function VideoSR_watchVideoLifecycle() {
                     VideoSR_watchingTarget = null;
                     VideoSR_watchVideoLifecycle();
                 }
-                // 场馆进出检测：切换休眠/恢复
-                VideoSR_arenaActive = VideoSR_readArenaActive();
-                const arenaNow = VideoSR_isSuspended();
-                if (arenaNow !== VideoSR_inArenaLast) {
-                    VideoSR_inArenaLast = arenaNow;
-                    if (!arenaNow) {
-                        VideoSR_layoutDirty = true;
-                        VideoSR_needsDraw = true;
-                        VideoSR_renderOneFrame(true);
-                        VideoSR_scheduleNext();
-                    } else {
-                        VideoSR_cancelLoop();
-                    }
-                }
+                if (VideoSR_arenaActive !== VideoSR_readArenaActive()) VideoSR_syncVisibility();
             }, 200);
         });
     } else {
         try { VideoSR_observer.disconnect(); } catch {}
     }
     VideoSR_watchingTarget = target;
-    try { VideoSR_observer.observe(target, { childList: true, subtree: true }); } catch {}
+    // 场馆仅切换祖先属性，暂停时也必须收到进出通知，无需周期唤醒。
+    const stage = { attributes: true, attributeFilter: ["data-ex-arena-stage"] };
+    VideoSR_observer.observe(target, { childList: true, subtree: true, ...stage });
+    for (let node = target.parentElement; node; node = node.parentElement) {
+        VideoSR_observer.observe(node, stage);
+    }
 }
 
 function VideoSR_apply() {
@@ -1335,13 +1306,13 @@ function VideoSR_bindEvents() {
             e.stopPropagation();
             if (!VideoSR_config) return;
             // 滑块拖动只更新 uniform 并重绘已有纹理 + 防抖持久化
-            VideoSR_config = { ...VideoSR_config, sharpness: helper.clampSharpness(sharpInput.value) };
-            VideoSR_needsDraw = true;
+            const sharpness = helper.clampSharpness(sharpInput.value);
+            if (sharpness === VideoSR_config.sharpness) return;
+            VideoSR_config = { ...VideoSR_config, sharpness };
             const sharpVal = document.getElementById("ex-videosr-sharp-val");
             if (sharpVal) sharpVal.textContent = `${VideoSR_config.sharpness}%`;
-            VideoSR_renderOneFrame(false);
+            VideoSR_requestDraw();
             VideoSR_schedulePersist();
-            VideoSR_updateStatusLine();
         });
         sharpInput.addEventListener("change", () => VideoSR_persistNow());
     }

@@ -102,3 +102,50 @@ test("勾选「不再提醒」后自动提示永久关闭，取消勾选后恢�
   assert.equal(fresh.muted, false);
   assert.deepEqual(Object.keys(fresh), ["muted"]);
 });
+
+function promptPage(hidden = false) {
+  let timeout, visible;
+  const mounts = [];
+  const document = {
+    hidden,
+    querySelector: () => null,
+    addEventListener(type, fn, options) {
+      assert.equal(type, "visibilitychange");
+      assert.equal(options.once, true);
+      visible = fn;
+    },
+  };
+  const ctx = load({ document, setTimeout(fn) { timeout = fn; } });
+  ctx.starPrompt_mount = record => { mounts.push(record); return true; };
+  ctx.initPkg_StarPrompt();
+  return { ctx, document, mounts, tick: () => timeout(), foreground() { document.hidden = false; visible(); } };
+}
+
+test("后台不展示或消耗提示，回到前台时重新检查其他标签页的记录", () => {
+  const first = promptPage(true);
+  first.tick();
+  assert.deepEqual(first.mounts, []);
+  first.foreground();
+  assert.deepEqual(first.mounts, [true]);
+  const other = promptPage(true);
+  other.tick();
+  other.ctx.GM_getValue = () => ({ lastShownAt: Date.now() });
+  other.foreground();
+  assert.deepEqual(other.mounts, []);
+});
+
+test("初始化延时内手动打开后不再自动重复弹出，手动入口仍然可用", () => {
+  const page = promptPage();
+  assert.equal(page.ctx.starPrompt_open(), true);
+  page.tick();
+  assert.deepEqual(page.mounts, [false]);
+  assert.equal(page.ctx.starPrompt_open(), true);
+  assert.deepEqual(page.mounts, [false, false]);
+});
+
+test("自动提示不盖住已经打开的对话框，也不写入展示时间", () => {
+  const page = promptPage();
+  page.document.querySelector = sel => sel === "dialog[open]" ? {} : null;
+  page.tick();
+  assert.deepEqual(page.mounts, []);
+});
