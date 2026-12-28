@@ -79,14 +79,16 @@
 .ex-panel__icon:hover {
 	transform: scale(1.15);
 }
-.ex-panel__arena {
+.ex-panel__arena,
+.ex-monitor {
     border: 0;
     border-radius: 6px;
     cursor: pointer;
     background: transparent;
 }
 .ex-panel__arena img { display: block; }
-.ex-panel__arena:focus-visible { outline: 2px solid #b45008; outline-offset: 2px; }
+.ex-panel__arena:focus-visible,
+.ex-monitor:focus-visible { outline: 2px solid #b45008; outline-offset: 2px; }
 .ex-panel__tip {
 	display:none;
 	background:#f00;

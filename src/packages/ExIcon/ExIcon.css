@@ -16,6 +16,17 @@
     align-items: center;
 }
 
-.ex-icon svg:hover {
+.ex-icon .ex-brand-icon,
+.vtoolbar-menu__trigger .ex-brand-icon {
+    display: block;
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    max-width: none; /* 斗鱼给图片设了 max-width:100%，会把播放器入口压到 24px。 */
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.ex-icon a:hover .ex-brand-icon {
     transform: scale(1.1);
 }

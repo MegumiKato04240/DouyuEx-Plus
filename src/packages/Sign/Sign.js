@@ -58,10 +58,26 @@ function initPkg_Sign_Main(isAll) {
 		// initPkg_Sign_Wangzhe();
 		initPkg_Sign_ReadPosts();
 		initPkg_Sign_Follow();
-		initPkg_Sign_FansTree();
-		initPkg_Sign_SuperFans();
+		Sign_runBadgeTasks();
 		initPkg_Sign_OPFOY();
 		initPkg_Sign_AnchorStar();
+}
+
+// 仅在签到时取一次粉丝牌，两个任务共享本次结果，不依赖抽奖或页面启动顺序。
+async function Sign_runBadgeTasks() {
+	if (!my_uid) return;
+	let rooms;
+	try {
+		const response = await fetch("https://www.douyu.com/member/cp/getFansBadgeList", {credentials: "include"});
+		if (!response.ok) return;
+		const page = new DOMParser().parseFromString(await response.text(), "text/html");
+		const badges = page.querySelectorAll(".fans-badge-list [data-fans-room]");
+		rooms = [...new Set(Array.from(badges, node => node.getAttribute("data-fans-room")).filter(id => /^[1-9][0-9]*$/.test(id)))];
+	} catch (error) {
+		console.debug("[DouyuEx] 粉丝牌列表暂不可用", error);
+		return;
+	}
+	if (rooms.length) await Promise.allSettled([initPkg_Sign_FansTree(rooms), initPkg_Sign_SuperFans(rooms)]);
 }
 
 // function takeActPrize(name) {

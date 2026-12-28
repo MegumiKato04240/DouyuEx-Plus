@@ -31,6 +31,8 @@ function ExpandTool_Treasure_insertFunc() {
                 } else{
                     // 停止
                     isGetTreasure = false;
+                    treasureSocket?.close();
+                    treasureSocket = null;
                 }
                 saveData_Treasure();
             } else {
@@ -84,40 +86,117 @@ function getTreasureDelay() {
     return Number(ret);
 }
 
+// 与扩展功能的开关同步，不再依赖常驻的直播间工具连接。
+let treasureSocket = null;
+let treasureStream = null;
+let treasureNum = 0;
 function getTreasure_Existing() {
-    getTslist(data => {
-        if (data == null) {
-            return;
-        }
-        // let list = String(data.list).split("@S/");
+    if (treasureSocket) return;
+    treasureSocket = new Ex_WebSocket_UnLogin(rid, text => {
+        if (!isGetTreasure || getStrMiddle(text, "type@=", "/") !== "tsboxb") return;
+        scheduleTreasure(getStrMiddle(text, "rid@=", "/"), getStrMiddle(text, "rpid@=", "/"), getStrMiddle(text, "ot@=", "/"));
+    });
+    const stream = unsafeWindow.socketProxy?.socketStream;
+    if (!stream?.subscribe || treasureStream === stream) return;
+    treasureStream = stream;
+    stream.subscribe('tslist', data => {
+        if (!isGetTreasure || treasureStream !== stream || !Array.isArray(data?.list)) return;
         for (let i = 0; i < data.list.length - 1; i++) {
-            let item = data.list[i];
-            // let rpid = getStrMiddle(list[i], "rpid@A=", "@");
-            let rpid = item.rpid;
-            // let ot = getStrMiddle(list[i], "Sot@A=", "@");
-            let ot = item.ot;
-            let did = getCookieValue("dy_did");
-            let timeout = Number(ot) - Math.floor(Date.now()/1000);
-
-            let a = document.createElement("div");
-            let idName = "Ex_Geetest_no" + String(treasureNum);
-            a.id = idName;
-            let b = document.getElementById("Ex_Geetest");
-            b.appendChild(a);
-
-            if (timeout >= 0) {
-                timeout = timeout * 1000 + getTreasureDelay();
-                treasureNum++;
-                setTimeout(() => {
-                    getTreasure(rid, rpid, did, idName);
-                }, timeout);
-            } else {
-                getTreasure(rid, rpid, did, idName);
-            }
+            const item = data.list[i];
+            scheduleTreasure(rid, item.rpid, item.ot);
         }
     });
 }
 
-function getTslist(callback) {
-    unsafeWindow.socketProxy?.socketStream?.subscribe?.('tslist', callback);
+function scheduleTreasure(roomId, rpid, ot) {
+    if (!rpid || !ot || !Number.isFinite(Number(ot))) return;
+    const socket = treasureSocket;
+    const timeout = Number(ot) - Math.floor(Date.now() / 1000);
+    setTimeout(() => {
+        if (!isGetTreasure || treasureSocket !== socket) return;
+        getTreasure(roomId, rpid, getCookieValue("dy_did"));
+    }, timeout < 0 ? 0 : timeout * 1000 + getTreasureDelay());
+}
+
+function getTreasure(roomid, rpid, deviceid) {
+    GM_xmlhttpRequest({
+        method: "POST",
+        url: "https://pcapi.douyucdn.cn/h5nc/member/getRedPacket?token=" + dyToken,
+        data: "room_id=" + roomid + "&package_room_id=" + roomid + "&device_id=" + deviceid + "&packerid=" + rpid + "&version=1",
+        responseType: "json",
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded'
+        },
+        onload: function(response) {
+            let ret = response.response;
+            if (ret.data.code == "-1" && ret.data.validate != "0") {
+                let v = JSON.parse(ret.data.geetest.validate_str);
+                let success = v.success;
+                let challenge = v.challenge;
+                let gt = v.gt;
+
+                let handler = (e) => {
+                    const host = document.querySelector(".Barrage-main");
+                    if (!host || !isGetTreasure) return;
+                    const idDiv = document.createElement("div");
+                    idDiv.className = "extool__treasure-verify";
+                    idDiv.id = "Ex_Geetest_no" + treasureNum++;
+                    host.prepend(idDiv);
+                    e.appendTo("#" + idDiv.id);
+                    e.onSuccess(() => {
+                        let result = e.getValidate();
+                        let geetest_challenge = result.geetest_challenge;
+                        let geetest_seccode = result.geetest_seccode;
+                        let geetest_validate = result.geetest_validate;
+                        let data = "room_id=" + roomid + "&package_room_id=" + roomid + "&device_id=" + deviceid + "&packerid=" + rpid + "&version=1";
+                        data = data + "&geetest_challenge=" + geetest_challenge + "&geetest_validate=" + geetest_validate + "&geetest_seccode=" + encodeURIComponent(geetest_seccode);
+                        GM_xmlhttpRequest({
+                            method: "POST",
+                            url: "https://pcapi.douyucdn.cn/h5nc/member/getRedPacket?token=" + dyToken,
+                            data: data,
+                            responseType: "json",
+                            headers: {
+                                'Content-Type': 'application/x-www-form-urlencoded'
+                            },
+                            onload: function(response) {
+                                let ret = response.response;
+                                let msg = "";
+                                if (ret.data.prop_id == "") {
+                                    msg = "鱼丸x" + ret.data.silver;
+                                } else {
+                                    msg = ret.data.prop_name + "x" + ret.data.prop_count;
+                                }
+                                if (msg != "") {
+                                    showMessage("【宝箱】获得" + msg, "success");
+                                }
+                                idDiv.remove();
+                            }
+                        });
+                    });
+                };
+                if (unsafeWindow.initGeetest != undefined) {
+                    unsafeWindow.initGeetest({
+                        gt: gt,
+                        challenge: challenge,
+                        offline: !success,
+                        product: "float",
+                    }, handler);
+                } else {
+                    showMessage("宝箱验证初始化失败", "error");
+                }
+            } else if(ret.data.msg != "领取失败" && ret.data.msg != "验证码不正确") {
+                let msg = "";
+                if (ret.data.prop_id == "") {
+                    msg = "鱼丸x" + ret.data.silver;
+                } else {
+                    msg = ret.data.prop_name + "x" + ret.data.prop_count;
+                }
+                if (msg != "") {
+                    showMessage("【宝箱】获得" + msg, "success");
+                }
+            } else {
+                showMessage("【宝箱】领取失败", "error");
+            }
+        }
+    });
 }

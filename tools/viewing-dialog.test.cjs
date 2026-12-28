@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
-const source = ['viewing-settings.js', 'viewing-tools.js']
+const source = ['viewing-settings.js', 'viewing-tools.js', '../src/packages/Monitor/Monitor.js']
     .map(file => fs.readFileSync(require.resolve('./' + file), 'utf8')).join('\n');
 
 // Keep the actual dialog ids and setting keys; simulate only the DOM used by the tools.
@@ -34,6 +34,7 @@ class Element {
     }
     querySelector(selector) {
         for (const el of this.children) {
+            if (selector.startsWith('.') && el.className?.split(' ').includes(selector.slice(1))) return el;
             if (selector === '[data-ex-viewing-open]' ? el.dataset.exViewingOpen : '#' + el.id === selector) return el;
             const nested = el.querySelector(selector);
             if (nested) return nested;
@@ -101,7 +102,7 @@ function fixture(protocolActive = false) {
         async fetch(url) { f.requests.push(url); return {ok: true, json: () => ({error: 0, data: {show_status: 1}})}; }
     });
     f.context = context;
-    f.tools = vm.runInContext(source + '\ndouyuExViewingTools = douyuExCreateViewingTools();', context);
+    f.tools = vm.runInContext(source + '\ndouyuExViewingTools = douyuExCreateViewingTools(Monitor_setVisible);', context);
     f.maintain = [...timers.keys()].find(fn => timers.get(fn) === 2500);
     return f;
 }
@@ -159,7 +160,7 @@ test('三个入口复用同一对话框，打开时呈现最新状态且每次�
     const dialog = f.dialogs[0], field = name => dialog.querySelector('#ex-viewing-' + name);
     assert.equal(dialog.open, true);
     assert.ok([...f.styles.values()].some(css => css.includes('#ex-viewing-dialog')));
-    assert.equal(dialog.querySelectorAll('[data-viewing]').length, 7);
+    assert.equal(dialog.querySelectorAll('[data-viewing]').length, 8);
     assert.equal(field('hideGifts').disabled, true);
     assert.equal(field('status').textContent, '自动恢复：正在恢复');
     f.commands.get('DouyuEx 观赛设置')();
@@ -185,6 +186,36 @@ test('三个入口复用同一对话框，打开时呈现最新状态且每次�
     assert.equal(tools.recovery.isEnabled(), false);
     assert.equal(field('status').textContent, '自动恢复已关闭');
     assert.equal(f.timers.size, 2);
+});
+
+test('在线弹幕助手只在开启时挂载，按房间切换且只在点击后打开当前房间', async () => {
+    const f = fixture(), opened = [];
+    f.context.openPage = url => opened.push(url);
+    const icon = () => f.toolbar.querySelector('.ex-monitor');
+    f.tools.open();
+    const dialog = f.dialogs[0], toggle = dialog.querySelector('#ex-viewing-showMonitor');
+    assert.equal(toggle.checked, false);
+    assert.equal(icon(), null);
+    toggle.checked = true;
+    await dialog.emit('change', {target: toggle});
+    const first = icon();
+    assert.ok(first);
+    f.tools.apply();
+    assert.equal(f.toolbar.children.length, 2);
+    f.room = '202';
+    f.maintain();
+    assert.deepEqual(opened, []);
+    await icon().click();
+    assert.deepEqual(opened, ['https://www.douyuex.com/202']);
+    f.tools.store.setRoomEnabled(true);
+    toggle.checked = false;
+    await dialog.emit('change', {target: toggle});
+    assert.equal(icon(), null);
+    f.room = '101';
+    f.maintain();
+    assert.ok(icon());
+    assert.equal(toggle.checked, true);
+    assert.equal(opened.length, 1);
 });
 
 test('全屏仅迁移已打开的对话框，移除后按需重建并释放旧监听', () => {

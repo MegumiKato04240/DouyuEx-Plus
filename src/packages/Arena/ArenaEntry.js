@@ -136,7 +136,7 @@ function Arena_showEntryGuide(root) {
                     <figcaption><strong>点亮你的看台</strong><p>落座后打开「互动」，发起灯浪或加入应援。</p></figcaption></figure>
             </div>
             <div class="ex-arena-guide-actions">
-                <p class="ex-arena-guide-path">播放器工具栏<span><img width="18" height="18" src="data:image/svg+xml,${encodeURIComponent(PokeballIcon_svg)}" alt="">精灵球菜单</span><b aria-hidden="true">›</b><span><img width="20" height="20" src="${ArenaMenuIcon}" alt="">场馆模式</span></p>
+                <p class="ex-arena-guide-path">播放器工具栏<span><img width="18" height="18" src="${ExIcon_url}" alt="">增强菜单</span><b aria-hidden="true">›</b><span><img width="20" height="20" src="${ArenaMenuIcon}" alt="">场馆模式</span></p>
                 <button type="button" class="ex-arena-guide-enter">进入场馆</button>
             </div>
         </div>`;

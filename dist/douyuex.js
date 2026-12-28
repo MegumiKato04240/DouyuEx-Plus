@@ -2,8 +2,8 @@
 // ==UserScript==
 // @name         DouyuEx-Plus - 斗鱼观赛增强版
 // @namespace    https://github.com/MegumiKato04240/DouyuEx-Plus
-// @icon         data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iMTA4cHgiIGhlaWdodD0iMTA4cHgiIHZpZXdCb3g9IjAgMCAxMDggMTA4IiB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiPgogICAgPHRpdGxlPueyvueBteeQgzwvdGl0bGU+CiAgICA8ZyBpZD0i6aG16Z2iLTEiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPgogICAgICAgIDxnIGlkPSLnsr7ngbXnkIMiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuODMwNzY5LCAwLjgzMDc2OSkiIGZpbGwtcnVsZT0ibm9uemVybyI+CiAgICAgICAgICAgIDxwYXRoIGQ9Ik01My4xNjkyMzA3LDEwNi4zMzg0NjEgQzIzLjgyNzY5MjIsMTA2LjMzODQ2MSAwLDgyLjUxMDc2OTIgMCw1My4xNjkyMzA3IEMwLDUxLjAwMzA3NjkgMS43NzIzMDc3NSw0OS4yMzA3NjkyIDMuOTM4NDYxNSw0OS4yMzA3NjkyIEwzMy40NzY5MjMsNDkuMjMwNzY5MiBDMzUuNjQzMDc2OSw0OS4yMzA3NjkyIDM3LjQxNTM4NDUsNTEuMDAzMDc3IDM3LjQxNTM4NDYsNTMuMTY5MjMwNyBDMzcuNDE1Mzg0Niw2MS44MzM4NDYxIDQ0LjUwNDYxNTQsNjguOTIzMDc2OSA1My4xNjkyMzA3LDY4LjkyMzA3NjkgQzYxLjgzMzg0NjEsNjguOTIzMDc2OSA2OC45MjMwNzY5LDYxLjgzMzg0NjEgNjguOTIzMDc2OSw1My4xNjkyMzA3IEM2OC45MjMwNzY5LDUxLjAwMzA3NjkgNzAuNjk1Mzg0Niw0OS4yMzA3NjkyIDcyLjg2MTUzODUsNDkuMjMwNzY5MiBMMTAyLjQsNDkuMjMwNzY5MiBDMTA0LjU2NjE1NCw0OS4yMzA3NjkyIDEwNi4zMzg0NjEsNTEuMDAzMDc3IDEwNi4zMzg0NjEsNTMuMTY5MjMwNyBDMTA2LjMzODQ2MSw4Mi41MTA3NjkyIDgyLjUxMDc2OTIsMTA2LjMzODQ2MSA1My4xNjkyMzA3LDEwNi4zMzg0NjEgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iIzMzMzYzQSI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNOC4wNzM4NDYxMiw1Ny4xMDc2OTIyIEMxMC4wNDMwNzY5LDgwLjI0NjE1MzcgMjkuNTM4NDYxNSw5OC40NjE1Mzg1IDUzLjE2OTIzMDcsOTguNDYxNTM4NSBDNzYuOCw5OC40NjE1Mzg1IDk2LjI5NTM4NDYsODAuMjQ2MTUzOSA5OC4yNjQ2MTU0LDU3LjEwNzY5MjIgTDc2LjUwNDYxNTQsNTcuMTA3NjkyMiBDNzQuNjMzODQ2MSw2OC4yMzM4NDYxIDY0Ljg4NjE1MzksNzYuOCA1My4xNjkyMzA3LDc2LjggQzQxLjQ1MjMwNzYsNzYuOCAzMS43MDQ2MTU0LDY4LjIzMzg0NjEgMjkuODMzODQ2MSw1Ny4xMDc2OTIyIEw4LjA3Mzg0NjEyLDU3LjEwNzY5MjIgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iI0ZGRkZGRiI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNNTMuMTY5MjMwOCwzLjkzODQ2MTUgQzI1Ljk5Mzg0NjEsMy45Mzg0NjE1IDMuOTM4NDYxNSwyNS45OTM4NDYxIDMuOTM4NDYxNSw1My4xNjkyMzA3IEwzMy40NzY5MjMsNTMuMTY5MjMwNyBDMzMuNDc2OTIzLDQyLjMzODQ2MTUgNDIuMzM4NDYxNSwzMy40NzY5MjMgNTMuMTY5MjMwOCwzMy40NzY5MjMgQzY0LDMzLjQ3NjkyMyA3Mi44NjE1Mzg1LDQyLjMzODQ2MTUgNzIuODYxNTM4NSw1My4xNjkyMzA3IEwxMDIuNCw1My4xNjkyMzA3IEMxMDIuNCwyNS45OTM4NDYxIDgwLjM0NDYxNTQsMy45Mzg0NjE1IDUzLjE2OTIzMDgsMy45Mzg0NjE1IFoiIGlkPSLot6/lvoQiIGZpbGw9IiNENjA5MDkiPjwvcGF0aD4KICAgICAgICAgICAgPHBhdGggZD0iTTEwMi40LDU3LjEwNzY5MjIgTDcyLjg2MTUzODUsNTcuMTA3NjkyMiBDNzAuNjk1Mzg0Niw1Ny4xMDc2OTIyIDY4LjkyMzA3Nyw1NS4zMzUzODQ1IDY4LjkyMzA3NjksNTMuMTY5MjMwNyBDNjguOTIzMDc2OSw0NC41MDQ2MTU0IDYxLjgzMzg0NjEsMzcuNDE1Mzg0NiA1My4xNjkyMzA3LDM3LjQxNTM4NDYgQzQ0LjUwNDYxNTQsMzcuNDE1Mzg0NiAzNy40MTUzODQ2LDQ0LjUwNDYxNTQgMzcuNDE1Mzg0Niw1My4xNjkyMzA3IEMzNy40MTUzODQ2LDU1LjMzNTM4NDYgMzUuNjQzMDc2OSw1Ny4xMDc2OTIyIDMzLjQ3NjkyMyw1Ny4xMDc2OTIyIEwzLjkzODQ2MTUsNTcuMTA3NjkyMiBDMS43NzIzMDc2Miw1Ny4xMDc2OTIyIDAsNTUuMzM1Mzg0NSAwLDUzLjE2OTIzMDcgQzAsMjMuODI3NjkyMiAyMy44Mjc2OTIzLDAgNTMuMTY5MjMwNywwIEM4Mi41MTA3NjkyLDAgMTA2LjMzODQ2MSwyMy44Mjc2OTIyIDEwNi4zMzg0NjEsNTMuMTY5MjMwNyBDMTA2LjMzODQ2MSw1NS4zMzUzODQ2IDEwNC41NjYxNTQsNTcuMTA3NjkyMiAxMDIuNCw1Ny4xMDc2OTIyIFoiIGlkPSLot6/lvoQiIGZpbGw9IiMzMzM2M0EiPjwvcGF0aD4KICAgICAgICAgICAgPHBhdGggZD0iTTc2LjUwNDYxNTQsNDkuMjMwNzY5MyBMOTguMzYzMDc2OSw0OS4yMzA3NjkzIEM5Ni4yOTUzODQ2LDI2LjA5MjMwNzYgNzYuOCw3Ljg3NjkyMyA1My4xNjkyMzA3LDcuODc2OTIzIEMyOS41Mzg0NjE1LDcuODc2OTIzIDEwLjA0MzA3NjksMjYuMDkyMzA3NiA4LjA3Mzg0NjEyLDQ5LjIzMDc2OTMgTDI5LjkzMjMwNzYsNDkuMjMwNzY5MyBDMzEuNzA0NjE1NCwzOC4xMDQ2MTU0IDQxLjQ1MjMwNzYsMjkuNTM4NDYxNSA1My4xNjkyMzA3LDI5LjUzODQ2MTUgQzY0Ljg4NjE1MzksMjkuNTM4NDYxNSA3NC42MzM4NDYxLDM4LjEwNDYxNTQgNzYuNTA0NjE1NCw0OS4yMzA3NjkzIEw3Ni41MDQ2MTU0LDQ5LjIzMDc2OTMgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iI0Q2MDkwOSI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNNTMuMTY5MjMwNyw3Ni44IEM0MC4xNzIzMDc2LDc2LjggMjkuNTM4NDYxNSw2Ni4xNjYxNTM5IDI5LjUzODQ2MTUsNTMuMTY5MjMwNyBDMjkuNTM4NDYxNSw0MC4xNzIzMDc2IDQwLjE3MjMwNzYsMjkuNTM4NDYxNSA1My4xNjkyMzA3LDI5LjUzODQ2MTUgQzY2LjE2NjE1MzksMjkuNTM4NDYxNSA3Ni44LDQwLjE3MjMwNzYgNzYuOCw1My4xNjkyMzA3IEM3Ni44LDY2LjE2NjE1MzkgNjYuMTY2MTUzOSw3Ni44IDUzLjE2OTIzMDcsNzYuOCBaIiBpZD0i6Lev5b6EIiBmaWxsPSIjMzMzNjNBIj48L3BhdGg+CiAgICAgICAgICAgIDxwYXRoIGQ9Ik01My4xNjkyMzA3LDM3LjQxNTM4NDYgQzQ0LjUwNDYxNTQsMzcuNDE1Mzg0NiAzNy40MTUzODQ2LDQ0LjUwNDYxNTQgMzcuNDE1Mzg0Niw1My4xNjkyMzA3IEMzNy40MTUzODQ2LDYxLjgzMzg0NjEgNDQuNTA0NjE1NCw2OC45MjMwNzY5IDUzLjE2OTIzMDcsNjguOTIzMDc2OSBDNjEuODMzODQ2MSw2OC45MjMwNzY5IDY4LjkyMzA3NjksNjEuODMzODQ2MSA2OC45MjMwNzY5LDUzLjE2OTIzMDcgQzY4LjkyMzA3NjksNDQuNTA0NjE1NCA2MS44MzM4NDYxLDM3LjQxNTM4NDYgNTMuMTY5MjMwNywzNy40MTUzODQ2IEw1My4xNjkyMzA3LDM3LjQxNTM4NDYgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iI0ZGRkZGRiI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNNDMuMzIzMDc2OSw1My4xNjkyMzA3IEM0My4zMjMwNzY5LDU4LjYwNzExMTQgNDcuNzMxMzUwMSw2My4wMTUzODQ2IDUzLjE2OTIzMDcsNjMuMDE1Mzg0NiBDNTguNjA3MTExNCw2My4wMTUzODQ2IDYzLjAxNTM4NDYsNTguNjA3MTExNCA2My4wMTUzODQ2LDUzLjE2OTIzMDcgQzYzLjAxNTM4NDYsNDcuNzMxMzUwMSA1OC42MDcxMTE0LDQzLjMyMzA3NjkgNTMuMTY5MjMwNyw0My4zMjMwNzY5IEM0Ny43MzEzNTAxLDQzLjMyMzA3NjkgNDMuMzIzMDc2OSw0Ny43MzEzNTAxIDQzLjMyMzA3NjksNTMuMTY5MjMwNyBaIiBpZD0i6Lev5b6EIiBmaWxsPSIjMzMzNjNBIj48L3BhdGg+CiAgICAgICAgPC9nPgogICAgPC9nPgo8L3N2Zz4=
-// @version      2026.12.27.02
+// @icon         data:image/webp;base64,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
+// @version      2026.12.28.01
 // @description  DouyuEx-Plus 斗鱼观赛增强脚本（基于 DouyuEx 衍生）：WebGL 实时超分与拖拽对比、6657 CS 赛事解说音效（直播/回放通用）、Arena 场馆零损提速、一键纯净观赛、卡顿自恢复、原画秒开、屏蔽广告与 P2P、同屏多开、自动更新等
 // @author       MegumiKato04240 (based on DouyuEx by qianjiachun)
 // @homepageURL  https://github.com/MegumiKato04240/DouyuEx-Plus
@@ -313,6 +313,7 @@ function init() {
 }
 
 function initPkg() {
+    if ("function" === typeof douyuExStartViewingTools) douyuExStartViewingTools(Monitor_setVisible);
     initPkg_Safe("FullScreen", initFullScreen);
     initPkg_DanmakuTail();
     initPkg_Night();
@@ -325,10 +326,7 @@ function initPkg() {
     initPkg_BagInfo();
     initPkg_Update();
     Arena_addToolbarButton();
-    initPkg_Monitor();
-    initPkg_Lottery();
     initPkg_PopupPlayer();
-    initPkg_LiveTool();
     initPkg_VideoTools();
     initPkg_ExpandTool();
     initPkg_Refresh();
@@ -988,9 +986,21 @@ function initStyles() {
     align-items: center;
 }
 
-.ex-icon svg:hover {
+.ex-icon .ex-brand-icon,
+.vtoolbar-menu__trigger .ex-brand-icon {
+    display: block;
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    max-width: none; /* 斗鱼给图片设了 max-width:100%，会把播放器入口压到 24px。 */
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.ex-icon a:hover .ex-brand-icon {
     transform: scale(1.1);
-}.ex-panel {
+}
+.ex-panel {
 	position: absolute;
 	bottom: 32px;
 	right: 0px;
@@ -1071,14 +1081,16 @@ function initStyles() {
 .ex-panel__icon:hover {
 	transform: scale(1.15);
 }
-.ex-panel__arena {
+.ex-panel__arena,
+.ex-monitor {
     border: 0;
     border-radius: 6px;
     cursor: pointer;
     background: transparent;
 }
 .ex-panel__arena img { display: block; }
-.ex-panel__arena:focus-visible { outline: 2px solid #b45008; outline-offset: 2px; }
+.ex-panel__arena:focus-visible,
+.ex-monitor:focus-visible { outline: 2px solid #b45008; outline-offset: 2px; }
 .ex-panel__tip {
 	display:none;
 	background:#f00;
@@ -1094,6 +1106,12 @@ function initStyles() {
 .live-next-body .layout-Player-chat>* {
 	bottom: 0 !important;
 }
+.extool__treasure-verify {
+    width: 100%;
+    position: relative;
+    z-index: 999;
+}
+
 .extool {
 	background-color: rgba(255,255,255,0.9);
 	width: 100%;
@@ -1276,417 +1294,6 @@ function initStyles() {
 
 .danmuContent-25f266 .ex-image-danmaku {
   max-height: 32px;
-}.barrageSpeed {
-    position: absolute;
-    right: 10px;
-    top: -20px;
-    color: rgba(0,0,0,0.5);
-    cursor: default;
-    z-index: 0;
-}.enter__panel {
-    width: 100%;
-    display: none;
-    margin-top: 4px;
-}
-#enter__title {
-    cursor: pointer;
-    user-select: none;
-    color: royalblue;
-}
-#enter__select {
-    width: 190px;
-}
-
-.enter__option {
-    margin-top: 5px;
-}
-
-#enter__enterId {
-    width: 40px;
-}
-
-#enter__reply {
-    width: 150px;
-}
-
-#enter__word {
-    width: 140px;
-}
-
-#enter__level {
-    width: 25px;
-    text-align: center;
-}
-
-#enter__export {
-    cursor: pointer;
-    color: royalblue;
-    margin-left: 10px;
-}
-
-#enter__import {
-    cursor: pointer;
-    color: royalblue;
-    margin-left: 5px;
-}.gift__panel {
-    width: 100%;
-    display: none;
-    margin-top: 4px;
-}
-#gift__title {
-    cursor: pointer;
-    user-select: none;
-    color: royalblue;
-}
-#gift__select {
-    width: 113px;
-}
-
-.gift__option {
-    margin-top: 5px;
-}
-
-#gift__giftId {
-    width: 40px;
-}
-
-#gift__reply {
-    width: 150px;
-}
-
-#gift__export {
-    cursor: pointer;
-    color: royalblue;
-    margin-left: 10px;
-}
-
-#gift__import {
-    cursor: pointer;
-    color: royalblue;
-    margin-left: 5px;
-}.livetool {
-	background-color: rgba(255,255,255,0.9);
-	width: 100%;
-	height: 290px;
-	position: relative;
-	bottom: 290px;
-	display: none;
-	z-index: 1428;
-}
-
-.livetool__cell {
-	position: relative;
-    display: -webkit-box;
-    display: -webkit-flex;
-    display: flex;
-    box-sizing: border-box;
-    width: 100%;
-    padding: 10px 16px;
-    overflow: hidden;
-    color: #323233;
-    font-size: 14px;
-    line-height: 24px;
-	background-color: #fff;
-	border-bottom: 1px solid rgba(0,0,0,0.2);
-	flex-wrap: wrap;
-    -webkit-flex-wrap: wrap;
-}
-
-.livetool__cell_title {
-	flex: 1;
-    -webkit-box-flex: 1;
-}
-
-.livetool__cell_option {
-	text-align: right;
-}
-
-.livetool__cell_switch {
-	float: right;
-}.mute__panel {
-    width: 100%;
-    display: none;
-    margin-top: 4px;
-}
-#mute__title {
-    cursor: pointer;
-    user-select: none;
-    color: royalblue;
-}
-#mute__idlist {
-    cursor: pointer;
-    color: royalblue;
-    margin-left: 10px;
-}
-#mute__export, #mute__import {
-    cursor: pointer;
-    color: royalblue;
-    margin-left: 5px;
-}
-#mute__select {
-    width: 110px;
-}
-
-.mute__option {
-    margin-top: 5px;
-}
-
-#mute__word {
-    width: 70px;
-}
-
-#mute__count {
-    width: 30px;
-}
-
-#mute__time {
-    width: 65px;
-}.exRankPoint {
-    position: absolute;
-    right: 16px;
-}
-
-.exRankPoint--top {
-    position: absolute;
-    bottom: -12px;
-    right: 0;
-    left: 0;
-}.reply__panel {
-    width: 100%;
-    display: none;
-    margin-top: 4px;
-}
-#reply__title {
-    cursor: pointer;
-    user-select: none;
-    color: royalblue;
-}
-#reply__select {
-    /* width: 190px; */
-    width: 100px;
-}
-
-#reply__time {
-    width: 35px;
-}
-
-.reply__option {
-    margin-top: 5px;
-}
-
-#reply__word {
-    width: 70px;
-}
-
-#reply__reply {
-    width: 147px;
-}
-
-#reply__export {
-    cursor: pointer;
-    color: royalblue;
-    margin-left: 10px;
-}
-
-#reply__import {
-    cursor: pointer;
-    color: royalblue;
-    margin-left: 5px;
-}.livetool__Treasure {
-    width: 100%;
-    position: relative;
-    z-index: 999;
-}.vote__panel {
-    width: 100%;
-    display: none;
-    margin-top: 4px;
-}
-#vote__title {
-    cursor: pointer;
-    user-select: none;
-    color: royalblue;
-}
-#vote__select {
-    width: 100px;
-}
-
-.vote__option {
-    margin-top: 5px;
-}
-
-#vote__theme {
-    width: 70px;
-}
-
-#vote__options {
-    width: 133px;
-}
-
-#vote__time {
-    width: 35px;
-}
-
-#vote__show-result {
-    cursor: pointer;
-    color: royalblue;
-    margin-left: 10px;
-}
-
-.vote__result {
-    position: absolute;
-    top: 0px;
-    width: 300px;
-    background: rgba(255,255,255,0.85);
-    left: 0px;
-    z-index: 999;
-    padding: 5px;
-    border-radius: 10px;
-    user-select: none;
-    display: none;
-    color: #333;
-}
-
-#vote__result-theme {
-    font-size: 20px;
-    font-weight: 600;
-    margin-bottom: 10px;
-}
-#vote__result-close {
-    position: absolute;
-    top: 5px;
-    right: 10px;
-    font-size: 14px;
-    cursor: pointer;
-    color: gray;
-}
-
-.vote__option-wrap {
-    margin-bottom: 10px;
-}
-
-.vote__option-choice {
-    display: inline-block;
-    font-size: 14px;
-}
-
-.vote__option-num {
-    float: right;
-    font-size: 14px;
-}
-
-.vote__progress {
-    width: 100%;
-    background-color: #ddd;
-    border-radius: 10px;
-}
-
-.vote__progress-bar {
-    width: 0%;
-    height: 14px;
-    background-color: #4CAF50;
-    text-align: center;
-    line-height: 30px;
-    border-radius: 10px;
-}
-
-.exlottery {
-	background-color: rgba(255,255,255,1);
-	width: 100%;
-	height: 250px;
-	position: relative;
-	bottom: 250px;
-	display: none;
-	z-index: 1428;
-    overflow: auto;
-    padding: 0 10px;
-    box-sizing: border-box;
-}
-
-.lottery__nodata {
-    z-index: 998;
-    position: absolute;
-    left:50%;
-    top:50%;
-    transform: translate(-50%, -50%);
-    color: #606266;
-}
-
-.lottery__wrap {
-    display: flex;
-    flex-direction: column;
-    z-index: 999;
-}
-
-.lottery__a:hover .lottery__item {
-    background-color: rgb(244,244,244);
-}
-
-.lottery__item {
-    display: flex;
-    padding: 5px 0;
-    border-bottom: 1px solid #d0d0d0;
-    color: #606266;
-}
-
-.lottery__img img {
-    width: 150px;
-    border-radius: 5px;
-}
-
-.lottery__anchor {
-    position: absolute;
-    background-color: rgba(255,255,255,0.9);
-    border-radius: 5px 0px 5px 0px;
-}
-
-.lottery__info {
-    display: flex;
-    justify-content: space-evenly;
-    flex-direction: column;
-    margin-left: 10px;
-    overflow: hidden;
-}
-
-.lottery__prize {
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    word-break: break-all;
-    font-size: 14px;
-}
-
-.lottery__expireTime {
-    position: absolute;
-    margin-top: -18px;
-    background-color: rgba(255,255,255,0.9);
-    border-radius: 0px 5px 0px 5px;
-}
-
- /*滚动条样式*/
-.exlottery::-webkit-scrollbar {
-    width: 4px;    
-}
-.exlottery::-webkit-scrollbar-thumb {
-    border-radius: 10px;
-    box-shadow: inset 0 0 5px rgba(0,0,0,0.2);
-    background: rgba(0,0,0,0.2);
-}
-.exlottery::-webkit-scrollbar-track {
-    box-shadow: inset 0 0 5px rgba(0,0,0,0.2);
-    border-radius: 0;
-    background: rgba(0,0,0,0.1);
-}
-
-.lottery__func {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 5px;
-    user-select: none;
-    border-bottom: 1px solid #d0d0d0;
-}
-
-.lottery__notice,#lottery-refresh {
-    cursor: pointer;
-    color: #606266;
 }.miniprogram__panel {
     position: absolute;
     right: 43px;
@@ -3115,12 +2722,11 @@ function initStyles() {
     background-color: rgba(255, 119, 0, 0.2);
 }
 
-.vtoolbar-menu__trigger .icon {
-    display: block;
+.vtoolbar-menu__trigger .ex-brand-icon {
     transition: transform 0.2s ease;
 }
 
-.vtoolbar-menu__trigger:hover .icon {
+.vtoolbar-menu__trigger:hover .ex-brand-icon {
     transform: scale(1.08);
 }
 
@@ -3141,7 +2747,7 @@ function initStyles() {
     backdrop-filter: blur(8px);
 }
 
-/* 仅连接菜单与精灵球之间的空隙，不遮挡工具条其他按钮 */
+/* 仅连接菜单与入口图标之间的空隙，不遮挡工具条其他按钮 */
 .vtoolbar-menu__dropdown::before {
     content: "";
     position: absolute;
@@ -3174,7 +2780,7 @@ function initStyles() {
         animation: none;
     }
     .vtoolbar-menu__trigger,
-    .vtoolbar-menu__pokeball,
+    .vtoolbar-menu__trigger .ex-brand-icon,
     .vtoolbar-menu__item,
     .vtoolbar-menu__switch {
         transition: none;
@@ -3674,8 +3280,6 @@ ridPos = null;
 
 var my_uid = getCookieValue("acf_uid");
 
-var myName = "";
-
 var dyToken = getToken();
 
 var exPanelTimer = null;
@@ -3832,17 +3436,6 @@ function isRid(str) {
     if (/^[0-9]+$/.test(str)) return true; else return false;
 }
 
-function showMessageWindow(title, content, callback) {
-    if (window.Notification && "denied" !== Notification.permission) Notification.requestPermission(function(status) {
-        var notice_ = new Notification(title, {
-            body: content
-        });
-        notice_.onclick = function() {
-            callback();
-        };
-    });
-}
-
 function getUserName() {
     return new Promise(resovle => {
         fetch("https://www.douyu.com/member/cp", {
@@ -3889,12 +3482,6 @@ function showExRightPanel(name) {
         name: "扩展功能",
         className: "extool"
     }, {
-        name: "直播间工具",
-        className: "livetool"
-    }, {
-        name: "全站抽奖信息",
-        className: "exlottery"
-    }, {
         name: "弹幕小尾巴",
         className: "ChatToolBar-DanmakuTail-Panel"
     } ];
@@ -3903,39 +3490,6 @@ function showExRightPanel(name) {
         let dom = document.getElementsByClassName(item.className)[0];
         if (dom) if (name === item.name) dom.style.display = "block" !== dom.style.display ? "block" : "none"; else dom.style.display = "none";
     }
-}
-
-function getTimeDiff(t1, t2) {
-    if (t1 < t2) return -1; else {
-        let ret = "";
-        let date3 = Math.abs(t1 - t2);
-        let days = Math.floor(date3 / (24 * 3600 * 1e3));
-        ret += days > 0 ? days + "天" : "";
-        let leave1 = date3 % (24 * 3600 * 1e3);
-        let hours = Math.floor(leave1 / (3600 * 1e3));
-        ret += hours > 0 ? hours + "时" : "";
-        let leave2 = leave1 % (3600 * 1e3);
-        let minutes = Math.floor(leave2 / (60 * 1e3));
-        ret += minutes > 0 ? minutes + "分" : "";
-        let leave3 = leave2 % (60 * 1e3);
-        let seconds = Math.round(leave3 / 1e3);
-        ret += seconds > 0 ? seconds + "秒" : "";
-        return ret;
-    }
-}
-
-function debounce(func, wait) {
-    let timer;
-    return function() {
-        let context = this;
-        let args = arguments;
-        if (timer) clearTimeout(timer);
-        let callNow = !timer;
-        timer = setTimeout(() => {
-            timer = null;
-        }, wait);
-        if (callNow) func.apply(context, args);
-    };
 }
 
 async function exportJsonToExcel(header, body, fileName = "download.xlsx") {
@@ -6767,7 +6321,7 @@ function Arena_showEntryGuide(root) {
                     <figcaption><strong>点亮你的看台</strong><p>落座后打开「互动」，发起灯浪或加入应援。</p></figcaption></figure>
             </div>
             <div class="ex-arena-guide-actions">
-                <p class="ex-arena-guide-path">播放器工具栏<span><img width="18" height="18" src="data:image/svg+xml,${encodeURIComponent(PokeballIcon_svg)}" alt="">精灵球菜单</span><b aria-hidden="true">›</b><span><img width="20" height="20" src="${ArenaMenuIcon}" alt="">场馆模式</span></p>
+                <p class="ex-arena-guide-path">播放器工具栏<span><img width="18" height="18" src="${ExIcon_url}" alt="">增强菜单</span><b aria-hidden="true">›</b><span><img width="20" height="20" src="${ArenaMenuIcon}" alt="">场馆模式</span></p>
                 <button type="button" class="ex-arena-guide-enter">进入场馆</button>
             </div>
         </div>`;
@@ -13388,20 +12942,9 @@ function getVideoBarrageByTime(vid, pre = 0) {
     });
 }
 
-const PokeballIcon_svg = `<svg class="icon" width="24" height="24" viewBox="0 0 108 108" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-    <g id="页面-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-        <g id="精灵球" transform="translate(0.830769, 0.830769)" fill-rule="nonzero">
-            <path d="M53.1692307,106.338461 C23.8276922,106.338461 0,82.5107692 0,53.1692307 C0,51.0030769 1.77230775,49.2307692 3.9384615,49.2307692 L33.476923,49.2307692 C35.6430769,49.2307692 37.4153845,51.003077 37.4153846,53.1692307 C37.4153846,61.8338461 44.5046154,68.9230769 53.1692307,68.9230769 C61.8338461,68.9230769 68.9230769,61.8338461 68.9230769,53.1692307 C68.9230769,51.0030769 70.6953846,49.2307692 72.8615385,49.2307692 L102.4,49.2307692 C104.566154,49.2307692 106.338461,51.003077 106.338461,53.1692307 C106.338461,82.5107692 82.5107692,106.338461 53.1692307,106.338461 Z" id="路径" fill="#33363A"></path>
-            <path d="M8.07384612,57.1076922 C10.0430769,80.2461537 29.5384615,98.4615385 53.1692307,98.4615385 C76.8,98.4615385 96.2953846,80.2461539 98.2646154,57.1076922 L76.5046154,57.1076922 C74.6338461,68.2338461 64.8861539,76.8 53.1692307,76.8 C41.4523076,76.8 31.7046154,68.2338461 29.8338461,57.1076922 L8.07384612,57.1076922 Z" id="路径" fill="#FFFFFF"></path>
-            <path d="M53.1692308,3.9384615 C25.9938461,3.9384615 3.9384615,25.9938461 3.9384615,53.1692307 L33.476923,53.1692307 C33.476923,42.3384615 42.3384615,33.476923 53.1692308,33.476923 C64,33.476923 72.8615385,42.3384615 72.8615385,53.1692307 L102.4,53.1692307 C102.4,25.9938461 80.3446154,3.9384615 53.1692308,3.9384615 Z" id="路径" fill="#D60909"></path>
-            <path d="M102.4,57.1076922 L72.8615385,57.1076922 C70.6953846,57.1076922 68.923077,55.3353845 68.9230769,53.1692307 C68.9230769,44.5046154 61.8338461,37.4153846 53.1692307,37.4153846 C44.5046154,37.4153846 37.4153846,44.5046154 37.4153846,53.1692307 C37.4153846,55.3353846 35.6430769,57.1076922 33.476923,57.1076922 L3.9384615,57.1076922 C1.77230762,57.1076922 0,55.3353845 0,53.1692307 C0,23.8276922 23.8276923,0 53.1692307,0 C82.5107692,0 106.338461,23.8276922 106.338461,53.1692307 C106.338461,55.3353846 104.566154,57.1076922 102.4,57.1076922 Z" id="路径" fill="#33363A"></path>
-            <path d="M76.5046154,49.2307693 L98.3630769,49.2307693 C96.2953846,26.0923076 76.8,7.876923 53.1692307,7.876923 C29.5384615,7.876923 10.0430769,26.0923076 8.07384612,49.2307693 L29.9323076,49.2307693 C31.7046154,38.1046154 41.4523076,29.5384615 53.1692307,29.5384615 C64.8861539,29.5384615 74.6338461,38.1046154 76.5046154,49.2307693 L76.5046154,49.2307693 Z" id="路径" fill="#D60909"></path>
-            <path d="M53.1692307,76.8 C40.1723076,76.8 29.5384615,66.1661539 29.5384615,53.1692307 C29.5384615,40.1723076 40.1723076,29.5384615 53.1692307,29.5384615 C66.1661539,29.5384615 76.8,40.1723076 76.8,53.1692307 C76.8,66.1661539 66.1661539,76.8 53.1692307,76.8 Z" id="路径" fill="#33363A"></path>
-            <path d="M53.1692307,37.4153846 C44.5046154,37.4153846 37.4153846,44.5046154 37.4153846,53.1692307 C37.4153846,61.8338461 44.5046154,68.9230769 53.1692307,68.9230769 C61.8338461,68.9230769 68.9230769,61.8338461 68.9230769,53.1692307 C68.9230769,44.5046154 61.8338461,37.4153846 53.1692307,37.4153846 L53.1692307,37.4153846 Z" id="路径" fill="#FFFFFF"></path>
-            <path d="M43.3230769,53.1692307 C43.3230769,58.6071114 47.7313501,63.0153846 53.1692307,63.0153846 C58.6071114,63.0153846 63.0153846,58.6071114 63.0153846,53.1692307 C63.0153846,47.7313501 58.6071114,43.3230769 53.1692307,43.3230769 C47.7313501,43.3230769 43.3230769,47.7313501 43.3230769,53.1692307 Z" id="路径" fill="#33363A"></path>
-        </g>
-    </g>
-</svg>`;
+const ExIcon_url = "data:image/webp;base64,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";
+
+const ExIcon_image = `<img class="ex-brand-icon" src="${ExIcon_url}" alt="" width="24" height="24" draggable="false">`;
 
 function initPkg_ExIcon() {
     initPkg_ExIcon_insertDom();
@@ -13411,7 +12954,7 @@ function initPkg_ExIcon() {
 function initPkg_ExIcon_insertDom() {
     let a = document.createElement("div");
     a.className = "ex-icon";
-    a.innerHTML = `<a title="DouyuEx ver.${curVersion}">${PokeballIcon_svg}<i id="ex-icon__tip" class="ex-panel__tip"></i></a>`;
+    a.innerHTML = `<a aria-label="DouyuEx-Plus 工具栏" title="DouyuEx-Plus ver.${curVersion}">${ExIcon_image}<i id="ex-icon__tip" class="ex-panel__tip"></i></a>`;
     let b = document.querySelector(".PlayerToolbar-ContentCell .PlayerToolbar-Wealth");
     if (b) b.insertBefore(a, b.childNodes[0]); else {
         a.className += " ToolbarGiftArea-backpack";
@@ -13446,7 +12989,7 @@ function initPkg_ExPanel() {
     });
     if (!window.__douyuExOutsideCloseBound) {
         window.__douyuExOutsideCloseBound = true;
-        const protectedSelectors = ".ex-panel, .ex-icon, #ex-vtoolbar-menu, #ex-viewing-dialog, .postbird-box-container, .extool, .livetool, .bloop, .exlottery, .ChatToolBar-DanmakuTail, .ChatToolBar-DanmakuTail-Panel";
+        const protectedSelectors = ".ex-panel, .ex-icon, #ex-vtoolbar-menu, #ex-viewing-dialog, .postbird-box-container, .extool, .bloop, .ChatToolBar-DanmakuTail, .ChatToolBar-DanmakuTail-Panel";
         document.addEventListener("click", event => {
             const panel = document.querySelector(".ex-panel.ex-panel--open");
             if (!panel) return;
@@ -14854,7 +14397,11 @@ function ExpandTool_Treasure_insertFunc() {
                 if (true == ischecked) {
                     isGetTreasure = true;
                     getTreasure_Existing();
-                } else isGetTreasure = false;
+                } else {
+                    isGetTreasure = false;
+                    treasureSocket?.close();
+                    treasureSocket = null;
+                }
                 saveData_Treasure();
             } else {
                 document.getElementById("extool__treasure_start").checked = false;
@@ -14896,33 +14443,102 @@ function getTreasureDelay() {
     return Number(ret);
 }
 
+let treasureSocket = null;
+
+let treasureStream = null;
+
+let treasureNum = 0;
+
 function getTreasure_Existing() {
-    getTslist(data => {
-        if (null == data) return;
+    if (treasureSocket) return;
+    treasureSocket = new Ex_WebSocket_UnLogin(rid, text => {
+        if (!isGetTreasure || "tsboxb" !== getStrMiddle(text, "type@=", "/")) return;
+        scheduleTreasure(getStrMiddle(text, "rid@=", "/"), getStrMiddle(text, "rpid@=", "/"), getStrMiddle(text, "ot@=", "/"));
+    });
+    const stream = unsafeWindow.socketProxy?.socketStream;
+    if (!stream?.subscribe || treasureStream === stream) return;
+    treasureStream = stream;
+    stream.subscribe("tslist", data => {
+        if (!isGetTreasure || treasureStream !== stream || !Array.isArray(data?.list)) return;
         for (let i = 0; i < data.list.length - 1; i++) {
-            let item = data.list[i];
-            let rpid = item.rpid;
-            let ot = item.ot;
-            let did = getCookieValue("dy_did");
-            let timeout = Number(ot) - Math.floor(Date.now() / 1e3);
-            let a = document.createElement("div");
-            let idName = "Ex_Geetest_no" + String(treasureNum);
-            a.id = idName;
-            let b = document.getElementById("Ex_Geetest");
-            b.appendChild(a);
-            if (timeout >= 0) {
-                timeout = 1e3 * timeout + getTreasureDelay();
-                treasureNum++;
-                setTimeout(() => {
-                    getTreasure(rid, rpid, did, idName);
-                }, timeout);
-            } else getTreasure(rid, rpid, did, idName);
+            const item = data.list[i];
+            scheduleTreasure(rid, item.rpid, item.ot);
         }
     });
 }
 
-function getTslist(callback) {
-    unsafeWindow.socketProxy?.socketStream?.subscribe?.("tslist", callback);
+function scheduleTreasure(roomId, rpid, ot) {
+    if (!rpid || !ot || !Number.isFinite(Number(ot))) return;
+    const socket = treasureSocket;
+    const timeout = Number(ot) - Math.floor(Date.now() / 1e3);
+    setTimeout(() => {
+        if (!isGetTreasure || treasureSocket !== socket) return;
+        getTreasure(roomId, rpid, getCookieValue("dy_did"));
+    }, timeout < 0 ? 0 : 1e3 * timeout + getTreasureDelay());
+}
+
+function getTreasure(roomid, rpid, deviceid) {
+    GM_xmlhttpRequest({
+        method: "POST",
+        url: "https://pcapi.douyucdn.cn/h5nc/member/getRedPacket?token=" + dyToken,
+        data: "room_id=" + roomid + "&package_room_id=" + roomid + "&device_id=" + deviceid + "&packerid=" + rpid + "&version=1",
+        responseType: "json",
+        headers: {
+            "Content-Type": "application/x-www-form-urlencoded"
+        },
+        onload: function(response) {
+            let ret = response.response;
+            if ("-1" == ret.data.code && "0" != ret.data.validate) {
+                let v = JSON.parse(ret.data.geetest.validate_str);
+                let success = v.success;
+                let challenge = v.challenge;
+                let gt = v.gt;
+                let handler = e => {
+                    const host = document.querySelector(".Barrage-main");
+                    if (!host || !isGetTreasure) return;
+                    const idDiv = document.createElement("div");
+                    idDiv.className = "extool__treasure-verify";
+                    idDiv.id = "Ex_Geetest_no" + treasureNum++;
+                    host.prepend(idDiv);
+                    e.appendTo("#" + idDiv.id);
+                    e.onSuccess(() => {
+                        let result = e.getValidate();
+                        let geetest_challenge = result.geetest_challenge;
+                        let geetest_seccode = result.geetest_seccode;
+                        let geetest_validate = result.geetest_validate;
+                        let data = "room_id=" + roomid + "&package_room_id=" + roomid + "&device_id=" + deviceid + "&packerid=" + rpid + "&version=1";
+                        data = data + "&geetest_challenge=" + geetest_challenge + "&geetest_validate=" + geetest_validate + "&geetest_seccode=" + encodeURIComponent(geetest_seccode);
+                        GM_xmlhttpRequest({
+                            method: "POST",
+                            url: "https://pcapi.douyucdn.cn/h5nc/member/getRedPacket?token=" + dyToken,
+                            data: data,
+                            responseType: "json",
+                            headers: {
+                                "Content-Type": "application/x-www-form-urlencoded"
+                            },
+                            onload: function(response) {
+                                let ret = response.response;
+                                let msg = "";
+                                if ("" == ret.data.prop_id) msg = "鱼丸x" + ret.data.silver; else msg = ret.data.prop_name + "x" + ret.data.prop_count;
+                                if ("" != msg) showMessage("【宝箱】获得" + msg, "success");
+                                idDiv.remove();
+                            }
+                        });
+                    });
+                };
+                if (void 0 != unsafeWindow.initGeetest) unsafeWindow.initGeetest({
+                    gt: gt,
+                    challenge: challenge,
+                    offline: !success,
+                    product: "float"
+                }, handler); else showMessage("宝箱验证初始化失败", "error");
+            } else if ("领取失败" != ret.data.msg && "验证码不正确" != ret.data.msg) {
+                let msg = "";
+                if ("" == ret.data.prop_id) msg = "鱼丸x" + ret.data.silver; else msg = ret.data.prop_name + "x" + ret.data.prop_count;
+                if ("" != msg) showMessage("【宝箱】获得" + msg, "success");
+            } else showMessage("【宝箱】领取失败", "error");
+        }
+    });
 }
 
 function initPkg_FansBadgeList() {
@@ -15404,1745 +15020,30 @@ function finishLevelTask(rid, taskid) {
     });
 }
 
-let myLastBarrage = "";
-
-let barrageSendCheckTimer = 0;
-
-async function initPkg_LiveTool_BarrageSendCheck() {
-    myName = await getUserName();
-    let attempts = 0;
-    let timer = setInterval(() => {
-        if (++attempts > 60) {
-            clearInterval(timer);
-            return;
-        }
-        if (document.getElementById("js-barrage-list")) {
-            clearInterval(timer);
-            new DomHook("#js-barrage-list", false, m => {
-                if (m.length <= 0) return;
-                if (m[0].addedNodes.length <= 0) return;
-                let dom = m[0].addedNodes[0];
-                let isSelf = dom.getElementsByClassName("is-self").length > 0;
-                if (!isSelf) return;
-                const contentDom = dom.getElementsByClassName("Barrage-content");
-                if (!contentDom || contentDom && 0 === contentDom.length) return;
-                let localLastBarrage = contentDom[0].innerText.trim();
-                clearTimeout(barrageSendCheckTimer);
-                barrageSendCheckTimer = setTimeout(() => {
-                    if ("" !== myLastBarrage && "" !== localLastBarrage) {
-                        let data = stt_deserialize(myLastBarrage);
-                        if (!data.txt) return;
-                        if (data.txt.includes(`[DouyuEx图片`)) data.txt = data.txt.replace(/\[DouyuEx图片[^\]]+\]/g, "").trim();
-                        if (data.txt.replace(/\s+/g, " ") !== localLastBarrage.replace(/\s+/g, " ")) {
-                            let contentDom = dom.getElementsByClassName("Barrage-content")[0];
-                            contentDom.style.textDecoration = "line-through gray 1px";
-                            if (contentDom && contentDom.parentNode) contentDom.parentNode.insertBefore(createBarrageFailDom(), contentDom.nextSibling);
-                        }
-                    }
-                }, 300);
-            });
-        }
-    }, 1e3);
-}
-
-function createBarrageFailDom() {
-    let span = document.createElement("span");
-    span.textContent = "(可能发送失败)";
-    span.style.marginLeft = "4px";
-    span.style.color = "gray";
-    span.style.fontSize = "9px";
-    span.style.cursor = "point";
-    span.title = "该条弹幕发送失败，不会被其他人看到（可能会误判）";
-    return span;
-}
-
-function initPkg_LiveTool_BarrageSendCheck_Handle(text) {
-    if ("chatmsg" == getType(text)) {
-        if (!text.includes(myName)) return;
-        myLastBarrage = text;
-    }
-}
-
-let barrageSpeed_count = 0;
-
-function initPkg_LiveTool_BarrageSpeed() {
-    setInterval(() => {
-        let barrageSpeed = Number(barrageSpeed_count / 5 * 60).toFixed(0);
-        barrageSpeed_count = 0;
-        const dom = document.getElementsByClassName("ChatSend-txt")[0];
-        const text = `弹幕时速：${barrageSpeed}条/分`;
-        dom.placeholder = text + " 按↑↓查看历史弹幕 视频ctrl+滚轮缩放";
-        dom.setAttribute("data-placeholder", text);
-    }, 5e3);
-}
-
-function initPkg_LiveTool_BarrageSpeed_Handle(text) {
-    if ("chatmsg" == getType(text)) barrageSpeed_count++;
-}
-
-let isEnterOn = false;
-
-let enterWordList = [];
-
-function initPkg_LiveTool_Enter() {
-    LiveTool_Enter_insertDom();
-    LiveTool_Enter_insertFunc();
-    initPkg_Enter_Set();
-}
-
-function LiveTool_Enter_insertDom() {
-    let a = document.createElement("div");
-    a.className = "livetool__cell";
-    let cell = `
-        <div class='livetool__cell_title'>
-            <span id='enter__title'>进场欢迎</span>
-            <span id='enter__export'>导出</span>
-            <span id='enter__import'>导入</span>
-        </div>
-        <div class='livetool__cell_option'>
-            <div class="onoffswitch livetool__cell_switch">
-                <input type="checkbox" name="onoffswitch" class="onoffswitch-checkbox" id="enter__switch" tabindex="0" checked>
-                <label class="onoffswitch-label" for="enter__switch"></label>
-            </div>
-        </div>
-    `;
-    let panel = `
-        <div class='enter__panel'>
-            <select id='enter__select'>
-            </select>
-            <input style="width:40px;margin-left:10px;" type="button" id="enter__add" value="添加"/>
-            <input style="width:40px;margin-left:10px;" type="button" id="enter__del" value="删除"/>
-            <div class="enter__option">
-                <label>等级≥<input id="enter__level" type="text" value="1"/></label>
-                <label>当前欢迎词：<input id="enter__word" type="text" placeholder="欢迎<id>光临直播间"/></label>
-            </div>
-        </div>
-    `;
-    a.innerHTML = cell + panel;
-    let b = document.getElementsByClassName("livetool")[0];
-    b.insertBefore(a, b.childNodes[0]);
-}
-
-function LiveTool_Enter_insertFunc() {
-    document.getElementById("enter__export").addEventListener("click", () => {
-        GM_setClipboard(JSON.stringify(enterWordList));
-        showMessage("【进场欢迎】导出完毕，已复制到剪贴板", "success");
-    });
-    document.getElementById("enter__import").addEventListener("click", () => {
-        PostbirdAlertBox.prompt({
-            title: "请输入json文本（会覆盖原来的设置）",
-            okBtn: "确定",
-            onConfirm: function(data) {
-                try {
-                    const parsed = JSON.parse(data || "[]");
-                    const list = Array.isArray(parsed) ? parsed : parsed && "object" === typeof parsed ? Object.keys(parsed).map(k => ({
-                        level: parsed[k]?.level ?? parsed[k]?.enter ?? k,
-                        word: parsed[k]?.word ?? parsed[k]
-                    })) : null;
-                    if (!list) throw new Error("配置格式无效");
-                    enterWordList = list.filter(item => item && "object" === typeof item && null != item.word && null != item.level).map(item => ({
-                        level: String(item.level),
-                        word: String(item.word)
-                    })).sort((a, b) => Number(b.level) - Number(a.level));
-                    refreshEnterSelectOptions();
-                    saveData_Enter();
-                    showMessage("【进场欢迎】导入完毕", "success");
-                } catch (err) {
-                    showMessage("【进场欢迎】导入失败：JSON 格式无效", "error");
-                }
-            },
-            onCancel: function(data) {}
-        });
-    });
-    document.getElementById("enter__switch").addEventListener("click", () => {
-        let ischecked = document.getElementById("enter__switch").checked;
-        if (true == ischecked) isEnterOn = true; else isEnterOn = false;
-        saveData_isEnter();
-    });
-    document.getElementById("enter__title").addEventListener("click", () => {
-        let a = document.getElementsByClassName("enter__panel")[0];
-        if ("block" != a.style.display) {
-            a.style.display = "block";
-            if ("block" == document.getElementsByClassName("mute__panel")[0].style.display) document.getElementsByClassName("mute__panel")[0].style.display = "none";
-            if ("block" == document.getElementsByClassName("reply__panel")[0].style.display) document.getElementsByClassName("reply__panel")[0].style.display = "none";
-            if ("block" == document.getElementsByClassName("gift__panel")[0].style.display) document.getElementsByClassName("gift__panel")[0].style.display = "none";
-            if ("block" == document.getElementsByClassName("vote__panel")[0].style.display) document.getElementsByClassName("vote__panel")[0].style.display = "none";
-        } else a.style.display = "none";
-    });
-    document.getElementById("enter__select").onclick = function() {
-        if (0 == this.options.length) return;
-        let word = this.options[this.selectedIndex].text;
-        let level = enterWordList[word].enter;
-        document.getElementById("enter__word").value = word;
-        document.getElementById("enter__level").value = level;
-        localStorage.setItem("ExSave_LastEnterWord", word);
-    };
-    document.getElementById("enter__add").addEventListener("click", () => {
-        document.getElementById("enter__select");
-        let word = document.getElementById("enter__word").value;
-        let level = document.getElementById("enter__level").value;
-        if ("" == word) return;
-        if ("" == level) return;
-        let isExist = false;
-        for (var item of enterWordList) if (Number(level) === Number(item.level)) {
-            isExist = true;
-            break;
-        }
-        if (isExist) {
-            showMessage("【进场欢迎】等级已存在", "error");
-            return;
-        }
-        enterWordList.push({
-            level: level,
-            word: word
-        });
-        enterWordList.sort((a, b) => b.level - a.level);
-        refreshEnterSelectOptions();
-        saveData_Enter();
-    });
-    document.getElementById("enter__del").addEventListener("click", () => {
-        let select_wordList = document.getElementById("enter__select");
-        select_wordList.options[select_wordList.selectedIndex].text;
-        enterWordList.splice(select_wordList.selectedIndex, 1);
-        enterWordList.sort((a, b) => b.level - a.level);
-        refreshEnterSelectOptions();
-        saveData_Enter();
-    });
-}
-
-function saveData_Enter() {
-    let data = enterWordList;
-    localStorage.setItem("ExSave_Enter", JSON.stringify(data));
-}
-
-function saveData_isEnter() {
-    let ridArr = [];
-    let ret = localStorage.getItem("ExSave_isEnter");
-    if (null != ret) {
-        let retJson = JSON.parse(ret);
-        if ("rooms" in retJson == true) ridArr = retJson.rooms;
-    }
-    let index = ridArr.indexOf(rid);
-    if (true == isEnterOn) {
-        if (-1 == index) ridArr.push(rid);
-    } else ridArr.splice(index, 1);
-    let data = {
-        rooms: ridArr
-    };
-    localStorage.setItem("ExSave_isEnter", JSON.stringify(data));
-}
-
-function refreshEnterSelectOptions() {
-    let select_wordList = document.getElementById("enter__select");
-    select_wordList.options.length = 0;
-    for (var item of enterWordList) select_wordList.options.add(new Option(`【${item.level}级】` + item.word, ""));
-}
-
-function initPkg_Enter_Set() {
-    let ret = localStorage.getItem("ExSave_Enter");
-    if ("" == ret) return;
-    document.getElementById("enter__select");
-    if (null != ret) {
-        let retJson = JSON.parse(ret);
-        if (!Array.isArray(retJson)) {
-            retJson = [];
-            saveData_Enter();
-        }
-        enterWordList = retJson;
-        refreshEnterSelectOptions();
-    }
-    ret = localStorage.getItem("ExSave_isEnter");
-    if (null != ret) {
-        let retJson = JSON.parse(ret);
-        let ridArr = [];
-        if ("rooms" in retJson == true) ridArr = retJson.rooms;
-        if (-1 == ridArr.indexOf(rid)) isEnterOn = false; else isEnterOn = true;
-        document.getElementById("enter__switch").checked = isEnterOn;
-    } else {
-        isEnterOn = false;
-        document.getElementById("enter__switch").checked = isEnterOn;
-    }
-}
-
-function initPkg_LiveTool_Enter_Handle(text) {
-    if (false == isEnterOn) return;
-    if ("uenter" == getType(text)) {
-        let uid = getStrMiddle(text, "uid@=", "/");
-        if (uid == my_uid) return;
-        let nn = getStrMiddle(text, "nn@=", "/");
-        let level = getStrMiddle(text, "level@=", "/");
-        for (var item of enterWordList) if (Number(level) >= Number(item.level)) {
-            let reply = String(item.word).replace(/<id>/g, nn);
-            sendBarrage(reply);
-            break;
-        }
-    }
-}
-
-let isGiftOn = false;
-
-let giftWordList = {};
-
-function initPkg_LiveTool_Gift() {
-    LiveTool_Gift_insertDom();
-    LiveTool_Gift_insertFunc();
-    initPkg_Gift_Set();
-}
-
-function LiveTool_Gift_insertDom() {
-    let a = document.createElement("div");
-    a.className = "livetool__cell";
-    let cell = `
-        <div class='livetool__cell_title'>
-            <span id='gift__title'>自动谢礼物</span>
-            <span id='gift__export'>导出</span>
-            <span id='gift__import'>导入</span>
-        </div>
-        <div class='livetool__cell_option'>
-            <div class="onoffswitch livetool__cell_switch">
-                <input type="checkbox" name="onoffswitch" class="onoffswitch-checkbox" id="gift__switch" tabindex="0" checked>
-                <label class="onoffswitch-label" for="gift__switch"></label>
-            </div>
-        </div>
-    `;
-    let panel = `
-        <div class='gift__panel'>
-            <select id='gift__select'>
-            </select>
-            <input style="width:40px;margin-left:10px;" type="button" id="gift__add" value="添加"/>
-            <input style="width:40px;margin-left:10px;" type="button" id="gift__del" value="删除"/>
-            <input style="width:64px;margin-left:10px;" type="button" id="gift__template" value="生成模板"/>
-            <div class="gift__option">
-                <label><a id="reply__show_gid" style="color:blue;" href="javascript:void(0);">礼物id：</a><input id="gift__giftId" type="text"/></label>
-                <label>回复：<input id="gift__reply" type="text" placeholder="<id>=用户名 <cnt>个数"/></label>
-            </div>
-        </div>
-    `;
-    a.innerHTML = cell + panel;
-    let b = document.getElementsByClassName("livetool")[0];
-    b.insertBefore(a, b.childNodes[0]);
-}
-
-function LiveTool_Gift_insertFunc() {
-    document.getElementById("reply__show_gid").addEventListener("click", () => {
-        console.log(`
-背包礼物：http://webconf.douyucdn.cn/resource/common/prop_gift_list/prop_gift_config.json
-鱼翅礼物：http://open.douyucdn.cn/api/RoomApi/room/4042402
-`);
-        showMessage("请按F12到控制台(console)查看礼物id", "success");
-    });
-    document.getElementById("gift__switch").addEventListener("click", () => {
-        let ischecked = document.getElementById("gift__switch").checked;
-        if (true == ischecked) isGiftOn = true; else isGiftOn = false;
-        saveData_isGift();
-    });
-    document.getElementById("gift__title").addEventListener("click", () => {
-        let a = document.getElementsByClassName("gift__panel")[0];
-        if ("block" != a.style.display) {
-            a.style.display = "block";
-            if ("block" == document.getElementsByClassName("mute__panel")[0].style.display) document.getElementsByClassName("mute__panel")[0].style.display = "none";
-            if ("block" == document.getElementsByClassName("enter__panel")[0].style.display) document.getElementsByClassName("enter__panel")[0].style.display = "none";
-            if ("block" == document.getElementsByClassName("reply__panel")[0].style.display) document.getElementsByClassName("reply__panel")[0].style.display = "none";
-            if ("block" == document.getElementsByClassName("vote__panel")[0].style.display) document.getElementsByClassName("vote__panel")[0].style.display = "none";
-        } else a.style.display = "none";
-    });
-    document.getElementById("gift__select").onclick = function() {
-        if (0 == this.options.length) return;
-        let giftId = this.options[this.selectedIndex].text;
-        let reply = giftWordList[giftId].reply;
-        document.getElementById("gift__giftId").value = giftId;
-        document.getElementById("gift__reply").value = reply;
-    };
-    document.getElementById("gift__add").addEventListener("click", () => {
-        let select_wordList = document.getElementById("gift__select");
-        let giftId = document.getElementById("gift__giftId").value;
-        let reply = document.getElementById("gift__reply").value;
-        if ("" == giftId) return;
-        giftWordList[giftId] = {
-            reply: reply
-        };
-        select_wordList.options.add(new Option(giftId, ""));
-        saveData_Gift();
-    });
-    document.getElementById("gift__del").addEventListener("click", () => {
-        let select_wordList = document.getElementById("gift__select");
-        let giftId = select_wordList.options[select_wordList.selectedIndex].text;
-        delete giftWordList[giftId];
-        select_wordList.options.remove(select_wordList.selectedIndex);
-        saveData_Gift();
-    });
-    document.getElementById("gift__export").addEventListener("click", () => {
-        GM_setClipboard(JSON.stringify(giftWordList));
-        showMessage("【自动谢礼物】导出完毕，已复制到剪贴板", "success");
-    });
-    document.getElementById("gift__import").addEventListener("click", () => {
-        PostbirdAlertBox.prompt({
-            title: "请输入json文本（会覆盖原来的设置）",
-            okBtn: "确定",
-            onConfirm: function(data) {
-                let select_wordList = document.getElementById("gift__select");
-                let obj = JSON.parse(data || "{}") || {};
-                if ("object" == typeof obj) {
-                    giftWordList = {
-                        ...obj
-                    };
-                    select_wordList.options.length = 0;
-                    for (var key in giftWordList) if (giftWordList.hasOwnProperty(key)) select_wordList.options.add(new Option(key, ""));
-                    saveData_Gift();
-                }
-                showMessage("【自动谢礼物】导入完毕", "success");
-            },
-            onCancel: function(data) {}
-        });
-    });
-    document.getElementById("gift__template").addEventListener("click", () => {
-        setAllGiftTemplate();
-    });
-}
-
-function saveData_Gift() {
-    let data = giftWordList;
-    localStorage.setItem("ExSave_Gift", JSON.stringify(data));
-}
-
-function saveData_isGift() {
-    let ridArr = [];
-    let ret = localStorage.getItem("ExSave_isGift");
-    if (null != ret) {
-        let retJson = JSON.parse(ret);
-        if ("rooms" in retJson == true) ridArr = retJson.rooms;
-    }
-    let index = ridArr.indexOf(rid);
-    if (true == isGiftOn) {
-        if (-1 == index) ridArr.push(rid);
-    } else ridArr.splice(index, 1);
-    let data = {
-        rooms: ridArr
-    };
-    localStorage.setItem("ExSave_isGift", JSON.stringify(data));
-}
-
-function initPkg_Gift_Set() {
-    let ret = localStorage.getItem("ExSave_Gift");
-    if (null != ret) {
-        let retJson = JSON.parse(ret);
-        giftWordList = retJson;
-        let select_wordList = document.getElementById("gift__select");
-        for (var key in retJson) if (retJson.hasOwnProperty(key)) select_wordList.options.add(new Option(key, ""));
-    }
-    ret = localStorage.getItem("ExSave_isGift");
-    if (null != ret) {
-        let retJson = JSON.parse(ret);
-        let ridArr = [];
-        if ("rooms" in retJson == true) ridArr = retJson.rooms;
-        if (-1 == ridArr.indexOf(rid)) isGiftOn = false; else isGiftOn = true;
-        document.getElementById("gift__switch").checked = isGiftOn;
-    } else {
-        isGiftOn = false;
-        document.getElementById("gift__switch").checked = isGiftOn;
-    }
-}
-
-function initPkg_LiveTool_Gift_Handle(text) {
-    if (false == isGiftOn) return;
-    let typeName = getType(text);
-    if ("dgb" === typeName) {
-        let uid = getStrMiddle(text, "uid@=", "/");
-        if (uid == my_uid) return;
-        let nn = getStrMiddle(text, "nn@=", "/");
-        let gfid = getStrMiddle(text, "gfid@=", "/");
-        let gfcnt = getStrMiddle(text, "gfcnt@=", "/");
-        if (gfid in giftWordList) {
-            let reply = giftWordList[gfid].reply;
-            reply = String(reply).replace(/<id>/g, nn);
-            reply = String(reply).replace(/<cnt>/g, gfcnt);
-            sendBarrage(reply);
-        }
-    } else if ("dfobc" === typeName || "dfrbc" === typeName) {
-        let uid = getStrMiddle(text, "uid@=", "/");
-        if (uid == my_uid) return;
-        let nn = getStrMiddle(text, "nick@=", "/");
-        let gfid = "dfobc" === typeName ? "开通钻粉" : "续费钻粉";
-        let gfcnt = "1";
-        if (gfid in giftWordList) {
-            let reply = giftWordList[gfid].reply;
-            reply = String(reply).replace(/<id>/g, nn);
-            reply = String(reply).replace(/<cnt>/g, gfcnt);
-            sendBarrage(reply);
-        }
-    }
-}
-
-async function setAllGiftTemplate() {
-    let ret = {};
-    let roomGiftObj = {};
-    let roomGift = await getRoomGiftTemplate();
-    for (let i = 0; i < roomGift.data.gift.length; i++) {
-        let item = roomGift.data.gift[i];
-        roomGiftObj[item.id] = {
-            reply: `感谢<id>赠送的${item.name}x<cnt>`
-        };
-    }
-    let bagGift = await getBagGiftTemplate();
-    let bagGiftObj = {};
-    bagGift = bagGift.substring(0, bagGift.length - 2);
-    bagGift = bagGift.replace("DYConfigCallback(", "");
-    bagGift = JSON.parse(bagGift || "{}") || {};
-    for (var key in bagGift.data) bagGiftObj[key] = {
-        reply: `感谢<id>赠送的${bagGift.data[key].name}x<cnt>`
-    };
-    let diamondObj = {
-        "开通钻粉": {
-            reply: `感谢<id>开通钻粉`
-        },
-        "续费钻粉": {
-            reply: `感谢<id>续费钻粉`
-        }
-    };
-    ret = {
-        ...roomGiftObj,
-        ...bagGiftObj,
-        ...diamondObj
-    };
-    GM_setClipboard(JSON.stringify(ret));
-    showMessage("【自动谢礼物】礼物模板生成完毕，已复制到剪贴板，可直接导入", "success");
-}
-
-function getRoomGiftTemplate() {
-    return new Promise(resolve => {
-        GM_xmlhttpRequest({
-            method: "GET",
-            url: "http://open.douyucdn.cn/api/RoomApi/room/" + rid,
-            responseType: "json",
-            onload: function(response) {
-                let ret = response.response;
-                resolve(ret);
-            }
-        });
-    });
-}
-
-function getBagGiftTemplate() {
-    return new Promise(resolve => {
-        GM_xmlhttpRequest({
-            method: "GET",
-            url: "http://webconf.douyucdn.cn/resource/common/prop_gift_list/prop_gift_config.json",
-            responseType: "text",
-            onload: function(response) {
-                let ret = response.response;
-                resolve(ret);
-            }
-        });
-    });
-}
-
-function initPkg_LiveTool_LiveNotice_Handle(text) {
-    if ("rss" == getType(text)) {
-        let rid = getStrMiddle(text, "rid@=", "/");
-        let ss = getStrMiddle(text, "ss@=", "/");
-        let ivl = getStrMiddle(text, "ivl@=", "/");
-        if ("1" == ss && "0" == ivl) showMessageWindow("开播提醒", "直播间：" + rid + "开播了，点我签到", () => {
-            signRoom(rid);
-        });
-    }
-}
-
-function initPkg_LiveTool() {
-    initPkg_LiveTool_Dom();
-    initPkg_LiveTool_Module();
-    initPkg_LiveTool_Func();
-    initPkg_LiveTool_HandleFunc();
-}
-
-function initPkg_LiveTool_Dom() {
-    LiveTool_insertModal();
-    LiveTool_insertIcon();
-}
-
-function initPkg_LiveTool_Module() {
-    initPkg_LiveTool_Vote();
-    initPkg_LiveTool_Enter();
-    initPkg_LiveTool_Mute();
-    initPkg_LiveTool_Gift();
-    initPkg_LiveTool_Reply();
-    initPkg_LiveTool_Treasure();
-    initPkg_LiveTool_BarrageSpeed();
-    initPkg_LiveTool_RankList();
-    initPkg_LiveTool_BarrageSendCheck();
-}
-
-function LiveTool_insertModal() {
-    let a = document.createElement("div");
-    a.className = "livetool";
-    let b = document.getElementsByClassName("layout-Player-chat")[0];
-    b.insertBefore(a, b.childNodes[0]);
-}
-
-function LiveTool_insertIcon() {
-    let a = document.createElement("div");
-    a.className = "livetool-icon";
-    a.innerHTML = '<a class="ex-panel__icon" title="直播间工具"><svg t="1590294900594" style="display:block;" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="20028" width="36" height="36"><path d="M352.2 245.3c-5.1 0-10.2-2-14.1-5.9L196.6 98c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0l141.4 141.4c7.8 7.8 7.8 20.5 0 28.3-3.9 3.9-9 5.9-14.1 5.9zM477.1 245.3c-5.1 0-10.2-2-14.1-5.9-7.8-7.8-7.8-20.5 0-28.3L604.3 69.7c7.8-7.8 20.5-7.8 28.3 0 7.8 7.8 7.8 20.5 0 28.3L491.2 239.4c-3.9 3.9-9 5.9-14.1 5.9z" fill="#0C2B4A" p-id="20029"></path><path d="M703.9 194.8H124.2c-33 0-60 27-60 60v453c0 33 27 60 60 60h418c1.7-122.5 99.6-221.8 221.7-225.5V254.8c0-33-27-60-60-60zM533.4 522.9L356.3 625.2c-24 13.9-54-3.5-54-31.2V389.5c0-27.7 30-45 54-31.2l177.1 102.2c24 13.9 24 48.6 0 62.4zM815.2 776.4c0 21.9-17.8 39.7-39.7 39.7-21.9 0-39.7-17.8-39.7-39.7 0-21.9 17.8-39.7 39.7-39.7 21.9 0 39.7 17.8 39.7 39.7z" fill="#0C2B4A" p-id="20030"></path><path d="M775.5 591C673.6 591 591 673.6 591 775.5S673.6 960 775.5 960 960 877.4 960 775.5 877.4 591 775.5 591zM879 819l-15.6 27c-2.1 3.6-6.8 4.9-10.4 2.8l-15.5-8.9c-2.7-1.6-6.1-1.3-8.5 0.6-7.5 5.9-15.9 10.6-25.1 13.8-3 1.1-5.1 4-5.1 7.2v18.7c0 4.2-3.4 7.6-7.6 7.6H760c-4.2 0-7.6-3.4-7.6-7.6v-18.5c0-3.3-2.1-6.2-5.1-7.2-9.3-3.2-17.9-7.8-25.5-13.7-2.4-1.9-5.8-2.2-8.5-0.6l-15.2 8.8c-3.6 2.1-8.3 0.9-10.4-2.8l-15.6-27c-2.1-3.6-0.8-8.3 2.8-10.4l12.2-7.1c3-1.7 4.5-5.2 3.7-8.5-1.7-6.8-2.6-13.8-2.6-21.1 0-4.1 0.3-8.2 0.9-12.2 0.4-3.1-1-6.1-3.7-7.7l-10.5-6.1c-3.6-2.1-4.9-6.8-2.8-10.4l15.6-27c2.1-3.6 6.8-4.9 10.4-2.8l7.8 4.5c2.9 1.7 6.6 1.3 9-1.1 9.1-8.7 20-15.5 32.2-19.7 3.1-1 5.1-4 5.1-7.2v-7.9c0-4.2 3.4-7.6 7.6-7.6H791c4.2 0 7.6 3.4 7.6 7.6v8.1c0 3.2 2 6.1 5.1 7.2 12.1 4.2 22.9 10.9 31.9 19.6 2.4 2.4 6.1 2.8 9.1 1.1l8.2-4.7c3.6-2.1 8.3-0.8 10.4 2.8l15.6 27c2.1 3.6 0.9 8.3-2.8 10.4l-11 6.3c-2.7 1.6-4.1 4.6-3.7 7.7 0.6 3.9 0.8 8 0.8 12.1 0 7.2-0.9 14.1-2.5 20.8-0.8 3.3 0.7 6.7 3.6 8.3l12.8 7.4c3.7 2.1 5 6.8 2.9 10.4z" fill="#0C2B4A" p-id="20031"></path></svg><i id="LiveTool__tip" class="ex-panel__tip"></i></a>';
-    let b = document.getElementsByClassName("ex-panel__wrap")[0];
-    b.insertBefore(a, b.childNodes[0]);
-}
-
-function initPkg_LiveTool_Func() {
-    document.getElementsByClassName("livetool-icon")[0].addEventListener("click", function() {
-        showExRightPanel("直播间工具");
-    });
-}
-
-function initPkg_LiveTool_HandleFunc() {
-    new Ex_WebSocket_UnLogin(rid, ret => {
-        initPkg_LiveTool_LiveNotice_Handle(ret);
-        initPkg_LiveTool_Mute_Handle(ret);
-        initPkg_LiveTool_Reply_Handle(ret);
-        initPkg_LiveTool_Gift_Handle(ret);
-        initPkg_LiveTool_Treasure_Handle(ret);
-        initPkg_LiveTool_Enter_Handle(ret);
-        initPkg_LiveTool_Vote_Handle(ret);
-        initPkg_LiveTool_BarrageSpeed_Handle(ret);
-        initPkg_LiveTool_RankList_Handle(ret);
-        initPkg_LiveTool_BarrageSendCheck_Handle(ret);
-        initPkg_RealAudience_Handle(ret);
-    });
-}
-
-function getType(str) {
-    return getStrMiddle(str, "type@=", "/");
-}
-
-function selectOptionByValue(selectId, checkValue) {
-    let select = document.getElementById(selectId);
-    for (let i = 0; i < select.options.length; i++) if (select.options[i].value == checkValue) {
-        select.options[i].selected = true;
-        break;
-    }
-}
-
-let isMuteOn = false;
-
-let muteWordList = {};
-
-let muteIdList = {};
-
-let muteIdListShow = [];
-
-function initPkg_LiveTool_Mute() {
-    LiveTool_Mute_insertDom();
-    LiveTool_Mute_insertFunc();
-    initPkg_Mute_Set();
-}
-
-function LiveTool_Mute_insertDom() {
-    let a = document.createElement("div");
-    a.className = "livetool__cell";
-    let cell = `
-        <div class='livetool__cell_title'>
-            <span id='mute__title'>关键词禁言</span>
-            <span id='mute__idlist'>名单</span>
-            <span id='mute__export'>导出</span>
-            <span id='mute__import'>导入</span>
-        </div>
-        <div class='livetool__cell_option'>
-            <div class="onoffswitch livetool__cell_switch">
-                <input type="checkbox" name="onoffswitch" class="onoffswitch-checkbox" id="mute__switch" tabindex="0" checked>
-                <label class="onoffswitch-label" for="mute__switch"></label>
-            </div>
-        </div>
-    `;
-    let panel = `
-        <div class='mute__panel'>
-            <select id='mute__select'>
-            </select>
-            <input style="width:40px;margin-left:10px;" type="button" id="mute__add" value="添加"/>
-            <input style="width:40px;margin-left:10px;" type="button" id="mute__del" value="删除"/>
-            <input style="width:65px;margin-left:10px;" type="button" id="mute__delmute" value="一键解禁"/>
-            <div class="mute__option">
-                <label>词：<input id="mute__word" type="text" placeholder="re(式)=结果"/></label>
-                <label>次数：<input id="mute__count" type="number" value="5"/></label>
-                <label>时间：
-                    <select id='mute__time'>
-                        <option value="1">1分钟</option>
-                        <option value="10">10分钟</option>
-                        <option value="30">30分钟</option>
-                        <option value="60">1小时</option>
-                        <option value="480">8小时</option>
-                        <option value="1440">1天</option>
-                        <option value="4320">3天</option>
-                        <option value="10080">7天</option>
-                        <option value="43200">30天</option>
-                        <option value="259200">180天</option>
-                        <option value="518400">360天</option>
-                    </select>
-                </label>
-            </div>
-        </div>
-    `;
-    a.innerHTML = cell + panel;
-    let b = document.getElementsByClassName("livetool")[0];
-    b.insertBefore(a, b.childNodes[0]);
-}
-
-function LiveTool_Mute_insertFunc() {
-    document.getElementById("mute__export").addEventListener("click", () => {
-        GM_setClipboard(JSON.stringify(muteWordList));
-        showMessage("【关键词禁言】导出完毕，已复制到剪贴板", "success");
-    });
-    document.getElementById("mute__import").addEventListener("click", () => {
-        PostbirdAlertBox.prompt({
-            title: "请输入json文本（会覆盖原来的设置）",
-            okBtn: "确定",
-            onConfirm: function(data) {
-                let select_wordList = document.getElementById("mute__select");
-                let obj = JSON.parse(data || "{}") || {};
-                if ("object" == typeof obj) {
-                    muteWordList = {
-                        ...obj
-                    };
-                    select_wordList.options.length = 0;
-                    for (var key in muteWordList) if (muteWordList.hasOwnProperty(key)) select_wordList.options.add(new Option(key, ""));
-                    saveData_Mute();
-                }
-                showMessage("【关键词禁言】导入完毕", "success");
-            },
-            onCancel: function(data) {}
-        });
-    });
-    document.getElementById("mute__idlist").addEventListener("click", () => {
-        if (0 == muteIdListShow.length) {
-            showMessage("暂无禁言名单", "warning");
-            return;
-        }
-        console.log("【禁言名单】");
-        for (let i = 0; i < muteIdListShow.length; i++) {
-            let item = muteIdListShow[i];
-            console.log("id:【" + item.id + "】 | uid:" + item.uid + " | 弹幕:" + item.barrage + " | 检测次数:" + item.count + " | 禁言时长:" + item.time + "分钟 | 禁言时间:" + item.ts);
-        }
-        showMessage("禁言名单已经输出在控制台，请按F12查看", "success");
-    });
-    document.getElementById("mute__delmute").addEventListener("click", async () => {
-        if (0 == muteIdListShow.length) {
-            showMessage("暂无禁言名单", "warning");
-            return;
-        }
-        if (true != confirm("是否解禁名单上所有的id？")) return;
-        for (let i = 0; i < muteIdListShow.length; i++) {
-            let item = muteIdListShow[i];
-            await deleteMuteUser(rid, item.uid);
-        }
-        showMessage("解除禁言完毕", "success");
-    });
-    document.getElementById("mute__switch").addEventListener("click", () => {
-        let ischecked = document.getElementById("mute__switch").checked;
-        if (true == ischecked) isMuteOn = true; else isMuteOn = false;
-        saveData_isMute();
-    });
-    document.getElementById("mute__title").addEventListener("click", () => {
-        let a = document.getElementsByClassName("mute__panel")[0];
-        if ("block" != a.style.display) {
-            a.style.display = "block";
-            if ("block" == document.getElementsByClassName("reply__panel")[0].style.display) document.getElementsByClassName("reply__panel")[0].style.display = "none";
-            if ("block" == document.getElementsByClassName("enter__panel")[0].style.display) document.getElementsByClassName("enter__panel")[0].style.display = "none";
-            if ("block" == document.getElementsByClassName("gift__panel")[0].style.display) document.getElementsByClassName("gift__panel")[0].style.display = "none";
-            if ("block" == document.getElementsByClassName("vote__panel")[0].style.display) document.getElementsByClassName("vote__panel")[0].style.display = "none";
-        } else a.style.display = "none";
-    });
-    document.getElementById("mute__select").onclick = function() {
-        if (0 == this.options.length) return;
-        let word = this.options[this.selectedIndex].text;
-        let count = muteWordList[word].count;
-        let time = muteWordList[word].time;
-        document.getElementById("mute__word").value = word;
-        document.getElementById("mute__count").value = count;
-        selectOptionByValue("mute__time", time);
-    };
-    document.getElementById("mute__add").addEventListener("click", () => {
-        let select_time = document.getElementById("mute__time");
-        let select_wordList = document.getElementById("mute__select");
-        let word = document.getElementById("mute__word").value;
-        let count = document.getElementById("mute__count").value;
-        let time = select_time.options[select_time.selectedIndex].value;
-        if ("" == word) return;
-        muteWordList[word] = {
-            count: count,
-            time: time
-        };
-        select_wordList.options.add(new Option(word, ""));
-        saveData_Mute();
-    });
-    document.getElementById("mute__del").addEventListener("click", () => {
-        let select_wordList = document.getElementById("mute__select");
-        let word = select_wordList.options[select_wordList.selectedIndex].text;
-        delete muteWordList[word];
-        select_wordList.options.remove(select_wordList.selectedIndex);
-        saveData_Mute();
-    });
-}
-
-function saveData_Mute() {
-    let data = muteWordList;
-    localStorage.setItem("ExSave_Mute", JSON.stringify(data));
-}
-
-function saveData_isMute() {
-    let ridArr = [];
-    let ret = localStorage.getItem("ExSave_isMute");
-    if (null != ret) {
-        let retJson = JSON.parse(ret);
-        if ("rooms" in retJson == true) ridArr = retJson.rooms;
-    }
-    let index = ridArr.indexOf(rid);
-    if (true == isMuteOn) {
-        if (-1 == index) ridArr.push(rid);
-    } else ridArr.splice(index, 1);
-    let data = {
-        rooms: ridArr
-    };
-    localStorage.setItem("ExSave_isMute", JSON.stringify(data));
-}
-
-async function initPkg_Mute_Set() {
-    let ret = localStorage.getItem("ExSave_Mute");
-    if (null != ret) {
-        let retJson = JSON.parse(ret);
-        muteWordList = retJson;
-        let select_wordList = document.getElementById("mute__select");
-        for (var key in retJson) if (retJson.hasOwnProperty(key)) select_wordList.options.add(new Option(key, ""));
-    }
-    ret = localStorage.getItem("ExSave_isMute");
-    if (null != ret) {
-        let retJson = JSON.parse(ret);
-        let ridArr = [];
-        if ("rooms" in retJson == true) ridArr = retJson.rooms;
-        if (-1 == ridArr.indexOf(rid)) isMuteOn = false; else isMuteOn = true;
-        document.getElementById("mute__switch").checked = isMuteOn;
-    } else {
-        isMuteOn = false;
-        document.getElementById("mute__switch").checked = isMuteOn;
-    }
-}
-
-async function initPkg_LiveTool_Mute_Handle(text) {
-    if (false == isMuteOn) return;
-    if ("chatmsg" == getType(text)) {
-        let uid = getStrMiddle(text, "uid@=", "/");
-        if (uid == my_uid) return;
-        let nn = getStrMiddle(text, "nn@=", "/");
-        let txt = getStrMiddle(text, "txt@=", "/");
-        let isConform = false;
-        for (var key in muteWordList) {
-            if ("" == key) continue;
-            if (-1 != key.indexOf("re(")) {
-                let regStr = getStrMiddle(key, "re(", ")=");
-                let strArr = key.split("=");
-                if (strArr.length > 1) {
-                    let str = strArr[1];
-                    let regObj = new RegExp(regStr, "g");
-                    let result = regObj.exec(txt);
-                    if (result.length > 0) if (result[0] == str) isConform = true; else isConform = false;
-                }
-            } else if (-1 == String(txt).indexOf(key)) isConform = false; else isConform = true;
-            if (true == isConform) {
-                let maxCount = muteWordList[key].count;
-                let time = muteWordList[key].time;
-                if (muteIdList.hasOwnProperty(nn)) {
-                    let nextCount = Number(muteIdList[nn].count) + 1;
-                    if (nextCount >= maxCount) {
-                        await addMuteUser(rid, nn, time);
-                        showMessageWindow("禁言信息", "【" + nn + "】已被禁言" + time + "分钟" + "\n弹幕：" + txt, () => {});
-                        let obj = {
-                            id: nn,
-                            uid: uid,
-                            barrage: txt,
-                            time: time,
-                            count: 1,
-                            ts: String(dateFormat("yyyy年MM月dd日hh时mm分ss秒 ", new Date()))
-                        };
-                        muteIdListShow.push(obj);
-                        muteIdList[nn].count = 0;
-                    } else muteIdList[nn].count = String(nextCount);
-                } else {
-                    let nextCount = 1;
-                    if (nextCount >= maxCount) {
-                        await addMuteUser(rid, nn, time);
-                        showMessageWindow("禁言信息", "【" + nn + "】已被禁言" + time + "分钟" + "\n弹幕：" + txt, () => {});
-                        let obj = {
-                            id: nn,
-                            uid: uid,
-                            barrage: txt,
-                            time: time,
-                            count: 1,
-                            ts: String(dateFormat("yyyy年MM月dd日hh时mm分ss秒 ", new Date()))
-                        };
-                        muteIdListShow.push(obj);
-                    } else muteIdList[nn] = {
-                        uid: uid,
-                        count: 1
-                    };
-                }
-                break;
-            }
-        }
-    }
-}
-
-function addMuteUser(roomid, name, ban_time) {
-    return new Promise(resolve => {
-        fetch("https://www.douyu.com/room/roomSetting/addMuteUser", {
-            method: "POST",
-            mode: "no-cors",
-            credentials: "include",
-            headers: {
-                "Content-Type": "application/x-www-form-urlencoded"
-            },
-            body: "ban_nickname=" + name + "&room_id=" + roomid + "&ban_time=" + ban_time + "&reason=7"
-        }).then(res => res.json()).then(ret => {
-            resolve(ret);
-        });
-    });
-}
-
-function deleteMuteUser(roomid, uid) {
-    return new Promise(resolve => {
-        fetch("https://www.douyu.com/room/roomSetting/deleteMuteUser", {
-            method: "POST",
-            mode: "no-cors",
-            credentials: "include",
-            headers: {
-                "Content-Type": "application/x-www-form-urlencoded"
-            },
-            body: "room_id=" + roomid + "&uid=" + uid
-        }).then(res => res.json()).then(ret => {
-            resolve(ret);
-        });
-    });
-}
-
-let rankListData = {
-    day: {},
-    week: {},
-    all: {}
-};
-
-function initPkg_LiveTool_RankList() {
-    new DomHook(".layout-Player-rankAll", false, m => {
-        let dom = document.getElementsByClassName("RankAllMain-container");
-        if (dom.length > 0) if (Object.keys(rankListData.all).length > 0) setRankListData("all", document.querySelectorAll(".layout-Player-rankAll .ChatRankWeek-listItem--nickname"));
-    });
-}
-
-function initPkg_LiveTool_RankList_Handle(text) {
-    if ("ranklist" == getType(text)) {
-        let data = stt_deserialize(text);
-        if (data.list_day) {
-            rankListData.day = getRankListData(data.list_day);
-            setRankListData("day", document.querySelectorAll(".layout-Player-rank .ChatDayRank .ChatRankWeek-listItem--nickname"));
-        }
-        if (data.list) {
-            rankListData.week = getRankListData(data.list);
-            setRankListData("week", document.querySelectorAll(".layout-Player-rank .ChatRankWeek .ChatRankWeek-listItem--nickname"));
-        }
-        if (data.list_all) rankListData.all = getRankListData(data.list_all);
-        setRankListData();
-    }
-}
-
-function setRankListData(rankItemType, rankItems) {
-    if (!rankItems) return;
-    for (let i = "week" === rankItemType ? 10 : 0; i < rankItems.length; i++) {
-        let rankItem = rankItems[i];
-        let rankItemName = rankItem.innerHTML.split("<span")[0];
-        let rankItemParent = rankItem.parentElement;
-        let rankContent = rankListData[rankItemType][rankItemName];
-        if (rankItemParent.className.includes("--top")) rankItem.innerHTML = `${rankItemName}<span class="exRankPoint--top">${rankContent}</span>`; else rankItem.innerHTML = `${rankItemName}<span class="exRankPoint">${rankContent}</span>`;
-    }
-}
-
-function getRankListData(list) {
-    let obj = {};
-    for (let i = 0; i < list.length; i++) {
-        let item = list[i];
-        obj[item.nickname] = Number(item.gold) / 100;
-    }
-    return obj;
-}
-
-let isReplyOn = false;
-
-let replyWordList = {};
-
-let isReplyCD = false;
-
-let replyCd = 0;
-
-function initPkg_LiveTool_Reply() {
-    LiveTool_Reply_insertDom();
-    LiveTool_Reply_insertFunc();
-    initPkg_Reply_Set();
-}
-
-function LiveTool_Reply_insertDom() {
-    let a = document.createElement("div");
-    a.className = "livetool__cell";
-    let cell = `
-        <div class='livetool__cell_title'>
-            <span id='reply__title'>关键词回复</span>
-            <span id='reply__export'>导出</span>
-            <span id='reply__import'>导入</span>
-        </div>
-        <div class='livetool__cell_option'>
-            <div class="onoffswitch livetool__cell_switch">
-                <input type="checkbox" name="onoffswitch" class="onoffswitch-checkbox" id="reply__switch" tabindex="0" checked>
-                <label class="onoffswitch-label" for="reply__switch"></label>
-            </div>
-        </div>
-    `;
-    let panel = `
-        <div class='reply__panel'>
-            <select id='reply__select'>
-            </select>
-            <input style="width:40px;margin-left:10px;" type="button" id="reply__add" value="添加"/>
-            <input style="width:40px;margin-left:10px;" type="button" id="reply__del" value="删除"/>
-            <label style="margin-left:5px">CD：<input id="reply__time" type="text" placeholder="秒" /></label>
-            <div class="reply__option">
-                <label>词：<input id="reply__word" type="text" placeholder="re(式)=结果"/></label>
-                <label>回复：<input id="reply__reply" type="text" placeholder="<id>用户名 <txt>弹幕"/></label>
-            </div>
-        </div>
-    `;
-    a.innerHTML = cell + panel;
-    let b = document.getElementsByClassName("livetool")[0];
-    b.insertBefore(a, b.childNodes[0]);
-}
-
-function LiveTool_Reply_insertFunc() {
-    document.getElementById("reply__export").addEventListener("click", () => {
-        GM_setClipboard(JSON.stringify(replyWordList));
-        showMessage("【关键词回复】导出完毕，已复制到剪贴板", "success");
-    });
-    document.getElementById("reply__import").addEventListener("click", () => {
-        PostbirdAlertBox.prompt({
-            title: "请输入json文本（会覆盖原来的设置）",
-            okBtn: "确定",
-            onConfirm: function(data) {
-                let select_wordList = document.getElementById("reply__select");
-                let obj = JSON.parse(data || "{}") || {};
-                if ("object" == typeof obj) {
-                    replyWordList = {
-                        ...obj
-                    };
-                    select_wordList.options.length = 0;
-                    for (var key in replyWordList) if (replyWordList.hasOwnProperty(key)) select_wordList.options.add(new Option(key, ""));
-                    saveData_Reply();
-                }
-                showMessage("【关键词回复】导入完毕", "success");
-            },
-            onCancel: function(data) {}
-        });
-    });
-    document.getElementById("reply__switch").addEventListener("click", () => {
-        replyCd = String(document.getElementById("reply__time").value) || 0;
-        let ischecked = document.getElementById("reply__switch").checked;
-        if (true == ischecked) isReplyOn = true; else isReplyOn = false;
-        saveData_isReply();
-        saveData_ReplyCd();
-    });
-    document.getElementById("reply__title").addEventListener("click", () => {
-        let a = document.getElementsByClassName("reply__panel")[0];
-        if ("block" != a.style.display) {
-            a.style.display = "block";
-            if ("block" == document.getElementsByClassName("mute__panel")[0].style.display) document.getElementsByClassName("mute__panel")[0].style.display = "none";
-            if ("block" == document.getElementsByClassName("enter__panel")[0].style.display) document.getElementsByClassName("enter__panel")[0].style.display = "none";
-            if ("block" == document.getElementsByClassName("gift__panel")[0].style.display) document.getElementsByClassName("gift__panel")[0].style.display = "none";
-            if ("block" == document.getElementsByClassName("vote__panel")[0].style.display) document.getElementsByClassName("vote__panel")[0].style.display = "none";
-        } else a.style.display = "none";
-    });
-    document.getElementById("reply__select").onclick = function() {
-        if (0 == this.options.length) return;
-        let word = this.options[this.selectedIndex].text;
-        let reply = replyWordList[word].reply;
-        document.getElementById("reply__word").value = word;
-        document.getElementById("reply__reply").value = reply;
-    };
-    document.getElementById("reply__add").addEventListener("click", () => {
-        let select_wordList = document.getElementById("reply__select");
-        let word = document.getElementById("reply__word").value;
-        let reply = document.getElementById("reply__reply").value;
-        if ("" == word) return;
-        replyWordList[word] = {
-            reply: reply
-        };
-        select_wordList.options.add(new Option(word, ""));
-        saveData_Reply();
-    });
-    document.getElementById("reply__del").addEventListener("click", () => {
-        let select_wordList = document.getElementById("reply__select");
-        let word = select_wordList.options[select_wordList.selectedIndex].text;
-        delete replyWordList[word];
-        select_wordList.options.remove(select_wordList.selectedIndex);
-        saveData_Reply();
-    });
-}
-
-function saveData_Reply() {
-    let data = replyWordList;
-    localStorage.setItem("ExSave_Reply", JSON.stringify(data));
-}
-
-function saveData_ReplyCd() {
-    let data = document.getElementById("reply__time").value;
-    localStorage.setItem("ExSave_ReplyCd", data);
-}
-
-function saveData_isReply() {
-    let ridArr = [];
-    let ret = localStorage.getItem("ExSave_isReply");
-    if (null != ret) {
-        let retJson = JSON.parse(ret);
-        if ("rooms" in retJson == true) ridArr = retJson.rooms;
-    }
-    let index = ridArr.indexOf(rid);
-    if (true == isReplyOn) {
-        if (-1 == index) ridArr.push(rid);
-    } else ridArr.splice(index, 1);
-    let data = {
-        rooms: ridArr
-    };
-    localStorage.setItem("ExSave_isReply", JSON.stringify(data));
-}
-
-function initPkg_Reply_Set() {
-    let ret = localStorage.getItem("ExSave_Reply");
-    if (null != ret) {
-        let retJson = JSON.parse(ret);
-        replyWordList = retJson;
-        let select_wordList = document.getElementById("reply__select");
-        for (var key in retJson) if (retJson.hasOwnProperty(key)) select_wordList.options.add(new Option(key, ""));
-    }
-    ret = localStorage.getItem("ExSave_isReply");
-    if (null != ret) {
-        let retJson = JSON.parse(ret);
-        let ridArr = [];
-        if ("rooms" in retJson == true) ridArr = retJson.rooms;
-        if (-1 == ridArr.indexOf(rid)) isReplyOn = false; else isReplyOn = true;
-        document.getElementById("reply__switch").checked = isReplyOn;
-    } else {
-        isReplyOn = false;
-        document.getElementById("reply__switch").checked = isReplyOn;
-    }
-    ret = localStorage.getItem("ExSave_ReplyCd");
-    if (null != ret) document.getElementById("reply__time").value = ret;
-}
-
-function initPkg_LiveTool_Reply_Handle(text) {
-    if (false == isReplyOn) return;
-    if ("chatmsg" == getType(text)) {
-        let uid = getStrMiddle(text, "uid@=", "/");
-        if (uid == my_uid) return;
-        let nn = getStrMiddle(text, "nn@=", "/");
-        let txt = getStrMiddle(text, "txt@=", "/");
-        let isConform = false;
-        for (var key in replyWordList) {
-            if ("" == key) continue;
-            if (-1 != key.indexOf("re(")) {
-                let regStr = getStrMiddle(key, "re(", ")=");
-                let strArr = key.split("=");
-                if (strArr.length > 1) {
-                    let str = strArr[1];
-                    let regObj = new RegExp(regStr, "g");
-                    let result = regObj.exec(txt);
-                    if (result.length > 0) if (result[0] == str) isConform = true; else isConform = false;
-                }
-            } else if (-1 != String(txt).indexOf(key)) isConform = true; else isConform = false;
-            if (true == isConform) {
-                let reply = replyWordList[key].reply;
-                reply = String(reply).replace(/<id>/g, nn);
-                reply = String(reply).replace(/<txt>/g, txt);
-                if (false == isReplyCD) {
-                    sendBarrage(reply);
-                    if (replyCd > 0) {
-                        isReplyCD = true;
-                        setTimeout(() => {
-                            isReplyCD = false;
-                        }, 1e3 * replyCd);
-                    }
-                }
-                break;
-            }
-        }
-    }
-}
-
-var treasureNum = 0;
-
-function initPkg_LiveTool_Treasure() {
-    LiveTool_Treasure_insertModal();
-}
-
-function LiveTool_Treasure_insertModal() {
-    let a = document.createElement("div");
-    a.className = "livetool__Treasure";
-    a.id = "Ex_Geetest";
-    let b = document.getElementsByClassName("Barrage-main")[0];
-    b.insertBefore(a, b.childNodes[0]);
-}
-
-function initPkg_LiveTool_Treasure_Handle(text) {
-    if (false == isGetTreasure) return;
-    if ("tsboxb" == getType(text)) {
-        let ot = getStrMiddle(text, "ot@=", "/");
-        let rpid = getStrMiddle(text, "rpid@=", "/");
-        let rid = getStrMiddle(text, "rid@=", "/");
-        let did = getCookieValue("dy_did");
-        let timeout = Number(ot) - Math.floor(Date.now() / 1e3);
-        timeout = 1e3 * timeout + getTreasureDelay();
-        treasureNum++;
-        let a = document.createElement("div");
-        let idName = "Ex_Geetest_no" + String(treasureNum);
-        a.id = idName;
-        let b = document.getElementById("Ex_Geetest");
-        b.appendChild(a);
-        setTimeout(() => {
-            getTreasure(rid, rpid, did, idName);
-        }, timeout);
-    }
-}
-
-function getTreasure(roomid, rpid, deviceid, idName) {
-    GM_xmlhttpRequest({
-        method: "POST",
-        url: "https://pcapi.douyucdn.cn/h5nc/member/getRedPacket?token=" + dyToken,
-        data: "room_id=" + roomid + "&package_room_id=" + roomid + "&device_id=" + deviceid + "&packerid=" + rpid + "&version=1",
-        responseType: "json",
-        headers: {
-            "Content-Type": "application/x-www-form-urlencoded"
-        },
-        onload: function(response) {
-            let ret = response.response;
-            if ("-1" == ret.data.code && "0" != ret.data.validate) {
-                let v = JSON.parse(ret.data.geetest.validate_str);
-                let success = v.success;
-                let challenge = v.challenge;
-                let gt = v.gt;
-                let handler = e => {
-                    let idDiv = document.getElementById(idName);
-                    e.appendTo("#" + idName);
-                    e.onSuccess(() => {
-                        let result = e.getValidate();
-                        let geetest_challenge = result.geetest_challenge;
-                        let geetest_seccode = result.geetest_seccode;
-                        let geetest_validate = result.geetest_validate;
-                        let data = "room_id=" + roomid + "&package_room_id=" + roomid + "&device_id=" + deviceid + "&packerid=" + rpid + "&version=1";
-                        data = data + "&geetest_challenge=" + geetest_challenge + "&geetest_validate=" + geetest_validate + "&geetest_seccode=" + encodeURIComponent(geetest_seccode);
-                        GM_xmlhttpRequest({
-                            method: "POST",
-                            url: "https://pcapi.douyucdn.cn/h5nc/member/getRedPacket?token=" + dyToken,
-                            data: data,
-                            responseType: "json",
-                            headers: {
-                                "Content-Type": "application/x-www-form-urlencoded"
-                            },
-                            onload: function(response) {
-                                let ret = response.response;
-                                let msg = "";
-                                if ("" == ret.data.prop_id) msg = "鱼丸x" + ret.data.silver; else msg = ret.data.prop_name + "x" + ret.data.prop_count;
-                                if ("" != msg) showMessage("【宝箱】获得" + msg, "success");
-                                if (null != idDiv) idDiv.remove();
-                            }
-                        });
-                    });
-                };
-                if (void 0 != unsafeWindow.initGeetest) unsafeWindow.initGeetest({
-                    gt: gt,
-                    challenge: challenge,
-                    offline: !success,
-                    product: "float"
-                }, handler); else showMessage("宝箱验证初始化失败", "error");
-            } else if ("领取失败" != ret.data.msg && "验证码不正确" != ret.data.msg) {
-                let msg = "";
-                if ("" == ret.data.prop_id) msg = "鱼丸x" + ret.data.silver; else msg = ret.data.prop_name + "x" + ret.data.prop_count;
-                if ("" != msg) showMessage("【宝箱】获得" + msg, "success");
-            } else showMessage("【宝箱】领取失败", "error");
-        }
-    });
-}
-
-let isVoteOn = false;
-
-let voteList = {};
-
-let voteNameList = {};
-
-let voteWordList = {};
-
-let voteTotalNum = 0;
-
-let timer_Vote;
-
-let isRepeat = false;
-
-function initPkg_LiveTool_Vote() {
-    LiveTool_Vote_insertDom();
-    LiveTool_Vote_insertDom_VotePanel();
-    LiveTool_Vote_insertFunc();
-    initPkg_Vote_Set();
-}
-
-function LiveTool_Vote_insertDom() {
-    let a = document.createElement("div");
-    a.className = "livetool__cell";
-    let cell = `
-        <div class='livetool__cell_title'>
-            <span id='vote__title'>弹幕投票</span><span id='vote__show-result'>面板</span>
-        </div>
-        <div class='livetool__cell_option'>
-            <label style="margin-right:10px;"><input id="vote__repeat" type="checkbox">重复投票</label>
-            <div class="onoffswitch livetool__cell_switch">
-                <input type="checkbox" name="onoffswitch" class="onoffswitch-checkbox" id="vote__switch" tabindex="0" checked>
-                <label class="onoffswitch-label" for="vote__switch"></label>
-            </div>
-        </div>
-    `;
-    let panel = `
-        <div class='vote__panel'>
-            <select id='vote__select'>
-            </select>
-            <input style="width:40px;margin-left:10px;" type="button" id="vote__add" value="添加"/>
-            <input style="width:40px;margin-left:10px;" type="button" id="vote__del" value="删除"/>
-            <label style="margin-left:5px">限时：<input id="vote__time" type="text" placeholder="秒" /></label>
-            <div class="vote__option">
-                <label>主题：<input id="vote__theme" type="text"/></label>
-                <label>选项：<input id="vote__options" type="text" placeholder="用空格隔开每个选项"/></label>
-            </div>
-        </div>
-    `;
-    a.innerHTML = cell + panel;
-    let b = document.getElementsByClassName("livetool")[0];
-    b.insertBefore(a, b.childNodes[0]);
-}
-
-function LiveTool_Vote_insertFunc() {
-    document.getElementById("vote__switch").addEventListener("click", () => {
-        let ischecked = document.getElementById("vote__switch").checked;
-        let selectDom = document.getElementById("vote__select");
-        let title = selectDom.options[selectDom.selectedIndex].text;
-        let options = voteList[title].options;
-        let time = voteList[title].time;
-        if (true == ischecked) {
-            let arr = String(options).split(" ");
-            for (let i = 0; i < arr.length; i++) voteWordList[arr[i]] = {
-                num: 0,
-                index: i
-            };
-            document.getElementById("vote__repeat").disabled = true;
-            voteTotalNum = 0;
-            initVoteOptionsPanel(title, options);
-            isRepeat = document.getElementById("vote__repeat").checked;
-            isVoteOn = true;
-            timer_Vote = setTimeout(() => {
-                voteNameList = {};
-                voteWordList = {};
-                isVoteOn = false;
-                document.getElementById("vote__repeat").disabled = false;
-                document.getElementById("vote__switch").checked = false;
-            }, 1e3 * time);
-            document.getElementsByClassName("vote__result")[0].style.display = "block";
-        } else {
-            clearTimeout(timer_Vote);
-            voteNameList = {};
-            voteWordList = {};
-            isVoteOn = false;
-            document.getElementById("vote__repeat").disabled = false;
-        }
-    });
-    document.getElementById("vote__title").addEventListener("click", () => {
-        let a = document.getElementsByClassName("vote__panel")[0];
-        if ("block" != a.style.display) {
-            a.style.display = "block";
-            if ("block" == document.getElementsByClassName("mute__panel")[0].style.display) document.getElementsByClassName("mute__panel")[0].style.display = "none";
-            if ("block" == document.getElementsByClassName("enter__panel")[0].style.display) document.getElementsByClassName("enter__panel")[0].style.display = "none";
-            if ("block" == document.getElementsByClassName("gift__panel")[0].style.display) document.getElementsByClassName("gift__panel")[0].style.display = "none";
-            if ("block" == document.getElementsByClassName("reply__panel")[0].style.display) document.getElementsByClassName("reply__panel")[0].style.display = "none";
-        } else a.style.display = "none";
-    });
-    document.getElementById("vote__select").onclick = function() {
-        if (0 == this.options.length) return;
-        let title = this.options[this.selectedIndex].text;
-        let options = voteList[title].options;
-        let time = voteList[title].time;
-        document.getElementById("vote__theme").value = title;
-        document.getElementById("vote__options").value = options;
-        document.getElementById("vote__time").value = time;
-    };
-    document.getElementById("vote__add").addEventListener("click", () => {
-        let select_wordList = document.getElementById("vote__select");
-        let title = document.getElementById("vote__theme").value;
-        let options = document.getElementById("vote__options").value;
-        let time = document.getElementById("vote__time").value;
-        if ("" == title || "" == options || "" == time) return;
-        voteList[title] = {
-            options: options,
-            time: time
-        };
-        select_wordList.options.add(new Option(title, ""));
-        saveDate_Vote();
-    });
-    document.getElementById("vote__del").addEventListener("click", () => {
-        let select_wordList = document.getElementById("vote__select");
-        let title = select_wordList.options[select_wordList.selectedIndex].text;
-        delete voteList[title];
-        select_wordList.options.remove(select_wordList.selectedIndex);
-        saveDate_Vote();
-    });
-    document.getElementById("vote__show-result").addEventListener("click", () => {
-        let a = document.getElementsByClassName("vote__result")[0];
-        if ("block" != a.style.display) a.style.display = "block"; else a.style.display = "none";
-    });
-}
-
-function initPkg_Vote_Set() {
-    document.getElementById("vote__switch").checked = isReplyOn;
-    let ret = localStorage.getItem("ExSave_Vote");
-    if (null != ret) {
-        let retJson = JSON.parse(ret);
-        voteList = retJson;
-        let select_wordList = document.getElementById("vote__select");
-        for (var key in retJson) if (retJson.hasOwnProperty(key)) select_wordList.options.add(new Option(key, ""));
-    }
-}
-
-function initPkg_LiveTool_Vote_Handle(text) {
-    if (false == isVoteOn) return;
-    if ("chatmsg" == getType(text)) {
-        let uid = getStrMiddle(text, "uid@=", "/");
-        let txt = getStrMiddle(text, "txt@=", "/");
-        if (isRepeat) {
-            if (Object(voteWordList).hasOwnProperty(txt)) {
-                voteWordList[txt].num++;
-                voteTotalNum++;
-                changeOptionsData();
-            }
-        } else if (false == Object(voteNameList).hasOwnProperty(uid)) if (Object(voteWordList).hasOwnProperty(txt)) {
-            voteNameList[uid] = 0;
-            voteWordList[txt].num++;
-            voteTotalNum++;
-            changeOptionsData();
-        }
-    }
-}
-
-function saveDate_Vote() {
-    let data = voteList;
-    localStorage.setItem("ExSave_Vote", JSON.stringify(data));
-}
-
-function LiveTool_Vote_insertDom_VotePanel() {
-    let a = document.createElement("div");
-    a.className = "vote__result";
-    let panel = `
-        <div id="vote__result-theme">投票主题</div>
-        <div id="vote__result-close">X</div>
-        <div id="vote__result-options"></div>
-    `;
-    a.innerHTML = panel;
-    let b = getValidDom([ ".layout-Player-main", "main" ]);
-    b.insertBefore(a, b.childNodes[0]);
-    let box = document.getElementsByClassName("vote__result")[0];
-    box.onmousedown = function(event) {
-        event.stopPropagation();
-        let xx = event.clientX - box.offsetLeft;
-        let yy = event.clientY - box.offsetTop;
-        const onMove = function(ev) {
-            ev.stopPropagation();
-            box.style.left = ev.clientX - xx + "px";
-            box.style.top = ev.clientY - yy + "px";
-        };
-        const onUp = function(ev) {
-            ev.stopPropagation();
-            document.removeEventListener("mousemove", onMove);
-            document.removeEventListener("mouseup", onUp);
-        };
-        document.addEventListener("mousemove", onMove);
-        document.addEventListener("mouseup", onUp);
-    };
-    document.getElementById("vote__result-close").addEventListener("click", () => {
-        document.getElementsByClassName("vote__result")[0].style.display = "none";
-    });
-}
-
-function initVoteOptionsPanel(theme, options) {
-    document.getElementById("vote__result-theme").innerText = theme;
-    document.getElementById("vote__result-options").innerHTML = "";
-    setVoteOptionsDom(options);
-}
-
-function setVoteOptionsDom(options) {
-    let arr = options.split(" ");
-    let b = document.getElementById("vote__result-options");
-    for (let i = 0; i < arr.length; i++) {
-        let a = document.createElement("div");
-        a.className = "vote__option-wrap";
-        a.innerHTML = `
-            <div class="vote__option-choice">${arr[i]}</div>
-            <div class="vote__option-num"></div>
-            <div class="vote__progress">
-                <div class="vote__progress-bar"></div>
-            </div>
-        `;
-        b.appendChild(a);
-    }
-}
-
-function changeOptionsData() {
-    for (var key in voteWordList) {
-        let item = voteWordList[key];
-        let domNum = document.getElementsByClassName("vote__option-num")[item.index];
-        let domBar = document.getElementsByClassName("vote__progress-bar")[item.index];
-        let percent = String(Number(100 * Number(item.num / voteTotalNum)).toFixed(1)) + "%";
-        domNum.innerText = `${item.num}（${percent}）`;
-        domBar.style.width = percent;
-    }
-}
-
-let myFansBadgeList = [];
-
-let lotteryHasNoticed = {};
-
-let lotteryHTML = "";
-
-let isLotteryNotice = false;
-
-let timer_lottery = 0;
-
-function initPkg_Lottery() {
-    setFansBadgeList();
-    initPkg_Lottery_Dom();
-    initPkg_Lottery_Func();
-    Lottery_Set();
-    timer_lottery = setInterval(() => {
-        initPkg_Lottery_Timer();
-    }, 6e4);
-}
-
-function initPkg_Lottery_Dom() {
-    Lottery_insertModal();
-    Lottery_insertIcon();
-}
-
-function Lottery_insertIcon() {
-    let a = document.createElement("div");
-    a.className = "ex-lottery";
-    a.innerHTML = '<a class="ex-panel__icon" title="全站抽奖信息"><svg style="display:block;" t="1636332741708" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="19181" width="32" height="32"><path d="M508.858182 986.042182c-261.748364 0-473.925818-212.177455-473.925818-473.925818S247.109818 38.190545 508.858182 38.190545s473.925818 212.177455 473.925818 473.925819-212.200727 473.925818-473.925818 473.925818m0-981.690182C228.421818 4.352 1.093818 231.703273 1.093818 512.116364s227.351273 507.764364 507.764364 507.764363c280.413091 0 507.787636-227.351273 507.787636-507.764363S789.271273 4.352 508.858182 4.352" fill="#FF4517" p-id="19182"></path><path d="M322.536727 512.302545l0.023273-1.326545-313.064727-1.931636c0 1.093818-0.093091 2.164364-0.093091 3.281454 0 90.88 24.785455 175.918545 67.84 248.925091l270.173091-155.997091a185.274182 185.274182 0 0 1-24.878546-92.951273zM416.791273 350.440727L264.029091 82.013091A492.986182 492.986182 0 0 0 77.498182 262.981818l270.173091 155.997091a186.717091 186.717091 0 0 1 69.12-68.538182zM602.856727 351.697455l151.831273-259.211637A488.261818 488.261818 0 0 0 508.718545 21.690182l0.023273 304.453818c34.350545 0 66.513455 9.355636 94.114909 25.553455zM258.536727 939.450182a488.471273 488.471273 0 0 0 241.710546 63.674182c2.839273 0 5.632-0.139636 8.448-0.186182V698.507636a185.064727 185.064727 0 0 1-94.068364-25.553454l-156.090182 266.496zM927.325091 270.452364l-257.466182 148.666181a185.204364 185.204364 0 0 1 25.041455 93.207273l-0.046546 1.070546 296.168727 1.838545c0.023273-0.977455 0.069818-1.931636 0.069819-2.909091 0-87.994182-23.249455-170.496-63.767273-241.873454zM600.855273 674.094545l148.573091 261.073455a492.776727 492.776727 0 0 0 178.106181-181.387636l-257.466181-148.642909a187.042909 187.042909 0 0 1-69.213091 68.95709z" fill="#FF4517" p-id="19183"></path><path d="M644.142545 512.302545a135.400727 135.400727 0 0 0-135.424-135.400727l-84.619636-160.791273 20.642909 173.824c-42.658909 22.784-71.400727 70.609455-71.400727 122.368a135.447273 135.447273 0 0 0 270.801454 0z m-133.492363 70.097455a68.491636 68.491636 0 1 1 0.023273-136.96 68.491636 68.491636 0 0 1-0.023273 136.96z" fill="#FF4517" p-id="19184"></path></svg><i id="lottery__tip" class="ex-panel__tip"></i></a>';
-    let b = document.getElementsByClassName("ex-panel__wrap")[0];
-    b.insertBefore(a, b.childNodes[0]);
-}
-
-function Lottery_insertModal() {
-    let a = document.createElement("div");
-    a.className = "exlottery";
-    a.innerHTML = `
-        <div class="lottery__func">
-            <div id="lottery-refresh">
-                <svg t="1636115506027" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2454" width="16" height="16"><path d="M927.999436 531.028522a31.998984 31.998984 0 0 0-31.998984 31.998984c0 51.852948-10.147341 102.138098-30.163865 149.461048a385.47252 385.47252 0 0 1-204.377345 204.377345c-47.32295 20.016524-97.6081 30.163865-149.461048 30.163865s-102.138098-10.147341-149.461048-30.163865a385.47252 385.47252 0 0 1-204.377345-204.377345c-20.016524-47.32295-30.163865-97.6081-30.163865-149.461048s10.147341-102.138098 30.163865-149.461048a385.47252 385.47252 0 0 1 204.377345-204.377345c47.32295-20.016524 97.6081-30.163865 149.461048-30.163865a387.379888 387.379888 0 0 1 59.193424 4.533611l-56.538282 22.035878A31.998984 31.998984 0 1 0 537.892156 265.232491l137.041483-53.402685a31.998984 31.998984 0 0 0 18.195855-41.434674L639.723197 33.357261a31.998984 31.998984 0 1 0-59.630529 23.23882l26.695923 68.502679a449.969005 449.969005 0 0 0-94.786785-10.060642c-60.465003 0-119.138236 11.8488-174.390489 35.217667a449.214005 449.214005 0 0 0-238.388457 238.388457c-23.361643 55.252253-35.22128 113.925486-35.22128 174.390489s11.8488 119.138236 35.217668 174.390489a449.214005 449.214005 0 0 0 238.388457 238.388457c55.252253 23.368867 113.925486 35.217667 174.390489 35.217667s119.138236-11.8488 174.390489-35.217667A449.210393 449.210393 0 0 0 924.784365 737.42522c23.368867-55.270316 35.217667-113.925486 35.217667-174.390489a31.998984 31.998984 0 0 0-32.002596-32.006209z" fill="" p-id="2455"></path></svg>
-            </div>
-            <div class="lottery__notice">
-                <label class="lottery__notice"><input class="lottery__notice" id="lottery-notice" type="checkbox">开启提醒</label>
-            </div>
-        </div>
-        <div class="lottery__nodata">暂无数据</div>
-        <div class="lottery__wrap"></div>
-    `;
-    let b = document.getElementsByClassName("layout-Player-chat")[0];
-    b.insertBefore(a, b.childNodes[0]);
-}
-
-function initPkg_Lottery_Func() {
-    let dom_notice = document.getElementById("lottery-notice");
-    document.getElementsByClassName("ex-lottery")[0].addEventListener("click", () => {
-        showExRightPanel("全站抽奖信息");
-        let dom = document.getElementsByClassName("lottery__wrap")[0];
-        if (dom) dom.innerHTML = lotteryHTML;
-    });
-    document.getElementById("lottery-refresh").addEventListener("click", debounce(() => {
-        initPkg_Lottery_Timer();
-    }, 3e3));
-    dom_notice.addEventListener("click", () => {
-        let ischecked = dom_notice.checked;
-        if (true == ischecked) isLotteryNotice = true; else isLotteryNotice = false;
-        saveData_Lottery();
-    });
-}
-
-async function initPkg_Lottery_Timer() {
-    if (Object.keys(lotteryHasNoticed).length > 100) lotteryHasNoticed = {};
-    let html = "";
-    let lotteryList = await getExLotteryList();
-    if (!lotteryList.data.list) return;
-    for (let i = 0; i < lotteryList.data.list.length; i++) {
-        let item = lotteryList.data.list[i];
-        if (0 !== item.status) continue;
-        let lotteryInfo = await getExLotteryInfo(item.room_id);
-        let condition = lotteryInfo.data.join_condition;
-        let joinText = "command_content" in condition ? `发送弹幕` : `赠送 ${condition.gift_name}（${condition.gift_price}）x` + condition.gift_num;
-        let expireTime = Number(lotteryInfo.data.start_at) + Number(lotteryInfo.data.join_condition.expire_time);
-        let expireText = getTimeDiff(1e3 * expireTime, new Date().getTime());
-        expireText = -1 == expireText ? "已结束" : "距结束：" + expireText;
-        let canJoin = -1 !== myFansBadgeList.indexOf(String(item.room_id)) || condition.lottery_range <= 1;
-        if (canJoin && isLotteryNotice) {
-            let keyName = lotteryInfo.data.prize_name + `|` + lotteryInfo.data.start_at;
-            if (!(keyName in lotteryHasNoticed)) {
-                lotteryHasNoticed[keyName] = 1;
-                showMessage(`<a style="font-size:14px;border:none;" target="_blank" href="https://www.douyu.com/${item.room_id}">【${lotteryInfo.data.prize_name}x${lotteryInfo.data.prize_num}】${joinText}</a>`, "special", {
-                    timeout: 100
-                });
-            }
-        }
-        html += `
-            <a class="lottery__a" href="https://www.douyu.com/${item.room_id}" target="_blank">
-                <div class="lottery__item">
-                    <div class="lottery__img">
-                        <div class="lottery__anchor">${item.anchor_name}</div>
-                        <img loading="lazy" src="${item.verticalSrc}"/>
-                        <div class="lottery__expireTime">${expireText}</div>
-                    </div>
-                    <div class="lottery__info">
-                        <div class="lottery__prize">${lotteryInfo.data.prize_name}x${lotteryInfo.data.prize_num}</div>
-                        <div class="lottery__jointext">${joinText}</div>
-                        <div style="color:${canJoin ? "#64ce83" : "#e74c3c"}" class="lottery__condition">${getJoinCondition(condition)}</div>
-                    </div>
-                </div>
-            </a>
-        `;
-    }
-    let domNodata = document.getElementsByClassName("lottery__nodata")[0];
-    if ("" !== html.trim()) domNodata.style.display = "none"; else domNodata.style.display = "block";
-    lotteryHTML = html;
-    let dom = document.getElementsByClassName("lottery__wrap")[0];
-    if (dom) dom.innerHTML = lotteryHTML;
-}
-
-function getJoinCondition(condition) {
-    let ret = "";
-    switch (condition.lottery_range) {
-      case 0:
-        ret = "所有人可参与";
-        break;
-
-      case 1:
-        ret = "关注主播";
-        break;
-
-      case 2:
-        ret = "成为粉丝";
-        break;
-
-      case 3:
-        ret = "关注主播+成为粉丝";
-        break;
-
-      default:
-        break;
-    }
-    return ret;
-}
-
-function getExLotteryList() {
-    return new Promise((resolve, reject) => {
-        GM_xmlhttpRequest({
-            method: "GET",
-            url: "https://www.douyu.com/lapi/interact/lottery/getHallList",
-            responseType: "json",
-            onload: response => {
-                let ret = response.response;
-                resolve(ret);
-            },
-            onerror: err => {
-                reject(err);
-            }
-        });
-    });
-}
-
-function getExLotteryInfo(room_id) {
-    return new Promise((resolve, reject) => {
-        fetch("https://www.douyu.com/member/lottery/activity_info?room_id=" + room_id, {
-            method: "GET",
-            mode: "no-cors",
-            credentials: "include",
-            headers: {
-                "Content-Type": "application/x-www-form-urlencoded"
-            }
-        }).then(res => res.json()).then(ret => {
-            resolve(ret);
-        }).catch(err => {
-            reject(err);
-        });
-    });
-}
-
-async function setFansBadgeList() {
-    let ret = [];
-    let doc = await fetch("https://www.douyu.com/member/cp/getFansBadgeList", {
-        method: "GET",
-        mode: "no-cors",
-        cache: "default",
-        credentials: "include"
-    }).then(res => res.text()).catch(err => {
-        console.log("请求失败!", err);
-    });
-    doc = new DOMParser().parseFromString(doc, "text/html");
-    let a = doc.getElementsByClassName("fans-badge-list")[0].lastElementChild;
-    let n = a.children.length;
-    for (let i = 0; i < n; i++) {
-        let rid = a.children[i].getAttribute("data-fans-room");
-        ret.push(rid);
-    }
-    myFansBadgeList = ret;
-}
-
-function saveData_Lottery() {
-    let data = {
-        isNotice: isLotteryNotice
-    };
-    localStorage.setItem("ExSave_Lottery", JSON.stringify(data));
-}
-
-function Lottery_Set() {
-    let ret = localStorage.getItem("ExSave_Lottery");
-    if (null != ret) {
-        let retJson = JSON.parse(ret);
-        if (true == retJson.isNotice) document.getElementById("lottery-notice").click();
-    }
-}
-
 function initPkg_Menu() {
     GM_registerMenuCommand(`检查更新`, () => {
         Update_checkVersion(true);
     });
 }
 
-function initPkg_Monitor() {
-    initPkg_Monitor_Dom();
-    initPkg_Monitor_Func();
-}
-
-function initPkg_Monitor_Dom() {
-    Monitor_insertIcon();
-}
-
-function Monitor_insertIcon() {
-    let a = document.createElement("div");
-    a.className = "ex-monitor";
-    a.innerHTML = '<a class="ex-panel__icon" title="在线弹幕助手"><svg style="display:block;" t="1638235744961" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="69800" width="32" height="32"><path d="M426.666667 106.666667a21.333333 21.333333 0 0 1 21.333333-21.333334h512a21.333333 21.333333 0 0 1 0 42.666667H448a21.333333 21.333333 0 0 1-21.333333-21.333333z m533.333333 789.333333H448a21.333333 21.333333 0 0 0 0 42.666667h512a21.333333 21.333333 0 0 0 0-42.666667z m0-554.666667H448a21.333333 21.333333 0 0 0 0 42.666667h512a21.333333 21.333333 0 0 0 0-42.666667z m0 298.666667H448a21.333333 21.333333 0 0 0 0 42.666667h512a21.333333 21.333333 0 0 0 0-42.666667zM245.333333 42.666667H96a53.393333 53.393333 0 0 0-53.333333 53.333333v149.333333a53.393333 53.393333 0 0 0 53.333333 53.333334h149.333333a53.393333 53.393333 0 0 0 53.333334-53.333334V96a53.393333 53.393333 0 0 0-53.333334-53.333333z m0 341.333333H96a53.393333 53.393333 0 0 0-53.333333 53.333333v149.333334a53.393333 53.393333 0 0 0 53.333333 53.333333h149.333333a53.393333 53.393333 0 0 0 53.333334-53.333333V437.333333a53.393333 53.393333 0 0 0-53.333334-53.333333z m0 341.333333H96a53.393333 53.393333 0 0 0-53.333333 53.333334v149.333333a53.393333 53.393333 0 0 0 53.333333 53.333333h149.333333a53.393333 53.393333 0 0 0 53.333334-53.333333v-149.333333a53.393333 53.393333 0 0 0-53.333334-53.333334z" fill="#13227a" p-id="69801"></path></svg><i id="Monitor__tip" class="ex-panel__tip"></i></a>';
-    let b = document.getElementsByClassName("ex-panel__wrap")[0];
-    b.insertBefore(a, b.childNodes[0]);
-}
-
-function initPkg_Monitor_Func() {
-    document.getElementsByClassName("ex-monitor")[0].addEventListener("click", function() {
-        openPage("https://www.douyuex.com/" + String(rid));
-    });
+function Monitor_setVisible(visible, getRoomId) {
+    const toolbar = document.querySelector(".ex-panel__wrap");
+    if (!toolbar) return;
+    const current = toolbar.querySelector(".ex-monitor");
+    if (!visible) {
+        current?.remove();
+        return;
+    }
+    if (current) return;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "ex-panel__icon ex-monitor";
+    button.title = "在线弹幕助手";
+    button.setAttribute("aria-label", button.title);
+    button.innerHTML = '<svg style="display:block;" t="1638235744961" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="69800" width="32" height="32"><path d="M426.666667 106.666667a21.333333 21.333333 0 0 1 21.333333-21.333334h512a21.333333 21.333333 0 0 1 0 42.666667H448a21.333333 21.333333 0 0 1-21.333333-21.333333z m533.333333 789.333333H448a21.333333 21.333333 0 0 0 0 42.666667h512a21.333333 21.333333 0 0 0 0-42.666667z m0-554.666667H448a21.333333 21.333333 0 0 0 0 42.666667h512a21.333333 21.333333 0 0 0 0-42.666667z m0 298.666667H448a21.333333 21.333333 0 0 0 0 42.666667h512a21.333333 21.333333 0 0 0 0-42.666667zM245.333333 42.666667H96a53.393333 53.393333 0 0 0-53.333333 53.333333v149.333333a53.393333 53.393333 0 0 0 53.333333 53.333334h149.333333a53.393333 53.393333 0 0 0 53.333334-53.333334V96a53.393333 53.393333 0 0 0-53.333334-53.333333z m0 341.333333H96a53.393333 53.393333 0 0 0-53.333333 53.333333v149.333334a53.393333 53.393333 0 0 0 53.333333 53.333333h149.333333a53.393333 53.393333 0 0 0 53.333334-53.333333V437.333333a53.393333 53.393333 0 0 0-53.333334-53.333333z m0 341.333333H96a53.393333 53.393333 0 0 0-53.333333 53.333334v149.333333a53.393333 53.393333 0 0 0 53.333333 53.333333h149.333333a53.393333 53.393333 0 0 0 53.333334-53.333333v-149.333333a53.393333 53.393333 0 0 0-53.333334-53.333334z" fill="#13227a" p-id="69801"></path></svg>';
+    button.addEventListener("click", () => openPage("https://www.douyuex.com/" + getRoomId()));
+    const player = toolbar.querySelector(".popup-player");
+    if (player) player.after(button); else toolbar.appendChild(button);
 }
 
 const MONTH_COST_CACHE_KEY = "ExSave_MonthCost";
@@ -17584,8 +15485,6 @@ function setNightMode() {
     .DiamondsFansRankContainer-skinbg,.shark-webp .DiamondsFansRankList-anniversary{background: none !important;background-color: rgba(35, 36, 39, 1) !important;}
     .DiamondsFansRankList-anntitle,.DiamondsFansRankList-anntitle{color: #cfcfcf;}
 
-    /*弹幕时速*/
-    .barrageSpeed{color: rgba(255,255,255,0.5) !important;}
 
     /*用户等级*/
     ${getUserLevelNightModeStyle()}
@@ -18420,39 +16319,6 @@ function setElementFunc_Stream(id) {
         box.style.height = "250px";
         box.insertBefore(exVideoPlayer, box.childNodes[box.childNodes.length - 1]);
     };
-}
-
-let real_info = {
-    view: "",
-    showtime: 1428,
-    danmu_person_count: "",
-    gift_person_count: "",
-    paid_person_count: "",
-    isShow: 2,
-    money_yc: 0,
-    money_bag: 0,
-    money_total: 0,
-    noble_count: ""
-};
-
-function formatNobleCount(vn) {
-    const n = Number(vn);
-    if (isNaN(n)) return vn;
-    if (n >= 1e4) {
-        const wan = n / 1e4;
-        if (Number.isInteger(wan)) return wan + "万";
-        return parseFloat(wan.toFixed(1)) + "万";
-    }
-    return String(n);
-}
-
-function initPkg_RealAudience_Handle(ret) {
-    if ("oni" != getType(ret)) return;
-    let vn = getStrMiddle(ret, "vn@=", "/");
-    if (!vn) return;
-    real_info.noble_count = vn;
-    let el = document.getElementById("real-audience__noble");
-    if (el) el.innerText = formatNobleCount(vn);
 }
 
 function initPkg_Refresh() {
@@ -19851,10 +17717,27 @@ function initPkg_Sign_Main(isAll) {
     initPkg_Sign_ActqzsUserTask();
     initPkg_Sign_ReadPosts();
     initPkg_Sign_Follow();
-    initPkg_Sign_FansTree();
-    initPkg_Sign_SuperFans();
+    Sign_runBadgeTasks();
     initPkg_Sign_OPFOY();
     initPkg_Sign_AnchorStar();
+}
+
+async function Sign_runBadgeTasks() {
+    if (!my_uid) return;
+    let rooms;
+    try {
+        const response = await fetch("https://www.douyu.com/member/cp/getFansBadgeList", {
+            credentials: "include"
+        });
+        if (!response.ok) return;
+        const page = new DOMParser().parseFromString(await response.text(), "text/html");
+        const badges = page.querySelectorAll(".fans-badge-list [data-fans-room]");
+        rooms = [ ...new Set(Array.from(badges, node => node.getAttribute("data-fans-room")).filter(id => /^[1-9][0-9]*$/.test(id))) ];
+    } catch (error) {
+        console.debug("[DouyuEx] 粉丝牌列表暂不可用", error);
+        return;
+    }
+    if (rooms.length) await Promise.allSettled([ initPkg_Sign_FansTree(rooms), initPkg_Sign_SuperFans(rooms) ]);
 }
 
 let actList = {};
@@ -20115,9 +17998,8 @@ function signClient() {
     });
 }
 
-async function initPkg_Sign_FansTree() {
-    for (let i = 0; i < myFansBadgeList.length; i++) {
-        const roomId = myFansBadgeList[i];
+async function initPkg_Sign_FansTree(rooms) {
+    for (var roomId of rooms) {
         let ret = await signRoomTree(roomId);
         if (0 !== ret.error) showMessage(`【粉丝家园】` + roomId + ret.msg, "error"); else showMessage(`【粉丝家园】${roomId}签到成功！`, "success");
     }
@@ -20463,9 +18345,8 @@ function signRoom(r) {
     });
 }
 
-async function initPkg_Sign_SuperFans() {
-    for (let i = 0; i < myFansBadgeList.length; i++) {
-        const roomId = myFansBadgeList[i];
+async function initPkg_Sign_SuperFans(rooms) {
+    for (var roomId of rooms) {
         let ret = await signSuperFans(roomId);
         if (0 !== ret.error); else showMessage(`【钻粉联赛签到】${roomId}签到成功！`, "success");
     }
@@ -20847,7 +18728,7 @@ function initPkg_StarPrompt() {
     starPrompt_mountButtons();
 }
 
-var curVersion = "2026.12.27.02";
+var curVersion = "2026.12.28.01";
 
 var isNeedUpdate = false;
 
@@ -25528,10 +23409,10 @@ function VideoToolbarMenu_insertDom() {
     root.id = "ex-vtoolbar-menu";
     root.className = "vtoolbar-menu";
     root.innerHTML = `
-        <button type="button" class="vtoolbar-menu__trigger" title="DouyuEx Ver${curVersion}" aria-expanded="false" aria-haspopup="true">
-            ${VideoToolbarMenu_pokeballSvg}
+        <button type="button" class="vtoolbar-menu__trigger" aria-label="DouyuEx-Plus 菜单" title="DouyuEx-Plus Ver${curVersion}" aria-expanded="false" aria-haspopup="true">
+            ${ExIcon_image}
         </button>
-        <div class="vtoolbar-menu__dropdown" role="menu" aria-label="DouyuEx Ver${curVersion}">
+        <div class="vtoolbar-menu__dropdown" role="menu" aria-label="DouyuEx-Plus Ver${curVersion}">
             <button type="button" class="vtoolbar-menu__item vtoolbar-menu__item--csaudio" id="vtoolbar-menu-csaudio" role="menuitem" aria-expanded="false">
                 <span class="vtoolbar-menu__item-icon" id="vtoolbar-csaudio-icon">${VideoToolbarMenu_iconCsAudio}</span>
                 <span class="vtoolbar-menu__item-label">CS 赛事音效</span>
@@ -25564,7 +23445,7 @@ function VideoToolbarMenu_insertDom() {
             </button>
             <div class="vtoolbar-menu__divider" role="separator"></div>
             <button type="button" class="vtoolbar-menu__item" id="vtoolbar-menu-expanel" role="menuitem">
-                <span class="vtoolbar-menu__item-icon">${VideoToolbarMenu_pokeballSvg}</span>
+                <span class="vtoolbar-menu__item-icon">${ExIcon_image}</span>
                 <span class="vtoolbar-menu__item-label">DouyuEx 工具条</span>
             </button>
             <div class="vtoolbar-menu__audio-host" id="ex-vtoolbar-audio-host"></div>
@@ -25771,8 +23652,6 @@ function VideoToolbarMenu_hideSRPanel() {
 function VideoToolbarMenu_getSRHost() {
     return document.getElementById("ex-vtoolbar-sr-host");
 }
-
-const VideoToolbarMenu_pokeballSvg = PokeballIcon_svg;
 
 const VideoToolbarMenu_iconChevron = `<svg class="vtoolbar-menu__chevron" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
@@ -27402,16 +25281,6 @@ function responseHook(callback) {
 function stt_unescape(v) {
     if (!v) return;
     return v.toString().replace(/@S/g, "/").replace(/@A/g, "@");
-}
-
-function stt_deserialize(raw) {
-    if (!raw) return;
-    if (raw.includes("//")) return raw.split("//").filter(e => "" !== e).map(item => stt_deserialize(item));
-    if (raw.includes("@=")) return raw.split("/").filter(e => "" !== e).reduce((o, s) => {
-        const [ k, v ] = s.split("@=");
-        o[k] = stt_deserialize(stt_unescape(v));
-        return o;
-    }, {}); else if (raw.includes("@A=")) return stt_deserialize(stt_unescape(raw)); else return raw.toString();
 }
 
 let scriptHookCallbackList = [];

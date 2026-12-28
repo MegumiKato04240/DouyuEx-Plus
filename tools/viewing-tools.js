@@ -13,18 +13,18 @@ function douyuExPersistHighestQuality(enabled) {
     else localStorage.setItem('ExSave_HighestVideoQuality', JSON.stringify({isHighestVideoQuality:enabled}));
 }
 
-function douyuExStartViewingTools() {
+function douyuExStartViewingTools(setMonitorVisible) {
     if (douyuExViewingTools) return;
     let attempts = 0;
     const timer = setInterval(() => {
         if (++attempts > 90) { clearInterval(timer); return; }
         if (!document.querySelector('#refresh-video') || !douyuExMainVideo()) return;
         clearInterval(timer);
-        douyuExViewingTools = douyuExCreateViewingTools();
+        douyuExViewingTools = douyuExCreateViewingTools(setMonitorVisible);
     }, 500);
 }
 
-function douyuExCreateViewingTools() {
+function douyuExCreateViewingTools(setMonitorVisible) {
     const store = douyuExCreateViewingSettings({
         getValue: GM_getValue, setValue: GM_setValue, deleteValue: GM_deleteValue,
         listValues: GM_listValues, storage: localStorage, roomId: () => douyuExCurrentRoomId(),
@@ -98,6 +98,7 @@ function douyuExCreateViewingTools() {
             hide('Ex_Style_ViewingDanmaku', danmakuSelector, !active.danmakuVisible);
             setNativeDanmaku(active.danmakuVisible);
             setGifts(active.watchMode || active.hideGifts);
+            setMonitorVisible(active.showMonitor, store.getRoomId);
             performancePanel.setVisible(active.performance);
             if (lastQuality !== active.highestQuality) {
                 lastQuality = active.highestQuality;
@@ -200,7 +201,7 @@ function douyuExCreateViewingTools() {
         const node = document.createElement('dialog');
         node.id = 'ex-viewing-dialog';
         node.setAttribute('aria-labelledby', 'ex-viewing-title');
-        node.innerHTML = "\n<div class=\"ex-viewing-header\"><h2 id=\"ex-viewing-title\">观赛设置</h2><button id=\"ex-viewing-close\" type=\"button\" aria-label=\"关闭观赛设置\">×</button></div>\n<p id=\"ex-viewing-scope\"></p>\n<label class=\"ex-viewing-main\" for=\"ex-viewing-watchMode\">一键观赛模式<input type=\"checkbox\" id=\"ex-viewing-watchMode\" data-viewing=\"watchMode\"></label>\n<p>隐藏礼物、活动挂件和装饰特效，保留视频、弹幕和输入框。关闭后恢复下面的个人选择。</p>\n<label for=\"ex-viewing-hideSidebarAds\">隐藏右侧广告<input type=\"checkbox\" id=\"ex-viewing-hideSidebarAds\" data-viewing=\"hideSidebarAds\"></label>\n<label for=\"ex-viewing-hideGifts\">隐藏礼物栏<input type=\"checkbox\" id=\"ex-viewing-hideGifts\" data-viewing=\"hideGifts\"></label>\n<label for=\"ex-viewing-danmakuVisible\">显示画面弹幕<input type=\"checkbox\" id=\"ex-viewing-danmakuVisible\" data-viewing=\"danmakuVisible\"></label>\n<label for=\"ex-viewing-highestQuality\">自动选择最高画质<input type=\"checkbox\" id=\"ex-viewing-highestQuality\" data-viewing=\"highestQuality\"></label>\n<div class=\"ex-viewing-group\">\n<label for=\"ex-viewing-autoRecover\">卡顿自动恢复<input type=\"checkbox\" id=\"ex-viewing-autoRecover\" data-viewing=\"autoRecover\"></label>\n<p>持续卡住后尝试恢复；暂停、后台、断网和下播时不触发。</p>\n<label for=\"ex-viewing-performance\">显示播放性能面板<input type=\"checkbox\" id=\"ex-viewing-performance\" data-viewing=\"performance\"></label>\n<p id=\"ex-viewing-status\"></p>\n</div>\n<div class=\"ex-viewing-group\">\n<label for=\"ex-viewing-room\">只为当前直播间记住设置<input type=\"checkbox\" id=\"ex-viewing-room\"></label>\n<p>关闭后使用全局设置；当前房间的个人配置会保留。</p>\n<div class=\"ex-viewing-actions\"><button id=\"ex-viewing-export\" type=\"button\">备份设置</button><button id=\"ex-viewing-import\" type=\"button\">恢复备份</button></div>\n<p>备份观赛及显示设置，可迁移到其他电脑。</p>\n<input id=\"ex-viewing-file\" type=\"file\" accept=\".json,application/json\" hidden>\n<p id=\"ex-viewing-feedback\" role=\"status\" aria-live=\"polite\"></p>\n</div>\n";
+        node.innerHTML = "\n<div class=\"ex-viewing-header\"><h2 id=\"ex-viewing-title\">观赛设置</h2><button id=\"ex-viewing-close\" type=\"button\" aria-label=\"关闭观赛设置\">×</button></div>\n<p id=\"ex-viewing-scope\"></p>\n<label class=\"ex-viewing-main\" for=\"ex-viewing-watchMode\">一键观赛模式<input type=\"checkbox\" id=\"ex-viewing-watchMode\" data-viewing=\"watchMode\"></label>\n<p>隐藏礼物、活动挂件和装饰特效，保留视频、弹幕和输入框。关闭后恢复下面的个人选择。</p>\n<label for=\"ex-viewing-hideSidebarAds\">隐藏右侧广告<input type=\"checkbox\" id=\"ex-viewing-hideSidebarAds\" data-viewing=\"hideSidebarAds\"></label>\n<label for=\"ex-viewing-hideGifts\">隐藏礼物栏<input type=\"checkbox\" id=\"ex-viewing-hideGifts\" data-viewing=\"hideGifts\"></label>\n<label for=\"ex-viewing-danmakuVisible\">显示画面弹幕<input type=\"checkbox\" id=\"ex-viewing-danmakuVisible\" data-viewing=\"danmakuVisible\"></label>\n<label for=\"ex-viewing-showMonitor\">显示在线弹幕助手入口<input type=\"checkbox\" id=\"ex-viewing-showMonitor\" data-viewing=\"showMonitor\"></label>\n<label for=\"ex-viewing-highestQuality\">自动选择最高画质<input type=\"checkbox\" id=\"ex-viewing-highestQuality\" data-viewing=\"highestQuality\"></label>\n<div class=\"ex-viewing-group\">\n<label for=\"ex-viewing-autoRecover\">卡顿自动恢复<input type=\"checkbox\" id=\"ex-viewing-autoRecover\" data-viewing=\"autoRecover\"></label>\n<p>持续卡住后尝试恢复；暂停、后台、断网和下播时不触发。</p>\n<label for=\"ex-viewing-performance\">显示播放性能面板<input type=\"checkbox\" id=\"ex-viewing-performance\" data-viewing=\"performance\"></label>\n<p id=\"ex-viewing-status\"></p>\n</div>\n<div class=\"ex-viewing-group\">\n<label for=\"ex-viewing-room\">只为当前直播间记住设置<input type=\"checkbox\" id=\"ex-viewing-room\"></label>\n<p>关闭后使用全局设置；当前房间的个人配置会保留。</p>\n<div class=\"ex-viewing-actions\"><button id=\"ex-viewing-export\" type=\"button\">备份设置</button><button id=\"ex-viewing-import\" type=\"button\">恢复备份</button></div>\n<p>备份观赛及显示设置，可迁移到其他电脑。</p>\n<input id=\"ex-viewing-file\" type=\"file\" accept=\".json,application/json\" hidden>\n<p id=\"ex-viewing-feedback\" role=\"status\" aria-live=\"polite\"></p>\n</div>\n";
         on(node.querySelector('#ex-viewing-close'), 'click', () => node.close());
         on(node, 'click', event => {
             event.stopPropagation();

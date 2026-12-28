@@ -120,6 +120,8 @@ function build() {
   js = js.replace("__DOUYUEX_VENUE_FACTORY__", () => require("./src/server/venue.cjs").toString());
   let template = fs.readFileSync("./src/main.js", "utf8").replace(/\r\n/g, "\n");
   template = template.replace("/*编译器标记 勿删*/", () => css).replace("// 编译器标记 勿删", () => js);
+  // 油猴元数据与播放器入口共用本地图标，无额外网络请求。
+  template = template.replaceAll("__DOUYUEX_ICON_WEBP__", fs.readFileSync("./assets/icon.webp", "base64"));
 
   const { header, body } = extractHeader(template);
   const shakenBody = treeShake(body);

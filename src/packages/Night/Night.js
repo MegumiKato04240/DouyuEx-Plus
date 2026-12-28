@@ -198,8 +198,6 @@ function setNightMode() {
     .DiamondsFansRankContainer-skinbg,.shark-webp .DiamondsFansRankList-anniversary{background: none !important;background-color: rgba(35, 36, 39, 1) !important;}
     .DiamondsFansRankList-anntitle,.DiamondsFansRankList-anntitle{color: #cfcfcf;}
 
-    /*弹幕时速*/
-    .barrageSpeed{color: rgba(255,255,255,0.5) !important;}
 
     /*用户等级*/
     ${getUserLevelNightModeStyle()}

@@ -51,12 +51,11 @@
     background-color: rgba(255, 119, 0, 0.2);
 }
 
-.vtoolbar-menu__trigger .icon {
-    display: block;
+.vtoolbar-menu__trigger .ex-brand-icon {
     transition: transform 0.2s ease;
 }
 
-.vtoolbar-menu__trigger:hover .icon {
+.vtoolbar-menu__trigger:hover .ex-brand-icon {
     transform: scale(1.08);
 }
 
@@ -77,7 +76,7 @@
     backdrop-filter: blur(8px);
 }
 
-/* 仅连接菜单与精灵球之间的空隙，不遮挡工具条其他按钮 */
+/* 仅连接菜单与入口图标之间的空隙，不遮挡工具条其他按钮 */
 .vtoolbar-menu__dropdown::before {
     content: "";
     position: absolute;
@@ -110,7 +109,7 @@
         animation: none;
     }
     .vtoolbar-menu__trigger,
-    .vtoolbar-menu__pokeball,
+    .vtoolbar-menu__trigger .ex-brand-icon,
     .vtoolbar-menu__item,
     .vtoolbar-menu__switch {
         transition: none;

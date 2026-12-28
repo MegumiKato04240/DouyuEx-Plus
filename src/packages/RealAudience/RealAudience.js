@@ -250,7 +250,7 @@ function getRealViewer(rid) {
 }
 
 function initPkg_RealAudience_Handle(ret) {
-	if (getType(ret) != "oni") return;
+	if (getStrMiddle(ret, "type@=", "/") != "oni") return;
 	let vn = getStrMiddle(ret, "vn@=", "/");
 	if (!vn) return;
 	real_info.noble_count = vn;

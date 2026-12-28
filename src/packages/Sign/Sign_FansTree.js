@@ -1,6 +1,5 @@
-async function initPkg_Sign_FansTree() {
-  for (let i = 0; i < myFansBadgeList.length; i++) {
-    const roomId = myFansBadgeList[i];
+async function initPkg_Sign_FansTree(rooms) {
+  for (const roomId of rooms) {
     let ret = await signRoomTree(roomId);
     if (ret.error !== 0) {
       showMessage(`【粉丝家园】${roomId}${ret.msg}`, "error");

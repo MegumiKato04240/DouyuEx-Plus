@@ -18,6 +18,9 @@ assert.match(metadata("author") || "", /MegumiKato04240.*qianjiachun/);
 assert.equal(metadata("homepageURL"), "https://github.com/MegumiKato04240/DouyuEx-Plus");
 assert.equal(metadata("supportURL"), "https://github.com/MegumiKato04240/DouyuEx-Plus/issues");
 assert.equal(metadata("license"), "MIT");
+const icon = "data:image/webp;base64," + fs.readFileSync("assets/icon.webp", "base64");
+assert.ok(metadata("icon") === icon && script.includes('const ExIcon_url = "' + icon + '";'), "manager and toolbar share the bundled icon");
+assert.doesNotMatch(script, /__DOUYUEX_ICON_WEBP__|PokeballIcon_svg/);
 assert.equal(metadata("downloadURL"), metadata("updateURL"));
 assert.match(metadata("updateURL"), /^(none|https:\/\/github\.com\/[\w.-]+\/DouyuEx-Plus\/releases\/latest\/download\/douyuex\.user\.js)$/);
 assert.equal(metadata("run-at"), "document-start", "runs at document-start for early hooks");
@@ -52,6 +55,10 @@ assert.ok(script.includes("ex-star-prompt__sticker"), "star prompt sticker inclu
 assert.ok(script.includes("exStarOpen"), "support project buttons included");
 assert.ok(script.includes("GracefulP2PBlocker"), "graceful P2P blocker included");
 assert.ok(script.includes("ex-viewing-dialog"));
+assert.doesNotMatch(script, /initPkg_(?:LiveTool|Lottery)|livetool-icon|ex-lottery|exlottery|lottery__wrap|lottery[/]getHallList|全站抽奖信息/i, "retired toolbar modules stay out of the build");
+for (const marker of ["Monitor_setVisible", "ex-viewing-showMonitor", "Sign_runBadgeTasks", "initPkg_PopupPlayer", "initPkg_BarrageLoop", "class Ex_WebSocket_UnLogin"]) {
+  assert.ok(script.includes(marker), marker + " retained");
+}
 assert.match(script, /function Arena_enter\(/);
 
 console.log(`Release checks passed for DouyuEx ${sourceVersion}`);

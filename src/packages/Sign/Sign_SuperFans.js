@@ -1,6 +1,5 @@
-async function initPkg_Sign_SuperFans() {
-  for (let i = 0; i < myFansBadgeList.length; i++) {
-    const roomId = myFansBadgeList[i];
+async function initPkg_Sign_SuperFans(rooms) {
+  for (const roomId of rooms) {
     let ret = await signSuperFans(roomId);
     if (ret.error !== 0) {
       // showMessage(`【钻粉联赛签到】${roomId}${ret.msg}`, "error");

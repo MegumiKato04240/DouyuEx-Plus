@@ -36,7 +36,7 @@ location = /arena/health {
 
 ## 3. 确认公网连接
 
-执行 `curl -fsS https://ws.douyuex.com/arena/health`，应返回 `ok`。再安装配套的 `douyuex.user.js`，打开斗鱼播放器的精灵球菜单，选择第一项「场馆模式」。左上角应显示「在线模式」及「同场 … 人」。浏览器开发者工具的 Network → WS 可看到 `/arena/ws?room=…` 返回 HTTP 101，首个服务端数据帧为 `snapshot`。用两个窗口进同一直播间，即可验证同一座位的占用状态。
+执行 `curl -fsS https://ws.douyuex.com/arena/health`，应返回 `ok`。再安装配套的 `douyuex.user.js`，点击斗鱼播放器控制栏的蓝发头像，选择「场馆模式」。左上角应显示「在线模式」及「同场 … 人」。浏览器开发者工具的 Network → WS 可看到 `/arena/ws?room=…` 返回 HTTP 101，首个服务端数据帧为 `snapshot`。用两个窗口进同一直播间，即可验证同一座位的占用状态。
 
 如果本机返回 `ok` 而公网返回 404，检查这两段 location 所在的 HTTPS 站点以及 Nginx 是否已重载。502 时检查 Node 项目的日志、监听端口和运行状态。如果域名前有 CDN，需对 `/arena/ws` 开启 WebSocket 转发。
 

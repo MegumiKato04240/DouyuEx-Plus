@@ -21,7 +21,7 @@ function initPkg_ExPanel() {
     }
     if (!window.__douyuExOutsideCloseBound) {
         window.__douyuExOutsideCloseBound = true;
-        const protectedSelectors = ".ex-panel, .ex-icon, #ex-vtoolbar-menu, #ex-viewing-dialog, .postbird-box-container, .extool, .livetool, .bloop, .exlottery, .ChatToolBar-DanmakuTail, .ChatToolBar-DanmakuTail-Panel";
+        const protectedSelectors = ".ex-panel, .ex-icon, #ex-vtoolbar-menu, #ex-viewing-dialog, .postbird-box-container, .extool, .bloop, .ChatToolBar-DanmakuTail, .ChatToolBar-DanmakuTail-Panel";
         document.addEventListener("click", (event) => {
             const panel = document.querySelector(".ex-panel.ex-panel--open");
             if (!panel) return;

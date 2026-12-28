@@ -2,7 +2,8 @@
 function douyuExCreateViewingSettings(options) {
     const key = "Ex_ViewingSettings";
     const application = "DouyuEx-ViewingSettings";
-    const fields = ["watchMode", "autoRecover", "performance", "hideSidebarAds", "hideGifts", "highestQuality", "danmakuVisible"];
+    const requiredFields = ["watchMode", "autoRecover", "performance", "hideSidebarAds", "hideGifts", "highestQuality", "danmakuVisible"];
+    const fields = [...requiredFields, "showMonitor"];
     const maxRooms = 200, maxBytes = 262144;
     const own = (value, name) => Object.prototype.hasOwnProperty.call(value, name);
     const copy = value => JSON.parse(JSON.stringify(value));
@@ -36,8 +37,9 @@ function douyuExCreateViewingSettings(options) {
     getRoomId();
 
     function preferences(value, partial = false) {
-        record(value, fields, "观赛选项", partial ? [] : fields);
-        const result = {};
+        record(value, fields, "观赛选项", partial ? [] : requiredFields);
+        // 兼容旧版全局设置、房间配置和备份，局部更新不覆盖已有选择。
+        const result = partial ? {} : {showMonitor: false};
         for (const name of Object.keys(value)) result[name] = boolean(value[name], name);
         return result;
     }
@@ -60,7 +62,7 @@ function douyuExCreateViewingSettings(options) {
         try { return JSON.parse(storage.getItem(name) || "null"); } catch { return null; }
     }
     const initialDefaults = {
-        watchMode: false, autoRecover: true, performance: false,
+        watchMode: false, autoRecover: true, performance: false, showMonitor: false,
         hideSidebarAds: getValue("Ex_HideSidebarAds", true) !== false,
         hideGifts: legacyJSON("ExSave_Refresh")?.video?.status === true,
         highestQuality: legacyJSON("ExSave_HighestVideoQuality")?.isHighestVideoQuality === true,

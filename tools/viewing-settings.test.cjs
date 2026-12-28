@@ -38,10 +38,29 @@ test('defaults read existing visual preferences without changing legacy settings
     env.local.set('ExSave_HighestVideoQuality', JSON.stringify({ isHighestVideoQuality: true }));
     env.gm.set('Ex_HideSidebarAds', false);
     const store = env.make();
-    assert.deepEqual(plain(store.getSettings()), { watchMode: false, autoRecover: true, performance: false, hideSidebarAds: false, hideGifts: true, highestQuality: true, danmakuVisible: true });
+    assert.deepEqual(plain(store.getSettings()), { watchMode: false, autoRecover: true, performance: false, hideSidebarAds: false, hideGifts: true, highestQuality: true, danmakuVisible: true, showMonitor: false });
     store.setSettings({ performance: true });
     assert.equal(env.local.get('ExSave_Refresh'), '{"video":{"status":true}}');
     assert.equal(env.gm.get('Ex_HideSidebarAds'), false);
+});
+
+test('旧版全局、房间配置和备份缺少助手字段时默认隐藏且保留其他选择', () => {
+    const env = fixture(), store = env.make();
+    store.setSettings({showMonitor: true, performance: true});
+    store.setRoomEnabled(true);
+    store.setSettings({hideGifts: true});
+    assert.equal(store.getSettings().showMonitor, true);
+    const backup = plain(store.exportBackup());
+    delete backup.viewing.defaults.showMonitor;
+    delete backup.viewing.rooms['6979222'].settings.showMonitor;
+    env.gm.set('Ex_ViewingSettings', backup.viewing);
+    assert.equal(store.getSettings().showMonitor, false);
+    assert.equal(store.getSettings().hideGifts, true);
+    store.importBackup(backup);
+    store.setRoomEnabled(false);
+    assert.equal(store.getSettings().performance, true);
+    assert.equal(store.getSettings().showMonitor, false);
+    assert.throws(() => store.setSettings({showMonitor: 'yes'}), /开关值/);
 });
 
 test('room preferences stay isolated and disabling memory restores global preferences', () => {

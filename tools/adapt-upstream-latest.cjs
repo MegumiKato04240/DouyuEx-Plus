@@ -38,7 +38,6 @@ const githubOwner = process.env.DOUYUEX_GITHUB_OWNER || '';
 if (githubOwner && !/^[a-z\d](?:[a-z\d-]{0,37}[a-z\d])?$/i.test(githubOwner)) throw Error('Invalid GitHub owner');
 const githubRepo = process.env.DOUYUEX_GITHUB_REPO || 'DouyuEx-Plus';
 const releaseURL = githubOwner ? `https://github.com/${githubOwner}/${githubRepo}/releases/latest/download/douyuex.user.js` : 'none';
-const releasePageURL = githubOwner ? `https://github.com/${githubOwner}/${githubRepo}/releases/latest` : '';
 const releaseApiURL = githubOwner ? `https://api.github.com/repos/${githubOwner}/${githubRepo}/releases/latest` : '';
 const fallbackVersionURL = githubOwner ? `https://raw.githubusercontent.com/${githubOwner}/${githubRepo}/adapted/dist/douyuex_version.txt` : '';
 const extraConnect = githubOwner ? '// @connect      api.github.com\n// @connect      raw.githubusercontent.com\n' : '';
@@ -53,7 +52,6 @@ const forkUpdateHelper = fs.readFileSync(path.join(__dirname, 'fork-update.js'),
 const updateConfigJson = JSON.stringify({
   owner: githubOwner,
   downloadURL: githubOwner ? releaseURL : '',
-  releasePageURL,
   apiURL: releaseApiURL,
   fallbackVersionURL,
 });
@@ -114,15 +112,19 @@ function douyuExFetchLatestRelease() {
     return douyuExUpdateInFlight;
 }
 
-async function Update_checkVersion(isShowNotUpdate = false, openIfAvailable = false) {
+function douyuExUpdateNotice(text, type, tagName) {
+    const links = globalThis.douyuExForkUpdate.downloadLinks(douyuExUpdateConfig.downloadURL, tagName);
+    showMessage("【版本更新】" + text + "<br>" + links, type, { timeout: 120 });
+}
+
+async function Update_checkVersion(force = false) {
     const helper = globalThis.douyuExForkUpdate;
     if (!douyuExUpdateConfig.owner || !helper) {
-        if (isShowNotUpdate || openIfAvailable) {
+        if (force) {
             showMessage("【版本更新】当前版本 " + curVersion + "（本地适配版，未配置远端更新源）", "info");
         }
         return false;
     }
-    const force = Boolean(isShowNotUpdate || openIfAvailable);
     const now = Date.now();
     if (!force) {
         let cached = null;
@@ -141,7 +143,7 @@ async function Update_checkVersion(isShowNotUpdate = false, openIfAvailable = fa
     const res = await douyuExFetchLatestRelease();
     if (!res.ok) {
         if (force) {
-            showMessage(\`【版本更新】检查更新失败，可点击<a href="\${douyuExUpdateConfig.downloadURL}" target="_blank">直接安装最新脚本</a>或<a href="\${douyuExUpdateConfig.releasePageURL}" target="_blank">查看Release</a>\`, "warning", { timeout: 80 });
+            douyuExUpdateNotice("检查失败，可手动下载最新版", "warning");
         }
         return false;
     }
@@ -149,37 +151,26 @@ async function Update_checkVersion(isShowNotUpdate = false, openIfAvailable = fa
     const need = helper.compareVersions(res.version, curVersion) > 0;
     isNeedUpdate = need;
     lastestVersion = res.version;
+    const tag = res.source === "api" ? res.tagName : "";
     if (need) {
         Update_showTip(true);
-        Update_showMessage();
-        if (openIfAvailable) openPage(douyuExUpdateConfig.downloadURL, true);
+        Update_showMessage(tag);
         return true;
     }
     Update_showTip(false);
     if (force) {
-        showMessage(\`【版本更新】当前版本 \${curVersion} 已为最新，<a href="\${douyuExUpdateConfig.releasePageURL}" target="_blank">查看Release</a> | <a href="\${douyuExUpdateConfig.downloadURL}" target="_blank">重新安装</a>\`, "success", { timeout: 80 });
+        douyuExUpdateNotice("当前版本 " + curVersion + " 已为最新", "success", tag);
     }
     return false;
 }
 
 function Update_openUpdatePage() {
-    if (!douyuExUpdateConfig.owner) {
-        showMessage("【版本更新】当前版本 " + curVersion + "（本地适配版，未配置远端更新源）", "info");
-        return;
-    }
-    if (isNeedUpdate) {
-        openPage(douyuExUpdateConfig.downloadURL, true);
-        return;
-    }
-    Update_checkVersion(true, true);
+    return Update_checkVersion(true);
 }
 `);
-between('function Update_showMessage() {', '\n}\n', `function Update_showMessage() {
+between('function Update_showMessage() {', '\n}\n', `function Update_showMessage(tagName) {
     if (!douyuExUpdateConfig.owner) return;
-    let msg = \`【版本更新】发现新版本 \${lastestVersion}，点击<a href="\${douyuExUpdateConfig.downloadURL}" target="_blank">直接更新</a>或<a href="\${douyuExUpdateConfig.releasePageURL}" target="_blank">查看Release说明</a>\`;
-    showMessage(msg, "error", {
-        timeout: 100
-    });`);
+    douyuExUpdateNotice("发现新版本 " + lastestVersion, "info", tagName);`);
 
 const roomHelpers = previousHelpers('function douyuExRoomId(value)', '\nvar B=douyuExCurrentRoomId()')
   .replace('document.documentElement.innerHTML', '(document.documentElement?.innerHTML || "")')
@@ -189,7 +180,7 @@ between('var url = document.getElementsByTagName("html")[0].innerHTML;', 'var my
 edit('if (!dom2 || !dom1 && !dom3) return;', `if (!dom2 || (!dom1 && !dom3) || !document.querySelector(".layout-Player-chat")) return;
         rid = douyuExRoomId(unsafeWindow.room_id) || rid || douyuExCurrentRoomId();
         if (!rid) return;`);
-edit('function initPkg() {\n', 'function initPkg() {\n    douyuExSetupSidebarAds();\n    douyuExStartViewingTools();\n');
+edit('function initPkg() {\n', 'function initPkg() {\n    douyuExSetupSidebarAds();\n');
 edit('function initPkg_DanmakuTail() {\n', 'function initPkg_DanmakuTail() {\n    if (!document.querySelector(".ChatToolBar__left") || !document.querySelector(".layout-Player-chat")) return;\n');
 edit('b = document.querySelector(".ToolbarGiftArea-container");', 'b = document.querySelector(".ToolbarGiftArea-container") || document.querySelector("#js-backpack-enter")?.parentElement || document.querySelector("#js-player-toolbar, .PlayerToolbar, .layout-Player-chat");');
 edit(`if (b && b.childNodes.length > 1) b.insertBefore(a, b.childNodes[1]); else {
@@ -205,14 +196,6 @@ between('function getUserName() {', '\n}\n', `async function getUserName() {
         if (!response.ok) return "";
         return new DOMParser().parseFromString(await response.text(), "text/html").querySelector(".uname_con")?.title || "";
     } catch { return ""; }`);
-between('async function setFansBadgeList() {', '\n}\n', `async function setFansBadgeList() {
-    if (!my_uid) return;
-    try {
-        const response = await fetch("https://www.douyu.com/member/cp/getFansBadgeList", {credentials: "include"});
-        if (!response.ok) return;
-        const page = new DOMParser().parseFromString(await response.text(), "text/html");
-        myFansBadgeList = Array.from(page.querySelectorAll(".fans-badge-list [data-fans-room]"), node => node.getAttribute("data-fans-room"));
-    } catch (error) { console.debug("[DouyuEx] 粉丝牌列表暂不可用", error); }`);
 edit('    checkLevelTask();\n    setInterval(checkLevelTask, 35 * 1e3);', '    if (!my_uid || !rid) return;\n    const run = () => checkLevelTask().catch(error => console.debug("[DouyuEx] 等级任务暂不可用", error));\n    run();\n    setInterval(run, 35 * 1e3);');
 edit('let tasks = await getLevelTasks(ids);', 'let tasks = ids ? await getLevelTasks(ids) : [];');
 edit('let ids = ret.data.taskIds.join(",");', 'let ids = Array.isArray(ret?.data?.taskIds) ? ret.data.taskIds.join(",") : "";');

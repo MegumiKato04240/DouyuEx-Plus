@@ -40,10 +40,7 @@
         if (data.draft === true || data.prerelease === true) return null;
         const version = normalizeVersion(data.tag_name);
         if (!version) return null;
-        if (Array.isArray(data.assets) && data.assets.length > 0) {
-            const hasAsset = data.assets.some(a => a && a.name === assetName && (!a.state || a.state === "uploaded"));
-            if (!hasAsset) return null;
-        }
+        if (!Array.isArray(data.assets) || !data.assets.some(a => a?.name === assetName && a.state === "uploaded")) return null;
         return { version, tagName: data.tag_name.trim() };
     }
 
@@ -52,6 +49,23 @@
         const version = normalizeVersion(text);
         if (!version) return null;
         return { version, tagName: "v" + version };
+    }
+
+    // 代理仅用于手动点击；版本检查和油猴自动更新仍走 GitHub。
+    function downloadLinks(downloadURL, tagName = "") {
+        const match = /^(https:\/\/github\.com\/[\w-]+\/[\w.-]+\/releases)\/latest\/download\/douyuex\.user\.js$/.exec(downloadURL);
+        if (!match) return "";
+        const releases = match[1];
+        // 已确认发布的版本走固定标签，避免镜像的 latest 缓存滞后。
+        const tag = normalizeVersion(tagName) ? tagName.trim() : "";
+        const asset = tag ? `${releases}/download/${tag}/douyuex.user.js` : downloadURL;
+        const notes = tag ? `${releases}/tag/${tag}` : `${releases}/latest`;
+        const attrs = 'target="_blank" rel="noopener noreferrer"';
+        return [
+            `<a href="${downloadURL}" ${attrs}>GitHub 直连</a>`,
+            `<a href="https://gh-proxy.com/${asset}" ${attrs} title="第三方镜像，仅用于本次下载；请核对发布页的 SHA-256">GHProxy 加速</a>`,
+            `<a href="${notes}" ${attrs}>更新说明</a>`,
+        ].join(" · ");
     }
 
     function readFreshCache(cache, now, cooldownMs = DEFAULT_COOLDOWN_MS) {
@@ -69,6 +83,7 @@
         compareVersions,
         parseLatestRelease,
         parseVersionText,
+        downloadLinks,
         readFreshCache,
     };
 

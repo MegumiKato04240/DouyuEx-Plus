@@ -14,10 +14,10 @@ function VideoToolbarMenu_insertDom() {
     root.id = "ex-vtoolbar-menu";
     root.className = "vtoolbar-menu";
     root.innerHTML = `
-        <button type="button" class="vtoolbar-menu__trigger" title="DouyuEx Ver${curVersion}" aria-expanded="false" aria-haspopup="true">
-            ${VideoToolbarMenu_pokeballSvg}
+        <button type="button" class="vtoolbar-menu__trigger" aria-label="DouyuEx-Plus 菜单" title="DouyuEx-Plus Ver${curVersion}" aria-expanded="false" aria-haspopup="true">
+            ${ExIcon_image}
         </button>
-        <div class="vtoolbar-menu__dropdown" role="menu" aria-label="DouyuEx Ver${curVersion}">
+        <div class="vtoolbar-menu__dropdown" role="menu" aria-label="DouyuEx-Plus Ver${curVersion}">
             <button type="button" class="vtoolbar-menu__item vtoolbar-menu__item--csaudio" id="vtoolbar-menu-csaudio" role="menuitem" aria-expanded="false">
                 <span class="vtoolbar-menu__item-icon" id="vtoolbar-csaudio-icon">${VideoToolbarMenu_iconCsAudio}</span>
                 <span class="vtoolbar-menu__item-label">CS 赛事音效</span>
@@ -50,7 +50,7 @@ function VideoToolbarMenu_insertDom() {
             </button>
             <div class="vtoolbar-menu__divider" role="separator"></div>
             <button type="button" class="vtoolbar-menu__item" id="vtoolbar-menu-expanel" role="menuitem">
-                <span class="vtoolbar-menu__item-icon">${VideoToolbarMenu_pokeballSvg}</span>
+                <span class="vtoolbar-menu__item-icon">${ExIcon_image}</span>
                 <span class="vtoolbar-menu__item-label">DouyuEx 工具条</span>
             </button>
             <div class="vtoolbar-menu__audio-host" id="ex-vtoolbar-audio-host"></div>

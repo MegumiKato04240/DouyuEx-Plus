@@ -24,7 +24,6 @@ url = null;
 urlLen = null;
 ridPos = null;
 var my_uid = getCookieValue("acf_uid"); // 自己的uid
-var myName = "";
 var dyToken = getToken();
 // 功能条的显示定时器
 var exPanelTimer = null;
@@ -354,14 +353,6 @@ function showExRightPanel(name) {
 		{
 			name: "扩展功能",
 			className: "extool",
-		},
-		{
-			name: "直播间工具",
-			className: "livetool",
-		},
-		{
-			name: "全站抽奖信息",
-			className: "exlottery"
 		},
 		{
 			name: "弹幕小尾巴",

@@ -6,6 +6,7 @@ const {
     compareVersions,
     parseLatestRelease,
     parseVersionText,
+    downloadLinks,
     readFreshCache,
 } = require("./fork-update.js");
 
@@ -42,9 +43,38 @@ test("parseLatestRelease accepts valid uploaded release and rejects draft, prere
 
     assert.equal(parseLatestRelease({ tag_name: "v2026.12.12.03", draft: true }), null);
     assert.equal(parseLatestRelease({ tag_name: "v2026.12.12.03", prerelease: true }), null);
+    assert.equal(parseLatestRelease({ tag_name: "v2026.12.12.03" }), null);
+    assert.equal(parseLatestRelease({ tag_name: "v2026.12.12.03", assets: [] }), null);
     assert.equal(parseLatestRelease({ tag_name: "v2026.12.12.03", assets: [{ name: "other.js", state: "uploaded" }] }), null);
     assert.equal(parseLatestRelease({ tag_name: "v2026.12.12.03", assets: [{ name: "douyuex.user.js", state: "starter" }] }), null);
     assert.equal(parseLatestRelease("{not json"), null);
+});
+
+const releases = "https://github.com/example/DouyuEx-Plus/releases";
+const direct = releases + "/latest/download/douyuex.user.js";
+const hrefs = html => Array.from(html.matchAll(/href="([^"]+)"/g), match => match[1]);
+
+test("手动下载保留 GitHub 直连，GHProxy 和更新说明使用已发布的标签", () => {
+    const html = downloadLinks(direct, "v2026.12.28.01");
+    assert.deepEqual(hrefs(html), [
+        direct,
+        "https://gh-proxy.com/" + releases + "/download/v2026.12.28.01/douyuex.user.js",
+        releases + "/tag/v2026.12.28.01",
+    ]);
+    assert.match(html, /GHProxy 加速/);
+    assert.match(html, /第三方镜像/);
+    assert.equal(html.match(/rel="noopener noreferrer"/g).length, 3);
+});
+
+test("检查失败、缓存或不可信标签使用 latest，不从响应拼入任意地址", () => {
+    for (const tag of [undefined, null, 'v1.2"><img>', 'v1.2/other', 'v1.2?x=1']) {
+        const html = downloadLinks(direct, tag);
+        assert.deepEqual(hrefs(html), [direct, "https://gh-proxy.com/" + direct, releases + "/latest"]);
+        assert.doesNotMatch(html, /<img/);
+    }
+    for (const url of ["", "none", direct.replace("github.com", "github.com.invalid"), direct + "?x=1"]) {
+        assert.equal(downloadLinks(url), "");
+    }
 });
 
 test("readFreshCache honors cooldown window and rejects stale or invalid cache", () => {
